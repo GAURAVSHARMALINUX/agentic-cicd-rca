@@ -1,0 +1,8 @@
+{
+ "run_id": "SYN-0002",
+ "source": "synthetic",
+ "project": "example-org/widget-lib",
+ "job_name": "build_linux",
+ "agent_os": "ubuntu-22.04",
+ "synthetic": true
+}

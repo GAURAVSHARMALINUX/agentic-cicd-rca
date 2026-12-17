@@ -1,0 +1,40 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0004",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "docker_image",
+  "log_sha256": "db45f2ab206588d7f98705e2e10d2fb14bb7f19cd25cc71a3b8ddfec4687dd14",
+  "log_line_count": 285
+ },
+ "category": "AGENT",
+ "subcategory": "disk_full",
+ "root_cause": "The build agent ran out of disk space while the Docker image layers were being written.",
+ "suggested_fix": "Prune old Docker images/build caches on the agent (or enlarge its disk) and rerun.",
+ "evidence": [
+  {
+   "line_start": 276,
+   "line_end": 276,
+   "role": "cause",
+   "text": "#9 ERROR: failed to copy: write /var/lib/docker/overlay2/7d1c/diff/usr/lib/libwidget.a: no space left on device"
+  },
+  {
+   "line_start": 281,
+   "line_end": 281,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 8,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

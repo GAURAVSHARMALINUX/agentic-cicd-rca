@@ -1,0 +1,5 @@
+variables:
+- group: mirror-credentials
+steps:
+- bash: ./ci/setup-apt-auth.sh
+  env: {MIRROR_TOKEN: $(mirrorToken)}

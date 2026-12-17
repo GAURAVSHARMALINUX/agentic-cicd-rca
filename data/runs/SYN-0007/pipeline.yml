@@ -1,0 +1,7 @@
+variables:
+  buildConfig: Release
+steps:
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: build/$(buildConfiguration)/out
+    artifact: widget

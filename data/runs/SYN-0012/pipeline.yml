@@ -1,0 +1,6 @@
+steps:
+- bash: sudo apt-get install -y build-essential libssl-dev
+  displayName: Install build deps
+  continueOnError: true
+- bash: cmake -S . -B build && cmake --build build
+  displayName: Build

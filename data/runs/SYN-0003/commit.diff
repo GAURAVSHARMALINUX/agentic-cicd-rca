@@ -1,0 +1,4 @@
+diff --git a/src/util.c b/src/util.c
+@@ -20,7 +20,7 @@
+-  return n;
++  return n > 0 ? n : 0;

@@ -1,0 +1,3 @@
+steps:
+- bash: python -m pytest -q
+  displayName: Unit tests

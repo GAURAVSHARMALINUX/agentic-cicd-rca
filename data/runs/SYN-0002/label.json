@@ -1,0 +1,40 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0002",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "build_linux",
+  "log_sha256": "05360a3577824aa23fa7fa41975205402664f75277e36b0215995f2c9141bf9a",
+  "log_line_count": 293
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "libgrpc-dev is not present in the mirror snapshot used by the agent (dropped in the latest snapshot), so apt-get install cannot locate it.",
+ "suggested_fix": "Re-add libgrpc-dev to the mirror snapshot or point the job to a snapshot that contains it.",
+ "evidence": [
+  {
+   "line_start": 288,
+   "line_end": 288,
+   "role": "cause",
+   "text": "E: Unable to locate package libgrpc-dev"
+  },
+  {
+   "line_start": 289,
+   "line_end": 289,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '100'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 11,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

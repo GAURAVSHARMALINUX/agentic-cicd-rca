@@ -1,0 +1,40 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0001",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "build_linux",
+  "log_sha256": "2b02b9f62acdbf93d49851a3947f0c565368f8a5ad2cef5a6970e7cd126d62a6",
+  "log_line_count": 298
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "index_stale_or_hash_mismatch",
+ "root_cause": "The apt mirror was in the middle of a sync, so its Packages index and pool disagreed and libfoo-dev failed with a Hash Sum mismatch during apt-get install.",
+ "suggested_fix": "Wait for the mirror sync to finish (or pin the job to the last consistent mirror snapshot) and rerun.",
+ "evidence": [
+  {
+   "line_start": 288,
+   "line_end": 288,
+   "role": "cause",
+   "text": "E: Failed to fetch http://pkg-mirror.build.internal/ubuntu/pool/universe/libf/libfoo/libfoo-dev_1.2-1_amd64.deb  Hash Sum mismatch"
+  },
+  {
+   "line_start": 294,
+   "line_end": 294,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '100'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 14,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

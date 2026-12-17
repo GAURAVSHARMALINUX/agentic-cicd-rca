@@ -1,0 +1,34 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0007",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "package",
+  "log_sha256": "6a48b838c249862144a0e150056f49035a84ad9953900ee0aa81118900d92481",
+  "log_line_count": 288
+ },
+ "category": "CONFIG",
+ "subcategory": "variable_or_parameter",
+ "root_cause": "The pipeline uses $(buildConfiguration) in the artifact path, but the variable is not defined in the pipeline or any linked variable group, so the path does not exist.",
+ "suggested_fix": "Define buildConfiguration (e.g. Release) in the pipeline variables or fix the path to use an existing variable.",
+ "evidence": [
+  {
+   "line_start": 287,
+   "line_end": 287,
+   "role": "cause",
+   "text": "##[error]Path does not exist: /home/vsts/work/1/s/build/$(buildConfiguration)/out"
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 10,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

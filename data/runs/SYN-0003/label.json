@@ -1,0 +1,46 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0003",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "build_linux",
+  "log_sha256": "9b983a69f86b1aeb5022806faf65a674ad027fce421a84bf01dbe3905de4ebb0",
+  "log_line_count": 283
+ },
+ "category": "AGENT",
+ "subcategory": "network_or_dns",
+ "root_cause": "DNS resolution of the mirror hostname failed on this build agent only; the mirror was reachable from other agents, so apt-get update could not fetch any index.",
+ "suggested_fix": "Fix the resolver configuration on agent-linux-07 (or take it out of the pool) and rerun.",
+ "evidence": [
+  {
+   "line_start": 268,
+   "line_end": 268,
+   "role": "cause",
+   "text": "Err:1 http://pkg-mirror.build.internal/ubuntu jammy InRelease"
+  },
+  {
+   "line_start": 269,
+   "line_end": 269,
+   "role": "cause",
+   "text": "  Temporary failure resolving 'pkg-mirror.build.internal'"
+  },
+  {
+   "line_start": 279,
+   "line_end": 279,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '100'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 25,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

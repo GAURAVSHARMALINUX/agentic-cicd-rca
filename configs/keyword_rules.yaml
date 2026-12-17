@@ -1,0 +1,39 @@
+# Baseline 1: rule/keyword log matcher. Each regex adds `weight` to its category.
+# Highest total wins; ties broken by the taxonomy precedence. No match -> OTHER.
+# Deliberately written the way a DevOps engineer would write grep rules (no tool context).
+rules:
+  CREDENTIALS:
+    - {pattern: '(?i)\b401\b.*unauthori[sz]ed|unauthori[sz]ed.*\b401\b', weight: 3}
+    - {pattern: '(?i)\b403\b.*forbidden', weight: 3}
+    - {pattern: '(?i)authentication (failed|required)', weight: 3}
+    - {pattern: '(?i)(token|certificate|credential)s? (has |have )?(expired|revoked)', weight: 4}
+    - {pattern: '(?i)permission denied \(publickey\)', weight: 3}
+  AGENT:
+    - {pattern: '(?i)no space left on device', weight: 5}
+    - {pattern: '(?i)out of memory|oom-?kill', weight: 5}
+    - {pattern: '(?i)lost communication with the server', weight: 5}
+    - {pattern: '(?i)temporary failure (in name )?resolution|could not resolve host', weight: 2}
+    - {pattern: '(?i)connection timed out', weight: 1}
+  DEPENDENCY:
+    - {pattern: '(?i)unable to locate package', weight: 4}
+    - {pattern: '(?i)hash sum mismatch', weight: 4}
+    - {pattern: '(?i)unmet dependencies', weight: 4}
+    - {pattern: '(?i)failed to fetch', weight: 2}
+    - {pattern: '(?i)404\s+not found', weight: 2}
+    - {pattern: '(?i)no matching distribution found|could not find a version', weight: 4}
+    - {pattern: '(?i)temporary failure resolving', weight: 3}
+    - {pattern: '(?i)fatal error: [\w/.+-]+\.h: no such file', weight: 2}
+  CONFIG:
+    - {pattern: '(?i)(yaml|template).*(error|not found|invalid)', weight: 3}
+    - {pattern: '(?i)unexpected value|mapping values are not allowed', weight: 3}
+    - {pattern: '\$\([A-Za-z_.]+\)', weight: 2}
+    - {pattern: '(?i)no files matched the search pattern|path does not exist', weight: 2}
+    - {pattern: '(?i)no agent found in pool .* satisfies', weight: 4}
+  CODE:
+    - {pattern: '(?i)\berror\b.*\.(c|cc|cpp|h|py|java|go|rs|ts):\d+|\.(c|cc|cpp|h|java|go|rs|ts):\d+:\d+: error', weight: 3}
+    - {pattern: '(?i)assertionerror|assert(ion)? failed|expected .* but (was|got)', weight: 3}
+    - {pattern: '(?i)\bFAILED\b .*test', weight: 2}
+    - {pattern: '(?i)syntaxerror|undefined reference|cannot find symbol', weight: 3}
+  FLAKY:
+    # A keyword matcher cannot see rerun/history evidence; only explicit hints count.
+    - {pattern: '(?i)\bflaky\b|intermittent', weight: 3}

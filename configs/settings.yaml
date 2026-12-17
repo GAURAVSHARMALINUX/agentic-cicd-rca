@@ -1,0 +1,43 @@
+# Runtime settings for the PoC. Override any value with --config <file> or env vars noted below.
+llm:
+  # ollama | anthropic | offline-mock
+  #   ollama       : local open-weight model via Ollama's OpenAI-compatible API (logs stay on the machine).
+  #                  Any /v1/chat/completions server (vLLM, llama.cpp) also works. "openai-compatible" is an alias.
+  #   anthropic    : hosted Claude via the official SDK (key from the env var named in api_key_env).
+  #   offline-mock : deterministic, no network, no cost. For demo/plumbing/tests ONLY;
+  #                  its numbers must never be reported as LLM results.
+  provider: ollama
+  anthropic:
+    model: claude-sonnet-5-5      # swap for claude-opus-5-5 / claude-haiku-5-5 to compare cost
+    api_key_env: ANTHROPIC_API_KEY
+    effort: low                   # low | medium | high
+    max_tokens: 4000
+  ollama:
+    base_url: http://localhost:11434/v1   # Ollama default; vLLM / llama.cpp server also work
+    model: qwen2.5:14b-instruct           # main self-hosted model (fits 12 GB VRAM at 8k context; 7B kept as reference)
+    api_key_env: OPENAI_COMPAT_API_KEY    # optional; Ollama ignores it
+    max_tokens: 1500
+    timeout_s: 180
+
+# USD per 1M tokens, used for the cost-per-diagnosis metric.
+# Hosted prices: Anthropic list prices as of 2026-11 (check before reporting).
+# Local model cost is 0 here; the report should discuss hardware/energy cost separately.
+pricing_usd_per_mtok:
+  claude-opus-5-5:   {input: 4.00, output: 20.00}
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}
+  claude-haiku-5-5:  {input: 0.10, output: 0.50}
+  offline-mock:      {input: 0.0,  output: 0.0}
+  default-local:     {input: 0.0,  output: 0.0}
+
+agent:
+  max_steps: 8              # ReAct iterations before forcing a final answer
+  tool_output_max_chars: 3000
+
+preprocess:
+  context_lines: 6          # lines kept around each error line
+  max_section_lines: 120    # cap for the error section sent to the LLM
+  drain_sim_threshold: 0.4
+  drain_depth: 4
+
+kb:
+  top_k: 3

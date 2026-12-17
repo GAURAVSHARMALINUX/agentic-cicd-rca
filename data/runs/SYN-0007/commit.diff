@@ -1,0 +1,5 @@
+diff --git a/azure-pipelines.yml b/azure-pipelines.yml
+@@ -1,2 +1,2 @@
+ variables:
+-  buildConfiguration: Release
++  buildConfig: Release

@@ -1,0 +1,46 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0013",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "build_linux",
+  "log_sha256": "b8ee15699a821e7df891ded33ee9fac605e54f249636d6fb6d236978bdfb73ec",
+  "log_line_count": 279
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "mirror_unavailable",
+ "root_cause": "The package mirror was down for all agents (connection timeouts from every agent), so apt-get update failed.",
+ "suggested_fix": "Restore the mirror service (or fail over to the secondary mirror) and rerun.",
+ "evidence": [
+  {
+   "line_start": 268,
+   "line_end": 268,
+   "role": "cause",
+   "text": "Err:1 http://pkg-mirror.build.internal/ubuntu jammy InRelease"
+  },
+  {
+   "line_start": 269,
+   "line_end": 269,
+   "role": "cause",
+   "text": "  Could not connect to pkg-mirror.build.internal:80 (10.20.30.40), connection timed out"
+  },
+  {
+   "line_start": 275,
+   "line_end": 275,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '100'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 15,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

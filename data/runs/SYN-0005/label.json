@@ -1,0 +1,46 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0005",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "build_linux",
+  "log_sha256": "102ffebcbf32fa4f4aeb9ae3e2fc384781374414ed30175fb7c8f1fa3b81bb89",
+  "log_line_count": 281
+ },
+ "category": "CREDENTIALS",
+ "subcategory": "token_expired",
+ "root_cause": "The access token used by apt for the authenticated mirror has expired, so the mirror returned 401 Unauthorized for every index file.",
+ "suggested_fix": "Rotate the mirror access token in the variable group / service connection and rerun.",
+ "evidence": [
+  {
+   "line_start": 270,
+   "line_end": 270,
+   "role": "cause",
+   "text": "Err:1 http://pkg-mirror.build.internal/ubuntu jammy InRelease"
+  },
+  {
+   "line_start": 271,
+   "line_end": 271,
+   "role": "cause",
+   "text": "  401  Unauthorized [IP: 10.20.30.40 80]"
+  },
+  {
+   "line_start": 277,
+   "line_end": 277,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '100'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 18,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

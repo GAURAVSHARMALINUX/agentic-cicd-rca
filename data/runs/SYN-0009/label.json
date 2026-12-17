@@ -1,0 +1,40 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0009",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "build_linux",
+  "log_sha256": "53792dc6ef15947802122fa6552ba183de8147d5fc0abd1772ba59cd6057be20",
+  "log_line_count": 320
+ },
+ "category": "CODE",
+ "subcategory": "compile_error",
+ "root_cause": "The commit renamed tok_len to token_len in parser.h but src/parser.c still uses tok_len, so compilation fails with an undeclared identifier.",
+ "suggested_fix": "Update src/parser.c line 142 to use token_len (or keep a compatibility alias).",
+ "evidence": [
+  {
+   "line_start": 311,
+   "line_end": 311,
+   "role": "cause",
+   "text": "src/parser.c:142:5: error: 'tok_len' undeclared (first use in this function); did you mean 'token_len'?"
+  },
+  {
+   "line_start": 316,
+   "line_end": 316,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '2'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 7,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

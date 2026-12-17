@@ -1,0 +1,4 @@
+diff --git a/widget/version.py b/widget/version.py
+@@ -5,4 +5,4 @@ def parse_semver(v):
+-    return v
++    return v[:-2] if v.endswith('.0') else v

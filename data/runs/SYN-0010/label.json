@@ -1,0 +1,46 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0010",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "test",
+  "log_sha256": "9edcc1ec3f9260d2033612819f8fdcb598062fa34ecb3069341e45b7992dd0f2",
+  "log_line_count": 312
+ },
+ "category": "CODE",
+ "subcategory": "test_assertion",
+ "root_cause": "The commit changed parse_semver() to drop a trailing '.0', and test_parse_semver (stable on main) now fails its equality assertion.",
+ "suggested_fix": "Restore the patch component in parse_semver() or update the test if the new behaviour is intended.",
+ "evidence": [
+  {
+   "line_start": 299,
+   "line_end": 299,
+   "role": "cause",
+   "text": "tests/test_version.py::test_parse_semver FAILED"
+  },
+  {
+   "line_start": 304,
+   "line_end": 304,
+   "role": "cause",
+   "text": "E       AssertionError: assert '1.2' == '1.2.0'"
+  },
+  {
+   "line_start": 308,
+   "line_end": 308,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 9,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

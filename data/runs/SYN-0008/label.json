@@ -1,0 +1,34 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0008",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "validate",
+  "log_sha256": "5f779f28c2501c8993819566abb659c0f101a83bd0cfe667acf927fc82020714",
+  "log_line_count": 5
+ },
+ "category": "CONFIG",
+ "subcategory": "yaml_syntax_or_schema",
+ "root_cause": "azure-pipelines.yml is invalid: line 14 uses the key 'step' instead of 'steps', so the pipeline could not be expanded.",
+ "suggested_fix": "Rename 'step:' to 'steps:' at line 14 of azure-pipelines.yml.",
+ "evidence": [
+  {
+   "line_start": 3,
+   "line_end": 3,
+   "role": "cause",
+   "text": "##[error]/azure-pipelines.yml (Line: 14, Col: 3): Unexpected value 'step'"
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 6,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

@@ -1,0 +1,6 @@
+trigger: [main]
+pool: linux-agents
+jobs:
+- job: validate
+  step:
+  - bash: make lint

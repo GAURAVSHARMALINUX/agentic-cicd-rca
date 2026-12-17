@@ -1,0 +1,4 @@
+diff --git a/src/parser.h b/src/parser.h
+@@ -8,7 +8,7 @@
+-extern int tok_len;
++extern int token_len;

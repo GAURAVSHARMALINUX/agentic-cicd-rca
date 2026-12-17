@@ -1,0 +1,46 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0012",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "build_linux",
+  "log_sha256": "5c480ee6437b8a13e83f8a7297fb770464ae5803c19a56d5e816ad3952ee0b98",
+  "log_line_count": 297
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "libssl-dev could not be installed (not on the mirror snapshot); the install step has continueOnError, so the build continued and failed later on the missing openssl header.",
+ "suggested_fix": "Restore libssl-dev on the mirror snapshot; also remove continueOnError from the install step so the real error stops the job.",
+ "evidence": [
+  {
+   "line_start": 281,
+   "line_end": 281,
+   "role": "cause",
+   "text": "E: Unable to locate package libssl-dev"
+  },
+  {
+   "line_start": 288,
+   "line_end": 288,
+   "role": "symptom",
+   "text": "src/tls.c:3:10: fatal error: openssl/ssl.h: No such file or directory"
+  },
+  {
+   "line_start": 293,
+   "line_end": 293,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '2'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 30,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

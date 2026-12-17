@@ -1,0 +1,104 @@
+# Failure taxonomy v0.1 for the RCA dataset.
+# Items marked "GUESS" are first-draft choices to be confirmed after the pilot round.
+schema_version: "0.1.0"
+
+categories:
+  CODE:
+    name: Code or unit-test error
+    definition: >
+      The failure is caused deterministically by a change in the code under build
+      (compile error, lint/type error, failing assertion) and reproduces on rerun
+      of the same commit.
+    include:
+      - compiler / linker errors in project sources
+      - unit or integration test assertion failures that reproduce on rerun
+      - static analysis or lint gates failing on new code
+    exclude:
+      - "test fails only sometimes on the same commit -> FLAKY"
+      - "compile error caused by a missing system header from a package -> DEPENDENCY"
+    subcategories: [compile_error, test_assertion, lint_or_static_check, packaging_script]
+
+  DEPENDENCY:
+    name: Broken or missing dependency, or package mirror down
+    definition: >
+      A required package, library or artefact cannot be resolved, downloaded or
+      installed with the expected version, from an apt mirror or another registry.
+    include:
+      - "apt: Unable to locate package, 404 Not Found, Hash Sum mismatch, unmet dependencies"
+      - mirror unreachable for all agents, or index stale / partially synced
+      - version conflict or yanked version in pip / npm / maven
+    exclude:
+      - "401/403 from the mirror -> CREDENTIALS"
+      - "mirror reachable from other agents, but not this one (DNS, proxy, NIC) -> AGENT"
+    subcategories: [package_missing, version_conflict, mirror_unavailable, index_stale_or_hash_mismatch]
+
+  CONFIG:
+    name: Wrong pipeline configuration
+    definition: >
+      The pipeline definition or its inputs are wrong: YAML syntax or schema, wrong
+      variable, wrong task input or path, wrong agent pool demand, missing template.
+    include:
+      - azure-pipelines.yml syntax or template expansion errors
+      - wrong / missing pipeline variable or variable group reference
+      - task points at a file path or artefact name that does not exist
+    exclude:
+      - "variable present but its secret value expired -> CREDENTIALS"
+    subcategories: [yaml_syntax_or_schema, variable_or_parameter, task_input_or_path, pool_or_demand]
+
+  CREDENTIALS:
+    name: Expired or invalid credentials
+    definition: >
+      Authentication or authorisation failed because a token, service connection,
+      SSH key, certificate or password is expired, revoked or lacks permission.
+    include:
+      - "HTTP 401/403 from a registry, mirror, git remote or cloud API"
+      - expired TLS client certificate or PAT
+      - service connection authorisation failure
+    exclude:
+      - "TLS failure due to wrong system clock on the agent -> AGENT"
+    subcategories: [token_expired, permission_denied, certificate_expired, service_connection]
+
+  AGENT:
+    name: Build-agent issue (disk, memory, network)
+    definition: >
+      The build agent's own resources or environment failed: disk full, out of
+      memory, network/DNS/proxy failure local to the agent, agent lost or timed out,
+      wrong toolchain image.
+    include:
+      - "No space left on device; OOM killer; agent lost communication"
+      - DNS resolution or proxy failure on this agent only
+      - job cancelled by agent-level timeout without a code cause
+    exclude:
+      - "mirror down for all agents -> DEPENDENCY"
+    subcategories: [disk_full, memory, network_or_dns, agent_lost_or_timeout, image_or_toolchain]
+
+  FLAKY:
+    name: Flaky test
+    definition: >
+      A test fails non-deterministically: the same commit passes on rerun with no
+      change in code, config, dependencies or agent health.
+    include:
+      - rerun of the same commit passed
+      - test is on a known-flaky list or has an intermittent history
+    exclude:
+      - "rerun not available and no history -> CODE with confidence low"
+    evidence_required: "confirmation.method must be rerun_passed or known_flaky_history"
+    subcategories: [timing_or_race, order_dependent, external_service, unknown]
+
+  OTHER:
+    # GUESS: escape hatch so annotators are not forced into a wrong label.
+    name: Other / not classifiable
+    definition: >
+      None of the above fits, or the log has too little information. Must carry a
+      note. If OTHER exceeds 10% of labels after the pilot, the taxonomy is revised.
+    subcategories: [insufficient_evidence, out_of_taxonomy]
+
+# Tie-break for multi-cause failures (see docs/labelling_guide.md section 3).
+# Rule 1: label the earliest cause in the causal chain, not the loudest error.
+# Rule 2: if two causes are independent, use this precedence (environment before code).
+precedence: [CREDENTIALS, AGENT, DEPENDENCY, CONFIG, CODE, FLAKY, OTHER]
+
+confidence_levels:
+  high: Root cause confirmed by a fix commit, ticket, rerun or engineer, and evidence lines show it directly.
+  medium: Evidence points clearly to one cause, but no external confirmation.
+  low: Plausible cause only; log truncated or several causes equally likely.

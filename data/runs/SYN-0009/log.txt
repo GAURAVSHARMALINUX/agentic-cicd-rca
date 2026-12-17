@@ -1,0 +1,320 @@
+2026-11-02T17:00:00.1900000Z ##[section]Starting: Initialize job
+2026-11-02T17:00:00.4330000Z Agent name: 'agent-linux-07'
+2026-11-02T17:00:00.7290000Z Agent machine name: 'build-vm-07'
+2026-11-02T17:00:01.0780000Z Current agent version: '4.248.0'
+2026-11-02T17:00:01.4800000Z Operating System
+2026-11-02T17:00:01.9350000Z Ubuntu 22.04.5 LTS
+2026-11-02T17:00:02.4430000Z Runner image: self-hosted
+2026-11-02T17:00:03.0040000Z Job: build_linux
+2026-11-02T17:00:03.6180000Z Downloading task: Bash (3.247.1)
+2026-11-02T17:00:04.2850000Z Downloading task: PublishTestResults (2.244.0)
+2026-11-02T17:00:05.0050000Z ##[section]Finishing: Initialize job
+2026-11-02T17:00:05.7780000Z ##[section]Starting: Checkout example-org/widget-lib@main to s
+2026-11-02T17:00:06.6040000Z Syncing repository: example-org/widget-lib (Git)
+2026-11-02T17:00:07.4830000Z git version 2.43.0
+2026-11-02T17:00:08.4150000Z git init /home/vsts/work/1/s
+2026-11-02T17:00:09.4000000Z git remote add origin https://dev.azure.example.invalid/example-org/widget-lib/_git/widget-lib
+2026-11-02T17:00:09.5380000Z git -c http.extraheader="AUTHORIZATION: bearer ***" fetch --force --tags --prune --progress --no-recurse-submodules origin
+2026-11-02T17:00:09.7290000Z remote: Azure Repos
+2026-11-02T17:00:09.9730000Z remote: Found 812 objects to send. (12 ms)
+2026-11-02T17:00:10.2700000Z Receiving objects: 100% (812/812), 1.21 MiB | 9.10 MiB/s, done.
+2026-11-02T17:00:10.6200000Z HEAD is now at 1e83e01 Merge PR 4411: update build docs
+2026-11-02T17:00:11.0230000Z ##[section]Finishing: Checkout example-org/widget-lib@main to s
+2026-11-02T17:00:11.4790000Z ##[section]Starting: Restore tooling cache
+2026-11-02T17:00:11.9880000Z Restored cache entry 001/120 key=tool-01eef size=49 KB
+2026-11-02T17:00:12.5500000Z Restored cache entry 002/120 key=tool-03dde size=86 KB
+2026-11-02T17:00:13.1650000Z Restored cache entry 003/120 key=tool-05ccd size=123 KB
+2026-11-02T17:00:13.8330000Z Restored cache entry 004/120 key=tool-07bbc size=160 KB
+2026-11-02T17:00:14.5540000Z Restored cache entry 005/120 key=tool-09aab size=197 KB
+2026-11-02T17:00:15.3280000Z Restored cache entry 006/120 key=tool-0b99a size=234 KB
+2026-11-02T17:00:16.1550000Z Restored cache entry 007/120 key=tool-0d889 size=271 KB
+2026-11-02T17:00:17.0350000Z Restored cache entry 008/120 key=tool-0f778 size=308 KB
+2026-11-02T17:00:17.9680000Z Restored cache entry 009/120 key=tool-11667 size=345 KB
+2026-11-02T17:00:18.9540000Z Restored cache entry 010/120 key=tool-13556 size=382 KB
+2026-11-02T17:00:19.0930000Z Restored cache entry 011/120 key=tool-15445 size=419 KB
+2026-11-02T17:00:19.2850000Z Restored cache entry 012/120 key=tool-17334 size=456 KB
+2026-11-02T17:00:19.5300000Z Restored cache entry 013/120 key=tool-00b80 size=493 KB
+2026-11-02T17:00:19.8280000Z Restored cache entry 014/120 key=tool-02a6f size=530 KB
+2026-11-02T17:00:20.1790000Z Restored cache entry 015/120 key=tool-0495e size=567 KB
+2026-11-02T17:00:20.5830000Z Restored cache entry 016/120 key=tool-0684d size=604 KB
+2026-11-02T17:00:21.0400000Z Restored cache entry 017/120 key=tool-0873c size=641 KB
+2026-11-02T17:00:21.5500000Z Restored cache entry 018/120 key=tool-0a62b size=678 KB
+2026-11-02T17:00:22.1130000Z Restored cache entry 019/120 key=tool-0c51a size=715 KB
+2026-11-02T17:00:22.7290000Z Restored cache entry 020/120 key=tool-0e409 size=752 KB
+2026-11-02T17:00:23.3980000Z Restored cache entry 021/120 key=tool-102f8 size=789 KB
+2026-11-02T17:00:24.1200000Z Restored cache entry 022/120 key=tool-121e7 size=826 KB
+2026-11-02T17:00:24.8950000Z Restored cache entry 023/120 key=tool-140d6 size=863 KB
+2026-11-02T17:00:25.7230000Z Restored cache entry 024/120 key=tool-15fc5 size=900 KB
+2026-11-02T17:00:26.6040000Z Restored cache entry 025/120 key=tool-17eb4 size=37 KB
+2026-11-02T17:00:27.5380000Z Restored cache entry 026/120 key=tool-01700 size=74 KB
+2026-11-02T17:00:28.5250000Z Restored cache entry 027/120 key=tool-035ef size=111 KB
+2026-11-02T17:00:28.6650000Z Restored cache entry 028/120 key=tool-054de size=148 KB
+2026-11-02T17:00:28.8580000Z Restored cache entry 029/120 key=tool-073cd size=185 KB
+2026-11-02T17:00:29.1040000Z Restored cache entry 030/120 key=tool-092bc size=222 KB
+2026-11-02T17:00:29.4030000Z Restored cache entry 031/120 key=tool-0b1ab size=259 KB
+2026-11-02T17:00:29.7550000Z Restored cache entry 032/120 key=tool-0d09a size=296 KB
+2026-11-02T17:00:30.1600000Z Restored cache entry 033/120 key=tool-0ef89 size=333 KB
+2026-11-02T17:00:30.6180000Z Restored cache entry 034/120 key=tool-10e78 size=370 KB
+2026-11-02T17:00:31.1290000Z Restored cache entry 035/120 key=tool-12d67 size=407 KB
+2026-11-02T17:00:31.6930000Z Restored cache entry 036/120 key=tool-14c56 size=444 KB
+2026-11-02T17:00:32.3100000Z Restored cache entry 037/120 key=tool-16b45 size=481 KB
+2026-11-02T17:00:32.9800000Z Restored cache entry 038/120 key=tool-00391 size=518 KB
+2026-11-02T17:00:33.7030000Z Restored cache entry 039/120 key=tool-02280 size=555 KB
+2026-11-02T17:00:34.4790000Z Restored cache entry 040/120 key=tool-0416f size=592 KB
+2026-11-02T17:00:35.3080000Z Restored cache entry 041/120 key=tool-0605e size=629 KB
+2026-11-02T17:00:36.1900000Z Restored cache entry 042/120 key=tool-07f4d size=666 KB
+2026-11-02T17:00:37.1250000Z Restored cache entry 043/120 key=tool-09e3c size=703 KB
+2026-11-02T17:00:38.1130000Z Restored cache entry 044/120 key=tool-0bd2b size=740 KB
+2026-11-02T17:00:38.2540000Z Restored cache entry 045/120 key=tool-0dc1a size=777 KB
+2026-11-02T17:00:38.4480000Z Restored cache entry 046/120 key=tool-0fb09 size=814 KB
+2026-11-02T17:00:38.6950000Z Restored cache entry 047/120 key=tool-119f8 size=851 KB
+2026-11-02T17:00:38.9950000Z Restored cache entry 048/120 key=tool-138e7 size=888 KB
+2026-11-02T17:00:39.3480000Z Restored cache entry 049/120 key=tool-157d6 size=25 KB
+2026-11-02T17:00:39.7540000Z Restored cache entry 050/120 key=tool-176c5 size=62 KB
+2026-11-02T17:00:40.2130000Z Restored cache entry 051/120 key=tool-00f11 size=99 KB
+2026-11-02T17:00:40.7250000Z Restored cache entry 052/120 key=tool-02e00 size=136 KB
+2026-11-02T17:00:41.2900000Z Restored cache entry 053/120 key=tool-04cef size=173 KB
+2026-11-02T17:00:41.9080000Z Restored cache entry 054/120 key=tool-06bde size=210 KB
+2026-11-02T17:00:42.5790000Z Restored cache entry 055/120 key=tool-08acd size=247 KB
+2026-11-02T17:00:43.3030000Z Restored cache entry 056/120 key=tool-0a9bc size=284 KB
+2026-11-02T17:00:44.0800000Z Restored cache entry 057/120 key=tool-0c8ab size=321 KB
+2026-11-02T17:00:44.9100000Z Restored cache entry 058/120 key=tool-0e79a size=358 KB
+2026-11-02T17:00:45.7930000Z Restored cache entry 059/120 key=tool-10689 size=395 KB
+2026-11-02T17:00:46.7290000Z Restored cache entry 060/120 key=tool-12578 size=432 KB
+2026-11-02T17:00:47.7180000Z Restored cache entry 061/120 key=tool-14467 size=469 KB
+2026-11-02T17:00:47.8600000Z Restored cache entry 062/120 key=tool-16356 size=506 KB
+2026-11-02T17:00:48.0550000Z Restored cache entry 063/120 key=tool-18245 size=543 KB
+2026-11-02T17:00:48.3030000Z Restored cache entry 064/120 key=tool-01a91 size=580 KB
+2026-11-02T17:00:48.6040000Z Restored cache entry 065/120 key=tool-03980 size=617 KB
+2026-11-02T17:00:48.9580000Z Restored cache entry 066/120 key=tool-0586f size=654 KB
+2026-11-02T17:00:49.3650000Z Restored cache entry 067/120 key=tool-0775e size=691 KB
+2026-11-02T17:00:49.8250000Z Restored cache entry 068/120 key=tool-0964d size=728 KB
+2026-11-02T17:00:50.3380000Z Restored cache entry 069/120 key=tool-0b53c size=765 KB
+2026-11-02T17:00:50.9040000Z Restored cache entry 070/120 key=tool-0d42b size=802 KB
+2026-11-02T17:00:51.5230000Z Restored cache entry 071/120 key=tool-0f31a size=839 KB
+2026-11-02T17:00:52.1950000Z Restored cache entry 072/120 key=tool-11209 size=876 KB
+2026-11-02T17:00:52.9200000Z Restored cache entry 073/120 key=tool-130f8 size=13 KB
+2026-11-02T17:00:53.6980000Z Restored cache entry 074/120 key=tool-14fe7 size=50 KB
+2026-11-02T17:00:54.5290000Z Restored cache entry 075/120 key=tool-16ed6 size=87 KB
+2026-11-02T17:00:55.4130000Z Restored cache entry 076/120 key=tool-00722 size=124 KB
+2026-11-02T17:00:56.3500000Z Restored cache entry 077/120 key=tool-02611 size=161 KB
+2026-11-02T17:00:57.3400000Z Restored cache entry 078/120 key=tool-04500 size=198 KB
+2026-11-02T17:00:57.4830000Z Restored cache entry 079/120 key=tool-063ef size=235 KB
+2026-11-02T17:00:57.6790000Z Restored cache entry 080/120 key=tool-082de size=272 KB
+2026-11-02T17:00:57.9280000Z Restored cache entry 081/120 key=tool-0a1cd size=309 KB
+2026-11-02T17:00:58.2300000Z Restored cache entry 082/120 key=tool-0c0bc size=346 KB
+2026-11-02T17:00:58.5850000Z Restored cache entry 083/120 key=tool-0dfab size=383 KB
+2026-11-02T17:00:58.9930000Z Restored cache entry 084/120 key=tool-0fe9a size=420 KB
+2026-11-02T17:00:59.4540000Z Restored cache entry 085/120 key=tool-11d89 size=457 KB
+2026-11-02T17:00:59.9680000Z Restored cache entry 086/120 key=tool-13c78 size=494 KB
+2026-11-02T17:01:00.5350000Z Restored cache entry 087/120 key=tool-15b67 size=531 KB
+2026-11-02T17:01:01.1550000Z Restored cache entry 088/120 key=tool-17a56 size=568 KB
+2026-11-02T17:01:01.8280000Z Restored cache entry 089/120 key=tool-012a2 size=605 KB
+2026-11-02T17:01:02.5540000Z Restored cache entry 090/120 key=tool-03191 size=642 KB
+2026-11-02T17:01:03.3330000Z Restored cache entry 091/120 key=tool-05080 size=679 KB
+2026-11-02T17:01:04.1650000Z Restored cache entry 092/120 key=tool-06f6f size=716 KB
+2026-11-02T17:01:05.0500000Z Restored cache entry 093/120 key=tool-08e5e size=753 KB
+2026-11-02T17:01:05.9880000Z Restored cache entry 094/120 key=tool-0ad4d size=790 KB
+2026-11-02T17:01:06.9790000Z Restored cache entry 095/120 key=tool-0cc3c size=827 KB
+2026-11-02T17:01:07.1230000Z Restored cache entry 096/120 key=tool-0eb2b size=864 KB
+2026-11-02T17:01:07.3200000Z Restored cache entry 097/120 key=tool-10a1a size=901 KB
+2026-11-02T17:01:07.5700000Z Restored cache entry 098/120 key=tool-12909 size=38 KB
+2026-11-02T17:01:07.8730000Z Restored cache entry 099/120 key=tool-147f8 size=75 KB
+2026-11-02T17:01:08.2290000Z Restored cache entry 100/120 key=tool-166e7 size=112 KB
+2026-11-02T17:01:08.6380000Z Restored cache entry 101/120 key=tool-185d6 size=149 KB
+2026-11-02T17:01:09.1000000Z Restored cache entry 102/120 key=tool-01e22 size=186 KB
+2026-11-02T17:01:09.6150000Z Restored cache entry 103/120 key=tool-03d11 size=223 KB
+2026-11-02T17:01:10.1830000Z Restored cache entry 104/120 key=tool-05c00 size=260 KB
+2026-11-02T17:01:10.8040000Z Restored cache entry 105/120 key=tool-07aef size=297 KB
+2026-11-02T17:01:11.4780000Z Restored cache entry 106/120 key=tool-099de size=334 KB
+2026-11-02T17:01:12.2050000Z Restored cache entry 107/120 key=tool-0b8cd size=371 KB
+2026-11-02T17:01:12.9850000Z Restored cache entry 108/120 key=tool-0d7bc size=408 KB
+2026-11-02T17:01:13.8180000Z Restored cache entry 109/120 key=tool-0f6ab size=445 KB
+2026-11-02T17:01:14.7040000Z Restored cache entry 110/120 key=tool-1159a size=482 KB
+2026-11-02T17:01:15.6430000Z Restored cache entry 111/120 key=tool-13489 size=519 KB
+2026-11-02T17:01:16.6350000Z Restored cache entry 112/120 key=tool-15378 size=556 KB
+2026-11-02T17:01:16.7800000Z Restored cache entry 113/120 key=tool-17267 size=593 KB
+2026-11-02T17:01:16.9780000Z Restored cache entry 114/120 key=tool-00ab3 size=630 KB
+2026-11-02T17:01:17.2290000Z Restored cache entry 115/120 key=tool-029a2 size=667 KB
+2026-11-02T17:01:17.5330000Z Restored cache entry 116/120 key=tool-04891 size=704 KB
+2026-11-02T17:01:17.8900000Z Restored cache entry 117/120 key=tool-06780 size=741 KB
+2026-11-02T17:01:18.3000000Z Restored cache entry 118/120 key=tool-0866f size=778 KB
+2026-11-02T17:01:18.7630000Z Restored cache entry 119/120 key=tool-0a55e size=815 KB
+2026-11-02T17:01:19.2790000Z Restored cache entry 120/120 key=tool-0c44d size=852 KB
+2026-11-02T17:01:19.8480000Z Collecting widget-dep-01==1.1.1 (from -r requirements-ci.txt (line 1))
+2026-11-02T17:01:20.4700000Z   Using cached widget_dep_01-1.1.1-py3-none-any.whl (33 kB)
+2026-11-02T17:01:21.1450000Z Collecting widget-dep-02==1.2.2 (from -r requirements-ci.txt (line 2))
+2026-11-02T17:01:21.8730000Z   Using cached widget_dep_02-1.2.2-py3-none-any.whl (46 kB)
+2026-11-02T17:01:22.6540000Z Collecting widget-dep-03==1.3.3 (from -r requirements-ci.txt (line 3))
+2026-11-02T17:01:23.4880000Z   Using cached widget_dep_03-1.3.3-py3-none-any.whl (59 kB)
+2026-11-02T17:01:24.3750000Z Collecting widget-dep-04==1.4.0 (from -r requirements-ci.txt (line 4))
+2026-11-02T17:01:25.3150000Z   Using cached widget_dep_04-1.4.0-py3-none-any.whl (72 kB)
+2026-11-02T17:01:26.3080000Z Collecting widget-dep-05==1.5.1 (from -r requirements-ci.txt (line 5))
+2026-11-02T17:01:26.4540000Z   Using cached widget_dep_05-1.5.1-py3-none-any.whl (85 kB)
+2026-11-02T17:01:26.6530000Z Collecting widget-dep-06==1.6.2 (from -r requirements-ci.txt (line 6))
+2026-11-02T17:01:26.9050000Z   Using cached widget_dep_06-1.6.2-py3-none-any.whl (98 kB)
+2026-11-02T17:01:27.2100000Z Collecting widget-dep-07==1.7.3 (from -r requirements-ci.txt (line 7))
+2026-11-02T17:01:27.5680000Z   Using cached widget_dep_07-1.7.3-py3-none-any.whl (111 kB)
+2026-11-02T17:01:27.9790000Z Collecting widget-dep-08==1.8.0 (from -r requirements-ci.txt (line 8))
+2026-11-02T17:01:28.4430000Z   Using cached widget_dep_08-1.8.0-py3-none-any.whl (124 kB)
+2026-11-02T17:01:28.9600000Z Collecting widget-dep-09==1.0.1 (from -r requirements-ci.txt (line 9))
+2026-11-02T17:01:29.5300000Z   Using cached widget_dep_09-1.0.1-py3-none-any.whl (137 kB)
+2026-11-02T17:01:30.1530000Z Collecting widget-dep-10==1.1.2 (from -r requirements-ci.txt (line 10))
+2026-11-02T17:01:30.8290000Z   Using cached widget_dep_10-1.1.2-py3-none-any.whl (150 kB)
+2026-11-02T17:01:31.5580000Z Collecting widget-dep-11==1.2.3 (from -r requirements-ci.txt (line 11))
+2026-11-02T17:01:32.3400000Z   Using cached widget_dep_11-1.2.3-py3-none-any.whl (163 kB)
+2026-11-02T17:01:33.1750000Z Collecting widget-dep-12==1.3.0 (from -r requirements-ci.txt (line 12))
+2026-11-02T17:01:34.0630000Z   Using cached widget_dep_12-1.3.0-py3-none-any.whl (176 kB)
+2026-11-02T17:01:35.0040000Z Collecting widget-dep-13==1.4.1 (from -r requirements-ci.txt (line 13))
+2026-11-02T17:01:35.9980000Z   Using cached widget_dep_13-1.4.1-py3-none-any.whl (189 kB)
+2026-11-02T17:01:36.1450000Z Collecting widget-dep-14==1.5.2 (from -r requirements-ci.txt (line 14))
+2026-11-02T17:01:36.3450000Z   Using cached widget_dep_14-1.5.2-py3-none-any.whl (202 kB)
+2026-11-02T17:01:36.5980000Z Collecting widget-dep-15==1.6.3 (from -r requirements-ci.txt (line 15))
+2026-11-02T17:01:36.9040000Z   Using cached widget_dep_15-1.6.3-py3-none-any.whl (215 kB)
+2026-11-02T17:01:37.2630000Z Collecting widget-dep-16==1.7.0 (from -r requirements-ci.txt (line 16))
+2026-11-02T17:01:37.6750000Z   Using cached widget_dep_16-1.7.0-py3-none-any.whl (228 kB)
+2026-11-02T17:01:38.1400000Z Collecting widget-dep-17==1.8.1 (from -r requirements-ci.txt (line 17))
+2026-11-02T17:01:38.6580000Z   Using cached widget_dep_17-1.8.1-py3-none-any.whl (241 kB)
+2026-11-02T17:01:39.2290000Z Collecting widget-dep-18==1.0.2 (from -r requirements-ci.txt (line 18))
+2026-11-02T17:01:39.8530000Z   Using cached widget_dep_18-1.0.2-py3-none-any.whl (254 kB)
+2026-11-02T17:01:40.5300000Z Collecting widget-dep-19==1.1.3 (from -r requirements-ci.txt (line 19))
+2026-11-02T17:01:41.2600000Z   Using cached widget_dep_19-1.1.3-py3-none-any.whl (267 kB)
+2026-11-02T17:01:42.0430000Z Collecting widget-dep-20==1.2.0 (from -r requirements-ci.txt (line 20))
+2026-11-02T17:01:42.8790000Z   Using cached widget_dep_20-1.2.0-py3-none-any.whl (280 kB)
+2026-11-02T17:01:43.7680000Z Collecting widget-dep-21==1.3.1 (from -r requirements-ci.txt (line 21))
+2026-11-02T17:01:44.7100000Z   Using cached widget_dep_21-1.3.1-py3-none-any.whl (293 kB)
+2026-11-02T17:01:45.7050000Z Collecting widget-dep-22==1.4.2 (from -r requirements-ci.txt (line 22))
+2026-11-02T17:01:45.8530000Z   Using cached widget_dep_22-1.4.2-py3-none-any.whl (306 kB)
+2026-11-02T17:01:46.0540000Z Collecting widget-dep-23==1.5.3 (from -r requirements-ci.txt (line 23))
+2026-11-02T17:01:46.3080000Z   Using cached widget_dep_23-1.5.3-py3-none-any.whl (319 kB)
+2026-11-02T17:01:46.6150000Z Collecting widget-dep-24==1.6.0 (from -r requirements-ci.txt (line 24))
+2026-11-02T17:01:46.9750000Z   Using cached widget_dep_24-1.6.0-py3-none-any.whl (332 kB)
+2026-11-02T17:01:47.3880000Z Collecting widget-dep-25==1.7.1 (from -r requirements-ci.txt (line 25))
+2026-11-02T17:01:47.8540000Z   Using cached widget_dep_25-1.7.1-py3-none-any.whl (345 kB)
+2026-11-02T17:01:48.3730000Z Collecting widget-dep-26==1.8.2 (from -r requirements-ci.txt (line 26))
+2026-11-02T17:01:48.9450000Z   Using cached widget_dep_26-1.8.2-py3-none-any.whl (358 kB)
+2026-11-02T17:01:49.5700000Z Collecting widget-dep-27==1.0.3 (from -r requirements-ci.txt (line 27))
+2026-11-02T17:01:50.2480000Z   Using cached widget_dep_27-1.0.3-py3-none-any.whl (371 kB)
+2026-11-02T17:01:50.9790000Z Collecting widget-dep-28==1.1.0 (from -r requirements-ci.txt (line 28))
+2026-11-02T17:01:51.7630000Z   Using cached widget_dep_28-1.1.0-py3-none-any.whl (384 kB)
+2026-11-02T17:01:52.6000000Z Collecting widget-dep-29==1.2.1 (from -r requirements-ci.txt (line 29))
+2026-11-02T17:01:53.4900000Z   Using cached widget_dep_29-1.2.1-py3-none-any.whl (397 kB)
+2026-11-02T17:01:54.4330000Z Collecting widget-dep-30==1.3.2 (from -r requirements-ci.txt (line 30))
+2026-11-02T17:01:55.4290000Z   Using cached widget_dep_30-1.3.2-py3-none-any.whl (410 kB)
+2026-11-02T17:01:55.5780000Z Collecting widget-dep-31==1.4.3 (from -r requirements-ci.txt (line 31))
+2026-11-02T17:01:55.7800000Z   Using cached widget_dep_31-1.4.3-py3-none-any.whl (23 kB)
+2026-11-02T17:01:56.0350000Z Collecting widget-dep-32==1.5.0 (from -r requirements-ci.txt (line 32))
+2026-11-02T17:01:56.3430000Z   Using cached widget_dep_32-1.5.0-py3-none-any.whl (36 kB)
+2026-11-02T17:01:56.7040000Z Collecting widget-dep-33==1.6.1 (from -r requirements-ci.txt (line 33))
+2026-11-02T17:01:57.1180000Z   Using cached widget_dep_33-1.6.1-py3-none-any.whl (49 kB)
+2026-11-02T17:01:57.5850000Z Collecting widget-dep-34==1.7.2 (from -r requirements-ci.txt (line 34))
+2026-11-02T17:01:58.1050000Z   Using cached widget_dep_34-1.7.2-py3-none-any.whl (62 kB)
+2026-11-02T17:01:58.6780000Z Collecting widget-dep-35==1.8.3 (from -r requirements-ci.txt (line 35))
+2026-11-02T17:01:59.3040000Z   Using cached widget_dep_35-1.8.3-py3-none-any.whl (75 kB)
+2026-11-02T17:01:59.9830000Z Collecting widget-dep-36==1.0.0 (from -r requirements-ci.txt (line 36))
+2026-11-02T17:02:00.7150000Z   Using cached widget_dep_36-1.0.0-py3-none-any.whl (88 kB)
+2026-11-02T17:02:01.5000000Z Collecting widget-dep-37==1.1.1 (from -r requirements-ci.txt (line 37))
+2026-11-02T17:02:02.3380000Z   Using cached widget_dep_37-1.1.1-py3-none-any.whl (101 kB)
+2026-11-02T17:02:03.2290000Z Collecting widget-dep-38==1.2.2 (from -r requirements-ci.txt (line 38))
+2026-11-02T17:02:04.1730000Z   Using cached widget_dep_38-1.2.2-py3-none-any.whl (114 kB)
+2026-11-02T17:02:05.1700000Z Collecting widget-dep-39==1.3.3 (from -r requirements-ci.txt (line 39))
+2026-11-02T17:02:05.3200000Z   Using cached widget_dep_39-1.3.3-py3-none-any.whl (127 kB)
+2026-11-02T17:02:05.5230000Z Collecting widget-dep-40==1.4.0 (from -r requirements-ci.txt (line 40))
+2026-11-02T17:02:05.7790000Z   Using cached widget_dep_40-1.4.0-py3-none-any.whl (140 kB)
+2026-11-02T17:02:06.0880000Z Collecting widget-dep-41==1.5.1 (from -r requirements-ci.txt (line 41))
+2026-11-02T17:02:06.4500000Z   Using cached widget_dep_41-1.5.1-py3-none-any.whl (153 kB)
+2026-11-02T17:02:06.8650000Z Collecting widget-dep-42==1.6.2 (from -r requirements-ci.txt (line 42))
+2026-11-02T17:02:07.3330000Z   Using cached widget_dep_42-1.6.2-py3-none-any.whl (166 kB)
+2026-11-02T17:02:07.8540000Z Collecting widget-dep-43==1.7.3 (from -r requirements-ci.txt (line 43))
+2026-11-02T17:02:08.4280000Z   Using cached widget_dep_43-1.7.3-py3-none-any.whl (179 kB)
+2026-11-02T17:02:09.0550000Z Collecting widget-dep-44==1.8.0 (from -r requirements-ci.txt (line 44))
+2026-11-02T17:02:09.7350000Z   Using cached widget_dep_44-1.8.0-py3-none-any.whl (192 kB)
+2026-11-02T17:02:10.4680000Z Collecting widget-dep-45==1.0.1 (from -r requirements-ci.txt (line 45))
+2026-11-02T17:02:11.2540000Z   Using cached widget_dep_45-1.0.1-py3-none-any.whl (205 kB)
+2026-11-02T17:02:12.0930000Z Collecting widget-dep-46==1.1.2 (from -r requirements-ci.txt (line 46))
+2026-11-02T17:02:12.9850000Z   Using cached widget_dep_46-1.1.2-py3-none-any.whl (218 kB)
+2026-11-02T17:02:13.9300000Z Collecting widget-dep-47==1.2.3 (from -r requirements-ci.txt (line 47))
+2026-11-02T17:02:14.9280000Z   Using cached widget_dep_47-1.2.3-py3-none-any.whl (231 kB)
+2026-11-02T17:02:15.0790000Z Collecting widget-dep-48==1.3.0 (from -r requirements-ci.txt (line 48))
+2026-11-02T17:02:15.2830000Z   Using cached widget_dep_48-1.3.0-py3-none-any.whl (244 kB)
+2026-11-02T17:02:15.5400000Z Collecting widget-dep-49==1.4.1 (from -r requirements-ci.txt (line 49))
+2026-11-02T17:02:15.8500000Z   Using cached widget_dep_49-1.4.1-py3-none-any.whl (257 kB)
+2026-11-02T17:02:16.2130000Z Collecting widget-dep-50==1.5.2 (from -r requirements-ci.txt (line 50))
+2026-11-02T17:02:16.6290000Z   Using cached widget_dep_50-1.5.2-py3-none-any.whl (270 kB)
+2026-11-02T17:02:17.0980000Z Collecting widget-dep-51==1.6.3 (from -r requirements-ci.txt (line 51))
+2026-11-02T17:02:17.6200000Z   Using cached widget_dep_51-1.6.3-py3-none-any.whl (283 kB)
+2026-11-02T17:02:18.1950000Z Collecting widget-dep-52==1.7.0 (from -r requirements-ci.txt (line 52))
+2026-11-02T17:02:18.8230000Z   Using cached widget_dep_52-1.7.0-py3-none-any.whl (296 kB)
+2026-11-02T17:02:19.5040000Z Collecting widget-dep-53==1.8.1 (from -r requirements-ci.txt (line 53))
+2026-11-02T17:02:20.2380000Z   Using cached widget_dep_53-1.8.1-py3-none-any.whl (309 kB)
+2026-11-02T17:02:21.0250000Z Collecting widget-dep-54==1.0.2 (from -r requirements-ci.txt (line 54))
+2026-11-02T17:02:21.8650000Z   Using cached widget_dep_54-1.0.2-py3-none-any.whl (322 kB)
+2026-11-02T17:02:22.7580000Z Collecting widget-dep-55==1.1.3 (from -r requirements-ci.txt (line 55))
+2026-11-02T17:02:23.7040000Z   Using cached widget_dep_55-1.1.3-py3-none-any.whl (335 kB)
+2026-11-02T17:02:24.7030000Z Collecting widget-dep-56==1.2.0 (from -r requirements-ci.txt (line 56))
+2026-11-02T17:02:24.8550000Z   Using cached widget_dep_56-1.2.0-py3-none-any.whl (348 kB)
+2026-11-02T17:02:25.0600000Z Collecting widget-dep-57==1.3.1 (from -r requirements-ci.txt (line 57))
+2026-11-02T17:02:25.3180000Z   Using cached widget_dep_57-1.3.1-py3-none-any.whl (361 kB)
+2026-11-02T17:02:25.6290000Z Collecting widget-dep-58==1.4.2 (from -r requirements-ci.txt (line 58))
+2026-11-02T17:02:25.9930000Z   Using cached widget_dep_58-1.4.2-py3-none-any.whl (374 kB)
+2026-11-02T17:02:26.4100000Z Collecting widget-dep-59==1.5.3 (from -r requirements-ci.txt (line 59))
+2026-11-02T17:02:26.8800000Z   Using cached widget_dep_59-1.5.3-py3-none-any.whl (387 kB)
+2026-11-02T17:02:27.4030000Z Collecting widget-dep-60==1.6.0 (from -r requirements-ci.txt (line 60))
+2026-11-02T17:02:27.9790000Z   Using cached widget_dep_60-1.6.0-py3-none-any.whl (400 kB)
+2026-11-02T17:02:28.6080000Z Successfully installed 60 packages
+2026-11-02T17:02:29.2900000Z ##[section]Finishing: Restore tooling cache
+2026-11-02T17:02:30.0250000Z ##[section]Starting: Install build deps
+2026-11-02T17:02:30.8130000Z sudo apt-get update
+2026-11-02T17:02:31.6540000Z Get:1 http://pkg-mirror.build.internal/ubuntu jammy-updates/main amd64 Packages [1237 kB]
+2026-11-02T17:02:32.5480000Z Get:2 http://pkg-mirror.build.internal/ubuntu jammy-security/main amd64 Packages [1274 kB]
+2026-11-02T17:02:33.4950000Z Get:3 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 Packages [1311 kB]
+2026-11-02T17:02:34.4950000Z Get:4 http://pkg-mirror.build.internal/ubuntu jammy-updates/main amd64 Packages [1348 kB]
+2026-11-02T17:02:34.6480000Z Get:5 http://pkg-mirror.build.internal/ubuntu jammy-security/main amd64 Packages [1385 kB]
+2026-11-02T17:02:34.8540000Z Get:6 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 Packages [1422 kB]
+2026-11-02T17:02:35.1130000Z Fetched 18.4 MB in 3s (6123 kB/s)
+2026-11-02T17:02:35.4250000Z Reading package lists...
+2026-11-02T17:02:35.7900000Z sudo apt-get install -y build-essential cmake
+2026-11-02T17:02:36.2080000Z Reading package lists...
+2026-11-02T17:02:36.6790000Z Building dependency tree...
+2026-11-02T17:02:37.2030000Z Reading state information...
+2026-11-02T17:02:37.7800000Z Get:1 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 build-essential amd64 1.0.0-1 [80 kB]
+2026-11-02T17:02:38.4100000Z Get:2 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 cmake amd64 1.1.0-1 [81 kB]
+2026-11-02T17:02:39.0930000Z Get:3 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 build-essential amd64 1.2.0-1 [82 kB]
+2026-11-02T17:02:39.8290000Z Get:4 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 cmake amd64 1.3.0-1 [83 kB]
+2026-11-02T17:02:40.6180000Z Get:5 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 build-essential amd64 1.4.0-1 [84 kB]
+2026-11-02T17:02:41.4600000Z Get:6 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 cmake amd64 1.5.0-1 [85 kB]
+2026-11-02T17:02:42.3550000Z Get:7 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 build-essential amd64 1.6.0-1 [86 kB]
+2026-11-02T17:02:43.3030000Z Get:8 http://pkg-mirror.build.internal/ubuntu jammy/main amd64 cmake amd64 1.7.0-1 [87 kB]
+2026-11-02T17:02:44.3040000Z Unpacking build-essential (1.0.0-1) ...
+2026-11-02T17:02:44.4580000Z Unpacking cmake (1.0.0-1) ...
+2026-11-02T17:02:44.6650000Z Unpacking build-essential (1.0.0-1) ...
+2026-11-02T17:02:44.9250000Z Unpacking cmake (1.0.0-1) ...
+2026-11-02T17:02:45.2380000Z Unpacking build-essential (1.0.0-1) ...
+2026-11-02T17:02:45.6040000Z Unpacking cmake (1.0.0-1) ...
+2026-11-02T17:02:46.0230000Z Unpacking build-essential (1.0.0-1) ...
+2026-11-02T17:02:46.4950000Z Unpacking cmake (1.0.0-1) ...
+2026-11-02T17:02:47.0200000Z Setting up build-essential (1.0.0-1) ...
+2026-11-02T17:02:47.5980000Z Setting up cmake (1.0.0-1) ...
+2026-11-02T17:02:48.2290000Z Setting up build-essential (1.0.0-1) ...
+2026-11-02T17:02:48.9130000Z Setting up cmake (1.0.0-1) ...
+2026-11-02T17:02:49.6500000Z Setting up build-essential (1.0.0-1) ...
+2026-11-02T17:02:50.4400000Z Setting up cmake (1.0.0-1) ...
+2026-11-02T17:02:51.2830000Z Setting up build-essential (1.0.0-1) ...
+2026-11-02T17:02:52.1790000Z Setting up cmake (1.0.0-1) ...
+2026-11-02T17:02:53.1280000Z Processing triggers for libc-bin (2.35-0ubuntu3.8) ...
+2026-11-02T17:02:54.1300000Z ##[section]Finishing: Install build deps
+2026-11-02T17:02:54.2850000Z ##[section]Starting: Build
+2026-11-02T17:02:54.4930000Z cmake -S . -B build
+2026-11-02T17:02:54.7540000Z -- Configuring done
+2026-11-02T17:02:55.0680000Z [ 10%] Building C object CMakeFiles/widget.dir/src/lexer.c.o
+2026-11-02T17:02:55.4350000Z [ 20%] Building C object CMakeFiles/widget.dir/src/parser.c.o
+2026-11-02T17:02:55.8550000Z src/parser.c:142:5: error: 'tok_len' undeclared (first use in this function); did you mean 'token_len'?
+2026-11-02T17:02:56.3280000Z   142 |     tok_len = 0;
+2026-11-02T17:02:56.8540000Z       |     ^~~~~~~
+2026-11-02T17:02:57.4330000Z make[2]: *** [CMakeFiles/widget.dir/build.make:90: CMakeFiles/widget.dir/src/parser.c.o] Error 1
+2026-11-02T17:02:58.0650000Z make: *** [Makefile:91: all] Error 2
+2026-11-02T17:02:58.7500000Z ##[error]Bash exited with code '2'.
+2026-11-02T17:02:59.4880000Z ##[section]Finishing: Build
+2026-11-02T17:03:00.2790000Z ##[section]Starting: Finalize Job
+2026-11-02T17:03:01.1230000Z Cleaning up task key
+2026-11-02T17:03:02.0200000Z ##[section]Finishing: Finalize Job

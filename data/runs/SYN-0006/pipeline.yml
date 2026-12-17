@@ -1,0 +1,3 @@
+steps:
+- task: Docker@2
+  inputs: {command: push, containerRegistry: acr-conn, repository: widget-lib}

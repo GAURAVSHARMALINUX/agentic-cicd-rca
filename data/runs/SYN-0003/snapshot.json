@@ -1,0 +1,32 @@
+{
+ "captured_at": "at failure time (synthetic)",
+ "mirror": {
+  "url": "http://pkg-mirror.build.internal/ubuntu",
+  "reachable_from_reference_agent": true,
+  "http_status": 200,
+  "auth_status": "ok",
+  "sync_in_progress": false,
+  "index_last_sync_utc": "2026-11-02T03:00:00Z",
+  "packages": {
+   "libfoo-dev": {
+    "present": true,
+    "versions": [
+     "1.2-1"
+    ]
+   }
+  }
+ },
+ "agent": {
+  "name": "agent-linux-12",
+  "disk_free_gb": 41.2,
+  "disk_total_gb": 80,
+  "mem_free_mb": 9120,
+  "dns_ok": false,
+  "proxy_ok": true,
+  "uptime_h": 72,
+  "recent_events": [
+   "2026-11-02T08:40Z netplan apply after image update"
+  ],
+  "dns_detail": "getent hosts <mirror> -> no answer; /etc/resolv.conf nameserver unreachable"
+ }
+}

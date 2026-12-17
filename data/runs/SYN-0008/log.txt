@@ -1,0 +1,5 @@
+2026-11-02T16:00:00.1900000Z ##[section]Starting: Initialize job
+2026-11-02T16:00:00.4330000Z Evaluating pipeline template expressions
+2026-11-02T16:00:00.7290000Z ##[error]/azure-pipelines.yml (Line: 14, Col: 3): Unexpected value 'step'
+2026-11-02T16:00:01.0780000Z ##[error]Pipeline expansion failed: template is invalid
+2026-11-02T16:00:01.4800000Z ##[section]Finishing: Initialize job

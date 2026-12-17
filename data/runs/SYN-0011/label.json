@@ -1,0 +1,46 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "SYN-0011",
+ "source": "synthetic",
+ "run": {
+  "project": "example-org/widget-lib",
+  "job_name": "test",
+  "log_sha256": "7eb2ede406497f2ee57409c64606cd91ed17724bd309f02807cf73ed09df29c4",
+  "log_line_count": 311
+ },
+ "category": "FLAKY",
+ "subcategory": "timing_or_race",
+ "root_cause": "test_ttl_expiry depends on wall-clock timing and fails intermittently on main (4 of the last 20 runs); the commit only changes documentation.",
+ "suggested_fix": "Quarantine test_ttl_expiry and make it use a fake clock instead of sleep().",
+ "evidence": [
+  {
+   "line_start": 299,
+   "line_end": 299,
+   "role": "cause",
+   "text": "tests/test_cache.py::test_ttl_expiry FAILED"
+  },
+  {
+   "line_start": 304,
+   "line_end": 304,
+   "role": "symptom",
+   "text": "E       AssertionError: expected 0 entries but got 1"
+  },
+  {
+   "line_start": 307,
+   "line_end": 307,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "known_flaky_history"
+ },
+ "annotation": {
+  "annotator_id": "A00",
+  "annotated_at": "2026-12-16T00:00:00+05:30",
+  "minutes_spent": 22,
+  "round": "pilot",
+  "notes": "SYNTHETIC scenario; minutes_spent is an invented placeholder."
+ }
+}

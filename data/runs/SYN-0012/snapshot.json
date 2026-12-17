@@ -1,0 +1,27 @@
+{
+ "captured_at": "at failure time (synthetic)",
+ "mirror": {
+  "url": "http://pkg-mirror.build.internal/ubuntu",
+  "reachable_from_reference_agent": true,
+  "http_status": 200,
+  "auth_status": "ok",
+  "sync_in_progress": false,
+  "index_last_sync_utc": "2026-11-02T03:00:00Z",
+  "packages": {
+   "libssl-dev": {
+    "present": false,
+    "note": "absent from snapshot 2026-11-01"
+   }
+  }
+ },
+ "agent": {
+  "name": "agent-linux-07",
+  "disk_free_gb": 41.2,
+  "disk_total_gb": 80,
+  "mem_free_mb": 9120,
+  "dns_ok": true,
+  "proxy_ok": true,
+  "uptime_h": 72,
+  "recent_events": []
+ }
+}
