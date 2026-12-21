@@ -1,0 +1,42 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0023",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "linux-x64 release CoreLib_Libraries_AnalyzersLinker ",
+  "failed_step": "Sccache stats",
+  "log_sha256": "2f3d37ffe8e9a247b28a9187a1823d126b020fc3cdf7346d06fb170ccdbecc1e",
+  "log_line_count": 293,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742551",
+  "commit_sha": "1531bc129ab9a5ca7c91a533c4af7e5d1f040eb8"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "The 'Sccache stats' step runs with a null ContainerId (job not running in a container), so the task fails at start.",
+ "suggested_fix": "Run the step only for container jobs or pass the container target correctly.",
+ "evidence": [
+  {
+   "line_start": 189,
+   "line_end": 189,
+   "role": "cause",
+   "text": "##[error]Value cannot be null. (Parameter 'ContainerId')"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

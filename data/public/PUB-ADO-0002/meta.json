@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0002",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/qutip-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "qutip-feedstock",
+ "build_id": 1648281,
+ "job_name": "linux linux_ppc64le_python3.14.____cp314",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1648281",
+ "commit_sha": "763770724883876b7ce30c2970a16a21789a8c29",
+ "finished_at": "2026-12-15T06:07:28.0432558Z",
+ "agent_os": "linux",
+ "log_sha256": "099d4a0b6d26dff091c1db3e95f38ddf9c12c58870e396992e78593da17b04c7",
+ "log_line_count": 1489,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0022"
+}

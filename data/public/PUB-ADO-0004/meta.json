@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0004",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-rest-api-specs",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "SDK Validation - .NET Provisioning Libraries",
+ "build_id": 7206268,
+ "job_name": "Job",
+ "failed_step": "Publish failed spec-gen-sdk-logs Artifacts",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7206268",
+ "commit_sha": "7cf7f4709e555712d53eeffc9cf45bfe7a62efb4",
+ "finished_at": "2026-12-21T09:11:03.9851376Z",
+ "agent_os": "linux",
+ "log_sha256": "4942a2797ba2638d41476457fd11ffff1f6f2f16c7f4ce21ef74cefed30ea715",
+ "log_line_count": 355,
+ "issues": [
+  "Path does not exist: /mnt/vss/_work/1/s/out/logs"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0013"
+}

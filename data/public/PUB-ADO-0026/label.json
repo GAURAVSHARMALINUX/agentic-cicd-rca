@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0026",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-net",
+  "job_name": "Build",
+  "failed_step": "Run initialize script",
+  "log_sha256": "668fe4d5d2bd0a49e41051abac6ce07595415e2ac411fe7935e21482e6b6b6e2",
+  "log_line_count": 1171,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7203476",
+  "commit_sha": "055c886db34b8e7c27a0131266fa65d2e1e527d2"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "npm ci points at a local tarball in a debug artifact folder that does not exist on the agent, so dependency installation fails.",
+ "suggested_fix": "Fix the package path / download the debug artifact before npm ci, or remove the local override.",
+ "evidence": [
+  {
+   "line_start": 873,
+   "line_end": 873,
+   "role": "cause",
+   "text": "npm error enoent ENOENT: no such file or directory, open '/mnt/vss/_work/1/csharp-debug-20261218-231329/typespec-http-client-csharp-1.0.0-alpha.20261218.8.tgz'"
+  },
+  {
+   "line_start": 877,
+   "line_end": 877,
+   "role": "symptom",
+   "text": "##[error]Command failed to execute (00:00:45.1637398): npm ci"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

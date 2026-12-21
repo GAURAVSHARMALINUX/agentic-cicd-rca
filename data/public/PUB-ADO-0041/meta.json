@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0041",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/r-caret-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "r-caret-feedstock",
+ "build_id": 1653092,
+ "job_name": "linux linux_ppc64le_r_base4.5",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1653092",
+ "commit_sha": "b76644511e93a41cbe3032de19912b68a0caf91c",
+ "finished_at": "2026-12-21T10:10:17.0244848Z",
+ "agent_os": "linux",
+ "log_sha256": "738648e689d7f50b66e8a82ac520c8a877cf4e6c7e2299cb3bc7ad69ebec461d",
+ "log_line_count": 2043,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0003"
+}

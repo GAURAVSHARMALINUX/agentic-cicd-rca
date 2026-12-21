@@ -1,0 +1,1488 @@
+##[section]Starting: Job
+##[section]Starting: Initialize job
+Agent name: 'azsdk-pool 230'
+Agent machine name: '450bd1b4c000000'
+Current agent version: '5.282.0'
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]1ES Hosted Pool
+SKU: Standard_D4ads_v5
+Image: ubuntu-24.04
+Image Version: 77.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.88, 172.185.1.163
+Interactive Mode: False
+Request Id: d8443bff-050e-4e72-a76c-7b6fb60206d4
+Pool Name: azsdk-pool
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33023597
+Network Isolation Policy: None
+##[endgroup]
+Current image version: '20261129.29.1'
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: 1ESHostedPoolValidation (1.0.33107289)
+Downloading task: UseNode (1.284.0)
+Downloading task: CmdLine (2.283.0)
+Downloading task: PowerShell (2.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: EnableEOLNodeVersionPolicy = true Source: $(AGENT_RESTRICT_EOL_NODE_VERSIONS) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Agent Pool Validation
+==============================================================================
+Task         : 1ES Hosted Pool Validation
+Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+Version      : 1.0.33107289
+Author       : 1ES Resource Management
+Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Agent Pool Validation
+##[section]Starting: Checkout Azure/azure-rest-api-specs@refs/pull/49165/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: Azure/azure-rest-api-specs (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/Azure/azure-rest-api-specs
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/Azure/azure-rest-api-specs.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=2  +531dad4c3a314c4f80d6de06450c77545cd67334:refs/remotes/origin/531dad4c3a314c4f80d6de06450c77545cd67334
+remote: Enumerating objects: 178517        
+remote: Enumerating objects: 314028, done.        
+remote: Counting objects:   0% (1/314028)        
+remote: Counting objects:   1% (3141/314028)        
+remote: Counting objects:   2% (6281/314028)        
+remote: Counting objects:   3% (9421/314028)        
+remote: Counting objects:   4% (12562/314028)        
+remote: Counting objects:   5% (15702/314028)        
+remote: Counting objects:   6% (18842/314028)        
+remote: Counting objects:   7% (21982/314028)        
+remote: Counting objects:   8% (25123/314028)        
+remote: Counting objects:   9% (28263/314028)        
+remote: Counting objects:  10% (31403/314028)        
+remote: Counting objects:  11% (34544/314028)        
+remote: Counting objects:  12% (37684/314028)        
+remote: Counting objects:  13% (40824/314028)        
+remote: Counting objects:  14% (43964/314028)        
+remote: Counting objects:  15% (47105/314028)        
+remote: Counting objects:  16% (50245/314028)        
+remote: Counting objects:  17% (53385/314028)        
+remote: Counting objects:  18% (56526/314028)        
+remote: Counting objects:  19% (59666/314028)        
+remote: Counting objects:  20% (62806/314028)        
+remote: Counting objects:  21% (65946/314028)        
+remote: Counting objects:  22% (69087/314028)        
+remote: Counting objects:  23% (72227/314028)        
+remote: Counting objects:  24% (75367/314028)        
+remote: Counting objects:  25% (78507/314028)        
+remote: Counting objects:  26% (81648/314028)        
+remote: Counting objects:  27% (84788/314028)        
+remote: Counting objects:  28% (87928/314028)        
+remote: Counting objects:  29% (91069/314028)        
+remote: Counting objects:  30% (94209/314028)        
+remote: Counting objects:  31% (97349/314028)        
+remote: Counting objects:  32% (100489/314028)        
+remote: Counting objects:  33% (103630/314028)        
+remote: Counting objects:  34% (106770/314028)        
+remote: Counting objects:  35% (109910/314028)        
+remote: Counting objects:  36% (113051/314028)        
+remote: Counting objects:  37% (116191/314028)        
+remote: Counting objects:  38% (119331/314028)        
+remote: Counting objects:  39% (122471/314028)        
+remote: Counting objects:  40% (125612/314028)        
+remote: Counting objects:  41% (128752/314028)        
+remote: Counting objects:  42% (131892/314028)        
+remote: Counting objects:  43% (135033/314028)        
+remote: Counting objects:  44% (138173/314028)        
+remote: Counting objects:  45% (141313/314028)        
+remote: Counting objects:  46% (144453/314028)        
+remote: Counting objects:  47% (147594/314028)        
+remote: Counting objects:  48% (150734/314028)        
+remote: Counting objects:  49% (153874/314028)        
+remote: Counting objects:  50% (157014/314028)        
+remote: Counting objects:  51% (160155/314028)        
+remote: Counting objects:  52% (163295/314028)        
+remote: Counting objects:  53% (166435/314028)        
+remote: Counting objects:  54% (169576/314028)        
+remote: Counting objects:  55% (172716/314028)        
+remote: Counting objects:  56% (175856/314028)        
+remote: Counting objects:  57% (178996/314028)        
+remote: Counting objects:  58% (182137/314028)        
+remote: Counting objects:  59% (185277/314028)        
+remote: Counting objects:  60% (188417/314028)        
+remote: Counting objects:  61% (191558/314028)        
+remote: Counting objects:  62% (194698/314028)        
+remote: Counting objects:  63% (197838/314028)        
+remote: Counting objects:  64% (200978/314028)        
+remote: Counting objects:  65% (204119/314028)        
+remote: Counting objects:  66% (207259/314028)        
+remote: Counting objects:  67% (210399/314028)        
+remote: Counting objects:  68% (213540/314028)        
+remote: Counting objects:  69% (216680/314028)        
+remote: Counting objects:  70% (219820/314028)        
+remote: Counting objects:  71% (222960/314028)        
+remote: Counting objects:  72% (226101/314028)        
+remote: Counting objects:  73% (229241/314028)        
+remote: Counting objects:  74% (232381/314028)        
+remote: Counting objects:  75% (235521/314028)        
+remote: Counting objects:  76% (238662/314028)        
+remote: Counting objects:  77% (241802/314028)        
+remote: Counting objects:  78% (244942/314028)        
+remote: Counting objects:  79% (248083/314028)        
+remote: Counting objects:  80% (251223/314028)        
+remote: Counting objects:  81% (254363/314028)        
+remote: Counting objects:  82% (257503/314028)        
+remote: Counting objects:  83% (260644/314028)        
+remote: Counting objects:  84% (263784/314028)        
+remote: Counting objects:  85% (266924/314028)        
+remote: Counting objects:  86% (270065/314028)        
+remote: Counting objects:  87% (273205/314028)        
+remote: Counting objects:  88% (276345/314028)        
+remote: Counting objects:  89% (279485/314028)        
+remote: Counting objects:  90% (282626/314028)        
+remote: Counting objects:  91% (285766/314028)        
+remote: Counting objects:  92% (288906/314028)        
+remote: Counting objects:  93% (292047/314028)        
+remote: Counting objects:  94% (295187/314028)        
+remote: Counting objects:  95% (298327/314028)        
+remote: Counting objects:  96% (301467/314028)        
+remote: Counting objects:  97% (304608/314028)        
+remote: Counting objects:  98% (307748/314028)        
+remote: Counting objects:  99% (310888/314028)        
+remote: Counting objects: 100% (314028/314028)        
+remote: Counting objects: 100% (314028/314028), done.        
+remote: Compressing objects:   0% (1/71489)        
+remote: Compressing objects:   1% (715/71489)        
+remote: Compressing objects:   2% (1430/71489)        
+remote: Compressing objects:   3% (2145/71489)        
+remote: Compressing objects:   3% (2155/71489)        
+remote: Compressing objects:   4% (2860/71489)        
+remote: Compressing objects:   5% (3575/71489)        
+remote: Compressing objects:   6% (4290/71489)        
+remote: Compressing objects:   7% (5005/71489)        
+remote: Compressing objects:   8% (5720/71489)        
+remote: Compressing objects:   9% (6435/71489)        
+remote: Compressing objects:   9% (6661/71489)        
+remote: Compressing objects:  10% (7149/71489)        
+remote: Compressing objects:  11% (7864/71489)        
+remote: Compressing objects:  12% (8579/71489)        
+remote: Compressing objects:  13% (9294/71489)        
+remote: Compressing objects:  14% (10009/71489)        
+remote: Compressing objects:  15% (10724/71489)        
+remote: Compressing objects:  16% (11439/71489)        
+remote: Compressing objects:  17% (12154/71489)        
+remote: Compressing objects:  18% (12869/71489)        
+remote: Compressing objects:  19% (13583/71489)        
+remote: Compressing objects:  20% (14298/71489)        
+remote: Compressing objects:  21% (15013/71489)        
+remote: Compressing objects:  21% (15036/71489)        
+remote: Compressing objects:  22% (15728/71489)        
+remote: Compressing objects:  23% (16443/71489)        
+remote: Compressing objects:  24% (17158/71489)        
+remote: Compressing objects:  25% (17873/71489)        
+remote: Compressing objects:  26% (18588/71489)        
+remote: Compressing objects:  27% (19303/71489)        
+remote: Compressing objects:  28% (20017/71489)        
+remote: Compressing objects:  28% (20182/71489)        
+remote: Compressing objects:  29% (20732/71489)        
+remote: Compressing objects:  30% (21447/71489)        
+remote: Compressing objects:  31% (22162/71489)        
+remote: Compressing objects:  32% (22877/71489)        
+remote: Compressing objects:  33% (23592/71489)        
+remote: Compressing objects:  34% (24307/71489)        
+remote: Compressing objects:  35% (25022/71489)        
+remote: Compressing objects:  35% (25085/71489)        
+remote: Compressing objects:  36% (25737/71489)        
+remote: Compressing objects:  37% (26451/71489)        
+remote: Compressing objects:  38% (27166/71489)        
+remote: Compressing objects:  39% (27881/71489)        
+remote: Compressing objects:  40% (28596/71489)        
+remote: Compressing objects:  41% (29311/71489)        
+remote: Compressing objects:  42% (30026/71489)        
+remote: Compressing objects:  43% (30741/71489)        
+remote: Compressing objects:  44% (31456/71489)        
+remote: Compressing objects:  45% (32171/71489)        
+remote: Compressing objects:  45% (32863/71489)        
+remote: Compressing objects:  46% (32885/71489)        
+remote: Compressing objects:  47% (33600/71489)        
+remote: Compressing objects:  48% (34315/71489)        
+remote: Compressing objects:  49% (35030/71489)        
+remote: Compressing objects:  50% (35745/71489)        
+remote: Compressing objects:  51% (36460/71489)        
+remote: Compressing objects:  51% (36888/71489)        
+remote: Compressing objects:  51% (36913/71489)        
+remote: Compressing objects:  52% (37175/71489)        
+remote: Compressing objects:  53% (37890/71489)        
+remote: Compressing objects:  54% (38605/71489)        
+remote: Compressing objects:  55% (39319/71489)        
+remote: Compressing objects:  56% (40034/71489)        
+remote: Compressing objects:  57% (40749/71489)        
+remote: Compressing objects:  58% (41464/71489)        
+remote: Compressing objects:  59% (42179/71489)        
+remote: Compressing objects:  60% (42894/71489)        
+remote: Compressing objects:  61% (43609/71489)        
+remote: Compressing objects:  62% (44324/71489)        
+remote: Compressing objects:  62% (44741/71489)        
+remote: Compressing objects:  63% (45039/71489)        
+remote: Compressing objects:  64% (45753/71489)        
+remote: Compressing objects:  65% (46468/71489)        
+remote: Compressing objects:  66% (47183/71489)        
+remote: Compressing objects:  67% (47898/71489)        
+remote: Compressing objects:  68% (48613/71489)        
+remote: Compressing objects:  68% (48765/71489)        
+remote: Compressing objects:  69% (49328/71489)        
+remote: Compressing objects:  70% (50043/71489)        
+remote: Compressing objects:  71% (50758/71489)        
+remote: Compressing objects:  72% (51473/71489)        
+remote: Compressing objects:  73% (52187/71489)        
+remote: Compressing objects:  74% (52902/71489)        
+remote: Compressing objects:  75% (53617/71489)        
+remote: Compressing objects:  76% (54332/71489)        
+remote: Compressing objects:  76% (54450/71489)        
+remote: Compressing objects:  77% (55047/71489)        
+remote: Compressing objects:  78% (55762/71489)        
+remote: Compressing objects:  79% (56477/71489)        
+remote: Compressing objects:  80% (57192/71489)        
+remote: Compressing objects:  81% (57907/71489)        
+remote: Compressing objects:  82% (58621/71489)        
+remote: Compressing objects:  83% (59336/71489)        
+remote: Compressing objects:  84% (60051/71489)        
+remote: Compressing objects:  85% (60766/71489)        
+remote: Compressing objects:  86% (61481/71489)        
+remote: Compressing objects:  87% (62196/71489)        
+remote: Compressing objects:  88% (62911/71489)        
+remote: Compressing objects:  89% (63626/71489)        
+remote: Compressing objects:  90% (64341/71489)        
+remote: Compressing objects:  91% (65055/71489)        
+remote: Compressing objects:  92% (65770/71489)        
+remote: Compressing objects:  93% (66485/71489)        
+remote: Compressing objects:  94% (67200/71489)        
+remote: Compressing objects:  95% (67915/71489)        
+remote: Compressing objects:  96% (68630/71489)        
+remote: Compressing objects:  97% (69345/71489)        
+remote: Compressing objects:  98% (70060/71489)        
+remote: Compressing objects:  99% (70775/71489)        
+remote: Compressing objects: 100% (71489/71489)        
+remote: Compressing objects: 100% (71489/71489), done.        
+Receiving objects:   0% (1/314028)
+Receiving objects:   1% (3141/314028)
+Receiving objects:   2% (6281/314028)
+Receiving objects:   3% (9421/314028), 7.34 MiB | 14.21 MiB/s
+Receiving objects:   4% (12562/314028), 7.34 MiB | 14.21 MiB/s
+Receiving objects:   5% (15702/314028), 7.34 MiB | 14.21 MiB/s
+Receiving objects:   6% (18842/314028), 7.34 MiB | 14.21 MiB/s
+Receiving objects:   7% (21982/314028), 7.34 MiB | 14.21 MiB/s
+Receiving objects:   7% (22730/314028), 7.34 MiB | 14.21 MiB/s
+Receiving objects:   8% (25123/314028), 12.62 MiB | 12.36 MiB/s
+Receiving objects:   9% (28263/314028), 12.62 MiB | 12.36 MiB/s
+Receiving objects:  10% (31403/314028), 12.62 MiB | 12.36 MiB/s
+Receiving objects:  11% (34544/314028), 12.62 MiB | 12.36 MiB/s
+Receiving objects:  12% (37684/314028), 18.30 MiB | 12.03 MiB/s
+Receiving objects:  13% (40824/314028), 18.30 MiB | 12.03 MiB/s
+Receiving objects:  14% (43964/314028), 18.30 MiB | 12.03 MiB/s
+Receiving objects:  15% (47105/314028), 18.30 MiB | 12.03 MiB/s
+Receiving objects:  15% (49204/314028), 18.30 MiB | 12.03 MiB/s
+Receiving objects:  16% (50245/314028), 23.80 MiB | 11.77 MiB/s
+Receiving objects:  17% (53385/314028), 23.80 MiB | 11.77 MiB/s
+Receiving objects:  18% (56526/314028), 23.80 MiB | 11.77 MiB/s
+Receiving objects:  19% (59666/314028), 23.80 MiB | 11.77 MiB/s
+Receiving objects:  20% (62806/314028), 27.87 MiB | 11.05 MiB/s
+Receiving objects:  21% (65946/314028), 27.87 MiB | 11.05 MiB/s
+Receiving objects:  22% (69087/314028), 27.87 MiB | 11.05 MiB/s
+Receiving objects:  23% (72227/314028), 27.87 MiB | 11.05 MiB/s
+Receiving objects:  24% (75367/314028), 27.87 MiB | 11.05 MiB/s
+Receiving objects:  24% (77354/314028), 27.87 MiB | 11.05 MiB/s
+Receiving objects:  25% (78507/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  26% (81648/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  27% (84788/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  28% (87928/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  29% (91069/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  30% (94209/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  31% (97349/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  32% (100489/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  33% (103630/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  34% (106770/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  35% (109910/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  36% (113051/314028), 33.13 MiB | 10.96 MiB/s
+Receiving objects:  37% (116191/314028), 41.50 MiB | 11.78 MiB/s
+Receiving objects:  38% (119331/314028), 41.50 MiB | 11.78 MiB/s
+Receiving objects:  39% (122471/314028), 41.50 MiB | 11.78 MiB/s
+Receiving objects:  40% (125612/314028), 41.50 MiB | 11.78 MiB/s
+Receiving objects:  41% (128752/314028), 41.50 MiB | 11.78 MiB/s
+Receiving objects:  42% (131892/314028), 41.50 MiB | 11.78 MiB/s
+Receiving objects:  42% (133408/314028), 41.50 MiB | 11.78 MiB/s
+Receiving objects:  43% (135033/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  44% (138173/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  45% (141313/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  46% (144453/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  47% (147594/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  48% (150734/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  49% (153874/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  50% (157014/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  51% (160155/314028), 47.45 MiB | 11.78 MiB/s
+Receiving objects:  52% (163295/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  53% (166435/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  54% (169576/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  55% (172716/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  56% (175856/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  57% (178996/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  58% (182137/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  58% (184080/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  59% (185277/314028), 55.32 MiB | 12.22 MiB/s
+Receiving objects:  60% (188417/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  61% (191558/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  62% (194698/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  63% (197838/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  64% (200978/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  65% (204119/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  66% (207259/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  67% (210399/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  68% (213540/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  69% (216680/314028), 62.69 MiB | 12.27 MiB/s
+Receiving objects:  70% (219820/314028), 70.79 MiB | 12.91 MiB/s
+Receiving objects:  71% (222960/314028), 70.79 MiB | 12.91 MiB/s
+Receiving objects:  72% (226101/314028), 70.79 MiB | 12.91 MiB/s
+Receiving objects:  72% (228493/314028), 78.35 MiB | 13.32 MiB/s
+Receiving objects:  72% (228503/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  73% (229241/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  74% (232381/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  75% (235521/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  76% (238662/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  77% (241802/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  78% (244942/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  79% (248083/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  80% (251223/314028), 94.38 MiB | 14.75 MiB/s
+Receiving objects:  81% (254363/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  82% (257503/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  83% (260644/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  84% (263784/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  85% (266924/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  86% (270065/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  87% (273205/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  88% (276345/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  89% (279485/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  89% (280303/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  90% (282626/314028), 102.70 MiB | 15.43 MiB/s
+Receiving objects:  91% (285766/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects:  92% (288906/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects:  93% (292047/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects:  94% (295187/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects:  95% (298327/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects:  96% (301467/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects:  97% (304608/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects:  98% (307748/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects:  99% (310888/314028), 111.08 MiB | 15.42 MiB/s
+remote: Total 314028 (delta 271790), reused 267701 (delta 239037), pack-reused 0 (from 0)        
+Receiving objects: 100% (314028/314028), 111.08 MiB | 15.42 MiB/s
+Receiving objects: 100% (314028/314028), 118.86 MiB | 14.00 MiB/s, done.
+Resolving deltas:   0% (0/271790)
+Resolving deltas:   1% (2718/271790)
+Resolving deltas:   2% (5436/271790)
+Resolving deltas:   3% (8154/271790)
+Resolving deltas:   4% (10872/271790)
+Resolving deltas:   5% (13590/271790)
+Resolving deltas:   6% (16308/271790)
+Resolving deltas:   7% (19026/271790)
+Resolving deltas:   8% (21744/271790)
+Resolving deltas:   9% (24462/271790)
+Resolving deltas:  10% (27179/271790)
+Resolving deltas:  11% (29897/271790)
+Resolving deltas:  12% (32615/271790)
+Resolving deltas:  13% (35333/271790)
+Resolving deltas:  14% (38051/271790)
+Resolving deltas:  15% (40769/271790)
+Resolving deltas:  16% (43487/271790)
+Resolving deltas:  17% (46205/271790)
+Resolving deltas:  18% (48923/271790)
+Resolving deltas:  19% (51641/271790)
+Resolving deltas:  20% (54358/271790)
+Resolving deltas:  21% (57076/271790)
+Resolving deltas:  22% (59794/271790)
+Resolving deltas:  23% (62512/271790)
+Resolving deltas:  24% (65230/271790)
+Resolving deltas:  24% (66422/271790)
+Resolving deltas:  25% (67948/271790)
+Resolving deltas:  26% (70666/271790)
+Resolving deltas:  27% (73384/271790)
+Resolving deltas:  28% (76102/271790)
+Resolving deltas:  29% (78820/271790)
+Resolving deltas:  30% (81537/271790)
+Resolving deltas:  31% (84255/271790)
+Resolving deltas:  32% (86973/271790)
+Resolving deltas:  33% (89691/271790)
+Resolving deltas:  34% (92409/271790)
+Resolving deltas:  35% (95127/271790)
+Resolving deltas:  36% (97845/271790)
+Resolving deltas:  37% (100563/271790)
+Resolving deltas:  38% (103281/271790)
+Resolving deltas:  39% (105999/271790)
+Resolving deltas:  40% (108716/271790)
+Resolving deltas:  41% (111434/271790)
+Resolving deltas:  42% (114152/271790)
+Resolving deltas:  43% (116870/271790)
+Resolving deltas:  44% (119588/271790)
+Resolving deltas:  45% (122306/271790)
+Resolving deltas:  46% (125024/271790)
+Resolving deltas:  47% (127742/271790)
+Resolving deltas:  48% (130460/271790)
+Resolving deltas:  49% (133178/271790)
+Resolving deltas:  50% (135895/271790)
+Resolving deltas:  51% (138613/271790)
+Resolving deltas:  52% (141331/271790)
+Resolving deltas:  53% (144049/271790)
+Resolving deltas:  54% (146767/271790)
+Resolving deltas:  55% (149485/271790)
+Resolving deltas:  56% (152203/271790)
+Resolving deltas:  57% (154921/271790)
+Resolving deltas:  58% (157639/271790)
+Resolving deltas:  59% (160357/271790)
+Resolving deltas:  60% (163074/271790)
+Resolving deltas:  61% (165792/271790)
+Resolving deltas:  62% (168510/271790)
+Resolving deltas:  63% (171228/271790)
+Resolving deltas:  64% (173946/271790)
+Resolving deltas:  65% (176664/271790)
+Resolving deltas:  65% (177063/271790)
+Resolving deltas:  66% (179382/271790)
+Resolving deltas:  67% (182100/271790)
+Resolving deltas:  68% (184818/271790)
+Resolving deltas:  69% (187536/271790)
+Resolving deltas:  70% (190253/271790)
+Resolving deltas:  71% (192971/271790)
+Resolving deltas:  72% (195690/271790)
+Resolving deltas:  73% (198407/271790)
+Resolving deltas:  74% (201125/271790)
+Resolving deltas:  75% (203843/271790)
+Resolving deltas:  76% (206561/271790)
+Resolving deltas:  77% (209279/271790)
+Resolving deltas:  78% (211997/271790)
+Resolving deltas:  79% (214715/271790)
+Resolving deltas:  80% (217432/271790)
+Resolving deltas:  81% (220150/271790)
+Resolving deltas:  82% (222868/271790)
+Resolving deltas:  83% (225586/271790)
+Resolving deltas:  84% (228304/271790)
+Resolving deltas:  85% (231022/271790)
+Resolving deltas:  86% (233740/271790)
+Resolving deltas:  87% (236458/271790)
+Resolving deltas:  88% (239176/271790)
+Resolving deltas:  89% (241894/271790)
+Resolving deltas:  90% (244611/271790)
+Resolving deltas:  91% (247329/271790)
+Resolving deltas:  92% (250047/271790)
+Resolving deltas:  93% (252765/271790)
+Resolving deltas:  94% (255483/271790)
+Resolving deltas:  95% (258201/271790)
+Resolving deltas:  96% (260919/271790)
+Resolving deltas:  97% (263637/271790)
+Resolving deltas:  98% (266355/271790)
+Resolving deltas:  99% (269073/271790)
+Resolving deltas: 100% (271790/271790)
+Resolving deltas: 100% (271790/271790), done.
+From https://github.com/Azure/azure-rest-api-specs
+ * [new ref]               <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=2  +531dad4c3a314c4f80d6de06450c77545cd67334
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/Azure/azure-rest-api-specs
+ * branch                  531dad4c3a314c4f80d6de06450c77545cd67334 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/origin/531dad4c3a314c4f80d6de06450c77545cd67334
+Updating files:   2% (11600/387935)
+Updating files:   3% (11639/387935)
+Updating files:   4% (15518/387935)
+Updating files:   5% (19397/387935)
+Updating files:   6% (23277/387935)
+Updating files:   7% (27156/387935)
+Updating files:   7% (27669/387935)
+Updating files:   8% (31035/387935)
+Updating files:   9% (34915/387935)
+Updating files:  10% (38794/387935)
+Updating files:  10% (42333/387935)
+Updating files:  11% (42673/387935)
+Updating files:  12% (46553/387935)
+Updating files:  13% (50432/387935)
+Updating files:  14% (54311/387935)
+Updating files:  14% (57884/387935)
+Updating files:  15% (58191/387935)
+Updating files:  16% (62070/387935)
+Updating files:  17% (65949/387935)
+Updating files:  18% (69829/387935)
+Updating files:  18% (72989/387935)
+Updating files:  19% (73708/387935)
+Updating files:  20% (77587/387935)
+Updating files:  21% (81467/387935)
+Updating files:  22% (85346/387935)
+Updating files:  22% (88381/387935)
+Updating files:  23% (89226/387935)
+Updating files:  24% (93105/387935)
+Updating files:  25% (96984/387935)
+Updating files:  26% (100864/387935)
+Updating files:  26% (104708/387935)
+Updating files:  27% (104743/387935)
+Updating files:  28% (108622/387935)
+Updating files:  29% (112502/387935)
+Updating files:  30% (116381/387935)
+Updating files:  31% (120260/387935)
+Updating files:  31% (121364/387935)
+Updating files:  32% (124140/387935)
+Updating files:  33% (128019/387935)
+Updating files:  34% (131898/387935)
+Updating files:  35% (135778/387935)
+Updating files:  35% (137075/387935)
+Updating files:  36% (139657/387935)
+Updating files:  37% (143536/387935)
+Updating files:  38% (147416/387935)
+Updating files:  39% (151295/387935)
+Updating files:  39% (153860/387935)
+Updating files:  40% (155174/387935)
+Updating files:  41% (159054/387935)
+Updating files:  42% (162933/387935)
+Updating files:  43% (166813/387935)
+Updating files:  43% (168647/387935)
+Updating files:  44% (170692/387935)
+Updating files:  45% (174571/387935)
+Updating files:  46% (178451/387935)
+Updating files:  47% (182330/387935)
+Updating files:  47% (184097/387935)
+Updating files:  48% (186209/387935)
+Updating files:  49% (190089/387935)
+Updating files:  50% (193968/387935)
+Updating files:  51% (197847/387935)
+Updating files:  51% (198281/387935)
+Updating files:  52% (201727/387935)
+Updating files:  53% (205606/387935)
+Updating files:  54% (209485/387935)
+Updating files:  54% (211601/387935)
+Updating files:  55% (213365/387935)
+Updating files:  56% (217244/387935)
+Updating files:  57% (221123/387935)
+Updating files:  58% (225003/387935)
+Updating files:  58% (225589/387935)
+Updating files:  59% (228882/387935)
+Updating files:  60% (232761/387935)
+Updating files:  61% (236641/387935)
+Updating files:  61% (239958/387935)
+Updating files:  62% (240520/387935)
+Updating files:  63% (244400/387935)
+Updating files:  64% (248279/387935)
+Updating files:  65% (252158/387935)
+Updating files:  65% (255232/387935)
+Updating files:  66% (256038/387935)
+Updating files:  67% (259917/387935)
+Updating files:  68% (263796/387935)
+Updating files:  69% (267676/387935)
+Updating files:  69% (269898/387935)
+Updating files:  70% (271555/387935)
+Updating files:  71% (275434/387935)
+Updating files:  72% (279314/387935)
+Updating files:  72% (281867/387935)
+Updating files:  73% (283193/387935)
+Updating files:  74% (287072/387935)
+Updating files:  75% (290952/387935)
+Updating files:  76% (294831/387935)
+Updating files:  76% (297399/387935)
+Updating files:  77% (298710/387935)
+Updating files:  78% (302590/387935)
+Updating files:  79% (306469/387935)
+Updating files:  80% (310348/387935)
+Updating files:  80% (311297/387935)
+Updating files:  81% (314228/387935)
+Updating files:  82% (318107/387935)
+Updating files:  83% (321987/387935)
+Updating files:  83% (324871/387935)
+Updating files:  84% (325866/387935)
+Updating files:  85% (329745/387935)
+Updating files:  86% (333625/387935)
+Updating files:  87% (337504/387935)
+Updating files:  87% (339706/387935)
+Updating files:  88% (341383/387935)
+Updating files:  89% (345263/387935)
+Updating files:  90% (349142/387935)
+Updating files:  91% (353021/387935)
+Updating files:  91% (355086/387935)
+Updating files:  92% (356901/387935)
+Updating files:  93% (360780/387935)
+Updating files:  94% (364659/387935)
+Updating files:  95% (368539/387935)
+Updating files:  95% (369135/387935)
+Updating files:  96% (372418/387935)
+Updating files:  97% (376297/387935)
+Updating files:  98% (380177/387935)
+Updating files:  98% (383188/387935)
+Updating files:  99% (384056/387935)
+Updating files: 100% (387935/387935)
+Updating files: 100% (387935/387935), done.
+Note: switching to 'refs/remotes/origin/531dad4c3a314c4f80d6de06450c77545cd67334'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 531dad4c3a Merge 2542d8e107290d2e3229be7033b5a5172bd9ef86 into 0d6fbf4528cf644a54478b23d80b654d5dae62b9
+##[section]Finishing: Checkout Azure/azure-rest-api-specs@refs/pull/49165/merge to s
+##[section]Starting: Use Node 24.x
+==============================================================================
+Task         : Use Node.js ecosystem
+Description  : Set up a Node.js environment and add it to the PATH, additionally providing proxy support
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: node 24.22.3 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/node/24.22.3/x64/bin
+##[section]Finishing: Use Node 24.x
+##[section]Starting: Install pnpm
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+npm run install-pnpm
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/f4a25592-ba3c-4dcd-9d41-413cecbc6cb0.sh
+
+> install-pnpm
+> node ./eng/scripts/install-pnpm.mts
+
+Running: npm install -g pnpm@12.6.0
+
+added 2 packages in 5s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   pnpm@12.6.0 (preinstall: node install.js; postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+Installed pnpm@12.6.0. Next: run `pnpm install` from the repo root.
+
+##[section]Finishing: Install pnpm
+##[section]Starting: pnpm install
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+pnpm ci
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/deee14c0-6da0-4cdc-b33e-35ed0b30c460.sh
+? Verifying lockfile against supply-chain policies (772 entries)...
+Downloading @rolldown/binding-linux-x64-gnu@1.3.4: 0.00 B/9.44 MB
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /mnt/vss/.pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Downloading @oxlint-tsgolint/linux-x64@7.0.2009: 0.00 B/7.99 MB
+Downloading @typescript/typescript-linux-x64@7.0.2: 0.00 B/9.66 MB
+Downloading @github/copilot-linux-x64@1.0.124: 0.00 B/179.64 MB
+Downloading @oxlint/binding-linux-x64-gnu@1.97.0: 0.00 B/7.06 MB
+Downloading @github/copilot-sdk-linux-x64@1.0.34: 0.00 B/83.78 MB
+Downloading @github/copilot-sdk-linux-x64@1.0.34: 4.23 MB/83.78 MB
+✓ Lockfile passes supply-chain policies (772 entries in 2.5s)
+Lockfile is up to date, resolution step is skipped
+Downloading @github/copilot-linux-x64@1.0.124: 88.24 MB/179.64 MB
+Packages: +656
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 656, reused 0, downloaded 652, added 656, done
+.../autorest@3.8.0/node_modules/autorest preinstall$ node ./.scripts/preinstall-check
+.../autorest@3.8.0/node_modules/autorest preinstall: Done
+
+devDependencies:
++ @azure-tools/lint-diff link:eng/tools/lint-diff
++ @azure-tools/oav-runner link:eng/tools/oav-runner
++ @azure-tools/openai-typespec 1.38.0
++ @azure-tools/openapi-diff-runner link:eng/tools/openapi-diff-runner
++ @azure-tools/release-plan link:eng/tools/release-plan
++ @azure-tools/spec-change-policies link:eng/tools/spec-change-policies
++ @azure-tools/spec-gen-sdk 0.9.11
++ @azure-tools/summarize-impact link:eng/tools/summarize-impact
++ @azure-tools/suppressions link:eng/tools/suppressions
++ @azure-tools/typespec-autorest 0.75.0
++ @azure-tools/typespec-azure-core 0.75.0
++ @azure-tools/typespec-azure-examples 0.3.0
++ @azure-tools/typespec-azure-portal-core 0.75.0
++ @azure-tools/typespec-azure-resource-manager 0.75.0
++ @azure-tools/typespec-azure-rulesets link:eng/typespec-rulesets
++ @azure-tools/typespec-azure-rulesets-original <- @azure-tools/typespec-azure-rulesets 0.75.0
++ @azure-tools/typespec-breaking-change 0.2.0
++ @azure-tools/typespec-client-generator-cli 0.33.1
++ @azure-tools/typespec-client-generator-core 0.75.1
++ @azure-tools/typespec-foundry-core link:libs/foundry-core
++ @azure-tools/typespec-liftr-base 0.14.0
++ @azure-tools/typespec-metadata 0.4.3
++ @azure-tools/typespec-suppressions link:eng/tools/typespec-suppressions
++ @azure-tools/typespec-validation link:eng/tools/typespec-validation
++ @azure/avocado 0.12.1
++ @azure/oad 0.12.4
++ @microsoft.azure/openapi-validator 2.2.4
++ @microsoft.azure/openapi-validator-core 1.0.7
++ @microsoft.azure/openapi-validator-rulesets 2.2.6
++ @types/node 26.6.11
++ @typespec/compiler 1.19.0
++ @typespec/events 0.89.0
++ @typespec/http 1.19.0
++ @typespec/http-canonicalization 0.16.6
++ @typespec/http-client 0.17.2
++ @typespec/openapi 1.19.0
++ @typespec/openapi3 1.19.0
++ @typespec/rest 0.89.0
++ @typespec/sse 0.89.0
++ @typespec/streams 0.89.0
++ @typespec/versioning 0.89.0
++ @typespec/xml 0.89.0
++ @vitest/coverage-v8 5.1.2
++ autorest 3.8.0
++ oav 4.0.4
++ oxfmt 0.82.0
++ oxlint 1.97.0
++ oxlint-tsgolint 7.0.2009
++ prettier 3.10.2
++ typescript 7.0.2
++ vitest 5.1.2
+
+Done in 5.5s using pnpm v12.6.0
+
+##[section]Finishing: pnpm install
+##[section]Starting: pnpm ls
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+pnpm ls || true
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/bef18bf4-52bb-4a27-9da8-6aa3d96247a6.sh
+Legend: production dependency, optional only, dev only
+
+azure-rest-api-specs /mnt/vss/_work/1/s (PRIVATE)
+│
+│   devDependencies:
+├── @azure-tools/lint-diff@link:eng/tools/lint-diff
+├── @azure-tools/oav-runner@link:eng/tools/oav-runner
+├── @azure-tools/openai-typespec@1.38.0
+├── @azure-tools/openapi-diff-runner@link:eng/tools/openapi-diff-runner
+├── @azure-tools/release-plan@link:eng/tools/release-plan
+├── @azure-tools/spec-change-policies@link:eng/tools/spec-change-policies
+├── @azure-tools/spec-gen-sdk@0.9.11
+├── @azure-tools/summarize-impact@link:eng/tools/summarize-impact
+├── @azure-tools/suppressions@link:eng/tools/suppressions
+├── @azure-tools/typespec-autorest@0.75.0
+├── @azure-tools/typespec-azure-core@0.75.0
+├── @azure-tools/typespec-azure-examples@0.3.0
+├── @azure-tools/typespec-azure-portal-core@0.75.0
+├── @azure-tools/typespec-azure-resource-manager@0.75.0
+├── @azure-tools/typespec-azure-rulesets@link:eng/typespec-rulesets
+├── @azure-tools/typespec-azure-rulesets-original@npm:@azure-tools/typespec-azure-rulesets@0.75.0
+├── @azure-tools/typespec-breaking-change@0.2.0
+├── @azure-tools/typespec-client-generator-cli@0.33.1
+├── @azure-tools/typespec-client-generator-core@0.75.1
+├── @azure-tools/typespec-foundry-core@link:libs/foundry-core
+├── @azure-tools/typespec-liftr-base@0.14.0
+├── @azure-tools/typespec-metadata@0.4.3
+├── @azure-tools/typespec-suppressions@link:eng/tools/typespec-suppressions
+├── @azure-tools/typespec-validation@link:eng/tools/typespec-validation
+├── @azure/avocado@0.12.1
+├── @azure/oad@0.12.4
+├── @microsoft.azure/openapi-validator@2.2.4
+├── @microsoft.azure/openapi-validator-core@1.0.7
+├── @microsoft.azure/openapi-validator-rulesets@2.2.6
+├── @types/node@26.6.11
+├── @typespec/compiler@1.19.0
+├── @typespec/events@0.89.0
+├── @typespec/http@1.19.0
+├── @typespec/http-canonicalization@0.16.6
+├── @typespec/http-client@0.17.2
+├── @typespec/openapi@1.19.0
+├── @typespec/openapi3@1.19.0
+├── @typespec/rest@0.89.0
+├── @typespec/sse@0.89.0
+├── @typespec/streams@0.89.0
+├── @typespec/versioning@0.89.0
+├── @typespec/xml@0.89.0
+├── @vitest/coverage-v8@5.1.2
+├── autorest@3.8.0
+├── oav@4.0.4
+├── oxfmt@0.82.0
+├── oxlint@1.97.0
+├── oxlint-tsgolint@7.0.2009
+├── prettier@3.10.2
+├── typescript@7.0.2
+└── vitest@5.1.2
+
+azure-rest-api-specs-github@0.0.0 /mnt/vss/_work/1/s/.github (PRIVATE)
+│
+│   dependencies:
+├── @apidevtools/json-schema-ref-parser@16.1.1
+├── @azure-tools/github-core@link:packages/github-core
+├── @azure-tools/specs-shared@link:shared
+├── @js-temporal/polyfill@0.5.1
+├── cross-spawn@8.0.0
+├── debug@4.4.3
+├── marked@18.4.1
+├── minimatch@11.0.12
+├── pathe@2.0.3
+├── picocolors@1.1.1
+├── simple-git@4.3.0
+├── yaml@2.9.1
+├── zod@4.6.7
+│
+│   devDependencies:
+├── @actions/core@3.0.1
+├── @actions/github@9.1.1
+├── @octokit/core@7.0.8
+├── @octokit/endpoint@11.0.6
+├── @octokit/openapi-webhooks-types@12.2.0
+├── @octokit/plugin-paginate-rest@16.0.0
+├── @octokit/plugin-rest-endpoint-methods@18.0.0
+├── @octokit/request-error@7.1.2
+├── @octokit/rest@22.0.1
+├── @octokit/types@19.0.0
+├── @types/debug@4.1.13
+├── @types/node@26.6.11
+├── @types/semver@7.8.0
+├── @vitest/utils@5.1.2
+├── fflate@0.8.4
+├── semver@7.8.6
+└── tinybench@6.2.5
+
+@azure-tools/github-core@0.0.0 /mnt/vss/_work/1/s/.github/packages/github-core (PRIVATE)
+│
+│   devDependencies:
+├── @actions/core@3.0.1
+├── @actions/github@9.1.1
+├── @octokit/core@7.0.8
+├── @octokit/endpoint@11.0.6
+├── @octokit/openapi-webhooks-types@12.2.0
+├── @octokit/plugin-paginate-rest@16.0.0
+├── @octokit/plugin-rest-endpoint-methods@18.0.0
+├── @octokit/request-error@7.1.2
+├── @octokit/types@19.0.0
+└── @types/node@26.6.11
+
+@azure-tools/github-sdk-breaking-change@0.0.0 /mnt/vss/_work/1/s/.github/packages/github-sdk-breaking-change (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/github-core@link:../github-core
+├── @azure-tools/spec-gen-sdk-runner@link:../../../eng/tools/spec-gen-sdk-runner
+├── @azure-tools/specs-shared@link:../../shared
+├── fflate@0.8.4
+├── yaml@2.9.1
+├── zod@4.6.7
+│
+│   devDependencies:
+├── @actions/core@3.0.1
+├── @actions/github@9.1.1
+├── @octokit/endpoint@11.0.6
+├── @octokit/openapi-webhooks-types@12.2.0
+├── @octokit/plugin-rest-endpoint-methods@18.0.0
+├── @octokit/request-error@7.1.2
+├── @octokit/types@19.0.0
+├── @types/node@26.6.11
+└── marked@18.4.1
+
+@azure-tools/github-sdk-validation-dotnet-review@0.0.0 /mnt/vss/_work/1/s/.github/packages/github-sdk-validation-dotnet-review (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/github-core@link:../github-core
+├── @azure-tools/specs-shared@link:../../shared
+├── @typespec/compiler@1.19.0
+├── fflate@0.8.4
+├── yaml@2.9.1
+├── zod@4.6.7
+│
+│   devDependencies:
+├── @actions/core@3.0.1
+├── @actions/github@9.1.1
+├── @octokit/endpoint@11.0.6
+├── @octokit/openapi-webhooks-types@12.2.0
+├── @octokit/plugin-rest-endpoint-methods@18.0.0
+├── @octokit/request-error@7.1.2
+├── @octokit/types@19.0.0
+└── @types/node@26.6.11
+
+@azure-tools/specs-shared@0.0.0 /mnt/vss/_work/1/s/.github/shared (PRIVATE)
+│
+│   dependencies:
+├── @apidevtools/json-schema-ref-parser@16.1.1
+├── cross-spawn@8.0.0
+├── debug@4.4.3
+├── marked@18.4.1
+├── pathe@2.0.3
+├── picocolors@1.1.1
+├── simple-git@4.3.0
+├── yaml@2.9.1
+├── zod@4.6.7
+│
+│   devDependencies:
+├── @types/debug@4.1.13
+├── @types/node@26.6.11
+├── @types/semver@7.8.0
+├── semver@7.8.6
+└── tinybench@6.2.5
+
+azure-typespec-assessment /mnt/vss/_work/1/s/.github/skills/azure-typespec-assessment (PRIVATE)
+│
+│   dependencies:
+└── yaml@2.9.1
+
+azure-typespec-author-doc-refinement /mnt/vss/_work/1/s/.github/skills/azure-typespec-author/agentic-doc-refinement (PRIVATE)
+│
+│   dependencies:
+├── @github/copilot@1.0.124
+├── @github/copilot-sdk@1.0.34
+└── adm-zip@0.6.1
+
+azure-rest-api-specs-eng-scripts /mnt/vss/_work/1/s/eng/scripts (PRIVATE)
+│
+│   dependencies:
+├── yaml@2.9.1
+│
+│   devDependencies:
+├── @types/node@26.6.11
+└── vitest@5.1.2
+
+azure-rest-api-specs-eng-tools@0.0.0 /mnt/vss/_work/1/s/eng/tools (PRIVATE)
+│
+│   devDependencies:
+├── @azure-tools/lint-diff@link:lint-diff
+├── @azure-tools/oav-runner@link:oav-runner
+├── @azure-tools/openapi-diff-runner@link:openapi-diff-runner
+├── @azure-tools/release-plan@link:release-plan
+├── @azure-tools/sdk-suppressions@link:sdk-suppressions
+├── @azure-tools/spec-change-policies@link:spec-change-policies
+├── @azure-tools/spec-gen-sdk-runner@link:spec-gen-sdk-runner
+├── @azure-tools/specs-shared@link:../../.github/shared
+├── @azure-tools/summarize-impact@link:summarize-impact
+├── @azure-tools/suppressions@link:suppressions
+├── @azure-tools/tsp-client-tests@link:tsp-client-tests
+├── @azure-tools/typespec-migration-validation@link:typespec-migration-validation
+├── @azure-tools/typespec-suppressions@link:typespec-suppressions
+├── @azure-tools/typespec-validation@link:typespec-validation
+└── @types/node@26.6.11
+
+@azure-tools/lint-diff@0.0.0 /mnt/vss/_work/1/s/eng/tools/lint-diff (PRIVATE)
+│
+│   dependencies:
+├── @apidevtools/json-schema-ref-parser@16.1.1
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── @azure-tools/suppressions@link:../suppressions
+├── @microsoft.azure/openapi-validator@2.2.4
+├── @microsoft.azure/openapi-validator-core@1.0.7
+├── @microsoft.azure/openapi-validator-rulesets@2.2.6
+├── autorest@3.8.0
+├── change-case@5.4.4
+├── marked@18.4.1
+│
+│   devDependencies:
+├── @types/node@26.6.11
+├── execa@10.2.1
+└── memfs@4.80.1
+
+@azure-tools/oav-runner@0.0.0 /mnt/vss/_work/1/s/eng/tools/oav-runner (PRIVATE)
+│
+│   dependencies:
+├── @actions/core@3.0.1
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── @azure-tools/suppressions@link:../suppressions
+├── oav@4.0.4
+├── simple-git@4.3.0
+│
+│   devDependencies:
+└── @types/node@26.6.11
+
+@azure-tools/openapi-diff-runner@0.0.0 /mnt/vss/_work/1/s/eng/tools/openapi-diff-runner (PRIVATE)
+│
+│   dependencies:
+├── @actions/core@3.0.1
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── @azure-tools/suppressions@link:../suppressions
+├── @azure/oad@0.12.4
+├── simple-git@4.3.0
+│
+│   devDependencies:
+└── @types/node@26.6.11
+
+@azure-tools/release-plan /mnt/vss/_work/1/s/eng/tools/release-plan (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── @octokit/rest@22.0.1
+│
+│   devDependencies:
+└── @types/node@26.6.11
+
+@azure-tools/sdk-suppressions@1.0.0 /mnt/vss/_work/1/s/eng/tools/sdk-suppressions (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── ajv@8.20.0
+├── debug@4.4.3
+├── simple-git@4.3.0
+├── yaml@2.9.1
+│
+│   devDependencies:
+├── @types/debug@4.1.13
+└── @types/node@26.6.11
+
+@azure-tools/spec-change-policies@0.0.0 /mnt/vss/_work/1/s/eng/tools/spec-change-policies (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── @azure-tools/suppressions@link:../suppressions
+├── pathe@2.0.3
+├── simple-git@4.3.0
+│
+│   devDependencies:
+├── @types/node@26.6.11
+└── execa@10.2.1
+
+@azure-tools/spec-gen-sdk-runner@0.0.1 /mnt/vss/_work/1/s/eng/tools/spec-gen-sdk-runner (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── yaml@2.9.1
+│
+│   devDependencies:
+└── @types/node@26.6.11
+
+@azure-tools/summarize-impact@0.0.0 /mnt/vss/_work/1/s/eng/tools/summarize-impact (PRIVATE)
+│
+│   dependencies:
+├── @actions/core@3.0.1
+├── @azure-tools/openapi-tools-common@1.2.2
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── @azure/openapi-markdown@0.9.4
+├── @octokit/rest@22.0.1
+├── marked@18.4.1
+├── simple-git@4.3.0
+├── yaml@2.9.1
+│
+│   devDependencies:
+└── @types/node@26.6.11
+
+@azure-tools/suppressions@0.0.0 /mnt/vss/_work/1/s/eng/tools/suppressions (PRIVATE)
+│
+│   dependencies:
+├── yaml@2.9.1
+├── zod@4.6.7
+│
+│   devDependencies:
+├── @azure-tools/specs-shared@link:../../../.github/shared
+└── @types/node@26.6.11
+
+@azure-tools/tsp-client-tests@0.0.0 /mnt/vss/_work/1/s/eng/tools/tsp-client-tests (PRIVATE)
+│
+│   devDependencies:
+├── @azure-tools/specs-shared@link:../../../.github/shared
+└── @types/node@26.6.11
+
+@azure-tools/typespec-migration-validation@0.0.0 /mnt/vss/_work/1/s/eng/tools/typespec-migration-validation (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/typespec-autorest@0.75.0
+├── json-diff@1.0.6
+├── yargs@18.2.1
+│
+│   devDependencies:
+├── @types/json-diff@1.0.3
+├── @types/node@26.6.11
+└── @types/yargs@17.0.35
+
+@azure-tools/typespec-suppressions /mnt/vss/_work/1/s/eng/tools/typespec-suppressions (PRIVATE)
+│
+│   dependencies:
+├── @typespec/compiler@1.19.0
+├── simple-git@4.3.0
+├── yaml@2.9.1
+│
+│   devDependencies:
+└── @types/node@26.6.11
+
+@azure-tools/typespec-validation@0.0.0 /mnt/vss/_work/1/s/eng/tools/typespec-validation (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/specs-shared@link:../../../.github/shared
+├── @azure-tools/suppressions@link:../suppressions
+├── debug@4.4.3
+├── package-directory@8.2.0
+├── pathe@2.0.3
+├── picocolors@1.1.1
+├── simple-git@4.3.0
+├── yaml@2.9.1
+├── zod@4.6.7
+│
+│   devDependencies:
+├── @azure-tools/typespec-azure-rulesets@link:../../typespec-rulesets
+├── @types/debug@4.1.13
+├── @types/node@26.6.11
+└── @typespec/compiler@1.19.0
+
+@azure-tools/typespec-azure-rulesets@0.0.0 /mnt/vss/_work/1/s/eng/typespec-rulesets (PRIVATE)
+│
+│   dependencies:
+├── @azure-tools/typespec-azure-rulesets-original@npm:@azure-tools/typespec-azure-rulesets@0.75.0
+├── @typespec/compiler@1.19.0
+│
+│   devDependencies:
+└── @types/node@26.6.11
+
+@azure-tools/typespec-foundry-core@0.1.0-beta.1 /mnt/vss/_work/1/s/libs/foundry-core
+│
+│   devDependencies:
+├── @azure-tools/specs-shared@link:../../.github/shared
+├── @azure-tools/typespec-azure-core@0.75.0
+├── @azure-tools/typespec-client-generator-core@0.75.1
+├── @types/node@26.6.11
+├── @typespec/compiler@1.19.0
+├── @typespec/http@1.19.0
+├── @typespec/library-linter@0.89.0
+├── @typespec/versioning@0.89.0
+├── typescript@7.0.2
+└── vitest@5.1.2
+
+250 packages in 25 projects
+
+##[section]Finishing: pnpm ls
+##[section]Starting: Swagger Prettier Check
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/ebba5236-615f-4c7a-93b9-72c897b2c103.ps1'
+[33;1mVERBOSE: Changed files:[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/PlacementProfile.tsp[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Delete.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_ListVirtualMachines.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/main.tsp[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/models.tsp[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/service.yaml[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/ComputeRP.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Create.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Delete.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Get.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_ListVirtualMachines.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_UpdateTags.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json[0m
+[33;1mVERBOSE: specification/compute/resource-manager/Microsoft.Compute/Compute/readme.md[0m
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Delete.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Delete.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Delete.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Delete.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+All matched files use Prettier code style!
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_ListVirtualMachines.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_ListVirtualMachines.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_ListVirtualMachines.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_ListVirtualMachines.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+All matched files use Prettier code style!
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/ComputeRP.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/ComputeRP.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/ComputeRP.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/ComputeRP.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+All matched files use Prettier code style!
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Create.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Create.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Create.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Create.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Create.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Delete.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Delete.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Delete.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Delete.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+All matched files use Prettier code style!
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Get.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Get.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Get.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Get.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Get.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_ListVirtualMachines.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_ListVirtualMachines.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_ListVirtualMachines.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_ListVirtualMachines.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+All matched files use Prettier code style!
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_UpdateTags.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_UpdateTags.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_UpdateTags.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_UpdateTags.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_UpdateTags.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+node /mnt/vss/_work/1/s/node_modules/prettier/bin/prettier.cjs --check /mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json --log-level debug
+[debug] normalized argv: {"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"logLevel":"debug","configPrecedence":"cli-override","debugRepeat":0,"ignorePath":[".gitignore",".prettierignore"],"plugins":[],"__raw":{"_":["/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json"],"cache":false,"check":true,"color":true,"editorconfig":true,"log-level":"debug","config-precedence":"cli-override","debug-repeat":0,"ignore-path":[".gitignore",".prettierignore"],"plugin":[]}}
+Checking formatting...
+[debug] resolve config from '/mnt/vss/_work/1/s/specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json'
+[debug] loaded options `{"useTabs":false,"tabWidth":2,"parser":"json-stringify","printWidth":20,"endOfLine":"auto"}`
+[debug] applied config-precedence (cli-override): {"endOfLine":"auto","parser":"json-stringify","printWidth":20,"tabWidth":2,"useTabs":false}
+[warn] specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+##[error]Code style issues found in the above file(s), please run prettier to update. For more detailed docs see https://aka.ms/azsdk/specs/prettier
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Create.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Create.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Get.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_Get.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_UpdateTags.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/placementProfileExamples/PlacementProfile_UpdateTags.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Get_WithPlacementProfile.json
+##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json(1,1): error : Code style issues found, please run prettier.
+ > pnpm install
+ > pnpm exec prettier --write specification/compute/resource-manager/Microsoft.Compute/Compute/preview/2027-02-01-preview/examples/virtualMachineExamples/VirtualMachine_Update_ClearPlacementProfile.json
+
+##[section]Finishing: Swagger Prettier Check
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout Azure/azure-rest-api-specs@refs/pull/49165/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: Azure/azure-rest-api-specs (GitHub)
+##[section]Finishing: Checkout Azure/azure-rest-api-specs@refs/pull/49165/merge to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 2 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Job

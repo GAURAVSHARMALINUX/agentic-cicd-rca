@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0055",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/evtgen-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "evtgen-feedstock",
+ "build_id": 1651011,
+ "job_name": "linux linux_ppc64le_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651011",
+ "commit_sha": "3ae60182e5dab38e80e440fe27eb0190aad4b468",
+ "finished_at": "2026-12-18T18:47:37.8221483Z",
+ "agent_os": "linux",
+ "log_sha256": "5f1fb09c67b9fbfe50f2ac25537bbd54de9181cb448870d1f88bc5c4eb47a1ac",
+ "log_line_count": 786,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0011"
+}

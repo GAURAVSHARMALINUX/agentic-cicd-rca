@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0017",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-java",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "java - pullrequest",
+ "build_id": 7198871,
+ "job_name": "Test ubuntu2404_18_NotFromSource_TestsOnly_ib1",
+ "failed_step": "Run tests",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7198871",
+ "commit_sha": "9de1fd94fcdc6382ba1240cd9d756a66084693c1",
+ "finished_at": "2026-12-18T13:41:09.4688009Z",
+ "agent_os": "linux",
+ "log_sha256": "9df042daa358f06fe980a5251d50f349dc514a290f74fa964d5d31f49ba850a8",
+ "log_line_count": 4625,
+ "issues": [
+  "Build failed."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9105"
+}

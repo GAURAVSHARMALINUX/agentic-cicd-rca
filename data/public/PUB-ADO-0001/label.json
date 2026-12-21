@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0001",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "linux-ppc64le Release CoreCLR_Bootstrapped ",
+  "failed_step": "Build product",
+  "log_sha256": "f662d1007c5a4a9807bbb3e607d5941ad30dc03e13e6abc1ca35fc23bb39ea73",
+  "log_line_count": 1968,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742078",
+  "commit_sha": "ed5178e2e200b3a083d37757e93b8cbc28f458d9"
+ },
+ "category": "CODE",
+ "subcategory": "compile_error",
+ "root_cause": "On linux-ppc64le the generated AsmOffsets class lacks a constant that ExceptionHandling.cs uses, so the NativeAOT runtime does not compile on this community platform.",
+ "suggested_fix": "Add the missing SIZEOF_ constant to the ppc64le AsmOffsets definition.",
+ "evidence": [
+  {
+   "line_start": 1170,
+   "line_end": 1170,
+   "role": "cause",
+   "text": "/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(448,62): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__PAL_LIMITED_CONTEXT' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]"
+  },
+  {
+   "line_start": 1870,
+   "line_end": 1870,
+   "role": "symptom",
+   "text": "Build failed with exit code 1. Check errors above."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

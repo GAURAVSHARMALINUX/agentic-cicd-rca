@@ -1,0 +1,837 @@
+##[section]Starting: Performance scenarios ubuntu  2204 x64 Open main
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 1118'
+Agent machine name: '426cd583c000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.3
+Interactive Mode: True
+Request Id: 89cee6b7-b0c6-4b63-aad3-d6a2bd72edca
+Pool Name: NetCore-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33023597
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Downloading task: CopyFiles (2.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621210.2)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Initialize containers
+DockerActionRetries variable value: True
+##[command]/bin/docker version --format '{{.Server.APIVersion}}'
+'1.44'
+Docker daemon API version: '1.44'
+##[command]/bin/docker version --format '{{.Client.APIVersion}}'
+'1.44'
+Docker client API version: '1.44'
+##[command]/bin/docker ps --all --quiet --no-trunc --filter "label=4984f8"
+##[command]/bin/docker network prune --force --filter "label=4984f8"
+Pulling container image: mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-22.04
+DockerActionRetries variable value: True
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-22.04
+ubuntu-22.04: Pulling from dotnet-buildtools/prereqs
+c9d5474fbbdf: Pulling fs layer
+83cc117869ce: Pulling fs layer
+f6ec5c45f14e: Pulling fs layer
+7bdb66d4e726: Pulling fs layer
+9d1c758b787f: Pulling fs layer
+0a6e1c6828cc: Pulling fs layer
+ba28ee156d99: Pulling fs layer
+a1236b298f39: Pulling fs layer
+fe44874c9b60: Pulling fs layer
+49320e86f967: Pulling fs layer
+4bcd16a6709e: Pulling fs layer
+7bdb66d4e726: Waiting
+9d1c758b787f: Waiting
+0a6e1c6828cc: Waiting
+ba28ee156d99: Waiting
+a1236b298f39: Waiting
+fe44874c9b60: Waiting
+49320e86f967: Waiting
+4bcd16a6709e: Waiting
+c9d5474fbbdf: Verifying Checksum
+c9d5474fbbdf: Download complete
+7bdb66d4e726: Verifying Checksum
+7bdb66d4e726: Download complete
+9d1c758b787f: Verifying Checksum
+9d1c758b787f: Download complete
+0a6e1c6828cc: Verifying Checksum
+0a6e1c6828cc: Download complete
+ba28ee156d99: Verifying Checksum
+ba28ee156d99: Download complete
+83cc117869ce: Verifying Checksum
+83cc117869ce: Download complete
+fe44874c9b60: Verifying Checksum
+fe44874c9b60: Download complete
+a1236b298f39: Download complete
+f6ec5c45f14e: Verifying Checksum
+f6ec5c45f14e: Download complete
+4bcd16a6709e: Verifying Checksum
+4bcd16a6709e: Download complete
+49320e86f967: Verifying Checksum
+49320e86f967: Download complete
+c9d5474fbbdf: Pull complete
+83cc117869ce: Pull complete
+f6ec5c45f14e: Pull complete
+7bdb66d4e726: Pull complete
+9d1c758b787f: Pull complete
+0a6e1c6828cc: Pull complete
+ba28ee156d99: Pull complete
+a1236b298f39: Pull complete
+fe44874c9b60: Pull complete
+49320e86f967: Pull complete
+4bcd16a6709e: Pull complete
+Digest: sha256:ca906d6e84b50656157b5d80f6281a80f97010f67ae2c6674c83b1be26a9b6f2
+Status: Downloaded newer image for mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-22.04
+mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-22.04
+Final exit code for Docker pull: 0
+##[command]/bin/docker info -f "{{range .Plugins.Network}}{{println .}}{{end}}"
+bridge
+host
+ipvlan
+macvlan
+null
+overlay
+##[command]/bin/docker network create --label 4984f8 vsts_network_e26d5084d2804eb1aa4c2bb1cbd64b50
+b05a27596b43c773cf96923eaac610c6906adbdc58ce45a0586ff3a9429e7714
+##[command]/bin/docker inspect --format="{{index .Config.Labels \"com.azure.dev.pipelines.agent.handler.node.path\"}}" mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-22.04
+Creating Docker container...
+##[command]/bin/docker create --name ubuntu_x64_build_container_mcrmicrosoftcomdotnetbuildtoolsprereqsubuntu2204_8ba411 --label 4984f8 --network vsts_network_e26d5084d2804eb1aa4c2bb1cbd64b50  -v "/mnt/vss/_work/1":"/__w/1" -v "/mnt/vss/_work/_temp":"/__w/_temp" -v "/mnt/vss/_work/_tasks":"/__w/_tasks" -v "/mnt/vss/_work/_tool":"/__t" -v "/usr/local/vss-agent/5.282.0/externals":"/__a/externals":ro -v "/mnt/vss/_work/.taskkey":"/__w/.taskkey" mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-22.04 bash -c "sleep infinity"
+4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e
+Starting Docker container...
+DockerActionRetries variable value: True
+##[command]/bin/docker start 4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e
+4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e
+Final exit code for Docker start: 0
+Container started successfully
+##[command]/bin/docker ps --all --filter id=4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e Up Less than a second
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e bash -c "/__a/externals/node24/bin/node --version"
+[Container] Selected Node version: Node24 (Strategy: Node24Strategy)
+Container node selection: Node24 - Node24 available in container via UseNode24ToStartContainer knob
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e sh -c "command -v bash"
+##[command]whoami 
+cloudtest
+##[command]id -u cloudtest
+2001
+##[command]id -g cloudtest
+2001
+##[command]id -gn cloudtest
+cloudtest
+Try to create a user with UID '2001' inside the container.
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e bash -c "getent passwd 2001 | cut -d: -f1 "
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e bash -c "if [[ -e '/etc/alpine-release' ]]; then echo 'Alpine-based image detected.'; fi"
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e useradd -m -u 2001 cloudtest_azpcontainer
+Grant user 'cloudtest_azpcontainer' SUDO privilege and allow it run any command without authentication.
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e groupadd azure_pipelines_sudo
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e usermod -a -G azure_pipelines_sudo cloudtest_azpcontainer
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e su -c "echo '%azure_pipelines_sudo ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers"
+##[command]/bin/docker exec  4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e bash -c "/__a/externals/node24/bin/node -v"
+Container startup completed successfully
+##[section]Finishing: Initialize containers
+##[section]Starting: Checkout dotnet/performance@refs/pull/5369/merge to s/performance
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Repository is current at '/mnt/vss/_work/1/s', move to '/mnt/vss/_work/1/s/performance'.
+Repository will be located at '/mnt/vss/_work/1/s/performance'.
+Syncing repository: dotnet/performance (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s/performance"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/performance/.git/
+##[command]git remote add origin https://github.com/dotnet/performance
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/performance.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=20  +9007838d479ae1023d772d6a81267d53a36b2456:refs/remotes/origin/9007838d479ae1023d772d6a81267d53a36b2456
+remote: Enumerating objects: 16450, done.        
+remote: Counting objects:   0% (1/16450)        
+remote: Counting objects:   1% (165/16450)        
+remote: Counting objects:   2% (329/16450)        
+remote: Counting objects:   3% (494/16450)        
+remote: Counting objects:   4% (658/16450)        
+remote: Counting objects:   5% (823/16450)        
+remote: Counting objects:   6% (987/16450)        
+remote: Counting objects:   7% (1152/16450)        
+remote: Counting objects:   8% (1316/16450)        
+remote: Counting objects:   9% (1481/16450)        
+remote: Counting objects:  10% (1645/16450)        
+remote: Counting objects:  11% (1810/16450)        
+remote: Counting objects:  12% (1974/16450)        
+remote: Counting objects:  13% (2139/16450)        
+remote: Counting objects:  14% (2303/16450)        
+remote: Counting objects:  15% (2468/16450)        
+remote: Counting objects:  16% (2632/16450)        
+remote: Counting objects:  17% (2797/16450)        
+remote: Counting objects:  18% (2961/16450)        
+remote: Counting objects:  19% (3126/16450)        
+remote: Counting objects:  20% (3290/16450)        
+remote: Counting objects:  21% (3455/16450)        
+remote: Counting objects:  22% (3619/16450)        
+remote: Counting objects:  23% (3784/16450)        
+remote: Counting objects:  24% (3948/16450)        
+remote: Counting objects:  25% (4113/16450)        
+remote: Counting objects:  26% (4277/16450)        
+remote: Counting objects:  27% (4442/16450)        
+remote: Counting objects:  28% (4606/16450)        
+remote: Counting objects:  29% (4771/16450)        
+remote: Counting objects:  30% (4935/16450)        
+remote: Counting objects:  31% (5100/16450)        
+remote: Counting objects:  32% (5264/16450)        
+remote: Counting objects:  33% (5429/16450)        
+remote: Counting objects:  34% (5593/16450)        
+remote: Counting objects:  35% (5758/16450)        
+remote: Counting objects:  36% (5922/16450)        
+remote: Counting objects:  37% (6087/16450)        
+remote: Counting objects:  38% (6251/16450)        
+remote: Counting objects:  39% (6416/16450)        
+remote: Counting objects:  40% (6580/16450)        
+remote: Counting objects:  41% (6745/16450)        
+remote: Counting objects:  42% (6909/16450)        
+remote: Counting objects:  43% (7074/16450)        
+remote: Counting objects:  44% (7238/16450)        
+remote: Counting objects:  45% (7403/16450)        
+remote: Counting objects:  46% (7567/16450)        
+remote: Counting objects:  47% (7732/16450)        
+remote: Counting objects:  48% (7896/16450)        
+remote: Counting objects:  49% (8061/16450)        
+remote: Counting objects:  50% (8225/16450)        
+remote: Counting objects:  51% (8390/16450)        
+remote: Counting objects:  52% (8554/16450)        
+remote: Counting objects:  53% (8719/16450)        
+remote: Counting objects:  54% (8883/16450)        
+remote: Counting objects:  55% (9048/16450)        
+remote: Counting objects:  56% (9212/16450)        
+remote: Counting objects:  57% (9377/16450)        
+remote: Counting objects:  58% (9541/16450)        
+remote: Counting objects:  59% (9706/16450)        
+remote: Counting objects:  60% (9870/16450)        
+remote: Counting objects:  61% (10035/16450)        
+remote: Counting objects:  62% (10199/16450)        
+remote: Counting objects:  63% (10364/16450)        
+remote: Counting objects:  64% (10528/16450)        
+remote: Counting objects:  65% (10693/16450)        
+remote: Counting objects:  66% (10857/16450)        
+remote: Counting objects:  67% (11022/16450)        
+remote: Counting objects:  68% (11186/16450)        
+remote: Counting objects:  69% (11351/16450)        
+remote: Counting objects:  70% (11515/16450)        
+remote: Counting objects:  71% (11680/16450)        
+remote: Counting objects:  72% (11844/16450)        
+remote: Counting objects:  73% (12009/16450)        
+remote: Counting objects:  74% (12173/16450)        
+remote: Counting objects:  75% (12338/16450)        
+remote: Counting objects:  76% (12502/16450)        
+remote: Counting objects:  77% (12667/16450)        
+remote: Counting objects:  78% (12831/16450)        
+remote: Counting objects:  79% (12996/16450)        
+remote: Counting objects:  80% (13160/16450)        
+remote: Counting objects:  81% (13325/16450)        
+remote: Counting objects:  82% (13489/16450)        
+remote: Counting objects:  83% (13654/16450)        
+remote: Counting objects:  84% (13818/16450)        
+remote: Counting objects:  85% (13983/16450)        
+remote: Counting objects:  86% (14147/16450)        
+remote: Counting objects:  87% (14312/16450)        
+remote: Counting objects:  88% (14476/16450)        
+remote: Counting objects:  89% (14641/16450)        
+remote: Counting objects:  90% (14805/16450)        
+remote: Counting objects:  91% (14970/16450)        
+remote: Counting objects:  92% (15134/16450)        
+remote: Counting objects:  93% (15299/16450)        
+remote: Counting objects:  94% (15463/16450)        
+remote: Counting objects:  95% (15628/16450)        
+remote: Counting objects:  96% (15792/16450)        
+remote: Counting objects:  97% (15957/16450)        
+remote: Counting objects:  98% (16121/16450)        
+remote: Counting objects:  99% (16286/16450)        
+remote: Counting objects: 100% (16450/16450)        
+remote: Counting objects: 100% (16450/16450), done.        
+remote: Compressing objects:   0% (1/8591)        
+remote: Compressing objects:   1% (86/8591)        
+remote: Compressing objects:   2% (172/8591)        
+remote: Compressing objects:   3% (258/8591)        
+remote: Compressing objects:   4% (344/8591)        
+remote: Compressing objects:   5% (430/8591)        
+remote: Compressing objects:   6% (516/8591)        
+remote: Compressing objects:   7% (602/8591)        
+remote: Compressing objects:   8% (688/8591)        
+remote: Compressing objects:   9% (774/8591)        
+remote: Compressing objects:  10% (860/8591)        
+remote: Compressing objects:  11% (946/8591)        
+remote: Compressing objects:  12% (1031/8591)        
+remote: Compressing objects:  13% (1117/8591)        
+remote: Compressing objects:  14% (1203/8591)        
+remote: Compressing objects:  15% (1289/8591)        
+remote: Compressing objects:  16% (1375/8591)        
+remote: Compressing objects:  17% (1461/8591)        
+remote: Compressing objects:  18% (1547/8591)        
+remote: Compressing objects:  19% (1633/8591)        
+remote: Compressing objects:  20% (1719/8591)        
+remote: Compressing objects:  21% (1805/8591)        
+remote: Compressing objects:  22% (1891/8591)        
+remote: Compressing objects:  23% (1976/8591)        
+remote: Compressing objects:  24% (2062/8591)        
+remote: Compressing objects:  25% (2148/8591)        
+remote: Compressing objects:  26% (2234/8591)        
+remote: Compressing objects:  27% (2320/8591)        
+remote: Compressing objects:  28% (2406/8591)        
+remote: Compressing objects:  29% (2492/8591)        
+remote: Compressing objects:  30% (2578/8591)        
+remote: Compressing objects:  31% (2664/8591)        
+remote: Compressing objects:  32% (2750/8591)        
+remote: Compressing objects:  33% (2836/8591)        
+remote: Compressing objects:  34% (2921/8591)        
+remote: Compressing objects:  35% (3007/8591)        
+remote: Compressing objects:  36% (3093/8591)        
+remote: Compressing objects:  37% (3179/8591)        
+remote: Compressing objects:  38% (3265/8591)        
+remote: Compressing objects:  39% (3351/8591)        
+remote: Compressing objects:  40% (3437/8591)        
+remote: Compressing objects:  41% (3523/8591)        
+remote: Compressing objects:  42% (3609/8591)        
+remote: Compressing objects:  43% (3695/8591)        
+remote: Compressing objects:  44% (3781/8591)        
+remote: Compressing objects:  45% (3866/8591)        
+remote: Compressing objects:  46% (3952/8591)        
+remote: Compressing objects:  47% (4038/8591)        
+remote: Compressing objects:  48% (4124/8591)        
+remote: Compressing objects:  49% (4210/8591)        
+remote: Compressing objects:  50% (4296/8591)        
+remote: Compressing objects:  51% (4382/8591)        
+remote: Compressing objects:  52% (4468/8591)        
+remote: Compressing objects:  53% (4554/8591)        
+remote: Compressing objects:  54% (4640/8591)        
+remote: Compressing objects:  55% (4726/8591)        
+remote: Compressing objects:  56% (4811/8591)        
+remote: Compressing objects:  57% (4897/8591)        
+remote: Compressing objects:  58% (4983/8591)        
+remote: Compressing objects:  59% (5069/8591)        
+remote: Compressing objects:  60% (5155/8591)        
+remote: Compressing objects:  61% (5241/8591)        
+remote: Compressing objects:  62% (5327/8591)        
+remote: Compressing objects:  63% (5413/8591)        
+remote: Compressing objects:  64% (5499/8591)        
+remote: Compressing objects:  65% (5585/8591)        
+remote: Compressing objects:  66% (5671/8591)        
+remote: Compressing objects:  67% (5756/8591)        
+remote: Compressing objects:  68% (5842/8591)        
+remote: Compressing objects:  69% (5928/8591)        
+remote: Compressing objects:  70% (6014/8591)        
+remote: Compressing objects:  71% (6100/8591)        
+remote: Compressing objects:  72% (6186/8591)        
+remote: Compressing objects:  73% (6272/8591)        
+remote: Compressing objects:  74% (6358/8591)        
+remote: Compressing objects:  75% (6444/8591)        
+remote: Compressing objects:  76% (6530/8591)        
+remote: Compressing objects:  77% (6616/8591)        
+remote: Compressing objects:  78% (6701/8591)        
+remote: Compressing objects:  79% (6787/8591)        
+remote: Compressing objects:  80% (6873/8591)        
+remote: Compressing objects:  81% (6959/8591)        
+remote: Compressing objects:  82% (7045/8591)        
+remote: Compressing objects:  83% (7131/8591)        
+remote: Compressing objects:  84% (7217/8591)        
+remote: Compressing objects:  85% (7303/8591)        
+remote: Compressing objects:  86% (7389/8591)        
+remote: Compressing objects:  87% (7475/8591)        
+remote: Compressing objects:  88% (7561/8591)        
+remote: Compressing objects:  89% (7646/8591)        
+remote: Compressing objects:  90% (7732/8591)        
+remote: Compressing objects:  91% (7818/8591)        
+remote: Compressing objects:  92% (7904/8591)        
+remote: Compressing objects:  93% (7990/8591)        
+remote: Compressing objects:  94% (8076/8591)        
+remote: Compressing objects:  95% (8162/8591)        
+remote: Compressing objects:  96% (8248/8591)        
+remote: Compressing objects:  97% (8334/8591)        
+remote: Compressing objects:  98% (8420/8591)        
+remote: Compressing objects:  99% (8506/8591)        
+remote: Compressing objects: 100% (8591/8591)        
+remote: Compressing objects: 100% (8591/8591), done.        
+Receiving objects:   0% (1/16450)
+Receiving objects:   1% (165/16450)
+Receiving objects:   2% (329/16450)
+Receiving objects:   3% (494/16450)
+Receiving objects:   4% (658/16450)
+Receiving objects:   5% (823/16450), 27.32 MiB | 54.63 MiB/s
+Receiving objects:   6% (987/16450), 27.32 MiB | 54.63 MiB/s
+Receiving objects:   7% (1152/16450), 27.32 MiB | 54.63 MiB/s
+Receiving objects:   8% (1316/16450), 27.32 MiB | 54.63 MiB/s
+Receiving objects:   9% (1481/16450), 27.32 MiB | 54.63 MiB/s
+Receiving objects:  10% (1645/16450), 27.32 MiB | 54.63 MiB/s
+Receiving objects:  11% (1810/16450), 27.32 MiB | 54.63 MiB/s
+Receiving objects:  12% (1974/16450), 27.32 MiB | 54.63 MiB/s
+Receiving objects:  12% (2127/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  13% (2139/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  14% (2303/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  15% (2468/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  16% (2632/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  17% (2797/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  18% (2961/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  19% (3126/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  20% (3290/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  21% (3455/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  22% (3619/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  23% (3784/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  24% (3948/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  25% (4113/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  26% (4277/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  27% (4442/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  28% (4606/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  29% (4771/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  30% (4935/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  31% (5100/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  32% (5264/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  33% (5429/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  34% (5593/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  35% (5758/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  36% (5922/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  37% (6087/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  38% (6251/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  39% (6416/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  40% (6580/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  41% (6745/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  42% (6909/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  43% (7074/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  44% (7238/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  45% (7403/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  46% (7567/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  47% (7732/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  48% (7896/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  49% (8061/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  50% (8225/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  51% (8390/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  52% (8554/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  53% (8719/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  54% (8883/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  55% (9048/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  56% (9212/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  57% (9377/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  58% (9541/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  59% (9706/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  60% (9870/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  61% (10035/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  62% (10199/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  63% (10364/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  64% (10528/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  65% (10693/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  66% (10857/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  67% (11022/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  68% (11186/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  69% (11351/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  70% (11515/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  71% (11680/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  72% (11844/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  73% (12009/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  74% (12173/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  75% (12338/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  76% (12502/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  77% (12667/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  78% (12831/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  79% (12996/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  80% (13160/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  81% (13325/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  82% (13489/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  83% (13654/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  84% (13818/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  85% (13983/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  86% (14147/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  87% (14312/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  88% (14476/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  89% (14641/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  90% (14805/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  91% (14970/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  92% (15134/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  93% (15299/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  94% (15463/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  95% (15628/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  96% (15792/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  97% (15957/16450), 55.57 MiB | 55.56 MiB/s
+remote: Total 16450 (delta 8241), reused 15163 (delta 7752), pack-reused 0 (from 0)        
+Receiving objects:  98% (16121/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects:  99% (16286/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects: 100% (16450/16450), 55.57 MiB | 55.56 MiB/s
+Receiving objects: 100% (16450/16450), 62.43 MiB | 52.06 MiB/s, done.
+Resolving deltas:   0% (0/8241)
+Resolving deltas:   1% (84/8241)
+Resolving deltas:   2% (165/8241)
+Resolving deltas:   3% (248/8241)
+Resolving deltas:   4% (330/8241)
+Resolving deltas:   5% (413/8241)
+Resolving deltas:   6% (495/8241)
+Resolving deltas:   7% (577/8241)
+Resolving deltas:   8% (660/8241)
+Resolving deltas:   9% (743/8241)
+Resolving deltas:  10% (825/8241)
+Resolving deltas:  11% (907/8241)
+Resolving deltas:  12% (989/8241)
+Resolving deltas:  13% (1073/8241)
+Resolving deltas:  14% (1154/8241)
+Resolving deltas:  15% (1237/8241)
+Resolving deltas:  16% (1319/8241)
+Resolving deltas:  17% (1401/8241)
+Resolving deltas:  18% (1484/8241)
+Resolving deltas:  19% (1566/8241)
+Resolving deltas:  20% (1649/8241)
+Resolving deltas:  21% (1731/8241)
+Resolving deltas:  22% (1814/8241)
+Resolving deltas:  23% (1896/8241)
+Resolving deltas:  24% (1978/8241)
+Resolving deltas:  25% (2062/8241)
+Resolving deltas:  26% (2143/8241)
+Resolving deltas:  27% (2226/8241)
+Resolving deltas:  28% (2308/8241)
+Resolving deltas:  29% (2391/8241)
+Resolving deltas:  30% (2473/8241)
+Resolving deltas:  31% (2556/8241)
+Resolving deltas:  32% (2638/8241)
+Resolving deltas:  33% (2720/8241)
+Resolving deltas:  34% (2802/8241)
+Resolving deltas:  35% (2885/8241)
+Resolving deltas:  36% (2967/8241)
+Resolving deltas:  37% (3050/8241)
+Resolving deltas:  38% (3132/8241)
+Resolving deltas:  39% (3214/8241)
+Resolving deltas:  40% (3297/8241)
+Resolving deltas:  41% (3379/8241)
+Resolving deltas:  42% (3462/8241)
+Resolving deltas:  43% (3544/8241)
+Resolving deltas:  44% (3627/8241)
+Resolving deltas:  45% (3710/8241)
+Resolving deltas:  46% (3791/8241)
+Resolving deltas:  47% (3875/8241)
+Resolving deltas:  48% (3957/8241)
+Resolving deltas:  49% (4041/8241)
+Resolving deltas:  50% (4121/8241)
+Resolving deltas:  51% (4203/8241)
+Resolving deltas:  52% (4286/8241)
+Resolving deltas:  53% (4368/8241)
+Resolving deltas:  54% (4451/8241)
+Resolving deltas:  55% (4533/8241)
+Resolving deltas:  56% (4616/8241)
+Resolving deltas:  57% (4699/8241)
+Resolving deltas:  58% (4780/8241)
+Resolving deltas:  59% (4863/8241)
+Resolving deltas:  60% (4945/8241)
+Resolving deltas:  61% (5028/8241)
+Resolving deltas:  62% (5110/8241)
+Resolving deltas:  63% (5192/8241)
+Resolving deltas:  64% (5275/8241)
+Resolving deltas:  65% (5357/8241)
+Resolving deltas:  66% (5440/8241)
+Resolving deltas:  67% (5522/8241)
+Resolving deltas:  68% (5604/8241)
+Resolving deltas:  69% (5687/8241)
+Resolving deltas:  70% (5769/8241)
+Resolving deltas:  71% (5852/8241)
+Resolving deltas:  72% (5934/8241)
+Resolving deltas:  73% (6016/8241)
+Resolving deltas:  74% (6099/8241)
+Resolving deltas:  75% (6182/8241)
+Resolving deltas:  76% (6264/8241)
+Resolving deltas:  77% (6346/8241)
+Resolving deltas:  78% (6429/8241)
+Resolving deltas:  79% (6511/8241)
+Resolving deltas:  80% (6593/8241)
+Resolving deltas:  81% (6676/8241)
+Resolving deltas:  82% (6758/8241)
+Resolving deltas:  83% (6841/8241)
+Resolving deltas:  84% (6923/8241)
+Resolving deltas:  85% (7005/8241)
+Resolving deltas:  86% (7088/8241)
+Resolving deltas:  87% (7170/8241)
+Resolving deltas:  88% (7253/8241)
+Resolving deltas:  89% (7335/8241)
+Resolving deltas:  90% (7417/8241)
+Resolving deltas:  91% (7500/8241)
+Resolving deltas:  92% (7582/8241)
+Resolving deltas:  93% (7665/8241)
+Resolving deltas:  94% (7747/8241)
+Resolving deltas:  95% (7829/8241)
+Resolving deltas:  96% (7912/8241)
+Resolving deltas:  97% (7994/8241)
+Resolving deltas:  98% (8077/8241)
+Resolving deltas:  99% (8159/8241)
+Resolving deltas: 100% (8241/8241)
+Resolving deltas: 100% (8241/8241), done.
+From https://github.com/dotnet/performance
+ * [new ref]           <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=20  +9007838d479ae1023d772d6a81267d53a36b2456
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/dotnet/performance
+ * branch              9007838d479ae1023d772d6a81267d53a36b2456 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/origin/9007838d479ae1023d772d6a81267d53a36b2456
+Note: switching to 'refs/remotes/origin/9007838d479ae1023d772d6a81267d53a36b2456'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 9007838d Merge 5ee791861b9c71634dc76d423db2df9d3780f407 into 5040644170228b39e47c8bf3f2beef01a2a0eba6
+##[section]Finishing: Checkout dotnet/performance@refs/pull/5369/merge to s/performance
+##[section]Starting: Run performance job script
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+python3 /__w/1/s/performance/scripts/run_performance_job.py --run-kind scenarios --architecture x64 --os-group ubuntu --queue Ubuntu.2204.Amd64.Open --machine-pool Open --performance-repo-ci --channel main  --is-scenario --os-version 2204 --project-file /__w/1/s/performance/eng/performance/scenarios.proj --performance-repo-dir /__w/1/s/performance --ios-strip-symbols
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /__w/_temp/5c35b380-5601-4231-b26d-0c45ef982c03.sh
+[2026/12/15 22:17:12][INFO] ----------------------------------------------
+[2026/12/15 22:17:12][INFO] Initializing logger 2026-12-15 22:17:12.159842
+[2026/12/15 22:17:12][INFO] ----------------------------------------------
+[2026/12/15 22:17:12][INFO] Writing pipeline variable _BuildConfig with value x64_main_scenarios
+[2026/12/15 22:17:12][INFO] Copying performance repository to payload directory
+[2026/12/15 22:17:14][INFO] Copying docs to work item directory so it isn't empty
+[2026/12/15 22:17:14][INFO] Installing tools.
+[2026/12/15 22:17:14][INFO] ----------------------
+[2026/12/15 22:17:14][INFO] Downloading DotNet Cli
+[2026/12/15 22:17:14][INFO] ----------------------
+[2026/12/15 22:17:14][INFO] DotNet Install Path: '/__w/1/s/performance/CorrelationStaging/payload/dotnet'
+[2026/12/15 22:17:14][INFO] Downloading https://dot.net/v1/dotnet-install.sh
+[2026/12/15 22:17:14][INFO] Downloaded https://dot.net/v1/dotnet-install.sh OK
+[2026/12/15 22:17:14][INFO] $ pushd "/__w/1/s/performance"
+[2026/12/15 22:17:14][INFO] $ /__w/1/s/performance/CorrelationStaging/payload/dotnet/dotnet-install.sh -InstallDir /__w/1/s/performance/CorrelationStaging/payload/dotnet -Architecture x64 -Channel 12.0 -Quality daily
+[2026/12/15 22:17:15][INFO] dotnet-install: Attempting to download using aka.ms link https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26615.101/dotnet-sdk-12.0.100-alpha.1.26615.101-linux-x64.tar.gz
+[2026/12/15 22:17:21][INFO] dotnet-install: Remote file https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26615.101/dotnet-sdk-12.0.100-alpha.1.26615.101-linux-x64.tar.gz size is 218323089 bytes.
+[2026/12/15 22:17:21][INFO] dotnet-install: Extracting archive from https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26615.101/dotnet-sdk-12.0.100-alpha.1.26615.101-linux-x64.tar.gz
+[2026/12/15 22:17:25][INFO] dotnet-install: Downloaded file size is 218323089 bytes.
+[2026/12/15 22:17:25][INFO] dotnet-install: The remote and local file sizes are equal.
+[2026/12/15 22:17:26][INFO] dotnet-install: Installed version is 12.0.100-alpha.1.26615.101
+[2026/12/15 22:17:26][INFO] dotnet-install: Adding to current process PATH: `/__w/1/s/performance/CorrelationStaging/payload/dotnet`. Note: This change will be visible only when sourcing script.
+[2026/12/15 22:17:26][INFO] dotnet-install: Note that the script does not resolve dependencies during installation.
+[2026/12/15 22:17:26][INFO] dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+[2026/12/15 22:17:26][INFO] dotnet-install: Installation finished successfully.
+[2026/12/15 22:17:26][INFO] $ popd
+[2026/12/15 22:17:26][INFO] $ dotnet --info
+[2026/12/15 22:17:26][INFO] .NET SDK:
+[2026/12/15 22:17:26][INFO]  Version:           12.0.100-alpha.1.26615.101
+[2026/12/15 22:17:26][INFO]  Commit:            57c3fcb731
+[2026/12/15 22:17:26][INFO]  Workload version:  12.0.100-manifests.c3bfff34
+[2026/12/15 22:17:26][INFO]  MSBuild version:   18.15.0-1.26615.101+57c3fcb73
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] Runtime Environment:
+[2026/12/15 22:17:26][INFO]  OS Name:     ubuntu
+[2026/12/15 22:17:26][INFO]  OS Version:  22.04
+[2026/12/15 22:17:26][INFO]  OS Platform: Linux
+[2026/12/15 22:17:26][INFO]  RID:         linux-x64
+[2026/12/15 22:17:26][INFO]  Base Path:   /__w/1/s/performance/CorrelationStaging/payload/dotnet/sdk/12.0.100-alpha.1.26615.101
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] .NET workloads installed:
+[2026/12/15 22:17:26][INFO] There are no installed workloads to display.
+[2026/12/15 22:17:26][INFO] Configured to use workload sets when installing new manifests.
+[2026/12/15 22:17:26][INFO] No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] Host:
+[2026/12/15 22:17:26][INFO]   Version:      12.0.0-alpha.1.26615.101
+[2026/12/15 22:17:26][INFO]   Architecture: x64
+[2026/12/15 22:17:26][INFO]   Commit:       57c3fcb731
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] .NET SDKs installed:
+[2026/12/15 22:17:26][INFO]   12.0.100-alpha.1.26615.101 [/__w/1/s/performance/CorrelationStaging/payload/dotnet/sdk]
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] .NET runtimes installed:
+[2026/12/15 22:17:26][INFO]   Microsoft.AspNetCore.App 12.0.0-alpha.1.26615.101 [/__w/1/s/performance/CorrelationStaging/payload/dotnet/shared/Microsoft.AspNetCore.App]
+[2026/12/15 22:17:26][INFO]   Microsoft.NETCore.App 12.0.0-alpha.1.26615.101 [/__w/1/s/performance/CorrelationStaging/payload/dotnet/shared/Microsoft.NETCore.App]
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] Other architectures found:
+[2026/12/15 22:17:26][INFO]   None
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] Environment variables:
+[2026/12/15 22:17:26][INFO]   DOTNET_CLI_TELEMETRY_OPTOUT              [1]
+[2026/12/15 22:17:26][INFO]   DOTNET_CLI_TELEMETRY_PROFILE             [https://github.com/dotnet/performance]
+[2026/12/15 22:17:26][INFO]   DOTNET_MULTILEVEL_LOOKUP                 [0]
+[2026/12/15 22:17:26][INFO]   DOTNET_ROOT                              [/__w/1/s/performance/CorrelationStaging/payload/dotnet]
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] global.json file:
+[2026/12/15 22:17:26][INFO]   /__w/1/s/performance/global.json
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] Learn more:
+[2026/12/15 22:17:26][INFO]   https://aka.ms/dotnet/info
+[2026/12/15 22:17:26][INFO] 
+[2026/12/15 22:17:26][INFO] Download .NET:
+[2026/12/15 22:17:26][INFO]   https://aka.ms/dotnet/download
+[2026/12/15 22:17:26][INFO] $ pushd "/__w/1/s/performance"
+[2026/12/15 22:17:26][INFO] $ popd
+[2026/12/15 22:17:27][WARNING] URL Error trying to get commit date from https://github.com/dotnet/dotnet/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Forbidden; Attempt 0
+[2026/12/15 22:17:27][WARNING] URL Error trying to get commit date from https://github.com/dotnet/sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 0
+[2026/12/15 22:17:27][WARNING] URL Error trying to get commit date from https://github.com/dotnet/core-sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 0
+[2026/12/15 22:17:37][WARNING] URL Error trying to get commit date from https://github.com/dotnet/dotnet/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Forbidden; Attempt 1
+[2026/12/15 22:17:37][WARNING] URL Error trying to get commit date from https://github.com/dotnet/sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 1
+[2026/12/15 22:17:37][WARNING] URL Error trying to get commit date from https://github.com/dotnet/core-sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 1
+[2026/12/15 22:17:57][WARNING] URL Error trying to get commit date from https://github.com/dotnet/dotnet/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Forbidden; Attempt 2
+[2026/12/15 22:17:57][WARNING] URL Error trying to get commit date from https://github.com/dotnet/sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 2
+[2026/12/15 22:17:58][WARNING] URL Error trying to get commit date from https://github.com/dotnet/core-sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 2
+[2026/12/15 22:18:38][WARNING] URL Error trying to get commit date from https://github.com/dotnet/dotnet/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Forbidden; Attempt 3
+[2026/12/15 22:18:38][WARNING] URL Error trying to get commit date from https://github.com/dotnet/sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 3
+[2026/12/15 22:18:38][WARNING] URL Error trying to get commit date from https://github.com/dotnet/core-sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 3
+[2026/12/15 22:19:58][WARNING] URL Error trying to get commit date from https://github.com/dotnet/dotnet/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Forbidden; Attempt 4
+[2026/12/15 22:19:58][WARNING] URL Error trying to get commit date from https://github.com/dotnet/sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 4
+[2026/12/15 22:19:58][WARNING] URL Error trying to get commit date from https://github.com/dotnet/core-sdk/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Not Found; Attempt 4
+[2026/12/15 22:22:38][ERROR] Unexpected error: <class 'RuntimeError'>
+[2026/12/15 22:22:38][ERROR] Traceback (most recent call last):
+  File "/__w/1/s/performance/scripts/run_performance_job.py", line 2042, in main
+    run_performance_job(RunPerformanceJobArgs(**args))
+  File "/__w/1/s/performance/scripts/run_performance_job.py", line 1649, in run_performance_job
+    ci_setup.main(ci_setup_arguments)
+  File "/__w/1/s/performance/scripts/ci_setup.py", line 483, in main
+    source_timestamp = dotnet.get_commit_date(target_framework_moniker, commit_sha, repo_url)
+  File "/__w/1/s/performance/scripts/performance/tracer.py", line 97, in wrapped
+    return func(*args, **kwargs)
+  File "/__w/1/s/performance/scripts/dotnet.py", line 1001, in get_commit_date
+    raise RuntimeError(f'Could not get timestamp for commit {commit_sha}')
+RuntimeError: Could not get timestamp for commit 57c3fcb7312f0d80c0f9b86996b41b425d42afe7
+
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Run performance job script
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+##[section]Starting: Gather logs for publish to artifacts
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[error]Error: Not found SourceFolder: /__w/1/s/performance/artifacts/log
+##[section]Finishing: Gather logs for publish to artifacts
+##[section]Starting: Publish logs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: Logs_Performance scenarios ubuntu  2204 x64 Open main_Attempt_1
+##[error]Path does not exist: /mnt/vss/_work/1/a/artifacts/log
+##[section]Finishing: Publish logs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/performance@refs/pull/5369/merge to s/performance
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/performance (GitHub)
+##[section]Finishing: Checkout dotnet/performance@refs/pull/5369/merge to s/performance
+##[section]Starting: Stop Containers
+Stop and remove container: ubuntu_x64_build_container_mcrmicrosoftcomdotnetbuildtoolsprereqsubuntu2204_8ba411
+##[command]/bin/docker rm --force 4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e
+4141a1e5392836ed935b8737c501e2abea8570364e0a57adf01e1bcde5646a3e
+Remove container network: vsts_network_e26d5084d2804eb1aa4c2bb1cbd64b50
+##[command]/bin/docker network rm vsts_network_e26d5084d2804eb1aa4c2bb1cbd64b50
+vsts_network_e26d5084d2804eb1aa4c2bb1cbd64b50
+##[section]Finishing: Stop Containers
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Performance scenarios ubuntu  2204 x64 Open main

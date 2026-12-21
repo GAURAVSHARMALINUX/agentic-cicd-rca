@@ -1,0 +1,2375 @@
+{
+ "note": "Draft label proposals used by scripts/build_public_dataset.py. Evidence line numbers are found by these regexes in the masked log (first/last match), never typed by hand. NEEDS REVIEW.",
+ "public_ado": [
+  {
+   "run_id": "PUB-ADO-0001",
+   "pool_id": "POOL-DN-0032",
+   "category": "CODE",
+   "subcategory": "compile_error",
+   "root_cause": "On linux-ppc64le the generated AsmOffsets class lacks a constant that ExceptionHandling.cs uses, so the NativeAOT runtime does not compile on this community platform.",
+   "suggested_fix": "Add the missing SIZEOF_ constant to the ppc64le AsmOffsets definition.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error CS0117: 'AsmOffsets' does not contain a definition",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Build failed with exit code 1",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0002",
+   "pool_id": "POOL-CF-0022",
+   "category": "CONFIG",
+   "subcategory": "variable_or_parameter",
+   "root_cause": "A requirement in the recipe is written as 'meson-python' with a malformed version operator, so conda-build rejects the dependency spec.",
+   "suggested_fix": "Fix the meson-python requirement syntax in meta.yaml.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "bad character '>=' in package version dependency 'meson-python'",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0003",
+   "pool_id": "PUB-ADO-9109",
+   "category": "FLAKY",
+   "subcategory": "external_service",
+   "root_cause": "The performance job cannot fetch the commit date from github.com (Forbidden/Not Found, likely rate limiting), so setup raises RuntimeError; the rerun passed.",
+   "suggested_fix": "Use the API with a token or fall back to the local git log for the commit date.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "URL Error trying to get commit date from https://github\\.com/dotnet/dotnet/commit/.*Reason: Forbidden",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "RuntimeError: Could not get timestamp for commit",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0004",
+   "pool_id": "POOL-AZ-0013",
+   "category": "CONFIG",
+   "subcategory": "variable_or_parameter",
+   "root_cause": "pnpm refuses the lockfile because its settings differ from the current pnpm configuration (ERR_PNPM_LOCKFILE_CONFIG_MISMATCH); the later artifact step then fails because no logs were produced.",
+   "suggested_fix": "Regenerate pnpm-lock.yaml with the configured settings or align .npmrc/pnpm settings.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "ERR_PNPM_LOCKFILE_CONFIG_MISMATCH",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Path does not exist: /mnt/vss/_work/1/s/out/logs",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0005",
+   "pool_id": "POOL-CF-0054",
+   "category": "CODE",
+   "subcategory": "packaging_script",
+   "root_cause": "The build script passes the meson option enable_docs, which the new at-spi2-atk release no longer defines, so meson setup aborts.",
+   "suggested_fix": "Remove or rename the obsolete -Denable_docs option in build.sh.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "ERROR: Unknown option: \\\"enable_docs\\\"",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0006",
+   "pool_id": "PUB-ADO-9100",
+   "category": "FLAKY",
+   "subcategory": "timing_or_race",
+   "root_cause": "Two Roslyn unit-test work items exceed the global test deadline (test host timeout); the same commit passed on rerun.",
+   "suggested_fix": "Find the hanging test from the dumps; quarantine it if it hangs again.",
+   "confidence": "high",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Test host timeout detected for Microsoft\\.CodeAnalysis\\.CSharp\\.CodeStyle\\.UnitTests_16",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Global test timeout exceeded",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0007",
+   "pool_id": "PUB-ADO-9003",
+   "category": "CREDENTIALS",
+   "subcategory": "token_expired",
+   "root_cause": "SDK generation for JS fails after the tooling reports 'Invalid or unauthorized token' and a ChainedTokenCredential authentication failure, so no SDK output is produced.",
+   "suggested_fix": "Renew the credential / federated service connection used by the SDK validation pipeline.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Invalid or unauthorized token",
+     "match": "first"
+    },
+    {
+     "role": "context",
+     "regex": "ChainedTokenCredential authentication failed",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0008",
+   "pool_id": "POOL-CF-0025",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "R package gmp, needed by multicool, is not available in the build environment, so installation fails.",
+   "suggested_fix": "Add r-gmp to the host/run requirements.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "dependency ‘gmp’ is not available for package ‘multicool’",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0009",
+   "pool_id": "POOL-AZ-0030",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "NuGet restore is configured with a local source folder that does not exist on the agent (NU1301), so the client plugin build fails.",
+   "suggested_fix": "Create/download the local package folder before restore or remove it from NuGet.config.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error NU1301: The local source '/mnt/vss/_work/_temp/csharp-debug",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]PowerShell exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0010",
+   "pool_id": "POOL-CF-0016",
+   "category": "CODE",
+   "subcategory": "packaging_script",
+   "root_cause": "The recipe lists a LICENSE file that is not present in the source archive, so rattler-build stops during packaging.",
+   "suggested_fix": "Fix license_file in recipe.yaml to the file name used by the new release (or add the license file to the recipe).",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "license files were not found: LICENSE",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0011",
+   "pool_id": "PUB-ADO-9015",
+   "category": "AGENT",
+   "subcategory": "memory",
+   "root_cause": "Many Helix work items fail with exit code 137 (killed, out of memory) on the test machines, so the Helix monitor fails the job.",
+   "suggested_fix": "Reduce test memory or run on larger Helix queues.",
+   "confidence": "low",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "failed \\(Finished, exit code 137\\)",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Helix job monitor failed",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "CODE"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0012",
+   "pool_id": "PUB-ADO-9000",
+   "category": "CREDENTIALS",
+   "subcategory": "service_connection",
+   "root_cause": "git fetch of the PR merge ref is asked for a GitHub username, i.e. the request ran without valid credentials from the GitHub service connection; many jobs failed the same way at the same time.",
+   "suggested_fix": "Re-authorise / refresh the GitHub service connection used by the pipeline and rerun.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "fatal: could not read Username for 'https://github\\.com': terminal prompts disabled",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Git fetch failed with exit code: 128",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0013",
+   "pool_id": "POOL-AZ-0033",
+   "category": "DEPENDENCY",
+   "subcategory": "mirror_unavailable",
+   "root_cause": "The package-availability check finds that a locked typespec-client-generator-cli tarball returns HTTP 404 from the Azure Artifacts feed.",
+   "suggested_fix": "Re-ingest the missing package version into the feed from npmjs.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Tarball server returned HTTP 404",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0014",
+   "pool_id": "POOL-CF-0062",
+   "category": "CONFIG",
+   "subcategory": "pool_or_demand",
+   "root_cause": "The aarch64 job pulls an image without a linux/amd64 manifest, so docker cannot start the build container on this agent.",
+   "suggested_fix": "Fix the docker image/platform setting for the aarch64 job (rerender).",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "no matching manifest for linux/amd64 in the manifest list entries",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "AGENT"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0015",
+   "pool_id": "PUB-ADO-9019",
+   "category": "AGENT",
+   "subcategory": "network_or_dns",
+   "root_cause": "git inside the build container times out after 300 s connecting to the source host, so the build step fails.",
+   "suggested_fix": "Rerun; check the agent's network connectivity.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Connection timed out after 300031 milliseconds",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code '128'",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0016",
+   "pool_id": "PUB-ADO-9014",
+   "category": "AGENT",
+   "subcategory": "memory",
+   "root_cause": "The unified build's processes are killed by the OOM killer ('Killed'); the NU1605 errors appear in the same build, so the resource exhaustion and the package-downgrade error need separating.",
+   "suggested_fix": "Run on a larger agent or reduce build parallelism; then check whether NU1605 remains.",
+   "confidence": "low",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Killed\\s+\\\"\\$_InitializeDotNetCli/dotnet\\\"",
+     "match": "first"
+    },
+    {
+     "role": "context",
+     "regex": "error NU1605: Warning As Error: Detected package downgrade",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "DEPENDENCY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0017",
+   "pool_id": "PUB-ADO-9105",
+   "category": "FLAKY",
+   "subcategory": "timing_or_race",
+   "root_cause": "CommunicationTokenCredentialTests.fractionalBackoffAppliedWhenTokenExpiring gets 3 refresh calls instead of 2 (timing-dependent assertion); the same commit passed on rerun.",
+   "suggested_fix": "Make the test independent of wall-clock timing (use a virtual clock).",
+   "confidence": "high",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "fractionalBackoffAppliedWhenTokenExpiring:175 expected: <2\\.0> but was: <3\\.0>",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "There are test failures",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0018",
+   "pool_id": "POOL-AZ-0035",
+   "category": "CODE",
+   "subcategory": "lint_or_static_check",
+   "root_cause": "Test code calls File.SetUnixFileMode without a platform guard; analyzer CA1416 is treated as an error, so the test build fails although all tests pass.",
+   "suggested_fix": "Guard the call with OperatingSystem.IsWindows() checks or add [UnsupportedOSPlatform] to the test.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error CA1416",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0019",
+   "pool_id": "POOL-AZ-0028",
+   "category": "CODE",
+   "subcategory": "test_assertion",
+   "root_cause": "Two tests in Microsoft.TypeSpec.Generator.Tests fail, so the test script exits with code 1.",
+   "suggested_fix": "Fix the failing generator tests shown in the test output.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed!  - Failed:     2",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]PowerShell exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0020",
+   "pool_id": "POOL-DN-0039",
+   "category": "AGENT",
+   "subcategory": "image_or_toolchain",
+   "root_cause": "The Android toolchain on the agent ships CMake 4.x, which rejects the project's old CMake policy setting (CMP0159), so native configuration fails and ninja has no build file.",
+   "suggested_fix": "Pin CMake 3.x in the toolchain image or update CMakeLists.txt policies.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Policy CMP0159 is not set",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "ninja: error: loading 'build\\.ninja': No such file or directory",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "CODE"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0021",
+   "pool_id": "POOL-AZ-0026",
+   "category": "CODE",
+   "subcategory": "lint_or_static_check",
+   "root_cause": "A new POM is missing the required x-version-update tags, so the version verification gate fails.",
+   "suggested_fix": "Add the {x-version-update;...} tags to the project and parent version lines of the new POM.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Error: Missing project/version update tag",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]PowerShell exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0022",
+   "pool_id": "PUB-ADO-9108",
+   "category": "FLAKY",
+   "subcategory": "external_service",
+   "root_cause": "Sending stress tests to Helix fails because the Helix API returns 'API rate limit exceeded'; the job then fails on test errors. The rerun passed.",
+   "suggested_fix": "Retry with backoff on rate-limit responses.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "API rate limit exceeded",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "One or more cDAC stress test failures were detected",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0023",
+   "pool_id": "POOL-DN-0014",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "The 'Sccache stats' step runs with a null ContainerId (job not running in a container), so the task fails at start.",
+   "suggested_fix": "Run the step only for container jobs or pass the container target correctly.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Value cannot be null\\. \\(Parameter 'ContainerId'\\)",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0024",
+   "pool_id": "PUB-ADO-9102",
+   "category": "FLAKY",
+   "subcategory": "timing_or_race",
+   "root_cause": "One Blazor E2E test times out talking to the WebDriver (60 s); 1135 others pass and the same commit passed on rerun.",
+   "suggested_fix": "Mark InputFocusTest as flaky/quarantine and investigate WebDriver timeouts.",
+   "confidence": "high",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed Microsoft\\.AspNetCore\\.Components\\.E2ETest\\.Tests\\.InputFocusTest",
+     "match": "first"
+    },
+    {
+     "role": "context",
+     "regex": "timed out after 60 seconds",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Failed!  - Failed:     1",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0025",
+   "pool_id": "POOL-DN-0038",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "NuGet restore detects a package downgrade (NU1109) for a Microsoft.Extensions / System.Security.Cryptography package in the Feed task projects, which is an error.",
+   "suggested_fix": "Align the package version in Versions.props so the direct reference is not lower than the transitive one.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error NU1109: Detected package downgrade",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Build failed with exit code 1",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0026",
+   "pool_id": "POOL-AZ-0029",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "npm ci points at a local tarball in a debug artifact folder that does not exist on the agent, so dependency installation fails.",
+   "suggested_fix": "Fix the package path / download the debug artifact before npm ci, or remove the local override.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "enoent ENOENT: no such file or directory, open '/mnt/vss/_work/1/csharp-debug",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Command failed to execute .*npm ci",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0027",
+   "pool_id": "PUB-ADO-9006",
+   "category": "CREDENTIALS",
+   "subcategory": "service_connection",
+   "root_cause": "A sparse checkout of Azure/azure-sdk-for-net is prompted for a GitHub username, so the step ran without usable GitHub credentials.",
+   "suggested_fix": "Provide the GitHub token/service connection to the sparse-checkout script and rerun.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "fatal: could not read Username for 'https://github\\.com': terminal prompts disabled",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]PowerShell exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0028",
+   "pool_id": "PUB-ADO-9118",
+   "category": "DEPENDENCY",
+   "subcategory": "mirror_unavailable",
+   "root_cause": "Maven could not transfer the surefire plugin from the azure-sdk-for-java feed (HTTP error), so the build failed; the same commit passed on rerun.",
+   "suggested_fix": "Rerun; if repeated, check the feed's Maven Central upstream.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Could not transfer artifact org\\.apache\\.maven\\.plugins:maven-surefire-plugin",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Build failed\\.",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "FLAKY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0029",
+   "pool_id": "PUB-ADO-9110",
+   "category": "FLAKY",
+   "subcategory": "unknown",
+   "root_cause": "Seven Helix test work items fail (exit code 2) across platforms; the same commit passed on rerun, so the failures were intermittent.",
+   "suggested_fix": "Check the console logs of the failed work items and quarantine repeat offenders.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Microsoft\\.DotNet\\.Cli\\.Utils\\.Tests\\.dll\\.3 \\(Job: Linux x64",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Helix job monitor failed",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0030",
+   "pool_id": "PUB-ADO-9012",
+   "category": "AGENT",
+   "subcategory": "disk_full",
+   "root_cause": "The agent's /tmp fills up while the Helix monitor downloads test results, so result processing fails with No space left on device.",
+   "suggested_fix": "Free disk space on the agent or reduce the size of downloaded results.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "No space left on device : '/tmp/helix-job-monitor",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0031",
+   "pool_id": "POOL-CF-0034",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "The requested c_linux-64 compiler package cannot be resolved with the other pins, so the build environment is unsatisfiable.",
+   "suggested_fix": "Rerender the feedstock so the compiler pins match the current global pinning.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Unsatisfiable dependencies for platform linux-64: \\{MatchSpec\\(\\\"c_linux-64\\\"\\)\\}",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "CONFIG"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0032",
+   "pool_id": "PUB-ADO-9107",
+   "category": "FLAKY",
+   "subcategory": "external_service",
+   "root_cause": "One MCP test fails after a git operation hits HTTP 502 from the remote ('expected flush after ref listing'); the rerun passed.",
+   "suggested_fix": "Mock the remote in the test or retry the git call.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error: RPC failed; HTTP 502",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Test run summary: Failed!",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0033",
+   "pool_id": "POOL-CF-0020",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "pytest-regressions now requires Python >=3.11, but the noarch build still runs with Python 3.10, so pip refuses to install it.",
+   "suggested_fix": "Raise python_min in the recipe to 3.11.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "requires a different Python: 3\\.10\\.22 not in '>=3\\.11'",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "CONFIG"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0034",
+   "pool_id": "POOL-AZ-0010",
+   "category": "DEPENDENCY",
+   "subcategory": "mirror_unavailable",
+   "root_cause": "npm ci gets HTTP 404 for js-tokens-10.0.3.tgz from the project's Azure Artifacts npm feed (upstream mirror), so TypeSpec client generation fails.",
+   "suggested_fix": "Make the feed pull js-tokens 10.0.3 from upstream (or pin a version present in the feed) and rerun.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "npm error 404 Not Found - GET https://pkgs\\.dev\\.azure\\.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/js-tokens",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "npm ci failed exited with code 1",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0035",
+   "pool_id": "POOL-CF-0078",
+   "category": "CODE",
+   "subcategory": "test_assertion",
+   "root_cause": "An astropy parquet round-trip test fails: the column dtype comes back as object instead of U3, so the package tests fail.",
+   "suggested_fix": "Investigate the parquet string dtype change (likely newer pyarrow) and fix or xfail the test.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "AssertionError: assert dtype\\('O'\\) == 'U3'",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "TESTS FAILED: astropy",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "DEPENDENCY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0036",
+   "pool_id": "PUB-ADO-9106",
+   "category": "FLAKY",
+   "subcategory": "timing_or_race",
+   "root_cause": "A single test, DisposeCancelsBothActiveAndQueuedSend, fails in the net9.0 run; the rerun of the same commit passed.",
+   "suggested_fix": "Investigate the dispose/cancel race in that test.",
+   "confidence": "high",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed DisposeCancelsBothActiveAndQueuedSend",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Test Run Failed\\.",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0037",
+   "pool_id": "PUB-ADO-9119",
+   "category": "DEPENDENCY",
+   "subcategory": "mirror_unavailable",
+   "root_cause": "Maven cannot read the artifact descriptor for maven-shared-utils from the feed, so SpotBugs fails; the same commit passed on rerun, so the feed was briefly unavailable.",
+   "suggested_fix": "Rerun; if it repeats, check the Azure Artifacts upstream for maven-shared-utils 3.3.4.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed to read artifact descriptor for org\\.apache\\.maven\\.shared:maven-shared-utils",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Build failed\\.",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "FLAKY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0038",
+   "pool_id": "POOL-AZ-0039",
+   "category": "CODE",
+   "subcategory": "test_assertion",
+   "root_cause": "One eval-result unit test fails, so the eng-common unit test step throws.",
+   "suggested_fix": "Fix the failing eval result unit test.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "fail 1",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Eval result unit tests failed",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0039",
+   "pool_id": "PUB-ADO-9023",
+   "category": "DEPENDENCY",
+   "subcategory": "mirror_unavailable",
+   "root_cause": "Downloads from conda.anaconda.org repeatedly time out (ReadTimeoutError), so the pip/conda install inside the build fails.",
+   "suggested_fix": "Rerun; if it repeats, use a closer mirror or raise the download timeout.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "ReadTimeoutError\\(\\\"HTTPSConnectionPool\\(host='conda\\.anaconda\\.org'",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "AGENT"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0040",
+   "pool_id": "PUB-ADO-9002",
+   "category": "CREDENTIALS",
+   "subcategory": "permission_denied",
+   "root_cause": "npm gets 403 Forbidden from the vcpkg-ownersdb Azure Artifacts feed: the build identity lacks permission and npm reports the auth token as invalid.",
+   "suggested_fix": "Grant the build service identity Reader (or Collaborator for upstream saves) on the feed, or refresh the token in .npmrc.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "403 Forbidden - GET https://pkgs\\.dev\\.azure\\.com/vcpkg/public/_packaging/vcpkg-ownersdb",
+     "match": "first"
+    },
+    {
+     "role": "context",
+     "regex": "your authentication token seems to be invalid",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0041",
+   "pool_id": "POOL-CF-0003",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "R package yardstick, needed by caret, is not available in the build environment for ppc64le, so R CMD INSTALL fails.",
+   "suggested_fix": "Add r-yardstick to the recipe requirements (and wait for it to be built for ppc64le).",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "dependency ‘yardstick’ is not available for package ‘caret’",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0042",
+   "pool_id": "PUB-ADO-9116",
+   "category": "AGENT",
+   "subcategory": "network_or_dns",
+   "root_cause": "git fetch transfers are cut off (curl 18, bad pack header) three times, so checkout fails; the same commit passed on rerun.",
+   "suggested_fix": "Rerun; enable shallow fetch to reduce transfer size.",
+   "confidence": "high",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error: RPC failed; curl 18 transfer closed",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Git fetch failed with exit code: 128",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "FLAKY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0043",
+   "pool_id": "POOL-CF-0002",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "The feedstock's CI scripts are stale: build_steps.sh passes --suppress-variables and --clobber-file to conda-build, which are invalid for a rattler (recipe v1) build.",
+   "suggested_fix": "Rerender the feedstock so the CI scripts use rattler-build arguments.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "ValueError: Invalid arguments for conda-build: clobber_sections_file, suppress_variables",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0044",
+   "pool_id": "POOL-CF-0052",
+   "category": "CODE",
+   "subcategory": "packaging_script",
+   "root_cause": "CMake configuration of cppcheck fails in findDependencies.cmake on ppc64le, so the build script exits before compiling.",
+   "suggested_fix": "Check the dependency the CMake message names and add it to the recipe for ppc64le, or disable that optional feature.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "CMake Error at cmake/findDependencies.cmake",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Script failed to execute",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "DEPENDENCY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0045",
+   "pool_id": "POOL-DN-0003",
+   "category": "CODE",
+   "subcategory": "test_assertion",
+   "root_cause": "Unit tests in Microsoft.Build.Engine.OM.UnitTests fail, which fails the quarantined-tests build.",
+   "suggested_fix": "Open the referenced test log, fix the failing test, or keep it quarantined.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error : Tests failed: .*Engine\\.OM\\.UnitTests",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Build FAILED\\.",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0046",
+   "pool_id": "POOL-CF-0009",
+   "category": "OTHER",
+   "subcategory": "out_of_taxonomy",
+   "root_cause": "The package uploads to the staging channel, but anaconda.org's copy from staging to the production channel fails five times, so the upload step times out; the failure is in the publishing service.",
+   "suggested_fix": "Rerun later; nothing to change in the recipe.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed to upload due to copy from staging to production channel failed",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "TimeoutError: Did not manage to upload package",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "DEPENDENCY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0047",
+   "pool_id": "PUB-ADO-9010",
+   "category": "AGENT",
+   "subcategory": "image_or_toolchain",
+   "root_cause": "dpkg on the agent is in an interrupted state, so every apt-get install fails until 'dpkg --configure -a' is run.",
+   "suggested_fix": "Repair or reimage the agent; add 'sudo dpkg --configure -a' before installs.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "E: dpkg was interrupted, you must manually run 'sudo dpkg --configure -a'",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]PowerShell exited with code",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0048",
+   "pool_id": "PUB-ADO-9117",
+   "category": "AGENT",
+   "subcategory": "network_or_dns",
+   "root_cause": "Checkout of dotnet/runtime fails with interrupted transfers and then 'could not connect to github.com', so the job fails; the rerun passed.",
+   "suggested_fix": "Rerun; check agent connectivity to github.com.",
+   "confidence": "high",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error: RPC failed; curl 18 transfer closed",
+     "match": "first"
+    },
+    {
+     "role": "cause",
+     "regex": "Failed to connect to github\\.com port 443",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Git fetch failed with exit code: 128",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "FLAKY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0049",
+   "pool_id": "POOL-DN-0027",
+   "category": "CONFIG",
+   "subcategory": "variable_or_parameter",
+   "root_cause": "The library build consumes the local targeting pack before the shared framework was built, i.e. the build subset/order configured for this job is wrong.",
+   "suggested_fix": "Include the shared framework (clr+libs) in the subset or build it first.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "The shared framework must be built before the local targeting pack can be consumed",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0050",
+   "pool_id": "POOL-CF-0015",
+   "category": "CODE",
+   "subcategory": "compile_error",
+   "root_cause": "basemap's C extension uses PyDataType_TYPEOBJ, which is not declared by the NumPy headers in the build env, so gcc fails with an implicit declaration error.",
+   "suggested_fix": "Update the generated _geoslib.c / Cython sources for the NumPy 2 C API, or pin numpy to the version the sources were generated for.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "implicit declaration of function 'PyDataType_TYPEOBJ'",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0051",
+   "pool_id": "POOL-CF-0055",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "The pipeline tries to fetch refs/pull/43/merge, which no longer exists (PR closed or merged), so checkout fails.",
+   "suggested_fix": "Cancel queued builds for closed PRs; nothing to fix in code.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "fatal: couldn't find remote ref refs/pull/43/merge",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Git fetch failed with exit code: 128",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "OTHER"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0052",
+   "pool_id": "POOL-AZ-0005",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "The CODEOWNERS linter pipeline runs for Azure/azure-sdk-for-ios, but no repository label data exists for that repo, so the tool throws; the pipeline is configured for a repo it does not support.",
+   "suggested_fix": "Add label data for the repository or disable this pipeline for it.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "The repository label data for Azure/azure-sdk-for-ios does not exist",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]PowerShell exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0053",
+   "pool_id": "POOL-CF-0005",
+   "category": "DEPENDENCY",
+   "subcategory": "mirror_unavailable",
+   "root_cause": "Pulling the ppc64le build image layer from the quay.io CDN fails (HTTP request to cdn01.quay.io), so the docker build never starts.",
+   "suggested_fix": "Rerun when the registry/CDN is healthy; consider a registry mirror.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "failed to copy: httpReadSeeker: failed open",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "AGENT"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0054",
+   "pool_id": "POOL-AZ-0034",
+   "category": "CODE",
+   "subcategory": "lint_or_static_check",
+   "root_cause": "The checked-in API listing for azure_storage_blob does not match the code, so the source analysis API check fails.",
+   "suggested_fix": "Regenerate the API files (Export-API.ps1) and commit them.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "API files are out of date for 'azure_storage_blob'",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]PowerShell exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0055",
+   "pool_id": "POOL-CF-0011",
+   "category": "CONFIG",
+   "subcategory": "pool_or_demand",
+   "root_cause": "The ppc64le job pulls a build image that has no linux/amd64 manifest, i.e. the image/platform pairing in the CI config is wrong for this runner.",
+   "suggested_fix": "Rerender so the ppc64le job uses emulation/the correct image, or set the right docker platform.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "no matching manifest for linux/amd64 in the manifest list entries",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "AGENT"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0056",
+   "pool_id": "PUB-ADO-9005",
+   "category": "CREDENTIALS",
+   "subcategory": "token_expired",
+   "root_cause": "Installing an AutoRest extension fails because the npm feed answers 401 Unauthorized for form-data-3.0.6.tgz.",
+   "suggested_fix": "Refresh the npm feed credentials used by the job (npmAuthenticate) and rerun.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Request failed \\\\\\\\\\\\\\\"401 Unaut",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Failed to install extension '@autorest/typescript'",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0057",
+   "pool_id": "PUB-ADO-9020",
+   "category": "AGENT",
+   "subcategory": "network_or_dns",
+   "root_cause": "Fetching the large dotnet/dotnet repository fails with connection errors to github.com and a broken SSL read, so checkout fails.",
+   "suggested_fix": "Rerun; consider shallow fetch and check the agent network.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed to connect to github\\.com port 443",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "error: RPC failed; curl 56",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Git fetch failed with exit code: 128",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0058",
+   "pool_id": "PUB-ADO-9011",
+   "category": "AGENT",
+   "subcategory": "disk_full",
+   "root_cause": "The Helix job monitor runs out of disk space in /tmp while downloading test results (No space left on device), so result processing fails.",
+   "suggested_fix": "Clean /tmp or give the agent a larger disk; stream results instead of storing them.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "No space left on device : '/tmp/helix-job-monitor",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "One or more transient test-result downloads failed",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0059",
+   "pool_id": "PUB-ADO-9103",
+   "category": "FLAKY",
+   "subcategory": "external_service",
+   "root_cause": "Gradle fails while preparing the Android SDK Build-Tools package ('unknown archive', a corrupted download), so the device test build fails; the rerun passed.",
+   "suggested_fix": "Rerun; cache the SDK packages in the image.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Error on ZipFile unknown archive",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Test suite had 1 failure",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "DEPENDENCY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0060",
+   "pool_id": "POOL-CF-0073",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "dwave-inspector's pins on dimod and dwave-cloud-client conflict with the available versions, so the environment cannot be solved.",
+   "suggested_fix": "Relax the dimod / dwave-cloud-client pins to versions that are published together.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Unsatisfiable dependencies for platform linux-64: \\{MatchSpec\\(\\\"dwave-cloud-client",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0061",
+   "pool_id": "PUB-ADO-9115",
+   "category": "DEPENDENCY",
+   "subcategory": "index_stale_or_hash_mismatch",
+   "root_cause": "boto3 1.45.5 needs botocore>=1.45.5 but that botocore build is not yet in the channel index (only 1.45.3), so the test env is unsatisfiable; the rerun after the index updated passed.",
+   "suggested_fix": "Wait for the botocore update to be published (or add it to the same migration) and rerun.",
+   "confidence": "high",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Unsatisfiable dependencies for platform linux-64: \\{MatchSpec\\(\\\"botocore",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "FLAKY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0062",
+   "pool_id": "POOL-CF-0007",
+   "category": "CONFIG",
+   "subcategory": "variable_or_parameter",
+   "root_cause": "The recipe's selector match(python, \">=3.15.*\") is not a valid version spec, so rendering the variants fails for the python 3.15 build.",
+   "suggested_fix": "Change the condition to match(python, \">=3.15\").",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Bad syntax for `spec`: '\\*' is incompatible",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Failed to render recipe with variants",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0063",
+   "pool_id": "POOL-AZ-0019",
+   "category": "CODE",
+   "subcategory": "lint_or_static_check",
+   "root_cause": "pylint reports errors for the azure-cosmos package (exit code 30), so the Analyze job's lint gate fails.",
+   "suggested_fix": "Fix the pylint findings in azure-cosmos.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "exited with linting error 30",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "failed with exit code 30",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0064",
+   "pool_id": "PUB-ADO-9111",
+   "category": "FLAKY",
+   "subcategory": "timing_or_race",
+   "root_cause": "The Helix job monitor times out after 85 minutes waiting for one unfinished Helix job; the rerun passed.",
+   "suggested_fix": "Investigate the slow/hung work item; raise the timeout only if it is expected.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Helix Job Monitor timed out after 85 minute",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Helix job monitor failed",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "AGENT"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0065",
+   "pool_id": "POOL-CF-0013",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "The test environment cannot be solved: modflow-export needs python>=3.11 while the job pins python 3.10; the solver keeps retrying until the container runs out of memory and is killed (exit 137).",
+   "suggested_fix": "Drop the python 3.10 variant or relax the modflow-export requirement; the OOM is a consequence, not the root cause.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "python =3\\.10,>=3\\.10 \\* is not installable",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Free memory is lower than 5%",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "exited with code '137'",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "AGENT"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0066",
+   "pool_id": "PUB-ADO-9114",
+   "category": "FLAKY",
+   "subcategory": "external_service",
+   "root_cause": "The Go tool step cannot download the Go releases metadata (transient download failure); the same commit passed on rerun.",
+   "suggested_fix": "Retry the metadata download or cache it.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed to download Go releases metadata",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "DEPENDENCY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0067",
+   "pool_id": "POOL-CF-0014",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "libsimpleitk=2.6.0 has no installable build for linux-aarch64, so the solver reports unsatisfiable dependencies.",
+   "suggested_fix": "Wait for/build libsimpleitk 2.6.0 for aarch64 or skip the aarch64 variant.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Unsatisfiable dependencies for platform linux-aarch64: \\{MatchSpec\\(\\\"libsimpleitk=2\\.6\\.0\\\"\\)\\}",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0068",
+   "pool_id": "POOL-DN-0036",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "The base image mcr.microsoft.com/dotnet/runtime-deps:10.0.16-noble-amd64 does not exist (yet) in the registry, so the image build cannot retrieve its digest.",
+   "suggested_fix": "Wait for the base image to be published or reference the previous tag.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Error: No such object: mcr\\.microsoft\\.com/dotnet/runtime-deps:10\\.0\\.16-noble-amd64",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Failed to retrieve image digests",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0069",
+   "pool_id": "PUB-ADO-9009",
+   "category": "AGENT",
+   "subcategory": "network_or_dns",
+   "root_cause": "apt-get gets 403 Forbidden for security.ubuntu.com packages from the network-isolation proxy on the agent, so binfmt/qemu cannot be installed; the proxy, not the Ubuntu mirror, refuses the request.",
+   "suggested_fix": "Allow security.ubuntu.com in the agent's egress proxy policy (or use the internal apt mirror).",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "403  Forbidden \\[IP: <IP> 18080\\]",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "E: Unable to fetch some archives",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code '100'",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "CREDENTIALS"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0070",
+   "pool_id": "POOL-DN-0011",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "The copy task's SourceFolder artifacts/helixresults does not exist (an earlier step produced no results), so the step fails.",
+   "suggested_fix": "Make the copy step conditional on the folder existing, and look at the earlier SuperPMI step.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Not found SourceFolder: /mnt/vss/_work/1/s/artifacts/helixresults/",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0071",
+   "pool_id": "POOL-CF-0023",
+   "category": "CODE",
+   "subcategory": "packaging_script",
+   "root_cause": "A recipe patch no longer applies to the new upstream source (hunk failed), so source preparation fails before the build starts.",
+   "suggested_fix": "Rebase or drop the failing patch for the new upstream version.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "1 out of 1 hunk FAILED",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Failed to download or patch source",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0072",
+   "pool_id": "PUB-ADO-9001",
+   "category": "CREDENTIALS",
+   "subcategory": "service_connection",
+   "root_cause": "Checkout of a darc release branch asks for a GitHub username, so the service-connection credentials were missing or not accepted.",
+   "suggested_fix": "Check the GitHub service connection / OAuth grant for the NuGet.Client pipeline.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "fatal: could not read Username for 'https://github\\.com': terminal prompts disabled",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Git fetch failed with exit code: 128",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0073",
+   "pool_id": "PUB-ADO-9017",
+   "category": "AGENT",
+   "subcategory": "image_or_toolchain",
+   "root_cause": "unattended-upgrades holds the dpkg frontend lock on the agent, so apt-get in the dependency step fails with exit code 100.",
+   "suggested_fix": "Disable unattended-upgrades on the image, or add a wait-for-lock loop.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "It is held by process \\d+ \\(unattended-upgr\\)",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code '100'",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0074",
+   "pool_id": "POOL-CF-0001",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "inference-server 1.3.3 requires werkzeug~=3.0 but the test env resolved werkzeug 2.3.8, so pip check fails and the package is marked broken.",
+   "suggested_fix": "Add werkzeug >=3.0,<4 to the run requirements so the solver installs a compatible version.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "has requirement werkzeug~=3\\.0, but you have werkzeug 2\\.3\\.8",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "TESTS FAILED: inference-server",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0075",
+   "pool_id": "POOL-AZ-0001",
+   "category": "CODE",
+   "subcategory": "lint_or_static_check",
+   "root_cause": "The CODEOWNERS file has lines the linter rejects (owners or paths not valid against the baseline), so the CODEOWNERS lint job fails.",
+   "suggested_fix": "Fix the reported CODEOWNERS lines or update the baseline.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "There are linter errors",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]PowerShell exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0076",
+   "pool_id": "POOL-CF-0074",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "After a long gdal build, the test/run requirements cannot be resolved because the pcre2 10.47 pin conflicts with other packages.",
+   "suggested_fix": "Align the pcre2 pin with the current conda-forge pinning (rerender) and rebuild.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed to resolve dependencies",
+     "match": "last"
+    },
+    {
+     "role": "context",
+     "regex": "pcre2 10\\.47, which conflicts",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0077",
+   "pool_id": "PUB-ADO-9018",
+   "category": "AGENT",
+   "subcategory": "network_or_dns",
+   "root_cause": "The agent cannot connect to github.com port 443 (connection refused, then a 300 s timeout), so checkout fails; it is a network problem on the agent side.",
+   "suggested_fix": "Rerun on another agent; check the agent's outbound network/proxy.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Failed to connect to github\\.com port 443 after \\d+ ms: Could not connect to server",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Git fetch failed with exit code: 128",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0078",
+   "pool_id": "PUB-ADO-9016",
+   "category": "AGENT",
+   "subcategory": "image_or_toolchain",
+   "root_cause": "apt-get cannot get the dpkg lock because unattended-upgrades is running on the freshly booted agent image, so installing emulator dependencies fails.",
+   "suggested_fix": "Disable unattended-upgrades in the agent image or wait for the dpkg lock before apt-get.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "It is held by process \\d+ \\(unattended-upgr\\)",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code '100'",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0079",
+   "pool_id": "POOL-AZ-0022",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "pnpm gets HTTP 404 when fetching a package from a pipeline-artifact URL, so Prepare Environment fails before AutoRest runs.",
+   "suggested_fix": "Regenerate the lockfile or republish the referenced artifact that pnpm-lock points to.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "ERR_PNPM_FETCH_404",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0080",
+   "pool_id": "POOL-CF-0021",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "bazel 7 is not available for linux-ppc64le, so the environment for labmaze cannot be solved.",
+   "suggested_fix": "Skip ppc64le or provide a ppc64le bazel 7 build.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Unsatisfiable dependencies for platform linux-ppc64le: \\{MatchSpec\\(\\\"bazel=7\\\"\\)\\}",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0081",
+   "pool_id": "PUB-ADO-9022",
+   "category": "OTHER",
+   "subcategory": "out_of_taxonomy",
+   "root_cause": "The Helix job monitor crashes because the Azure DevOps REST API returns 503 (TF10216, service unavailable); the CI platform itself was down.",
+   "suggested_fix": "Rerun after the service recovers; add retries for 503 in the monitor.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "TransientAzureDevOpsRequestException",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Helix Job Monitor terminated with an unhandled exception",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "AGENT"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0082",
+   "pool_id": "POOL-AZ-0036",
+   "category": "CODE",
+   "subcategory": "lint_or_static_check",
+   "root_cause": "New Compute example JSON files are not Prettier-formatted, so the Swagger Prettier check fails.",
+   "suggested_fix": "Run prettier --write on the listed example files.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error : Code style issue",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0083",
+   "pool_id": "POOL-CF-0017",
+   "category": "DEPENDENCY",
+   "subcategory": "version_conflict",
+   "root_cause": "py-lief <0.12 is only published for old Pythons and needs a newer glibc than the image provides, so the environment cannot be solved.",
+   "suggested_fix": "Update the py-lief requirement to a current version or use a newer sysroot.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Could not solve for environment specs",
+     "match": "first"
+    },
+    {
+     "role": "context",
+     "regex": "__glibc >=2\\.28,<3\\.0\\.a0 , which is missing on the system",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0084",
+   "pool_id": "POOL-CF-0030",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "The source tarball pryr_0.1.6.tar.gz is no longer at the CRAN URL (HTTP 404, archived), so the source download fails.",
+   "suggested_fix": "Point the recipe url at the CRAN Archive path or bump to the current version.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "HTTP 404 Not Found for url <https://cloud\\.r-project\\.org/src/contrib/pryr_0\\.1\\.6\\.tar\\.gz>",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "##\\[error\\]Bash exited with code",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0085",
+   "pool_id": "POOL-DN-0031",
+   "category": "CODE",
+   "subcategory": "compile_error",
+   "root_cause": "AssemblyInfo.cs still contains git merge-conflict markers, so the C# compiler reports CS8300 and the build fails.",
+   "suggested_fix": "Resolve the merge conflict in AssemblyInfo.cs and remove the markers.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error CS8300: Merge conflict marker encountered",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "error CS1002: ; expected",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0086",
+   "pool_id": "PUB-ADO-9101",
+   "category": "AGENT",
+   "subcategory": "memory",
+   "root_cause": "The agent worker exits with code 137 because the container host ran out of memory during the Blazor E2E tests; the rerun passed.",
+   "suggested_fix": "Give the container more memory or reduce test parallelism.",
+   "confidence": "high",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "The agent worker exited with code 137, which means it ran out of memory",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "FLAKY"
+   ]
+  },
+  {
+   "run_id": "PUB-ADO-0087",
+   "pool_id": "PUB-ADO-9004",
+   "category": "CREDENTIALS",
+   "subcategory": "token_expired",
+   "root_cause": "The 1ES pre-job step gets HTTP 401 when downloading its scripts/build tools from the Azure Artifacts feed, so the job fails before the build.",
+   "suggested_fix": "Check the pipeline's feed access token/permissions for the Guardian feed and rerun.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "download failed: Request failed with status code 401",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "downloadBuildToolsInstaller\\.ps1 exited with code 1",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0088",
+   "pool_id": "PUB-ADO-9113",
+   "category": "FLAKY",
+   "subcategory": "timing_or_race",
+   "root_cause": "Microsoft.AspNetCore.WebSockets.Tests fails on one Ubuntu Helix machine; all other jobs pass and the rerun passed.",
+   "suggested_fix": "Look at the WebSockets test console log and quarantine if it repeats.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Microsoft\\.AspNetCore\\.WebSockets\\.Tests--net10\\.0 \\(Job:",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Helix job monitor failed",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0089",
+   "pool_id": "POOL-DN-0022",
+   "category": "CODE",
+   "subcategory": "compile_error",
+   "root_cause": "The project ends up with two FrameworkReference items for the same framework, so the SDK raises NETSDK1087 and the build fails.",
+   "suggested_fix": "Remove the duplicate FrameworkReference from the project or the imported props.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error NETSDK1087",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Build FAILED\\.",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0090",
+   "pool_id": "PUB-ADO-9112",
+   "category": "FLAKY",
+   "subcategory": "external_service",
+   "root_cause": "System.Net.Mail.Functional.Tests fails on one Helix machine (network-dependent tests); the same commit passed on rerun.",
+   "suggested_fix": "Quarantine or isolate the network-dependent mail tests.",
+   "confidence": "medium",
+   "confirmation": "rerun_passed",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "System\\.Net\\.Mail\\.Functional\\.Tests \\(Job:",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Helix job monitor failed",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "PUB-ADO-0091",
+   "pool_id": "POOL-DN-0026",
+   "category": "CODE",
+   "subcategory": "compile_error",
+   "root_cause": "The PR's change to MsQuicConfiguration.cs declares a local variable twice and passes a possibly null argument, so the C# compiler fails.",
+   "suggested_fix": "Fix the duplicated local variable and the nullable argument in MsQuicConfiguration.cs.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error CS0128",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Build FAILED\\.",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  }
+ ],
+ "logchunks": [
+  {
+   "run_id": "LC-0001",
+   "logchunks_path": "Clojure/technomancy@leiningen/failed/239201655.log",
+   "project": "technomancy/leiningen",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "The artifact clojure-complete 0.2.4 cannot be found in Maven Central or Clojars, so dependency resolution for 'lein test' fails.",
+   "suggested_fix": "Use a published clojure-complete version or add the repository that hosts 0.2.4.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Could not find artifact clojure-complete:clojure-complete:jar:0\\.2\\.4",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "The command \\\"bin/lein test\\\" exited with 1",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "LC-0002",
+   "logchunks_path": "Rust/redox-os@redox/failed/357884038.log",
+   "project": "redox-os/redox",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "The package server returns 404 for shellstorm.sig, so the installer panics and 'make travis' fails.",
+   "suggested_fix": "Publish the missing package signature or drop shellstorm from the package list.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "\\* Failure 404 Not Found",
+     "match": "first"
+    },
+    {
+     "role": "context",
+     "regex": "shellstorm\\.sig not found",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "exited with 2",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "LC-0003",
+   "logchunks_path": "Clojure/LightTable@LightTable/failed/557187552.log",
+   "project": "LightTable/LightTable",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "The CI config runs install-jdk.sh, but the script in the repo is not executable, so the step fails with Permission denied.",
+   "suggested_fix": "Run it via 'bash install-jdk.sh' or commit it with the executable bit (git update-index --chmod=+x).",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "install-jdk\\.sh: Permission denied",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Done\\. Your build exited with 1",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "LC-0004",
+   "logchunks_path": "C++/BVLC@caffe/failed/214320399.log",
+   "project": "BVLC/caffe",
+   "category": "CONFIG",
+   "subcategory": "task_input_or_path",
+   "root_cause": "install-deps.sh changes into ./scripts/travis relative to the wrong working directory, so 'cd' fails and the dependency step aborts.",
+   "suggested_fix": "Use an absolute path based on $TRAVIS_BUILD_DIR in install-deps.sh.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "cd: \\./scripts/travis: No such file or directory",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "LC-0005",
+   "logchunks_path": "Java/square@retrofit/failed/403602199.log",
+   "project": "square/retrofit",
+   "category": "CODE",
+   "subcategory": "test_assertion",
+   "root_cause": "RequestFactoryTest.malformedContentTypeHeaderThrows expects a different exception message than the code now produces, so 'mvn test' fails.",
+   "suggested_fix": "Update the expected message in the test or restore the previous error message.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "malformedContentTypeHeaderThrows\\(retrofit2\\.RequestFactoryTest\\).*FAILURE",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "The command \\\"mvn test -B\\\" exited with 1",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "LC-0006",
+   "logchunks_path": "Haskell/purescript@purescript/failed/549463948.log",
+   "project": "purescript/purescript",
+   "category": "CODE",
+   "subcategory": "compile_error",
+   "root_cause": "The generated parser (Parser.hs) uses a type variable that is not in scope, so GHC fails compiling the sdist test build.",
+   "suggested_fix": "Regenerate the parser with a compatible happy version or fix the type signature.",
+   "confidence": "high",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "Not in scope: type variable",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "Done\\. Your build exited with 1",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "LC-0007",
+   "logchunks_path": "HTML/google@web-starter-kit/failed/348092162.log",
+   "project": "google/web-starter-kit",
+   "category": "AGENT",
+   "subcategory": "image_or_toolchain",
+   "root_cause": "gulp-tasks use async functions, but the CI image runs an old Node.js that does not support them, so the build fails with SyntaxError.",
+   "suggested_fix": "Set a newer Node.js (>= 7.6) in .travis.yml.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "SyntaxError: Unexpected token \\(",
+     "match": "first"
+    },
+    {
+     "role": "context",
+     "regex": "const serviceWorker = async \\(\\) =>",
+     "match": "first"
+    },
+    {
+     "role": "symptom",
+     "regex": "The command \\\"gulp build\\\" exited with 1",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": [
+    "CONFIG"
+   ]
+  },
+  {
+   "run_id": "LC-0008",
+   "logchunks_path": "Haskell/purescript@purescript/failed/549434310.log",
+   "project": "purescript/purescript",
+   "category": "AGENT",
+   "subcategory": "agent_lost_or_timeout",
+   "root_cause": "The build script is killed by the 35-minute timeout wrapper (exit 124) while still compiling dependencies, so the job fails without a code error.",
+   "suggested_fix": "Cache the dependency build or raise the timeout.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "\\$TIMEOUT 35m ci/build\\.sh\\\" exited with 124",
+     "match": "last"
+    }
+   ],
+   "secondary_categories": []
+  },
+  {
+   "run_id": "LC-0009",
+   "logchunks_path": "Lisp/emacs-tw@awesome-emacs/failed/547360333.log",
+   "project": "emacs-tw/awesome-emacs",
+   "category": "DEPENDENCY",
+   "subcategory": "package_missing",
+   "root_cause": "The prebuilt Emacs binary needs libgnutls.so.26, which is not installed on the CI image, so Emacs cannot start.",
+   "suggested_fix": "Install the matching libgnutls package or use an Emacs build linked against the image's gnutls.",
+   "confidence": "medium",
+   "confirmation": "annotator_judgement",
+   "evidence": [
+    {
+     "role": "cause",
+     "regex": "error while loading shared libraries: libgnutls\\.so\\.26",
+     "match": "first"
+    }
+   ],
+   "secondary_categories": [
+    "AGENT"
+   ]
+  }
+ ]
+}

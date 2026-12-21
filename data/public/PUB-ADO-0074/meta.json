@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0074",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/inference-server-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "inference-server-feedstock",
+ "build_id": 1653338,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1653338",
+ "commit_sha": "5435700843873882024c46b266bbf3316c4e715b",
+ "finished_at": "2026-12-21T14:34:15.6148753Z",
+ "agent_os": "linux",
+ "log_sha256": "3e00c4912cb45c5935394ee73d117ec7597e27329da3e5adc54b72ad705fdd7a",
+ "log_line_count": 1933,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0001"
+}

@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0060",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/dwave-inspector-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "dwave-inspector-feedstock",
+ "build_id": 1642280,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1642280",
+ "commit_sha": "d157820f0afb0378cca0e88fc2ef08b83221e4a3",
+ "finished_at": "2026-12-07T22:45:28.1701262Z",
+ "agent_os": "linux",
+ "log_sha256": "f3204bbc1a7521598e531561362dc016c838ac9258b4ddcc46781239d15e0c0f",
+ "log_line_count": 2188,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0073"
+}

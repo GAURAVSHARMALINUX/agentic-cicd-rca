@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0071",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/r-reticulate-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "r-reticulate-feedstock",
+ "build_id": 1648107,
+ "job_name": "linux linux_ppc64le_r_base4.5",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1648107",
+ "commit_sha": "a54b3cb1ab4a8d02ce39a77e1842ad659d745029",
+ "finished_at": "2026-12-15T00:15:04.5651446Z",
+ "agent_os": "linux",
+ "log_sha256": "403f59698b51451a321fe15ad046bbee1d3cd4f21284272ef56c59bf7d3e4b84",
+ "log_line_count": 1629,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0023"
+}

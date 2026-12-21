@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "LC-0005",
+ "source": "logchunks",
+ "run": {
+  "project": "square/retrofit",
+  "job_name": "travis-ci job",
+  "failed_step": "(unknown)",
+  "log_sha256": "afa0c37e759577da7f7a416986c16c61858dfe65f0989a663d4808e80046fe65",
+  "log_line_count": 2312,
+  "agent_os": "linux",
+  "run_url": "https://zenodo.org/records/3632351"
+ },
+ "category": "CODE",
+ "subcategory": "test_assertion",
+ "root_cause": "RequestFactoryTest.malformedContentTypeHeaderThrows expects a different exception message than the code now produces, so 'mvn test' fails.",
+ "suggested_fix": "Update the expected message in the test or restore the previous error message.",
+ "evidence": [
+  {
+   "line_start": 1808,
+   "line_end": 1808,
+   "role": "cause",
+   "text": "malformedContentTypeHeaderThrows(retrofit2.RequestFactoryTest)  Time elapsed: 0.02 sec  <<< FAILURE!"
+  },
+  {
+   "line_start": 2282,
+   "line_end": 2282,
+   "role": "symptom",
+   "text": "\u001b[31;1mThe command \"mvn test -B\" exited with 1.\u001b[0m"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement",
+  "reference": "LogChunks chunk for build 403602199"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

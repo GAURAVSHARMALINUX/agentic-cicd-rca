@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0057",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/dotnet",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "dotnet-unified-build",
+ "build_id": 1739134,
+ "job_name": "SB_CentOSStream10_Online_MsftSdk_x64",
+ "failed_step": "Checkout dotnet/dotnet@refs/pull/11994/merge to s",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739134",
+ "commit_sha": "85c4027581cf17cfc054c0565c637e51256c8a01",
+ "finished_at": "2026-12-18T21:29:14.5223152Z",
+ "agent_os": "linux",
+ "log_sha256": "3abedecfe2a0939091c3e7336f7f799e481568da7c225b6beb793407152a330a",
+ "log_line_count": 2213,
+ "issues": [
+  "Git fetch failed with exit code 128, back off 4.425 seconds before retry.",
+  "Git fetch failed with exit code 128, back off 4.245 seconds before retry.",
+  "Git fetch failed with exit code: 128",
+  "RetryHelper encountered task failure, will retry (attempt #: 1 out of 5) after 1000 ms",
+  "Unable to run \"git clean -ffdx\" and \"git reset --hard HEAD\" successfully, delete source folder instead."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9020"
+}

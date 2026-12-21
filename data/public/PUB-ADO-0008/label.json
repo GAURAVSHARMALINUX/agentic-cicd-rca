@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0008",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/r-multicool-feedstock",
+  "job_name": "linux linux_ppc64le_r_base4.5",
+  "failed_step": "Run docker build",
+  "log_sha256": "caa3a713238bcf28e8a5b77669867159a5e072fa57b878eb4f182efd46c2c814",
+  "log_line_count": 1899,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1647423",
+  "commit_sha": "7ec25ffa04fec30e21f9aa90ea97c810b092a7e3"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "R package gmp, needed by multicool, is not available in the build environment, so installation fails.",
+ "suggested_fix": "Add r-gmp to the host/run requirements.",
+ "evidence": [
+  {
+   "line_start": 1824,
+   "line_end": 1824,
+   "role": "cause",
+   "text": "ERROR: dependency ‘gmp’ is not available for package ‘multicool’"
+  },
+  {
+   "line_start": 1877,
+   "line_end": 1877,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

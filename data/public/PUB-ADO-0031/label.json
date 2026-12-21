@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0031",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/pyignite-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "9389f1cacfec297b43be91f30b8a409e9ccb2ad84e46ee4dae3ae623c144c55a",
+  "log_line_count": 1735,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1646975",
+  "commit_sha": "1684dd662bd915f9cd0f172ac2edf7975f3343aa"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "version_conflict",
+ "root_cause": "The requested c_linux-64 compiler package cannot be resolved with the other pins, so the build environment is unsatisfiable.",
+ "suggested_fix": "Rerender the feedstock so the compiler pins match the current global pinning.",
+ "evidence": [
+  {
+   "line_start": 1485,
+   "line_end": 1485,
+   "role": "cause",
+   "text": "WARNING: failed to get package records, retrying.  exception was: Unsatisfiable dependencies for platform linux-64: {MatchSpec(\"c_linux-64\")}"
+  },
+  {
+   "line_start": 1713,
+   "line_end": 1713,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "CONFIG"
+ ]
+}

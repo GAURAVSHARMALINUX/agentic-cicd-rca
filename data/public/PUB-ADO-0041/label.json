@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0041",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/r-caret-feedstock",
+  "job_name": "linux linux_ppc64le_r_base4.5",
+  "failed_step": "Run docker build",
+  "log_sha256": "738648e689d7f50b66e8a82ac520c8a877cf4e6c7e2299cb3bc7ad69ebec461d",
+  "log_line_count": 2043,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1653092",
+  "commit_sha": "b76644511e93a41cbe3032de19912b68a0caf91c"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "R package yardstick, needed by caret, is not available in the build environment for ppc64le, so R CMD INSTALL fails.",
+ "suggested_fix": "Add r-yardstick to the recipe requirements (and wait for it to be built for ppc64le).",
+ "evidence": [
+  {
+   "line_start": 1968,
+   "line_end": 1968,
+   "role": "cause",
+   "text": "ERROR: dependency ‘yardstick’ is not available for package ‘caret’"
+  },
+  {
+   "line_start": 2021,
+   "line_end": 2021,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

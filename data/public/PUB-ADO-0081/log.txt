@@ -1,0 +1,1038 @@
+##[section]Starting: Monitor Helix Jobs
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Svc-Public 1'
+Agent machine name: 'ce0f8d6fc000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 20.59.87.202
+Interactive Mode: True
+Request Id: 4254966e-ef5c-4fa9-8406-13548b30f76a
+Pool Name: NetCore-Svc-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: Bash (3.285.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout dotnet/runtime@refs/pull/138111/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/runtime (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/runtime
+##[command]git sparse-checkout init --cone
+##[command]git sparse-checkout set eng .config
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/runtime.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1 --filter=blob:none +d3a3e45fab56783ab5c44c461637cd606d2e09ae:refs/remotes/origin/d3a3e45fab56783ab5c44c461637cd606d2e09ae
+remote: Enumerating objects: 9288, done.        
+remote: Counting objects:   0% (1/9288)        
+remote: Counting objects:   1% (93/9288)        
+remote: Counting objects:   2% (186/9288)        
+remote: Counting objects:   3% (279/9288)        
+remote: Counting objects:   4% (372/9288)        
+remote: Counting objects:   5% (465/9288)        
+remote: Counting objects:   6% (558/9288)        
+remote: Counting objects:   7% (651/9288)        
+remote: Counting objects:   8% (744/9288)        
+remote: Counting objects:   9% (836/9288)        
+remote: Counting objects:  10% (929/9288)        
+remote: Counting objects:  11% (1022/9288)        
+remote: Counting objects:  12% (1115/9288)        
+remote: Counting objects:  13% (1208/9288)        
+remote: Counting objects:  14% (1301/9288)        
+remote: Counting objects:  15% (1394/9288)        
+remote: Counting objects:  16% (1487/9288)        
+remote: Counting objects:  17% (1579/9288)        
+remote: Counting objects:  18% (1672/9288)        
+remote: Counting objects:  19% (1765/9288)        
+remote: Counting objects:  20% (1858/9288)        
+remote: Counting objects:  21% (1951/9288)        
+remote: Counting objects:  22% (2044/9288)        
+remote: Counting objects:  23% (2137/9288)        
+remote: Counting objects:  24% (2230/9288)        
+remote: Counting objects:  25% (2322/9288)        
+remote: Counting objects:  26% (2415/9288)        
+remote: Counting objects:  27% (2508/9288)        
+remote: Counting objects:  28% (2601/9288)        
+remote: Counting objects:  29% (2694/9288)        
+remote: Counting objects:  30% (2787/9288)        
+remote: Counting objects:  31% (2880/9288)        
+remote: Counting objects:  32% (2973/9288)        
+remote: Counting objects:  33% (3066/9288)        
+remote: Counting objects:  34% (3158/9288)        
+remote: Counting objects:  35% (3251/9288)        
+remote: Counting objects:  36% (3344/9288)        
+remote: Counting objects:  37% (3437/9288)        
+remote: Counting objects:  38% (3530/9288)        
+remote: Counting objects:  39% (3623/9288)        
+remote: Counting objects:  40% (3716/9288)        
+remote: Counting objects:  41% (3809/9288)        
+remote: Counting objects:  42% (3901/9288)        
+remote: Counting objects:  43% (3994/9288)        
+remote: Counting objects:  44% (4087/9288)        
+remote: Counting objects:  45% (4180/9288)        
+remote: Counting objects:  46% (4273/9288)        
+remote: Counting objects:  47% (4366/9288)        
+remote: Counting objects:  48% (4459/9288)        
+remote: Counting objects:  49% (4552/9288)        
+remote: Counting objects:  50% (4644/9288)        
+remote: Counting objects:  51% (4737/9288)        
+remote: Counting objects:  52% (4830/9288)        
+remote: Counting objects:  53% (4923/9288)        
+remote: Counting objects:  54% (5016/9288)        
+remote: Counting objects:  55% (5109/9288)        
+remote: Counting objects:  56% (5202/9288)        
+remote: Counting objects:  57% (5295/9288)        
+remote: Counting objects:  58% (5388/9288)        
+remote: Counting objects:  59% (5480/9288)        
+remote: Counting objects:  60% (5573/9288)        
+remote: Counting objects:  61% (5666/9288)        
+remote: Counting objects:  62% (5759/9288)        
+remote: Counting objects:  63% (5852/9288)        
+remote: Counting objects:  64% (5945/9288)        
+remote: Counting objects:  65% (6038/9288)        
+remote: Counting objects:  66% (6131/9288)        
+remote: Counting objects:  67% (6223/9288)        
+remote: Counting objects:  68% (6316/9288)        
+remote: Counting objects:  69% (6409/9288)        
+remote: Counting objects:  70% (6502/9288)        
+remote: Counting objects:  71% (6595/9288)        
+remote: Counting objects:  72% (6688/9288)        
+remote: Counting objects:  73% (6781/9288)        
+remote: Counting objects:  74% (6874/9288)        
+remote: Counting objects:  75% (6966/9288)        
+remote: Counting objects:  76% (7059/9288)        
+remote: Counting objects:  77% (7152/9288)        
+remote: Counting objects:  78% (7245/9288)        
+remote: Counting objects:  79% (7338/9288)        
+remote: Counting objects:  80% (7431/9288)        
+remote: Counting objects:  81% (7524/9288)        
+remote: Counting objects:  82% (7617/9288)        
+remote: Counting objects:  83% (7710/9288)        
+remote: Counting objects:  84% (7802/9288)        
+remote: Counting objects:  85% (7895/9288)        
+remote: Counting objects:  86% (7988/9288)        
+remote: Counting objects:  87% (8081/9288)        
+remote: Counting objects:  88% (8174/9288)        
+remote: Counting objects:  89% (8267/9288)        
+remote: Counting objects:  90% (8360/9288)        
+remote: Counting objects:  91% (8453/9288)        
+remote: Counting objects:  92% (8545/9288)        
+remote: Counting objects:  93% (8638/9288)        
+remote: Counting objects:  94% (8731/9288)        
+remote: Counting objects:  95% (8824/9288)        
+remote: Counting objects:  96% (8917/9288)        
+remote: Counting objects:  97% (9010/9288)        
+remote: Counting objects:  98% (9103/9288)        
+remote: Counting objects:  99% (9196/9288)        
+remote: Counting objects: 100% (9288/9288)        
+remote: Counting objects: 100% (9288/9288), done.        
+remote: Compressing objects:   0% (1/6731)        
+remote: Compressing objects:   1% (68/6731)        
+remote: Compressing objects:   2% (135/6731)        
+remote: Compressing objects:   3% (202/6731)        
+remote: Compressing objects:   4% (270/6731)        
+remote: Compressing objects:   5% (337/6731)        
+remote: Compressing objects:   6% (404/6731)        
+remote: Compressing objects:   7% (472/6731)        
+remote: Compressing objects:   8% (539/6731)        
+remote: Compressing objects:   9% (606/6731)        
+remote: Compressing objects:  10% (674/6731)        
+remote: Compressing objects:  11% (741/6731)        
+remote: Compressing objects:  12% (808/6731)        
+remote: Compressing objects:  13% (876/6731)        
+remote: Compressing objects:  14% (943/6731)        
+remote: Compressing objects:  15% (1010/6731)        
+remote: Compressing objects:  16% (1077/6731)        
+remote: Compressing objects:  17% (1145/6731)        
+remote: Compressing objects:  18% (1212/6731)        
+remote: Compressing objects:  19% (1279/6731)        
+remote: Compressing objects:  20% (1347/6731)        
+remote: Compressing objects:  21% (1414/6731)        
+remote: Compressing objects:  22% (1481/6731)        
+remote: Compressing objects:  23% (1549/6731)        
+remote: Compressing objects:  24% (1616/6731)        
+remote: Compressing objects:  25% (1683/6731)        
+remote: Compressing objects:  26% (1751/6731)        
+remote: Compressing objects:  27% (1818/6731)        
+remote: Compressing objects:  28% (1885/6731)        
+remote: Compressing objects:  29% (1952/6731)        
+remote: Compressing objects:  30% (2020/6731)        
+remote: Compressing objects:  31% (2087/6731)        
+remote: Compressing objects:  32% (2154/6731)        
+remote: Compressing objects:  33% (2222/6731)        
+remote: Compressing objects:  34% (2289/6731)        
+remote: Compressing objects:  35% (2356/6731)        
+remote: Compressing objects:  36% (2424/6731)        
+remote: Compressing objects:  37% (2491/6731)        
+remote: Compressing objects:  38% (2558/6731)        
+remote: Compressing objects:  39% (2626/6731)        
+remote: Compressing objects:  40% (2693/6731)        
+remote: Compressing objects:  41% (2760/6731)        
+remote: Compressing objects:  42% (2828/6731)        
+remote: Compressing objects:  43% (2895/6731)        
+remote: Compressing objects:  44% (2962/6731)        
+remote: Compressing objects:  45% (3029/6731)        
+remote: Compressing objects:  46% (3097/6731)        
+remote: Compressing objects:  47% (3164/6731)        
+remote: Compressing objects:  48% (3231/6731)        
+remote: Compressing objects:  49% (3299/6731)        
+remote: Compressing objects:  50% (3366/6731)        
+remote: Compressing objects:  51% (3433/6731)        
+remote: Compressing objects:  52% (3501/6731)        
+remote: Compressing objects:  53% (3568/6731)        
+remote: Compressing objects:  54% (3635/6731)        
+remote: Compressing objects:  55% (3703/6731)        
+remote: Compressing objects:  56% (3770/6731)        
+remote: Compressing objects:  57% (3837/6731)        
+remote: Compressing objects:  58% (3904/6731)        
+remote: Compressing objects:  59% (3972/6731)        
+remote: Compressing objects:  60% (4039/6731)        
+remote: Compressing objects:  61% (4106/6731)        
+remote: Compressing objects:  62% (4174/6731)        
+remote: Compressing objects:  63% (4241/6731)        
+remote: Compressing objects:  64% (4308/6731)        
+remote: Compressing objects:  65% (4376/6731)        
+remote: Compressing objects:  66% (4443/6731)        
+remote: Compressing objects:  67% (4510/6731)        
+remote: Compressing objects:  68% (4578/6731)        
+remote: Compressing objects:  69% (4645/6731)        
+remote: Compressing objects:  70% (4712/6731)        
+remote: Compressing objects:  71% (4780/6731)        
+remote: Compressing objects:  72% (4847/6731)        
+remote: Compressing objects:  73% (4914/6731)        
+remote: Compressing objects:  74% (4981/6731)        
+remote: Compressing objects:  75% (5049/6731)        
+remote: Compressing objects:  76% (5116/6731)        
+remote: Compressing objects:  77% (5183/6731)        
+remote: Compressing objects:  78% (5251/6731)        
+remote: Compressing objects:  79% (5318/6731)        
+remote: Compressing objects:  80% (5385/6731)        
+remote: Compressing objects:  81% (5453/6731)        
+remote: Compressing objects:  82% (5520/6731)        
+remote: Compressing objects:  83% (5587/6731)        
+remote: Compressing objects:  84% (5655/6731)        
+remote: Compressing objects:  85% (5722/6731)        
+remote: Compressing objects:  86% (5789/6731)        
+remote: Compressing objects:  87% (5856/6731)        
+remote: Compressing objects:  88% (5924/6731)        
+remote: Compressing objects:  89% (5991/6731)        
+remote: Compressing objects:  90% (6058/6731)        
+remote: Compressing objects:  91% (6126/6731)        
+remote: Compressing objects:  92% (6193/6731)        
+remote: Compressing objects:  93% (6260/6731)        
+remote: Compressing objects:  94% (6328/6731)        
+remote: Compressing objects:  95% (6395/6731)        
+remote: Compressing objects:  96% (6462/6731)        
+remote: Compressing objects:  97% (6530/6731)        
+remote: Compressing objects:  98% (6597/6731)        
+remote: Compressing objects:  99% (6664/6731)        
+remote: Compressing objects: 100% (6731/6731)        
+remote: Compressing objects: 100% (6731/6731), done.        
+Receiving objects:   0% (1/9288)
+Receiving objects:   1% (93/9288)
+Receiving objects:   2% (186/9288)
+Receiving objects:   3% (279/9288)
+Receiving objects:   4% (372/9288)
+Receiving objects:   5% (465/9288)
+Receiving objects:   6% (558/9288)
+Receiving objects:   7% (651/9288)
+Receiving objects:   8% (744/9288)
+Receiving objects:   9% (836/9288)
+Receiving objects:  10% (929/9288)
+Receiving objects:  11% (1022/9288)
+Receiving objects:  12% (1115/9288)
+Receiving objects:  13% (1208/9288)
+Receiving objects:  14% (1301/9288)
+Receiving objects:  15% (1394/9288)
+Receiving objects:  16% (1487/9288)
+Receiving objects:  17% (1579/9288)
+Receiving objects:  18% (1672/9288)
+Receiving objects:  19% (1765/9288)
+Receiving objects:  20% (1858/9288)
+Receiving objects:  21% (1951/9288)
+Receiving objects:  22% (2044/9288)
+Receiving objects:  23% (2137/9288)
+Receiving objects:  24% (2230/9288)
+Receiving objects:  25% (2322/9288)
+Receiving objects:  26% (2415/9288)
+Receiving objects:  27% (2508/9288)
+Receiving objects:  28% (2601/9288)
+Receiving objects:  29% (2694/9288)
+Receiving objects:  30% (2787/9288)
+Receiving objects:  31% (2880/9288)
+Receiving objects:  32% (2973/9288)
+Receiving objects:  33% (3066/9288)
+Receiving objects:  34% (3158/9288)
+Receiving objects:  35% (3251/9288)
+Receiving objects:  36% (3344/9288)
+Receiving objects:  37% (3437/9288)
+Receiving objects:  38% (3530/9288)
+Receiving objects:  39% (3623/9288)
+Receiving objects:  40% (3716/9288)
+Receiving objects:  41% (3809/9288)
+Receiving objects:  42% (3901/9288)
+Receiving objects:  43% (3994/9288)
+Receiving objects:  44% (4087/9288)
+Receiving objects:  45% (4180/9288)
+Receiving objects:  46% (4273/9288)
+Receiving objects:  47% (4366/9288)
+Receiving objects:  48% (4459/9288)
+Receiving objects:  49% (4552/9288)
+Receiving objects:  50% (4644/9288)
+Receiving objects:  51% (4737/9288)
+Receiving objects:  52% (4830/9288)
+Receiving objects:  53% (4923/9288)
+Receiving objects:  54% (5016/9288)
+Receiving objects:  55% (5109/9288)
+Receiving objects:  56% (5202/9288)
+Receiving objects:  57% (5295/9288)
+Receiving objects:  58% (5388/9288)
+Receiving objects:  59% (5480/9288)
+Receiving objects:  60% (5573/9288)
+Receiving objects:  61% (5666/9288)
+Receiving objects:  62% (5759/9288)
+Receiving objects:  63% (5852/9288)
+Receiving objects:  64% (5945/9288)
+Receiving objects:  65% (6038/9288)
+Receiving objects:  66% (6131/9288)
+Receiving objects:  67% (6223/9288)
+Receiving objects:  68% (6316/9288)
+Receiving objects:  69% (6409/9288)
+Receiving objects:  70% (6502/9288)
+Receiving objects:  71% (6595/9288)
+Receiving objects:  72% (6688/9288)
+Receiving objects:  73% (6781/9288)
+Receiving objects:  74% (6874/9288)
+Receiving objects:  75% (6966/9288)
+Receiving objects:  76% (7059/9288)
+Receiving objects:  77% (7152/9288)
+Receiving objects:  78% (7245/9288)
+Receiving objects:  79% (7338/9288)
+Receiving objects:  80% (7431/9288)
+Receiving objects:  81% (7524/9288)
+Receiving objects:  82% (7617/9288)
+Receiving objects:  83% (7710/9288)
+Receiving objects:  84% (7802/9288)
+Receiving objects:  85% (7895/9288)
+Receiving objects:  86% (7988/9288)
+Receiving objects:  87% (8081/9288)
+Receiving objects:  88% (8174/9288)
+Receiving objects:  89% (8267/9288)
+Receiving objects:  90% (8360/9288)
+Receiving objects:  91% (8453/9288)
+Receiving objects:  92% (8545/9288)
+Receiving objects:  93% (8638/9288)
+Receiving objects:  94% (8731/9288)
+Receiving objects:  95% (8824/9288)
+Receiving objects:  96% (8917/9288)
+Receiving objects:  97% (9010/9288)
+Receiving objects:  98% (9103/9288)
+Receiving objects:  99% (9196/9288)
+remote: Total 9288 (delta 26), reused 7318 (delta 24), pack-reused 0 (from 0)        
+Receiving objects: 100% (9288/9288)
+Receiving objects: 100% (9288/9288), 2.19 MiB | 15.60 MiB/s, done.
+Resolving deltas:   0% (0/26)
+Resolving deltas:   3% (1/26)
+Resolving deltas:   7% (2/26)
+Resolving deltas:  11% (3/26)
+Resolving deltas:  15% (4/26)
+Resolving deltas:  19% (5/26)
+Resolving deltas:  23% (6/26)
+Resolving deltas:  26% (7/26)
+Resolving deltas:  30% (8/26)
+Resolving deltas:  34% (9/26)
+Resolving deltas:  38% (10/26)
+Resolving deltas:  42% (11/26)
+Resolving deltas:  46% (12/26)
+Resolving deltas:  50% (13/26)
+Resolving deltas:  53% (14/26)
+Resolving deltas:  57% (15/26)
+Resolving deltas:  61% (16/26)
+Resolving deltas:  65% (17/26)
+Resolving deltas:  69% (18/26)
+Resolving deltas:  73% (19/26)
+Resolving deltas:  76% (20/26)
+Resolving deltas:  80% (21/26)
+Resolving deltas:  84% (22/26)
+Resolving deltas:  88% (23/26)
+Resolving deltas:  92% (24/26)
+Resolving deltas:  96% (25/26)
+Resolving deltas: 100% (26/26)
+Resolving deltas: 100% (26/26), done.
+From https://github.com/dotnet/runtime
+ * [new ref]         <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1 --filter=blob:none +d3a3e45fab56783ab5c44c461637cd606d2e09ae
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/dotnet/runtime
+ * branch            d3a3e45fab56783ab5c44c461637cd606d2e09ae -> FETCH_HEAD
+##[command]git --config-env=http.extraheader=env_var_http.extraheader checkout --progress --force refs/remotes/origin/d3a3e45fab56783ab5c44c461637cd606d2e09ae
+Note: switching to 'refs/remotes/origin/d3a3e45fab56783ab5c44c461637cd606d2e09ae'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at d3a3e45 Merge f0cfba973ef28f707a1c5d10ef95a4764b3eaa7f into c3264fc697b83ca874bec7cb97b321e99ca612ae
+##[section]Finishing: Checkout dotnet/runtime@refs/pull/138111/merge to s
+##[section]Starting: Restore Helix Job Monitor
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+./eng/common/dotnet.sh tool restore
+========================== Starting Command Output ===========================
+[command]/bin/bash /mnt/vss/_work/_temp/3a99875a-75cc-4b94-8ebe-bc445575404e.sh
+Downloading 'https://builds.dotnet.microsoft.com/dotnet/scripts/v1/dotnet-install.sh'
+  Attempting to install 'sdk v11.0.101' from public_location.
+dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz
+dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz size is 211478232 bytes.
+dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 211478232 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 11.0.101
+dotnet-install: Adding to current process PATH: `/mnt/vss/_work/1/s/.dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+Tool 'coverlet.console' (version '6.0.4') was restored. Available commands: coverlet
+Tool 'dotnet-reportgenerator-globaltool' (version '5.4.3') was restored. Available commands: reportgenerator
+Tool 'microsoft.dotnet.xharness.cli' (version '11.0.0-prerelease.26611.4') was restored. Available commands: xharness
+Tool 'microsoft.visualstudio.slngen.tool' (version '12.0.15') was restored. Available commands: slngen
+Tool 'microsoft.dotnet.helix.jobmonitor' (version '11.0.0-beta.26616.125') was restored. Available commands: dotnet-helix-job-monitor
+
+A newer version of tool 'coverlet.console' is available (version '10.1.1'). Consider updating your manifest file.
+A newer version of tool 'dotnet-reportgenerator-globaltool' is available (version '5.6.3'). Consider updating your manifest file.
+A newer version of tool 'microsoft.visualstudio.slngen.tool' is available (version '13.0.4'). Consider updating your manifest file.
+
+Restore was successful.
+
+##[section]Finishing: Restore Helix Job Monitor
+##[section]Starting: Monitor Helix Jobs
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+bash "$BUILD_SOURCESDIRECTORY/eng/common/run-helix-job-monitor.sh"
+========================== Starting Command Output ===========================
+[command]/bin/bash /mnt/vss/_work/_temp/e783ddb5-7c21-491d-a45c-27828d59bade.sh
+[40m[32minfo[39m[22m[49m: Monitoring Helix jobs for stage Build of build 1742126:
+      https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742126
+[40m[32minfo[39m[22m[49m: 📖 Read more about what this monitor job does: https://github.com/dotnet/arcade/blob/main/src/Microsoft.DotNet.Helix/Sdk/Readme.md#helix-job-monitor-for-azure-devops
+[40m[32minfo[39m[22m[49m: 🔁 Checking for failed Helix jobs to resubmit the failed work items...
+[40m[32minfo[39m[22m[49m: No failed jobs found to resubmit
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 30 running / 65 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 95 Azure DevOps job(s) before the monitor can finish:
+      - android-arm64 Release AllSubsets_CoreCLR_Smoke  [state=pending, result=none]
+      - android-x64 Release AllSubsets_CoreCLR_Smoke  [state=pending, result=none]
+      - browser-wasm linux Release LibraryTests  [state=pending, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR  [state=pending, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8  [state=pending, result=none]
+      - browser-wasm linux Release LibraryTests_EAT  [state=pending, result=none]
+      - browser-wasm linux Release LibraryTests_Smoke_AOT  [state=pending, result=none]
+      - browser-wasm linux release MonoAOTOffsets  [state=pending, result=none]
+      - browser-wasm windows Release LibraryTests  [state=pending, result=none]
+      - browser-wasm windows Release LibraryTests_Smoke_AOT  [state=pending, result=none]
+      - ... and 85 more
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 72 running / 23 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 95 Azure DevOps job(s) before the monitor can finish:
+      - android-arm64 Release AllSubsets_CoreCLR_Smoke  [state=inProgress, result=none]
+      - android-x64 Release AllSubsets_CoreCLR_Smoke  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests_EAT  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests_Smoke_AOT  [state=inProgress, result=none]
+      - browser-wasm linux release MonoAOTOffsets  [state=inProgress, result=none]
+      - browser-wasm windows Release LibraryTests  [state=pending, result=none]
+      - browser-wasm windows Release LibraryTests_Smoke_AOT  [state=pending, result=none]
+      - ... and 85 more
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 3 completed / 92 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 92 Azure DevOps job(s) before the monitor can finish:
+      - android-arm64 Release AllSubsets_CoreCLR_Smoke  [state=inProgress, result=none]
+      - android-x64 Release AllSubsets_CoreCLR_Smoke  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests_EAT  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests_Smoke_AOT  [state=inProgress, result=none]
+      - browser-wasm linux release MonoAOTOffsets  [state=inProgress, result=none]
+      - browser-wasm windows Release LibraryTests  [state=inProgress, result=none]
+      - browser-wasm windows Release LibraryTests_Smoke_AOT  [state=inProgress, result=none]
+      - ... and 82 more
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 9 completed / 86 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 86 Azure DevOps job(s) before the monitor can finish:
+      - android-arm64 Release AllSubsets_CoreCLR_Smoke  [state=inProgress, result=none]
+      - android-x64 Release AllSubsets_CoreCLR_Smoke  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests_EAT  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests_Smoke_AOT  [state=inProgress, result=none]
+      - browser-wasm windows Release LibraryTests  [state=inProgress, result=none]
+      - browser-wasm windows Release LibraryTests_Smoke_AOT  [state=inProgress, result=none]
+      - coreclr Common Pri0 Test Build AnyOS AnyCPU checked [state=inProgress, result=none]
+      - ... and 76 more
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 16 completed / 79 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 79 Azure DevOps job(s) before the monitor can finish:
+      - android-arm64 Release AllSubsets_CoreCLR_Smoke  [state=inProgress, result=none]
+      - android-x64 Release AllSubsets_CoreCLR_Smoke  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests_EAT  [state=inProgress, result=none]
+      - browser-wasm linux Release LibraryTests_Smoke_AOT  [state=inProgress, result=none]
+      - browser-wasm windows Release LibraryTests  [state=inProgress, result=none]
+      - browser-wasm windows Release LibraryTests_Smoke_AOT  [state=inProgress, result=none]
+      - coreclr Common Pri0 Test Build AnyOS AnyCPU checked [state=inProgress, result=none]
+      - ... and 69 more
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 3 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 3 waiting
+                 Azure DevOps jobs: 24 completed / 71 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job linux-x64 Release NativeAOT - azurelinux.4.amd64.open (0648c384-6d83-4c37-9470-9a04baa9b4ba) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/0648c384-6d83-4c37-9470-9a04baa9b4ba/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Release NativeAOT - azurelinux.4.amd64.open (0648c384-6d83-4c37-9470-9a04baa9b4ba)' succeeded (1 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/0648c384-6d83-4c37-9470-9a04baa9b4ba/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Release NativeAOT - azurelinux.4.amd64.open (0648c384-6d83-4c37-9470-9a04baa9b4ba)': 1 work item(s), 1 recognized result file(s), and 27 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 1 processed / 1 completed / 8 running / 0 waiting
+                 Helix work items: 1 processed / 1 completed / 1 running / 890 waiting
+                 Azure DevOps jobs: 29 completed / 66 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job osx-arm64 Release NativeAOT - osx.26.arm64.open (5be87788-6413-4b2e-995b-ee7e1f46b50e) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/5be87788-6413-4b2e-995b-ee7e1f46b50e/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-arm64 Release NativeAOT - osx.26.arm64.open (5be87788-6413-4b2e-995b-ee7e1f46b50e)' succeeded (1 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/5be87788-6413-4b2e-995b-ee7e1f46b50e/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-arm64 Release NativeAOT - osx.26.arm64.open (5be87788-6413-4b2e-995b-ee7e1f46b50e)': 1 work item(s), 1 recognized result file(s), and 20 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux-x64 Debug NativeAOT - azurelinux.4.amd64.open (cc07b0a5-9292-468f-ac5d-7a2b695da0cd) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/cc07b0a5-9292-468f-ac5d-7a2b695da0cd/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Debug NativeAOT - azurelinux.4.amd64.open (cc07b0a5-9292-468f-ac5d-7a2b695da0cd)' succeeded (1 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/cc07b0a5-9292-468f-ac5d-7a2b695da0cd/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Debug NativeAOT - azurelinux.4.amd64.open (cc07b0a5-9292-468f-ac5d-7a2b695da0cd)': 1 work item(s), 1 recognized result file(s), and 27 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 3 processed / 3 completed / 14 running / 0 waiting
+                 Helix work items: 3 processed / 3 completed / 683 running / 565 waiting
+                 Azure DevOps jobs: 45 completed / 51 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job linux-x64 Debug Mono_MiniJIT_LibrariesTests - azurelinux.4.amd64.open (eac0d5a3-3978-4c4c-bc9e-eec03ffe246f) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/eac0d5a3-3978-4c4c-bc9e-eec03ffe246f/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Debug Mono_MiniJIT_LibrariesTests - azurelinux.4.amd64.open (eac0d5a3-3978-4c4c-bc9e-eec03ffe246f)' succeeded (257 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/eac0d5a3-3978-4c4c-bc9e-eec03ffe246f/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Debug Mono_MiniJIT_LibrariesTests - azurelinux.4.amd64.open (eac0d5a3-3978-4c4c-bc9e-eec03ffe246f)': 257 work item(s), 257 recognized result file(s), and 129499 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-arm64 Release NativeAOT - windows.11.arm64.open (2b7099ca-f83d-4332-b9e0-0767b25d8fd8) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/2b7099ca-f83d-4332-b9e0-0767b25d8fd8/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-arm64 Release NativeAOT - windows.11.arm64.open (2b7099ca-f83d-4332-b9e0-0767b25d8fd8)' succeeded (1 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/2b7099ca-f83d-4332-b9e0-0767b25d8fd8/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-arm64 Release NativeAOT - windows.11.arm64.open (2b7099ca-f83d-4332-b9e0-0767b25d8fd8)': 1 work item(s), 1 recognized result file(s), and 23 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job osx-x64 Debug Mono_MiniJIT_LibrariesTests - osx.15.amd64.open (1071b89a-2bb2-460c-9bb5-fba147629dde) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/1071b89a-2bb2-460c-9bb5-fba147629dde/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-x64 Debug Mono_MiniJIT_LibrariesTests - osx.15.amd64.open (1071b89a-2bb2-460c-9bb5-fba147629dde)' succeeded (256 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/1071b89a-2bb2-460c-9bb5-fba147629dde/details
+[40m[32minfo[39m[22m[49m: Job osx-x64 release CoreCLR_AllSubsets - osx.15.amd64.open (83b2332c-b77e-4a19-8b80-7c40843484b0) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/83b2332c-b77e-4a19-8b80-7c40843484b0/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-x64 release CoreCLR_AllSubsets - osx.15.amd64.open (83b2332c-b77e-4a19-8b80-7c40843484b0)' succeeded (3 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/83b2332c-b77e-4a19-8b80-7c40843484b0/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-x64 release CoreCLR_AllSubsets - osx.15.amd64.open (83b2332c-b77e-4a19-8b80-7c40843484b0)': 3 work item(s), 3 recognized result file(s), and 525 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-x64 Debug Mono_MiniJIT_LibrariesTests - osx.15.amd64.open (1071b89a-2bb2-460c-9bb5-fba147629dde)': 256 work item(s), 256 recognized result file(s), and 126309 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 7 processed / 7 completed / 16 running / 0 waiting
+                 Helix work items: 520 processed / 520 completed / 654 running / 862 waiting
+                 Azure DevOps jobs: 56 completed / 41 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job windows-x64 Release NativeAOT - windows.10.amd64.open.svc (7c441312-36d3-41e7-8108-bdb70914f1d9) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/7c441312-36d3-41e7-8108-bdb70914f1d9/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 Release NativeAOT - windows.10.amd64.open.svc (7c441312-36d3-41e7-8108-bdb70914f1d9)' succeeded (1 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/7c441312-36d3-41e7-8108-bdb70914f1d9/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Release NativeAOT - windows.10.amd64.open.svc (7c441312-36d3-41e7-8108-bdb70914f1d9)': 1 work item(s), 1 recognized result file(s), and 28 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-x64 Debug NativeAOT - windows.10.amd64.open.svc (391a1cf2-c3f4-4a90-8a45-e6d808253537) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/391a1cf2-c3f4-4a90-8a45-e6d808253537/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 Debug NativeAOT - windows.10.amd64.open.svc (391a1cf2-c3f4-4a90-8a45-e6d808253537)' succeeded (1 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/391a1cf2-c3f4-4a90-8a45-e6d808253537/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Debug NativeAOT - windows.10.amd64.open.svc (391a1cf2-c3f4-4a90-8a45-e6d808253537)': 1 work item(s), 1 recognized result file(s), and 28 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux_musl-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (a1a8ef35-66b6-4fdc-aa4d-6eccafa76b64) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/a1a8ef35-66b6-4fdc-aa4d-6eccafa76b64/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux_musl-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (a1a8ef35-66b6-4fdc-aa4d-6eccafa76b64)' succeeded (3 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/a1a8ef35-66b6-4fdc-aa4d-6eccafa76b64/details
+##[warning]The job is currently being throttled by the server. You may experience delays in console line output, job status reporting, and task log uploads.
+##[warning]Link to resource utilization page (global 1-hour view): https://dev.azure.com:443/dnceng-public/_usersSettings/usage?tab=pipelines&queryDate=2026-12-21T08%3a06%3a59%2c2026-12-21T09%3a06%3a59.
+Link to resource utilization page (1-hour view by pipeline): https://dev.azure.com:443/dnceng-public/_usersSettings/usage?tab=pipelines&queryDate=2026-12-21T08%3a06%3a59%2c2026-12-21T09%3a06%3a59&keywords=20261221.4&definition=runtime.
+[40m[32minfo[39m[22m[49m: Job windows-x86 Release Libraries_NET481 - windows.10.amd64.client.open.svc (00f26098-70ab-440d-aee8-36312bd614d0) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/00f26098-70ab-440d-aee8-36312bd614d0/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x86 Release Libraries_NET481 - windows.10.amd64.client.open.svc (00f26098-70ab-440d-aee8-36312bd614d0)' succeeded (105 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/00f26098-70ab-440d-aee8-36312bd614d0/details
+[40m[32minfo[39m[22m[49m: Job linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (246f98e7-abc8-4942-a4e8-aedb35e45dc6) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/246f98e7-abc8-4942-a4e8-aedb35e45dc6/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (246f98e7-abc8-4942-a4e8-aedb35e45dc6)' succeeded (3 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/246f98e7-abc8-4942-a4e8-aedb35e45dc6/details
+[40m[32minfo[39m[22m[49m: Job android-arm64 Release AllSubsets_CoreCLR_Smoke - windows.11.amd64.android.open (9ae368d0-fdec-4369-86f1-03e088fecf4b) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/9ae368d0-fdec-4369-86f1-03e088fecf4b/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'android-arm64 Release AllSubsets_CoreCLR_Smoke - windows.11.amd64.android.open (9ae368d0-fdec-4369-86f1-03e088fecf4b)' succeeded (10 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/9ae368d0-fdec-4369-86f1-03e088fecf4b/details
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 9 processed / 13 completed / 19 running / 0 waiting
+                 Helix work items: 522 processed / 643 completed / 1400 running / 1316 waiting
+                 Azure DevOps jobs: 62 completed / 37 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job linux-x64 Debug Mono_Interpreter_LibrariesTests - azurelinux.4.amd64.open (4ced38f6-1b81-41ff-84ee-1540d4c2ecc6) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/4ced38f6-1b81-41ff-84ee-1540d4c2ecc6/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Debug Mono_Interpreter_LibrariesTests - azurelinux.4.amd64.open (4ced38f6-1b81-41ff-84ee-1540d4c2ecc6)' succeeded (257 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/4ced38f6-1b81-41ff-84ee-1540d4c2ecc6/details
+[40m[32minfo[39m[22m[49m: Job ios-arm64 Release AllSubsets_NativeAOT_Smoke - osx.15.amd64.iphone.open (9ce84377-1f39-48a3-90b0-70b62868ea2c) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/9ce84377-1f39-48a3-90b0-70b62868ea2c/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'ios-arm64 Release AllSubsets_NativeAOT_Smoke - osx.15.amd64.iphone.open (9ce84377-1f39-48a3-90b0-70b62868ea2c)' succeeded (4 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/9ce84377-1f39-48a3-90b0-70b62868ea2c/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux_musl-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (a1a8ef35-66b6-4fdc-aa4d-6eccafa76b64)': 3 work item(s), 3 recognized result file(s), and 519 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (246f98e7-abc8-4942-a4e8-aedb35e45dc6)': 3 work item(s), 3 recognized result file(s), and 519 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'android-arm64 Release AllSubsets_CoreCLR_Smoke - windows.11.amd64.android.open (9ae368d0-fdec-4369-86f1-03e088fecf4b)': 10 work item(s), 8 recognized result file(s), and 13993 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (1d84d2d7-f67d-40f8-b439-08bb25741003) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/1d84d2d7-f67d-40f8-b439-08bb25741003/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (1d84d2d7-f67d-40f8-b439-08bb25741003)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/1d84d2d7-f67d-40f8-b439-08bb25741003/details
+[40m[32minfo[39m[22m[49m: Job linux-x64 checked CoreCLR_ReleaseLibraries - azurelinux.4.amd64.open (81932cad-e6ae-409f-8212-cc83a293f7c6) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/81932cad-e6ae-409f-8212-cc83a293f7c6/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 checked CoreCLR_ReleaseLibraries - azurelinux.4.amd64.open (81932cad-e6ae-409f-8212-cc83a293f7c6)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/81932cad-e6ae-409f-8212-cc83a293f7c6/details
+[40m[32minfo[39m[22m[49m: Job wasi-wasm linux Release LibraryTestsCoreCLR_WASI - azurelinux.4.amd64.open (94b8f834-d4e1-42a2-aa9a-fdb75af2a848) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/94b8f834-d4e1-42a2-aa9a-fdb75af2a848/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'wasi-wasm linux Release LibraryTestsCoreCLR_WASI - azurelinux.4.amd64.open (94b8f834-d4e1-42a2-aa9a-fdb75af2a848)' succeeded (1 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/94b8f834-d4e1-42a2-aa9a-fdb75af2a848/details
+[40m[32minfo[39m[22m[49m: Job linux_musl-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (d873d414-f3e6-4144-a47e-9ad31d06ffb8) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/d873d414-f3e6-4144-a47e-9ad31d06ffb8/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux_musl-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (d873d414-f3e6-4144-a47e-9ad31d06ffb8)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/d873d414-f3e6-4144-a47e-9ad31d06ffb8/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Debug Mono_Interpreter_LibrariesTests - azurelinux.4.amd64.open (4ced38f6-1b81-41ff-84ee-1540d4c2ecc6)': 257 work item(s), 257 recognized result file(s), and 132075 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux-arm64 Release NativeAOT - azurelinux.4.arm64.open (7bc61ef1-1c88-4d9a-ab52-68c8f40b9623) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/7bc61ef1-1c88-4d9a-ab52-68c8f40b9623/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-arm64 Release NativeAOT - azurelinux.4.arm64.open (7bc61ef1-1c88-4d9a-ab52-68c8f40b9623)' succeeded (1 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/7bc61ef1-1c88-4d9a-ab52-68c8f40b9623/details
+[40m[32minfo[39m[22m[49m: Job windows-arm64 Release NativeAOT_Libraries - windows.11.arm64.open (a9dfa905-51b6-44cf-bb2a-a55972728e77) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/a9dfa905-51b6-44cf-bb2a-a55972728e77/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-arm64 Release NativeAOT_Libraries - windows.11.arm64.open (a9dfa905-51b6-44cf-bb2a-a55972728e77)' succeeded (12 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/a9dfa905-51b6-44cf-bb2a-a55972728e77/details
+[40m[32minfo[39m[22m[49m: Job linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (cfa8f8b3-3891-4201-b36a-c0c2239b23b7) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/cfa8f8b3-3891-4201-b36a-c0c2239b23b7/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (cfa8f8b3-3891-4201-b36a-c0c2239b23b7)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/cfa8f8b3-3891-4201-b36a-c0c2239b23b7/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x86 Release Libraries_NET481 - windows.10.amd64.client.open.svc (00f26098-70ab-440d-aee8-36312bd614d0)': 105 work item(s), 105 recognized result file(s), and 42239 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'ios-arm64 Release AllSubsets_NativeAOT_Smoke - osx.15.amd64.iphone.open (9ce84377-1f39-48a3-90b0-70b62868ea2c)': 4 work item(s), 1 recognized result file(s), and 10269 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-arm64 Release NativeAOT - azurelinux.4.arm64.open (7bc61ef1-1c88-4d9a-ab52-68c8f40b9623)': 1 work item(s), 1 recognized result file(s), and 22 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 checked CoreCLR_ReleaseLibraries - azurelinux.4.amd64.open (81932cad-e6ae-409f-8212-cc83a293f7c6)': 260 work item(s), 260 recognized result file(s), and 127615 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (1d84d2d7-f67d-40f8-b439-08bb25741003)': 260 work item(s), 260 recognized result file(s), and 136727 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux_musl-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (d873d414-f3e6-4144-a47e-9ad31d06ffb8)': 260 work item(s), 260 recognized result file(s), and 136954 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Debug CoreCLR_AllSubsets - azurelinux.4.amd64.open (cfa8f8b3-3891-4201-b36a-c0c2239b23b7)': 260 work item(s), 260 recognized result file(s), and 137053 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'wasi-wasm linux Release LibraryTestsCoreCLR_WASI - azurelinux.4.amd64.open (94b8f834-d4e1-42a2-aa9a-fdb75af2a848)': 1 work item(s), 1 recognized result file(s), and 10334 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-arm64 Release NativeAOT_Libraries - windows.11.arm64.open (a9dfa905-51b6-44cf-bb2a-a55972728e77)': 12 work item(s), 12 recognized result file(s), and 36427 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 22 processed / 22 completed / 14 running / 0 waiting
+                 Helix work items: 1958 processed / 1958 completed / 552 running / 1339 waiting
+                 Azure DevOps jobs: 70 completed / 29 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job coreclr  Pri0 Runtime Tests Run  linux x64 checked - azurelinux.4.amd64.open (13947ee3-840d-4f79-b766-66c189b634f0) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/13947ee3-840d-4f79-b766-66c189b634f0/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'coreclr  Pri0 Runtime Tests Run  linux x64 checked - azurelinux.4.amd64.open (13947ee3-840d-4f79-b766-66c189b634f0)' succeeded (78 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/13947ee3-840d-4f79-b766-66c189b634f0/details
+[40m[32minfo[39m[22m[49m: Job browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8 - azurelinux.4.amd64.open (612f4e9a-95d3-4c6e-a413-cc618c8fa0ac) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/612f4e9a-95d3-4c6e-a413-cc618c8fa0ac/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8 - azurelinux.4.amd64.open (612f4e9a-95d3-4c6e-a413-cc618c8fa0ac)' succeeded (4 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/612f4e9a-95d3-4c6e-a413-cc618c8fa0ac/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'coreclr  Pri0 Runtime Tests Run  linux x64 checked - azurelinux.4.amd64.open (13947ee3-840d-4f79-b766-66c189b634f0)': 78 work item(s), 77 recognized result file(s), and 3952 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux-x64 Debug CoreCLR_AllSubsets - ubuntu.2604.amd64.open.rt (c1f3e069-f394-409c-95af-dbd7c876078d) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/c1f3e069-f394-409c-95af-dbd7c876078d/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Debug CoreCLR_AllSubsets - ubuntu.2604.amd64.open.rt (c1f3e069-f394-409c-95af-dbd7c876078d)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/c1f3e069-f394-409c-95af-dbd7c876078d/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Debug CoreCLR_AllSubsets - ubuntu.2604.amd64.open.rt (c1f3e069-f394-409c-95af-dbd7c876078d)': 260 work item(s), 260 recognized result file(s), and 137116 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 24 processed / 25 completed / 21 running / 0 waiting
+                 Helix work items: 2296 processed / 2300 completed / 1028 running / 1491 waiting
+                 Azure DevOps jobs: 76 completed / 23 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job maccatalyst-arm64 Release AllSubsets_NativeAOT_Smoke - osx.26.arm64.open (731ff4d1-3e76-4526-a01e-c1380fef2d02) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/731ff4d1-3e76-4526-a01e-c1380fef2d02/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'maccatalyst-arm64 Release AllSubsets_NativeAOT_Smoke - osx.26.arm64.open (731ff4d1-3e76-4526-a01e-c1380fef2d02)' succeeded (4 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/731ff4d1-3e76-4526-a01e-c1380fef2d02/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8 - azurelinux.4.amd64.open (612f4e9a-95d3-4c6e-a413-cc618c8fa0ac)': 4 work item(s), 4 recognized result file(s), and 11584 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job osx-x64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - osx.15.amd64.open (0f848a75-73a0-465d-9559-99808002a2fe) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/0f848a75-73a0-465d-9559-99808002a2fe/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-x64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - osx.15.amd64.open (0f848a75-73a0-465d-9559-99808002a2fe)' succeeded (72 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/0f848a75-73a0-465d-9559-99808002a2fe/details
+[40m[32minfo[39m[22m[49m: Job linux-arm64 Release NativeAOT_Libraries - azurelinux.4.arm64.open (c218d00f-d1a1-4672-8155-03edeeb68a8a) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/c218d00f-d1a1-4672-8155-03edeeb68a8a/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-arm64 Release NativeAOT_Libraries - azurelinux.4.arm64.open (c218d00f-d1a1-4672-8155-03edeeb68a8a)' succeeded (12 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/c218d00f-d1a1-4672-8155-03edeeb68a8a/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-x64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - osx.15.amd64.open (0f848a75-73a0-465d-9559-99808002a2fe)': 72 work item(s), 71 recognized result file(s), and 3449 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job coreclr  Pri0 Runtime Tests Run  osx x64 checked - osx.15.amd64.open (0a5f7a71-2760-46d7-b3b0-136af6c01190) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/0a5f7a71-2760-46d7-b3b0-136af6c01190/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'coreclr  Pri0 Runtime Tests Run  osx x64 checked - osx.15.amd64.open (0a5f7a71-2760-46d7-b3b0-136af6c01190)' succeeded (78 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/0a5f7a71-2760-46d7-b3b0-136af6c01190/details
+[40m[32minfo[39m[22m[49m: Job browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8 - azurelinux.4.amd64.open (3233f796-7267-4d15-9853-1834e25fb671) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/3233f796-7267-4d15-9853-1834e25fb671/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8 - azurelinux.4.amd64.open (3233f796-7267-4d15-9853-1834e25fb671)' succeeded (6 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/3233f796-7267-4d15-9853-1834e25fb671/details
+[40m[32minfo[39m[22m[49m: Job maccatalyst-arm64 Release AllSubsets_CoreCLR_Smoke - osx.26.arm64.open (36d3a509-8312-4e06-8544-f7d229e8a957) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/36d3a509-8312-4e06-8544-f7d229e8a957/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'maccatalyst-arm64 Release AllSubsets_CoreCLR_Smoke - osx.26.arm64.open (36d3a509-8312-4e06-8544-f7d229e8a957)' succeeded (3 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/36d3a509-8312-4e06-8544-f7d229e8a957/details
+[40m[32minfo[39m[22m[49m: Job windows-x64 Checked NativeAOT - windows.10.amd64.open.svc (39639f86-76cd-4b04-8095-b6a7cf435ffd) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/39639f86-76cd-4b04-8095-b6a7cf435ffd/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 Checked NativeAOT - windows.10.amd64.open.svc (39639f86-76cd-4b04-8095-b6a7cf435ffd)' succeeded (6 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/39639f86-76cd-4b04-8095-b6a7cf435ffd/details
+[40m[32minfo[39m[22m[49m: Job linux_musl-x64 Debug Libraries_CheckedCoreCLR - azurelinux.4.amd64.open (3eff7438-f878-4b36-8deb-8f00f15d2934) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/3eff7438-f878-4b36-8deb-8f00f15d2934/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux_musl-x64 Debug Libraries_CheckedCoreCLR - azurelinux.4.amd64.open (3eff7438-f878-4b36-8deb-8f00f15d2934)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/3eff7438-f878-4b36-8deb-8f00f15d2934/details
+[40m[32minfo[39m[22m[49m: Job osx-arm64 Debug CoreCLR_AllSubsets - osx.26.arm64.open (437fb032-fa49-4191-a94e-95d23b17d629) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/437fb032-fa49-4191-a94e-95d23b17d629/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-arm64 Debug CoreCLR_AllSubsets - osx.26.arm64.open (437fb032-fa49-4191-a94e-95d23b17d629)' succeeded (3 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/437fb032-fa49-4191-a94e-95d23b17d629/details
+[40m[32minfo[39m[22m[49m: Job osx-arm64 Debug CoreCLR_AllSubsets - osx.26.arm64.open (491f7eda-84f0-4ce1-8220-6e0f9bbef337) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/491f7eda-84f0-4ce1-8220-6e0f9bbef337/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-arm64 Debug CoreCLR_AllSubsets - osx.26.arm64.open (491f7eda-84f0-4ce1-8220-6e0f9bbef337)' succeeded (259 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/491f7eda-84f0-4ce1-8220-6e0f9bbef337/details
+[40m[32minfo[39m[22m[49m: Job android-x64 Release AllSubsets_CoreCLR_Smoke - ubuntu.2204.amd64.android.29.open.svc (5563e931-5a35-4c92-8b9f-9f72a9571f94) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/5563e931-5a35-4c92-8b9f-9f72a9571f94/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'android-x64 Release AllSubsets_CoreCLR_Smoke - ubuntu.2204.amd64.android.29.open.svc (5563e931-5a35-4c92-8b9f-9f72a9571f94)' succeeded (9 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/5563e931-5a35-4c92-8b9f-9f72a9571f94/details
+[40m[32minfo[39m[22m[49m: Job osx-arm64 Release NativeAOT_Libraries - osx.26.arm64.open (86109c12-4605-4f36-abe7-fbddc533dd5b) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/86109c12-4605-4f36-abe7-fbddc533dd5b/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-arm64 Release NativeAOT_Libraries - osx.26.arm64.open (86109c12-4605-4f36-abe7-fbddc533dd5b)' succeeded (12 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/86109c12-4605-4f36-abe7-fbddc533dd5b/details
+[40m[32minfo[39m[22m[49m: Job osx-arm64 Debug Libraries_CheckedCoreCLR - osx.26.arm64.open (ba7bbd84-0a03-4dca-9fec-6eb7df6150a5) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/ba7bbd84-0a03-4dca-9fec-6eb7df6150a5/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-arm64 Debug Libraries_CheckedCoreCLR - osx.26.arm64.open (ba7bbd84-0a03-4dca-9fec-6eb7df6150a5)' succeeded (259 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/ba7bbd84-0a03-4dca-9fec-6eb7df6150a5/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'coreclr  Pri0 Runtime Tests Run  osx x64 checked - osx.15.amd64.open (0a5f7a71-2760-46d7-b3b0-136af6c01190)': 78 work item(s), 77 recognized result file(s), and 3952 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Checked NativeAOT - windows.10.amd64.open.svc (39639f86-76cd-4b04-8095-b6a7cf435ffd)': 6 work item(s), 6 recognized result file(s), and 661 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'android-x64 Release AllSubsets_CoreCLR_Smoke - ubuntu.2204.amd64.android.29.open.svc (5563e931-5a35-4c92-8b9f-9f72a9571f94)': 9 work item(s), 7 recognized result file(s), and 12738 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-arm64 Debug CoreCLR_AllSubsets - osx.26.arm64.open (437fb032-fa49-4191-a94e-95d23b17d629)': 3 work item(s), 3 recognized result file(s), and 525 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'maccatalyst-arm64 Release AllSubsets_NativeAOT_Smoke - osx.26.arm64.open (731ff4d1-3e76-4526-a01e-c1380fef2d02)': 4 work item(s), 1 recognized result file(s), and 10270 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-arm64 Debug CoreCLR_AllSubsets - osx.26.arm64.open (491f7eda-84f0-4ce1-8220-6e0f9bbef337)': 259 work item(s), 259 recognized result file(s), and 133580 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 32 processed / 38 completed / 15 running / 0 waiting
+                 Helix work items: 2731 processed / 3283 completed / 131 running / 2347 waiting
+                 Azure DevOps jobs: 85 completed / 15 running / 1 waiting
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux_musl-x64 Debug Libraries_CheckedCoreCLR - azurelinux.4.amd64.open (3eff7438-f878-4b36-8deb-8f00f15d2934)': 260 work item(s), 260 recognized result file(s), and 127530 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-arm64 Release NativeAOT_Libraries - azurelinux.4.arm64.open (c218d00f-d1a1-4672-8155-03edeeb68a8a)': 12 work item(s), 12 recognized result file(s), and 30243 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-x64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - windows.10.amd64.open.svc (906d0481-8340-4551-bdc1-bd31b9fdc370) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/906d0481-8340-4551-bdc1-bd31b9fdc370/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - windows.10.amd64.open.svc (906d0481-8340-4551-bdc1-bd31b9fdc370)' succeeded (75 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/906d0481-8340-4551-bdc1-bd31b9fdc370/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-arm64 Debug Libraries_CheckedCoreCLR - osx.26.arm64.open (ba7bbd84-0a03-4dca-9fec-6eb7df6150a5)': 259 work item(s), 259 recognized result file(s), and 124424 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job browser-wasm linux Release LibraryTests_Smoke_AOT - azurelinux.4.amd64.open (50219cf6-06c6-42a3-bd78-2c561d49ec8a) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/50219cf6-06c6-42a3-bd78-2c561d49ec8a/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm linux Release LibraryTests_Smoke_AOT - azurelinux.4.amd64.open (50219cf6-06c6-42a3-bd78-2c561d49ec8a)' succeeded (4 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/50219cf6-06c6-42a3-bd78-2c561d49ec8a/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'maccatalyst-arm64 Release AllSubsets_CoreCLR_Smoke - osx.26.arm64.open (36d3a509-8312-4e06-8544-f7d229e8a957)': 3 work item(s), 1 recognized result file(s), and 10349 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - windows.10.amd64.open.svc (906d0481-8340-4551-bdc1-bd31b9fdc370)': 75 work item(s), 74 recognized result file(s), and 3461 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm linux Release LibraryTestsCoreCLR_SmokeFirefoxV8 - azurelinux.4.amd64.open (3233f796-7267-4d15-9853-1834e25fb671)': 6 work item(s), 6 recognized result file(s), and 12214 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-arm64 Release NativeAOT_Libraries - osx.26.arm64.open (86109c12-4605-4f36-abe7-fbddc533dd5b)': 12 work item(s), 12 recognized result file(s), and 36121 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm linux Release LibraryTests_Smoke_AOT - azurelinux.4.amd64.open (50219cf6-06c6-42a3-bd78-2c561d49ec8a)': 4 work item(s), 4 recognized result file(s), and 14915 test result(s) uploaded.
+##[warning]Work item 'iOS.CoreCLR.Interpreter.Test' in job 'ios-arm64 Release AllSubsets_CoreCLR_Smoke - osx.15.amd64.iphone.open (6fce97a1-b9cb-4099-8b35-284c485f2c80)' failed (Finished, exit code 21).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-pull-138111-merge-6fce97a1b9cb40998b/iOS.CoreCLR.Interpreter.Test.Attempt.2/1/console.683c3faa.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 40 processed / 40 completed / 18 running / 0 waiting
+                 Helix work items: 3362 processed / 3362 completed / 846 running / 1910 waiting
+                 Azure DevOps jobs: 95 completed / 5 running / 3 waiting
+[40m[32minfo[39m[22m[49m: Job linux-x64 Release AllSubsets_Mono_LLVMAot_RuntimeTests llvmaot - azurelinux.4.amd64.open (34d22387-aa65-4d44-b0ac-b5ae4297e471) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/34d22387-aa65-4d44-b0ac-b5ae4297e471/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-x64 Release AllSubsets_Mono_LLVMAot_RuntimeTests llvmaot - azurelinux.4.amd64.open (34d22387-aa65-4d44-b0ac-b5ae4297e471)' succeeded (72 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/34d22387-aa65-4d44-b0ac-b5ae4297e471/details
+[40m[32minfo[39m[22m[49m: Job linux-arm64 Debug Mono_MiniJIT_LibrariesTests - azurelinux.4.arm64.open (61bac0d2-6d6e-4c10-b224-5aa52aa5a4d6) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/61bac0d2-6d6e-4c10-b224-5aa52aa5a4d6/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-arm64 Debug Mono_MiniJIT_LibrariesTests - azurelinux.4.arm64.open (61bac0d2-6d6e-4c10-b224-5aa52aa5a4d6)' succeeded (257 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/61bac0d2-6d6e-4c10-b224-5aa52aa5a4d6/details
+[40m[32minfo[39m[22m[49m: Job ios-arm64 Release AllSubsets_CoreCLR_Smoke - osx.15.amd64.iphone.open (6fce97a1-b9cb-4099-8b35-284c485f2c80) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/6fce97a1-b9cb-4099-8b35-284c485f2c80/details
+[40m[32minfo[39m[22m[49m: ❌ Job 'ios-arm64 Release AllSubsets_CoreCLR_Smoke - osx.15.amd64.iphone.open (6fce97a1-b9cb-4099-8b35-284c485f2c80)' failed (2 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/6fce97a1-b9cb-4099-8b35-284c485f2c80/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Release AllSubsets_Mono_LLVMAot_RuntimeTests llvmaot - azurelinux.4.amd64.open (34d22387-aa65-4d44-b0ac-b5ae4297e471)': 72 work item(s), 71 recognized result file(s), and 3439 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux-arm64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - azurelinux.4.arm64.open (016645a2-aa8c-47d9-b43b-47834a3ca61f) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/016645a2-aa8c-47d9-b43b-47834a3ca61f/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-arm64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - azurelinux.4.arm64.open (016645a2-aa8c-47d9-b43b-47834a3ca61f)' succeeded (72 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/016645a2-aa8c-47d9-b43b-47834a3ca61f/details
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 41 processed / 44 completed / 15 running / 0 waiting
+                 Helix work items: 3434 processed / 3766 completed / 2060 running / 572 waiting
+                 Azure DevOps jobs: 96 completed / 5 running / 2 waiting
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'ios-arm64 Release AllSubsets_CoreCLR_Smoke - osx.15.amd64.iphone.open (6fce97a1-b9cb-4099-8b35-284c485f2c80)': 3 work item(s), 1 recognized result file(s), and 10349 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-x64 Debug CoreCLR_AllSubsets - windows.server2025.amd64.open.svc (124e9801-7380-47a6-9f15-8e71a45cb22d) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/124e9801-7380-47a6-9f15-8e71a45cb22d/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 Debug CoreCLR_AllSubsets - windows.server2025.amd64.open.svc (124e9801-7380-47a6-9f15-8e71a45cb22d)' succeeded (282 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/124e9801-7380-47a6-9f15-8e71a45cb22d/details
+[40m[32minfo[39m[22m[49m: Job browser-wasm linux Release LibraryTests_EAT - azurelinux.4.amd64.open (1ed0cf6e-94c4-405a-85af-cdaa9a616332) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/1ed0cf6e-94c4-405a-85af-cdaa9a616332/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm linux Release LibraryTests_EAT - azurelinux.4.amd64.open (1ed0cf6e-94c4-405a-85af-cdaa9a616332)' succeeded (204 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/1ed0cf6e-94c4-405a-85af-cdaa9a616332/details
+[40m[32minfo[39m[22m[49m: Job windows-x86 release CoreCLR_AllSubsets - windows.server2025.amd64.open.svc (bd63ea14-e128-48b0-b3ce-f508148cb4af) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/bd63ea14-e128-48b0-b3ce-f508148cb4af/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x86 release CoreCLR_AllSubsets - windows.server2025.amd64.open.svc (bd63ea14-e128-48b0-b3ce-f508148cb4af)' succeeded (282 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/bd63ea14-e128-48b0-b3ce-f508148cb4af/details
+[40m[32minfo[39m[22m[49m: Job linux_musl-arm64 checked CoreCLR_ReleaseLibraries - azurelinux.4.arm64.open (cb1867bf-ace4-414f-a686-dad4cf16bf08) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/cb1867bf-ace4-414f-a686-dad4cf16bf08/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux_musl-arm64 checked CoreCLR_ReleaseLibraries - azurelinux.4.arm64.open (cb1867bf-ace4-414f-a686-dad4cf16bf08)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/cb1867bf-ace4-414f-a686-dad4cf16bf08/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-arm64 Debug Mono_MiniJIT_LibrariesTests - azurelinux.4.arm64.open (61bac0d2-6d6e-4c10-b224-5aa52aa5a4d6)': 257 work item(s), 257 recognized result file(s), and 129320 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-arm64 Release AllSubsets_Mono_Minijit_RuntimeTests minijit - azurelinux.4.arm64.open (016645a2-aa8c-47d9-b43b-47834a3ca61f)': 72 work item(s), 71 recognized result file(s), and 3442 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux-arm64 Debug Libraries_CheckedCoreCLR - azurelinux.4.arm64.open (1f428d5d-04e6-489e-af14-817a7ac1b12b) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/1f428d5d-04e6-489e-af14-817a7ac1b12b/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-arm64 Debug Libraries_CheckedCoreCLR - azurelinux.4.arm64.open (1f428d5d-04e6-489e-af14-817a7ac1b12b)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/1f428d5d-04e6-489e-af14-817a7ac1b12b/details
+[40m[32minfo[39m[22m[49m: Job windows-x64 Debug CoreCLR_AllSubsets - windows.10.amd64.serverrs5.open.svc (d609610f-0c59-4207-a94e-ed3eee6da899) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/d609610f-0c59-4207-a94e-ed3eee6da899/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 Debug CoreCLR_AllSubsets - windows.10.amd64.serverrs5.open.svc (d609610f-0c59-4207-a94e-ed3eee6da899)' succeeded (282 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/d609610f-0c59-4207-a94e-ed3eee6da899/details
+[40m[32minfo[39m[22m[49m: Job osx-x64 Release AllSubsets_Mono_Interpreter_RuntimeTests monointerpreter - osx.15.amd64.open (d70a0ad2-9d7e-4e60-a87c-81bd520c6f1b) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/d70a0ad2-9d7e-4e60-a87c-81bd520c6f1b/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-x64 Release AllSubsets_Mono_Interpreter_RuntimeTests monointerpreter - osx.15.amd64.open (d70a0ad2-9d7e-4e60-a87c-81bd520c6f1b)' succeeded (72 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/d70a0ad2-9d7e-4e60-a87c-81bd520c6f1b/details
+[40m[32minfo[39m[22m[49m: Job coreclr  Pri0 Runtime Tests Run  linux arm checked - azurelinux.4.arm64.open (e24d03b8-25e5-46df-9bad-f02da8e3bdc6) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/e24d03b8-25e5-46df-9bad-f02da8e3bdc6/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'coreclr  Pri0 Runtime Tests Run  linux arm checked - azurelinux.4.arm64.open (e24d03b8-25e5-46df-9bad-f02da8e3bdc6)' succeeded (78 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/e24d03b8-25e5-46df-9bad-f02da8e3bdc6/details
+[40m[32minfo[39m[22m[49m: Job coreclr  Pri0 Runtime Tests Run  linux arm64 checked - azurelinux.4.arm64.open (f46a27b5-28ff-4e3d-b9d3-45ed3772fe58) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/f46a27b5-28ff-4e3d-b9d3-45ed3772fe58/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'coreclr  Pri0 Runtime Tests Run  linux arm64 checked - azurelinux.4.arm64.open (f46a27b5-28ff-4e3d-b9d3-45ed3772fe58)' succeeded (78 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/f46a27b5-28ff-4e3d-b9d3-45ed3772fe58/details
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 44 processed / 53 completed / 6 running / 0 waiting
+                 Helix work items: 3766 processed / 5564 completed / 394 running / 440 waiting
+                 Azure DevOps jobs: 96 completed / 7 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job linux_musl-arm checked CoreCLR_ReleaseLibraries - azurelinux.4.arm64.open (4bcb5df3-58dc-49ea-98b5-d1c858164cdf) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/4bcb5df3-58dc-49ea-98b5-d1c858164cdf/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux_musl-arm checked CoreCLR_ReleaseLibraries - azurelinux.4.arm64.open (4bcb5df3-58dc-49ea-98b5-d1c858164cdf)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/4bcb5df3-58dc-49ea-98b5-d1c858164cdf/details
+[40m[32minfo[39m[22m[49m: Job windows-x86 release CoreCLR_AllSubsets - windows.11.amd64.client.open.svc (654c069e-a696-4fd0-9609-da4efad6e0aa) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/654c069e-a696-4fd0-9609-da4efad6e0aa/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x86 release CoreCLR_AllSubsets - windows.11.amd64.client.open.svc (654c069e-a696-4fd0-9609-da4efad6e0aa)' succeeded (3 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/654c069e-a696-4fd0-9609-da4efad6e0aa/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Debug CoreCLR_AllSubsets - windows.server2025.amd64.open.svc (124e9801-7380-47a6-9f15-8e71a45cb22d)': 282 work item(s), 282 recognized result file(s), and 140568 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-x64 Release AllSubsets_Mono_Interpreter_RuntimeTests monointerpreter - osx.15.amd64.open (d70a0ad2-9d7e-4e60-a87c-81bd520c6f1b)': 72 work item(s), 71 recognized result file(s), and 3448 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Debug CoreCLR_AllSubsets - windows.10.amd64.serverrs5.open.svc (d609610f-0c59-4207-a94e-ed3eee6da899)': 282 work item(s), 0 recognized result file(s), and 0 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'coreclr  Pri0 Runtime Tests Run  linux arm checked - azurelinux.4.arm64.open (e24d03b8-25e5-46df-9bad-f02da8e3bdc6)': 78 work item(s), 77 recognized result file(s), and 3952 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'coreclr  Pri0 Runtime Tests Run  linux arm64 checked - azurelinux.4.arm64.open (f46a27b5-28ff-4e3d-b9d3-45ed3772fe58)': 78 work item(s), 77 recognized result file(s), and 3952 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x86 release CoreCLR_AllSubsets - windows.server2025.amd64.open.svc (bd63ea14-e128-48b0-b3ce-f508148cb4af)': 282 work item(s), 282 recognized result file(s), and 140255 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x86 release CoreCLR_AllSubsets - windows.11.amd64.client.open.svc (654c069e-a696-4fd0-9609-da4efad6e0aa)': 3 work item(s), 3 recognized result file(s), and 518 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 51 processed / 55 completed / 5 running / 0 waiting
+                 Helix work items: 4843 processed / 5827 completed / 571 running / 80 waiting
+                 Azure DevOps jobs: 97 completed / 6 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job windows-x64 Debug CoreCLR_AllSubsets - windows.11.amd64.client.open.svc (ba3988c7-c77a-4d20-a737-9f8a294c20bb) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/ba3988c7-c77a-4d20-a737-9f8a294c20bb/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 Debug CoreCLR_AllSubsets - windows.11.amd64.client.open.svc (ba3988c7-c77a-4d20-a737-9f8a294c20bb)' succeeded (3 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/ba3988c7-c77a-4d20-a737-9f8a294c20bb/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Debug CoreCLR_AllSubsets - windows.11.amd64.client.open.svc (ba3988c7-c77a-4d20-a737-9f8a294c20bb)': 3 work item(s), 3 recognized result file(s), and 518 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux_musl-arm64 checked CoreCLR_ReleaseLibraries - azurelinux.4.arm64.open (cb1867bf-ace4-414f-a686-dad4cf16bf08)': 260 work item(s), 260 recognized result file(s), and 127399 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm linux Release LibraryTests_EAT - azurelinux.4.amd64.open (1ed0cf6e-94c4-405a-85af-cdaa9a616332)': 204 work item(s), 204 recognized result file(s), and 102765 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 54 processed / 56 completed / 5 running / 0 waiting
+                 Helix work items: 5310 processed / 5830 completed / 728 running / 0 waiting
+                 Azure DevOps jobs: 98 completed / 5 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux_musl-arm checked CoreCLR_ReleaseLibraries - azurelinux.4.arm64.open (4bcb5df3-58dc-49ea-98b5-d1c858164cdf)': 260 work item(s), 260 recognized result file(s), and 127399 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-arm64 Debug Libraries_CheckedCoreCLR - azurelinux.4.arm64.open (1f428d5d-04e6-489e-af14-817a7ac1b12b)': 260 work item(s), 260 recognized result file(s), and 127512 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-x86 Debug Libraries_CheckedCoreCLR - windows.10.amd64.open.svc (269e613f-3a38-4e32-83e1-b2e7fea46b96) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/269e613f-3a38-4e32-83e1-b2e7fea46b96/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x86 Debug Libraries_CheckedCoreCLR - windows.10.amd64.open.svc (269e613f-3a38-4e32-83e1-b2e7fea46b96)' succeeded (282 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/269e613f-3a38-4e32-83e1-b2e7fea46b96/details
+[40m[32minfo[39m[22m[49m: Job browser-wasm windows Release LibraryTests_Smoke_AOT - windows.server2025.amd64.open.svc (c18c08aa-7252-498f-befd-13eae23f1f90) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/c18c08aa-7252-498f-befd-13eae23f1f90/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm windows Release LibraryTests_Smoke_AOT - windows.server2025.amd64.open.svc (c18c08aa-7252-498f-befd-13eae23f1f90)' succeeded (4 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/c18c08aa-7252-498f-befd-13eae23f1f90/details
+[40m[32minfo[39m[22m[49m: Job coreclr  Pri0 Runtime Tests Run  windows x86 checked - windows.10.amd64.open.svc (d69caa79-35e5-43f0-8410-e60247263823) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/d69caa79-35e5-43f0-8410-e60247263823/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'coreclr  Pri0 Runtime Tests Run  windows x86 checked - windows.10.amd64.open.svc (d69caa79-35e5-43f0-8410-e60247263823)' succeeded (80 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/d69caa79-35e5-43f0-8410-e60247263823/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'coreclr  Pri0 Runtime Tests Run  windows x86 checked - windows.10.amd64.open.svc (d69caa79-35e5-43f0-8410-e60247263823)': 80 work item(s), 79 recognized result file(s), and 3953 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm windows Release LibraryTests_Smoke_AOT - windows.server2025.amd64.open.svc (c18c08aa-7252-498f-befd-13eae23f1f90)': 4 work item(s), 4 recognized result file(s), and 14915 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job coreclr  Pri0 Runtime Tests Run  windows x64 checked - windows.10.amd64.open.svc (d89ab2a0-e4cb-4585-a2b4-04c2ad617224) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/d89ab2a0-e4cb-4585-a2b4-04c2ad617224/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'coreclr  Pri0 Runtime Tests Run  windows x64 checked - windows.10.amd64.open.svc (d89ab2a0-e4cb-4585-a2b4-04c2ad617224)' succeeded (80 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/d89ab2a0-e4cb-4585-a2b4-04c2ad617224/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x86 Debug Libraries_CheckedCoreCLR - windows.10.amd64.open.svc (269e613f-3a38-4e32-83e1-b2e7fea46b96)': 282 work item(s), 282 recognized result file(s), and 130156 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'coreclr  Pri0 Runtime Tests Run  windows x64 checked - windows.10.amd64.open.svc (d89ab2a0-e4cb-4585-a2b4-04c2ad617224)': 80 work item(s), 79 recognized result file(s), and 3953 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-x64 checked CoreCLR_ReleaseLibraries - windows.10.amd64.open.svc (ddbaeaa8-1f8c-46e7-bb1a-e063c13d57f6) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/ddbaeaa8-1f8c-46e7-bb1a-e063c13d57f6/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 checked CoreCLR_ReleaseLibraries - windows.10.amd64.open.svc (ddbaeaa8-1f8c-46e7-bb1a-e063c13d57f6)' succeeded (282 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/ddbaeaa8-1f8c-46e7-bb1a-e063c13d57f6/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 checked CoreCLR_ReleaseLibraries - windows.10.amd64.open.svc (ddbaeaa8-1f8c-46e7-bb1a-e063c13d57f6)': 282 work item(s), 282 recognized result file(s), and 130142 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 61 processed / 61 completed / 5 running / 0 waiting
+                 Helix work items: 6558 processed / 6558 completed / 509 running / 80 waiting
+                 Azure DevOps jobs: 102 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job coreclr  Pri0 Runtime Tests Run  osx arm64 checked - osx.26.arm64.open (b970c7b3-b46b-436a-88c2-a2b7296e486d) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/b970c7b3-b46b-436a-88c2-a2b7296e486d/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'coreclr  Pri0 Runtime Tests Run  osx arm64 checked - osx.26.arm64.open (b970c7b3-b46b-436a-88c2-a2b7296e486d)' succeeded (78 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/b970c7b3-b46b-436a-88c2-a2b7296e486d/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'coreclr  Pri0 Runtime Tests Run  osx arm64 checked - osx.26.arm64.open (b970c7b3-b46b-436a-88c2-a2b7296e486d)': 78 work item(s), 77 recognized result file(s), and 3952 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 62 processed / 62 completed / 4 running / 0 waiting
+                 Helix work items: 6636 processed / 6636 completed / 511 running / 0 waiting
+                 Azure DevOps jobs: 102 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job coreclr  Pri0 Runtime Tests Run  windows arm64 checked - windows.11.arm64.open (6f912941-a652-4685-97df-adc85780e347) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/6f912941-a652-4685-97df-adc85780e347/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'coreclr  Pri0 Runtime Tests Run  windows arm64 checked - windows.11.arm64.open (6f912941-a652-4685-97df-adc85780e347)' succeeded (80 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/6f912941-a652-4685-97df-adc85780e347/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'coreclr  Pri0 Runtime Tests Run  windows arm64 checked - windows.11.arm64.open (6f912941-a652-4685-97df-adc85780e347)': 80 work item(s), 79 recognized result file(s), and 3953 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job browser-wasm linux Release LibraryTests - azurelinux.4.amd64.open (5dcac9e3-b0a1-4048-b09f-30158f49d36c) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/5dcac9e3-b0a1-4048-b09f-30158f49d36c/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm linux Release LibraryTests - azurelinux.4.amd64.open (5dcac9e3-b0a1-4048-b09f-30158f49d36c)' succeeded (204 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/5dcac9e3-b0a1-4048-b09f-30158f49d36c/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm linux Release LibraryTests - azurelinux.4.amd64.open (5dcac9e3-b0a1-4048-b09f-30158f49d36c)': 204 work item(s), 204 recognized result file(s), and 102765 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 64 processed / 64 completed / 2 running / 0 waiting
+                 Helix work items: 6920 processed / 6920 completed / 227 running / 0 waiting
+                 Azure DevOps jobs: 102 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job browser-wasm linux Release LibraryTests - azurelinux.4.amd64.open (f96153a1-b4b1-4106-b25e-3a61eab92acd) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/f96153a1-b4b1-4106-b25e-3a61eab92acd/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm linux Release LibraryTests - azurelinux.4.amd64.open (f96153a1-b4b1-4106-b25e-3a61eab92acd)' succeeded (204 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/f96153a1-b4b1-4106-b25e-3a61eab92acd/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm linux Release LibraryTests - azurelinux.4.amd64.open (f96153a1-b4b1-4106-b25e-3a61eab92acd)': 204 work item(s), 204 recognized result file(s), and 102741 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 65 processed / 65 completed / 1 running / 0 waiting
+                 Helix work items: 7124 processed / 7124 completed / 23 running / 0 waiting
+                 Azure DevOps jobs: 102 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job browser-wasm linux Release LibraryTestsCoreCLR - azurelinux.4.amd64.open (79c68525-7ada-40fc-b695-833bc136c821) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/79c68525-7ada-40fc-b695-833bc136c821/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm linux Release LibraryTestsCoreCLR - azurelinux.4.amd64.open (79c68525-7ada-40fc-b695-833bc136c821)' succeeded (23 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/79c68525-7ada-40fc-b695-833bc136c821/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm linux Release LibraryTestsCoreCLR - azurelinux.4.amd64.open (79c68525-7ada-40fc-b695-833bc136c821)': 23 work item(s), 199 recognized result file(s), and 79944 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 66 processed / 66 completed / 1 running / 0 waiting
+                 Helix work items: 7147 processed / 7147 completed / 42 running / 162 waiting
+                 Azure DevOps jobs: 102 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 66 processed / 66 completed / 1 running / 0 waiting
+                 Helix work items: 7147 processed / 7147 completed / 117 running / 87 waiting
+                 Azure DevOps jobs: 103 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 66 processed / 66 completed / 1 running / 0 waiting
+                 Helix work items: 7147 processed / 7147 completed / 204 running / 0 waiting
+                 Azure DevOps jobs: 103 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 66 processed / 66 completed / 1 running / 0 waiting
+                 Helix work items: 7147 processed / 7147 completed / 204 running / 0 waiting
+                 Azure DevOps jobs: 103 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 66 processed / 66 completed / 1 running / 0 waiting
+                 Helix work items: 7147 processed / 7147 completed / 204 running / 0 waiting
+                 Azure DevOps jobs: 103 completed / 0 running / 0 waiting
+##[error]Helix Job Monitor terminated with an unhandled exception.
+      Microsoft.DotNet.Helix.JobMonitor.AzureDevOpsService+TransientAzureDevOpsRequestException: Request to https://dev.azure.com/dnceng-public/public/_apis/build/builds/1742126/timeline?api-version=7.1-preview.2 failed with 503 Service Unavailable. {"$id":"1","innerException":null,"message":"TF10216: Azure DevOps services are currently unavailable. Try again later. Activity Id: 7f09a272-24de-46e3-a44d-79b0ef40f76f","typeName":"Microsoft.VisualStudio.Services.CircuitBreaker.CircuitBreakerExceededConcurrencyException, Microsoft.VisualStudio.Services.Common","typeKey":"CircuitBreakerExceededConcurrencyException","errorCode":0,"eventId":3000}
+         at Microsoft.DotNet.Helix.JobMonitor.AzureDevOpsService.SendForStringAsync(HttpMethod method, String requestUri, String serializedBody, AzureDevOpsRequestKind requestKind, Boolean retryTransientFailures, Int32 attemptCount, CancellationToken cancellationToken) in /_/src/arcade/src/Microsoft.DotNet.Helix/JobMonitor/Services/AzureDevOpsService.cs:line 596
+         at Microsoft.DotNet.Helix.JobMonitor.AzureDevOpsService.SendAsync(HttpMethod method, String requestUri, JToken body, Boolean retryTransientFailures, CancellationToken cancellationToken) in /_/src/arcade/src/Microsoft.DotNet.Helix/JobMonitor/Services/AzureDevOpsService.cs:line 475
+         at Microsoft.DotNet.Helix.JobMonitor.AzureDevOpsService.GetTimelineRecordsAsync(CancellationToken cancellationToken) in /_/src/arcade/src/Microsoft.DotNet.Helix/JobMonitor/Services/AzureDevOpsService.cs:line 111
+         at Microsoft.DotNet.Helix.JobMonitor.JobMonitorRunner.PollOnceAsync(IReadOnlyList`1 jobsForFirstPoll, IReadOnlyList`1 timelineForFirstPoll, PollLoopState loopState, CancellationToken cancellationToken) in /_/src/arcade/src/Microsoft.DotNet.Helix/JobMonitor/JobMonitorRunner.cs:line 391
+         at Microsoft.DotNet.Helix.JobMonitor.JobMonitorRunner.RunPollLoopAsync(IReadOnlyList`1 jobsForFirstPoll, IReadOnlyList`1 timelineForFirstPoll, CancellationToken cancellationToken) in /_/src/arcade/src/Microsoft.DotNet.Helix/JobMonitor/JobMonitorRunner.cs:line 361
+         at Microsoft.DotNet.Helix.JobMonitor.JobMonitorRunner.RunAsync(CancellationToken cancellationToken) in /_/src/arcade/src/Microsoft.DotNet.Helix/JobMonitor/JobMonitorRunner.cs:line 137
+         at Microsoft.DotNet.Helix.JobMonitor.JobMonitorRunner.RunAsync(CancellationToken cancellationToken) in /_/src/arcade/src/Microsoft.DotNet.Helix/JobMonitor/JobMonitorRunner.cs:line 176
+         at Microsoft.DotNet.Helix.JobMonitor.Program.Main(String[] args) in /_/src/arcade/src/Microsoft.DotNet.Helix/JobMonitor/Program.cs:line 86
+##[error](NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1').
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Monitor Helix Jobs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/runtime@refs/pull/138111/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/runtime (GitHub)
+##[section]Finishing: Checkout dotnet/runtime@refs/pull/138111/merge to s
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Monitor Helix Jobs
+##[warning]The job has experienced 26.93 seconds total delay caused by server throttling.

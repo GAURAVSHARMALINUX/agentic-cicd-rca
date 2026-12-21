@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0016",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/dotnet",
+  "job_name": "Ubuntu2404_Ubuntu_BuildTests_x64",
+  "failed_step": "Build",
+  "log_sha256": "32f680acc0b928d9cff00d42bddaad6c2855a145c7345e8e1476dc1c6dc16551",
+  "log_line_count": 9771,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739117",
+  "commit_sha": "e0c811552cf07d6615de2314a53c3c5ed61a58d6"
+ },
+ "category": "AGENT",
+ "subcategory": "memory",
+ "root_cause": "The unified build's processes are killed by the OOM killer ('Killed'); the NU1605 errors appear in the same build, so the resource exhaustion and the package-downgrade error need separating.",
+ "suggested_fix": "Run on a larger agent or reduce build parallelism; then check whether NU1605 remains.",
+ "evidence": [
+  {
+   "line_start": 8391,
+   "line_end": 8391,
+   "role": "cause",
+   "text": "./build.sh: line 376:   599 Killed                  \"$_InitializeDotNetCli/dotnet\" run --file \"$scriptroot/eng/resource-monitor/resource-monitor.cs\" -- --output \"$log_dir/resource-usage$suffix.jsonl\" --summary \"$resource_monitor_summary_file\" --stop-file \"$resource_monitor_stop_file\" --pid-file \"$resource_monitor_pid_file\" --parent-pid $$ --repo-root \"$scriptroot\" --label \"$([[ \"$test\" == true ]] && echo test || echo build)\" > \"$log_dir/resource-usage$suffix.log\" 2>&1 < /dev/null"
+  },
+  {
+   "line_start": 6489,
+   "line_end": 6489,
+   "role": "context",
+   "text": "/__w/1/s/src/sdk/src/Compatibility/ApiCompat/Microsoft.DotNet.PackageValidation/Microsoft.DotNet.PackageValidation.csproj : error NU1605: Warning As Error: Detected package downgrade: System.Security.Cryptography.Pkcs from 10.0.13 to 8.0.2. Reference the package directly from the project to select a different version.  [/__w/1/s/src/sdk/sdk.slnx] [/__w/1/s/repo-projects/sdk.proj]"
+  }
+ ],
+ "confidence": "low",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "DEPENDENCY"
+ ]
+}

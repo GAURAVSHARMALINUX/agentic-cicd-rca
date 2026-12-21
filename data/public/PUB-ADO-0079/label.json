@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0079",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-python",
+  "job_name": "Run AutoRest",
+  "failed_step": "Prepare Environment",
+  "log_sha256": "96369dd0a1e42ec68a676734826a216ed1a66f8661c768bd649de7a9753951af",
+  "log_line_count": 9313,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7205688",
+  "commit_sha": "13a955ee02bcd42b556105fb94ad29a6904c008a"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "pnpm gets HTTP 404 when fetching a package from a pipeline-artifact URL, so Prepare Environment fails before AutoRest runs.",
+ "suggested_fix": "Regenerate the lockfile or republish the referenced artifact that pnpm-lock points to.",
+ "evidence": [
+  {
+   "line_start": 9263,
+   "line_end": 9263,
+   "role": "cause",
+   "text": "ERR_PNPM_FETCH_404  GET https://artprodcus3.artifacts.visualstudio.com/A0fb41ef4-5012-48a9-bf39-4ee3de03ee35/29ec6040-b234-4e31-b139-33dc4287b756/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2F6dXJlLXNkay9wcm9qZWN0SWQvMjllYzYwNDAtYjIzNC00ZTMxLWIxMzktMzNkYzQyODdiNzU2L2J1aWxkSWQvNjI4OTI1Ni9hcnRpZmFjdE5hbWUvYnVpbGRfYXJ0aWZhY3RzX3B5dGhvbg2/content?format=file&subPath=%2Fpackages%2Ftypespec-http-client-python-0.29.1.tgz: Not Found - 404"
+  },
+  {
+   "line_start": 9268,
+   "line_end": 9268,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

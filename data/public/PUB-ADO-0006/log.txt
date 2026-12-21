@@ -1,0 +1,903 @@
+##[section]Starting: Test_Linux_Debug
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 823'
+Agent machine name: '3f4684d9c000003'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.ubuntu.2204.amd64.open
+Image Version: 2026.1210.231306
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.3
+Interactive Mode: True
+Request Id: c61d8b46-4e68-40f4-a7a6-f7f3b35572fc
+Pool Name: NetCore-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33023597
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Downloading task: DownloadPipelineArtifact (2.284.0)
+Downloading task: ShellScript (2.284.0)
+Downloading task: PowerShell (2.284.0)
+Downloading task: UseDotNet (2.281.2)
+Downloading task: Bash (3.285.0)
+Downloading task: CopyFiles (2.284.0)
+Downloading task: PublishTestResults (2.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621210.2)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+Skipping step due to condition evaluation.
+Evaluating: False
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: ne('', '')
+Expanded: ne('', '')
+Result: False
+
+##[section]Starting: Download Test Payload
+==============================================================================
+Task         : Download Pipeline Artifacts
+Description  : Download build and pipeline artifacts
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/download-pipeline-artifact
+==============================================================================
+Download from the specified build: #1737120
+Download artifact to: /mnt/vss/_work/1/s
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session b290bc9d-bc28-4aa4-be45-cfec789b53fb
+Hashtype: Dedup64K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session b290bc9d-bc28-4aa4-be45-cfec789b53fb
+Minimatch patterns: [**]
+Filtered 18865 files from the Minimatch filters supplied.
+Downloaded 0.0 MB out of 2,005.6 MB (0%).
+Downloaded 162.4 MB out of 2,005.6 MB (8%).
+Downloaded 545.4 MB out of 2,005.6 MB (27%).
+Downloaded 1,325.7 MB out of 2,005.6 MB (66%).
+Downloaded 1,978.3 MB out of 2,005.6 MB (99%).
+Downloaded 2,002.4 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+[https://fdpvsblobprodcus345.blob.core.windows.net/db6fcc92e573a74f888d13d9045b45fb27/48449DFF3667C0CF752C29BF4D433A4BBDB9462CBD21A963EA59C9A3939FB3AC01?sv=2019-07-07&sr=b&skoid=bb34f3b3-689a-46ae-bb21-c7e551932ba1&sktid=33e01921-4d64-4f8c-a055-5bdaffd5e33d&skt=2026-12-17T17:40:31Z&ske=2026-12-19T18:40:31Z&sks=b&skv=2019-07-07&se=2026-12-18T22:16:55Z&sp=r&rscl=x-e2eid-ab15e1d0-8cb74c25-96387345-60377660-session-b290bc9d-bc284aa4-be45cfec-789b53fb] Try 1/5, Task was requested to be canceled.
+[https://pkvvsblobprodcus321.blob.core.windows.net/db6fcc92e573a74f888d13d9045b45fb27/144F64F25212D78B009CBACD4021186582BE91DF8965A77DA65E30D7A9CE0B6201?sv=2019-07-07&sr=b&skoid=bb34f3b3-689a-46ae-bb21-c7e551932ba1&sktid=33e01921-4d64-4f8c-a055-5bdaffd5e33d&skt=2026-12-17T17:25:10Z&ske=2026-12-19T18:25:10Z&sks=b&skv=2019-07-07&se=2026-12-18T22:04:45Z&sp=r&rscl=x-e2eid-ee2bad20-1fea4b1a-8113b3c2-f2d00df9-session-b290bc9d-bc284aa4-be45cfec-789b53fb] Try 1/5, Task was requested to be canceled.
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+Retrying on primary with https://fdpvsblobprodcus345.blob.core.windows.net/db6fcc92e573a74f888d13d9045b45fb27/48449DFF3667C0CF752C29BF4D433A4BBDB9462CBD21A963EA59C9A3939FB3AC01, attempts after 1.
+Retrying on primary with https://pkvvsblobprodcus321.blob.core.windows.net/db6fcc92e573a74f888d13d9045b45fb27/144F64F25212D78B009CBACD4021186582BE91DF8965A77DA65E30D7A9CE0B6201, attempts after 1.
+Downloaded 2,007.3 MB out of 2,005.6 MB (100%).
+
+Download statistics:
+Total Content: 2,007.3 MB
+Physical Content Downloaded: 824.7 MB
+Compression Saved: 1,179.2 MB
+Local Caching Saved: 3.5 MB
+Chunks Downloaded: 38,922
+Nodes Downloaded: 0
+
+Download completed.
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session b290bc9d-bc28-4aa4-be45-cfec789b53fb
+Downloading artifact finished.
+##[section]Finishing: Download Test Payload
+##[section]Starting: Rehydrate Unit Tests Environment
+==============================================================================
+Task         : Shell script
+Description  : Run a shell script using Bash
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/shell-script
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+[command]/usr/bin/bash /mnt/vss/_work/1/s/rehydrate-all.sh
+1,000 hydrated
+1,000 hydrated
+1,000 hydrated
+1,000 hydrated
+
+##[section]Finishing: Rehydrate Unit Tests Environment
+##[section]Starting: Read SDK version from global.json
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/bcff8134-aa3f-4958-beeb-72b130a87adc.ps1'
+
+##[section]Finishing: Read SDK version from global.json
+##[section]Starting: Install .NET SDK
+==============================================================================
+Task         : Use .NET Core
+Description  : Acquires a specific version of the .NET Core SDK from the internet or the local cache and adds it to the PATH. Use this task to change the version of .NET Core used in subsequent tasks. Additionally provides proxy support.
+Version      : 2.281.2
+Author       : Microsoft Corporation
+Help         : https://aka.ms/AA4xgy0
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Tool to install: .NET Core sdk version 11.0.100.
+Found version 11.0.100 in channel 11.0 for user specified version spec: 11.0.100
+get-os-distro: Error: Distribution specific OS name and version could not be detected: UName = Linux
+Version 11.0.100 was not found in cache.
+Getting URL to download .NET Core sdk version: 11.0.100.
+Detecting OS platform to find correct download package for the OS.
+[command]/mnt/vss/_work/_tasks/UseDotNet_b0ce7256-7898-45d3-9cb5-176b752bfea6/2.281.2/externals/get-os-distro.sh
+Primary:linux-x64
+Legacy:-x64
+Detected platform (Primary): linux-x64
+Detected platform (Legacy): -x64
+Downloading: https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-x64.tar.gz
+Extracting downloaded package /mnt/vss/_work/_temp/625bb4be-adf2-43ee-a523-586922ad1b2f.
+Extracting archive
+[command]/usr/bin/tar xC /mnt/vss/_work/_temp/b5a57f10-aa95-4d5f-8ce8-973112c0a6e9 -f /mnt/vss/_work/_temp/625bb4be-adf2-43ee-a523-586922ad1b2f
+
+Successfully installed .NET Core sdk version 11.0.100.
+Creating global tool path and pre-pending to PATH.
+##[section]Finishing: Install .NET SDK
+##[section]Starting: Install .NET runtime for tests
+==============================================================================
+Task         : Use .NET Core
+Description  : Acquires a specific version of the .NET Core SDK from the internet or the local cache and adds it to the PATH. Use this task to change the version of .NET Core used in subsequent tasks. Additionally provides proxy support.
+Version      : 2.281.2
+Author       : Microsoft Corporation
+Help         : https://aka.ms/AA4xgy0
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Tool to install: .NET Core runtime version 10.0.x.
+Found version 10.0.16 in channel 10.0 for user specified version spec: 10.0.x
+get-os-distro: Error: Distribution specific OS name and version could not be detected: UName = Linux
+Version 10.0.16 was not found in cache.
+Getting URL to download .NET Core runtime version: 10.0.16.
+Detecting OS platform to find correct download package for the OS.
+[command]/mnt/vss/_work/_tasks/UseDotNet_b0ce7256-7898-45d3-9cb5-176b752bfea6/2.281.2/externals/get-os-distro.sh
+Primary:linux-x64
+Legacy:-x64
+Detected platform (Primary): linux-x64
+Detected platform (Legacy): -x64
+Downloading: https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
+Extracting downloaded package /mnt/vss/_work/_temp/86405b2e-3ad3-44bf-a407-7cd97b6a37eb.
+Extracting archive
+[command]/usr/bin/tar xC /mnt/vss/_work/_temp/0ec0d505-d806-4c5c-b15b-16b0a0bf833c -f /mnt/vss/_work/_temp/86405b2e-3ad3-44bf-a407-7cd97b6a37eb
+
+Successfully installed .NET Core runtime version 10.0.16.
+Creating global tool path and pre-pending to PATH.
+##[section]Finishing: Install .NET runtime for tests
+##[section]Starting: Test
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash /mnt/vss/_work/_temp/c53aed48-5d79-434c-bbd8-518b24fd78f0.sh
+Running '/opt/hostedtoolcache/dotnet/dotnet --version'..
+11.0.100
+
+Skipping Roslyn.SDK.IntegrationTests because it is not included or is excluded
+Skipping Microsoft.CodeAnalysis.VisualBasic.EditorFeatures.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.LanguageServer.Protocol.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.FunctionResolver.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.EditorFeatures.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Workspaces.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Workspaces.UnitTests net10.0-windows does not match the target framework
+Skipping Microsoft.VisualStudio.Razor.IntegrationTests because it is not included or is excluded
+Skipping Microsoft.CodeAnalysis.VisualBasic.CodeFix.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Features.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Features.UnitTests net10.0-windows does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Features.UnitTests net472 does not match the target framework
+Skipping Microsoft.VisualStudio.LanguageServices.Razor.UnitTests net472 does not match the target framework
+Skipping Roslyn.VisualStudio.Next.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Scripting.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.Analyzer.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Emit2.UnitTests net472 does not match the target framework
+Skipping Microsoft.VisualStudio.Extensibility.Testing.Xunit.IntegrationTests because it is not included or is excluded
+Skipping Microsoft.CodeAnalysis.CSharp.Syntax.UnitTests net472 does not match the target framework
+Skipping Roslyn.Compilers.VisualBasic.IOperation.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.CSharp16.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.CodeRefactoring.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Workspaces.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.IOperation.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.ExpressionCompiler.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.CommandLine.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CodeFix.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.CommandLine.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CodeRefactoring.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Emit.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.Remote.ServiceHub.UnitTests net472 does not match the target framework
+Skipping Roslyn.SDK.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.WinRT.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.UnitTests net472 does not match the target framework
+Skipping Microsoft.Build.Tasks.CodeAnalysis.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Symbol.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.SourceGenerators.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Analyzer.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.VisualStudio.LanguageServices.CSharp.UnitTests net472 does not match the target framework
+Skipping Microsoft.VisualStudio.LanguageServices.New.IntegrationTests because it is not included or is excluded
+Skipping Microsoft.CodeAnalysis.VisualBasic.ResultProvider.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Emit.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests net472 does not match the target framework
+Skipping RunTests because it is not included or is excluded
+Skipping Microsoft.CodeAnalysis.CSharp.Analyzer.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CommonLanguageServerProtocol.Framework.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.Workspaces.MSBuild.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Semantic.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.EditorFeatures.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.Scripting.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.CSharp15.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Scripting.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Symbol.UnitTests net472 does not match the target framework
+Skipping SemanticSearch.BuildTask.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.Rebuild.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.CodeRefactoring.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.CodeStyle.UnitTests net472 does not match the target framework
+Skipping Microsoft.VisualStudio.Extensibility.Testing.SourceGenerator.UnitTests net472 does not match the target framework
+Skipping Microsoft.VisualStudio.LanguageServices.ExternalAccess.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Syntax.UnitTests net472 does not match the target framework
+Skipping InteractiveHost.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.CodeFix.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.ExpressionCompiler.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.EndToEnd.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Scripting.Desktop.UnitTests net472 does not match the target framework
+Skipping Microsoft.VisualStudio.LanguageServer.ContainedLanguage.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Semantic.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.Features.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.EditorFeatures2.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.Scripting.Desktop.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.Workspaces.UnitTests net472 does not match the target framework
+Skipping Microsoft.Build.Tasks.CodeAnalysis.Sdk.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.Scripting.Desktop.UnitTests net472 does not match the target framework
+Skipping VBCSCompiler.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.VisualBasic.SourceGenerators.Testing.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.Emit3.UnitTests net472 does not match the target framework
+Skipping Microsoft.VisualStudio.LanguageServices.UnitTests net472 does not match the target framework
+Skipping Microsoft.CodeAnalysis.CSharp.ResultProvider.UnitTests net472 does not match the target framework
+Found unit test assembly '/mnt/vss/_work/1/s/artifacts/bin/Microsoft.CodeAnalysis.CSharp.ResultProvider.UnitTests/Debug/net10.0/Microsoft.CodeAnalysis.CSharp.ExpressionEvaluator.ResultProvider.UnitTests.dll' in '/mnt/vss/_work/1/s/artifacts/bin/Microsoft.CodeAnalysis.CSharp.ResultProvider.UnitTests/Debug/net10.0'
+Skipping Microsoft.CodeAnalysis.CSharp.SourceGenerators.Testing.UnitTests net472 does not match the target framework
+   6 running, 67 queued,  0 completed
+   6 running, 66 queued,  1 completed
+   6 running, 65 queued,  2 completed
+   6 running, 64 queued,  3 completed
+   6 running, 63 queued,  4 completed
+   6 running, 62 queued,  5 completed
+   6 running, 61 queued,  6 completed
+   6 running, 60 queued,  7 completed
+   6 running, 59 queued,  8 completed
+   6 running, 58 queued,  9 completed
+   6 running, 57 queued, 10 completed
+   6 running, 56 queued, 11 completed
+   6 running, 55 queued, 12 completed
+   6 running, 54 queued, 13 completed
+   6 running, 53 queued, 14 completed
+   6 running, 52 queued, 15 completed
+   6 running, 51 queued, 16 completed
+   6 running, 50 queued, 17 completed
+   6 running, 49 queued, 18 completed
+   6 running, 48 queued, 19 completed
+   6 running, 47 queued, 20 completed
+   6 running, 46 queued, 21 completed
+   6 running, 45 queued, 22 completed
+   6 running, 44 queued, 23 completed
+   6 running, 43 queued, 24 completed
+   6 running, 42 queued, 25 completed
+   6 running, 41 queued, 26 completed
+   6 running, 40 queued, 27 completed
+   6 running, 39 queued, 28 completed
+   6 running, 38 queued, 29 completed
+   6 running, 37 queued, 30 completed
+   6 running, 36 queued, 31 completed
+   6 running, 35 queued, 32 completed
+   6 running, 34 queued, 33 completed
+   6 running, 33 queued, 34 completed
+   6 running, 32 queued, 35 completed
+   6 running, 31 queued, 36 completed
+   6 running, 30 queued, 37 completed
+   6 running, 29 queued, 38 completed
+   6 running, 28 queued, 39 completed
+   6 running, 27 queued, 40 completed
+   6 running, 26 queued, 41 completed
+   6 running, 25 queued, 42 completed
+   6 running, 24 queued, 43 completed
+   6 running, 23 queued, 44 completed
+   6 running, 22 queued, 45 completed
+   6 running, 21 queued, 46 completed
+   6 running, 20 queued, 47 completed
+   6 running, 19 queued, 48 completed
+   6 running, 18 queued, 49 completed
+   6 running, 17 queued, 50 completed
+   6 running, 16 queued, 51 completed
+   6 running, 15 queued, 52 completed
+   6 running, 14 queued, 53 completed
+   6 running, 13 queued, 54 completed
+   6 running, 12 queued, 55 completed
+   6 running, 11 queued, 56 completed
+   6 running, 10 queued, 57 completed
+   6 running,  9 queued, 58 completed
+   6 running,  8 queued, 59 completed
+   6 running,  7 queued, 60 completed
+   6 running,  6 queued, 61 completed
+   6 running,  5 queued, 62 completed
+   6 running,  4 queued, 63 completed
+   6 running,  3 queued, 64 completed
+   6 running,  2 queued, 65 completed
+   6 running,  1 queued, 66 completed
+   6 running,  0 queued, 67 completed
+   5 running,  0 queued, 68 completed
+   4 running,  0 queued, 69 completed
+   3 running,  0 queued, 70 completed
+   2 running,  0 queued, 71 completed
+##[error]Global test timeout exceeded; collecting owned work-item dumps before termination.
+##[error]Global deadline exceeded while running Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests_16.
+Getting child process tree for process dotnet (153586) ... completed
+Dumping process dotnet (153586) ... Dumping owned process 153586 to /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153586-hangdump.dmp
+##[error]Global deadline exceeded while running Microsoft.CodeAnalysis.CSharp.Features.UnitTests_23.
+Getting child process tree for process dotnet (148102) ... completed
+Dumping process dotnet (148102) ... Dumping owned process 148102 to /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148102-hangdump.dmp
+completed
+Dump collected: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153586-hangdump.dmp (325935104 bytes)
+Dumping process dotnet (153598) ... Dumping owned process 153598 to /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153598-hangdump.dmp
+completed
+Dump collected: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148102-hangdump.dmp (363630592 bytes)
+Dumping process dotnet (148114) ... Dumping owned process 148114 to /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148114-hangdump.dmp
+completed
+Dump collected: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153598-hangdump.dmp (301252608 bytes)
+Dumping process dotnet (153624) ... Dumping owned process 153624 to /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153624-hangdump.dmp
+completed
+Dump collected: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148114-hangdump.dmp (318263296 bytes)
+Dumping process dotnet (148132) ... Dumping owned process 148132 to /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148132-hangdump.dmp
+completed
+Dump collected: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153624-hangdump.dmp (636817408 bytes)
+Dumping process Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests (153733) ... Dumping owned process 153733 to /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests-153733-hangdump.dmp
+completed
+Dump collected: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148132-hangdump.dmp (843460608 bytes)
+Dumping process Microsoft.CodeAnalysis.CSharp.Features.UnitTests (148244) ... Dumping owned process 148244 to /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/Microsoft.CodeAnalysis.CSharp.Features.UnitTests-148244-hangdump.dmp
+completed
+Dump collected: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests-153733-hangdump.dmp (1538539520 bytes)
+##[error]Test host timeout detected for Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests_16
+  Dump: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153598-hangdump.dmp
+  Dump: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests-153733-hangdump.dmp
+  Dump: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153586-hangdump.dmp
+  Dump: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153624-hangdump.dmp
+completed
+Dump collected: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/Microsoft.CodeAnalysis.CSharp.Features.UnitTests-148244-hangdump.dmp (10201632768 bytes)
+##[error]Test host timeout detected for Microsoft.CodeAnalysis.CSharp.Features.UnitTests_23
+  Dump: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148114-hangdump.dmp
+  Dump: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/Microsoft.CodeAnalysis.CSharp.Features.UnitTests-148244-hangdump.dmp
+  Dump: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148132-hangdump.dmp
+  Dump: /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148102-hangdump.dmp
+Deleting '/mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/Microsoft.CodeAnalysis.CSharp.Features.UnitTests-148244-hangdump.dmp' because we have exceeded our total dump size of 8196 megabytes.
+Deleting '/mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148132-hangdump.dmp' because we have exceeded our total dump size of 8196 megabytes.
+Deleting '/mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148102-hangdump.dmp' because we have exceeded our total dump size of 8196 megabytes.
+Deleting '/mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153598-hangdump.dmp' because we have exceeded our total dump size of 8196 megabytes.
+Deleting '/mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests-153733-hangdump.dmp' because we have exceeded our total dump size of 8196 megabytes.
+Deleting '/mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153586-hangdump.dmp' because we have exceeded our total dump size of 8196 megabytes.
+Deleting '/mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_16_x64/97fedb745293497d8020cbfecf9550be/dotnet-153624-hangdump.dmp' because we have exceeded our total dump size of 8196 megabytes.
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Test
+##[section]Starting: Copy Test Artifacts to Logs
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+found 0 files
+##[section]Finishing: Copy Test Artifacts to Logs
+##[section]Starting: Copy Dumps to Logs
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+found 1 files
+Copying /mnt/vss/_work/1/s/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148114-hangdump.dmp to /mnt/vss/_work/1/s/artifacts/log/Debug/artifacts/TestResults/Debug/WorkItem_23_x64/b9f94d7b67b346f9b3d27f0ec512e71d/dotnet-148114-hangdump.dmp
+##[section]Finishing: Copy Dumps to Logs
+Skipping step due to condition evaluation.
+Evaluating: and(always(), eq(variables['Agent.OS'], 'Windows_NT'))
+Expanded: and(True, eq('Linux', 'Windows_NT'))
+Result: False
+
+##[section]Starting: Redact binlogs
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash /mnt/vss/_work/_temp/94aac1f8-df34-4c19-bd2a-fa68f1678949.sh
+Downloading 'https://builds.dotnet.microsoft.com/dotnet/scripts/v1/dotnet-install.sh'
+  Attempting to install 'sdk v11.0.100' from public_location.
+dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-x64.tar.gz
+dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-x64.tar.gz size is 211463422 bytes.
+dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 211463422 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 11.0.100
+dotnet-install: Adding to current process PATH: `/mnt/vss/_work/1/s/.dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+Installing Binlog redactor CLI...
+The template "Dotnet local tool manifest file" was created successfully.
+
+You can invoke the tool from this directory using the following commands: 'dotnet tool run binlogtool' or 'dotnet binlogtool'.
+Tool 'binlogtool' (version '1.0.34') was successfully installed. Entry is added to the manifest file /mnt/vss/_work/1/s/.tools/dotnet-tools.json.
+Found 25 binlog files. Will redact secrets in all. (found files: /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/12e9da5fb9074ce59ff478ac4725ecec.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/a52c5ad2729042e795d5cf390cd2fb5e.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/f6dedf032837496ba653cefeefd93740.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/79e50c48b52d4985ae89002c2c1c36d4.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/a01ed5d0b0124cad898282510280a496.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/f8f14a69b5fb431084eed4d070e1823c.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/917da52811904776a39376962b8c6f32.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/927864c8a0d54d4096335eac4b7161db.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/8454b90a05744e288317dd6ac2196711.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/e5108c07e7304c348f784df772ea0732.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/1ef98e714a5d4927a3e7305eaa0e520c.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/2e257cae98274482bfb85559201a40c2.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/fa5ddad625874f4ab5091e84efdfc8b4.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/dcdb680ab3a74501ba18553e09f6df2c.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/e238785e12bf41b29c99c29c488add3e.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/daa523da73664fafab556f8f1e570f42.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/078da82d6bd64f2a90194883dcdb7e74.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/3a4e4e93df39413cabb30485c97f1e59.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/694e20f4cf2e4047b7d6eadbef0499b2.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/3de14d9b3cac4505bac75864b2667d34.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/b6ac6f9db56840b096a3f856aa87a852.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/8a9b75a60ac245fca3a805e33ce048f3.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/27ad6865730c4fac818c7a0ed68bb3f5.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/bfd6ac07c0ee43beb937db501230d2f2.binlog,/mnt/vss/_work/1/s/artifacts/log/Debug/dumps/6f074f2c5196499892b83ae3603beed4.binlog)
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/12e9da5fb9074ce59ff478ac4725ecec.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/12e9da5fb9074ce59ff478ac4725ecec.binlog (65 KB)
+Redacting done. Duration: 00:00:00.3189456
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/a52c5ad2729042e795d5cf390cd2fb5e.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/a52c5ad2729042e795d5cf390cd2fb5e.binlog (40 KB)
+Redacting done. Duration: 00:00:00.0594159
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/f6dedf032837496ba653cefeefd93740.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/f6dedf032837496ba653cefeefd93740.binlog (49 KB)
+Redacting done. Duration: 00:00:00.0931705
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/79e50c48b52d4985ae89002c2c1c36d4.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/79e50c48b52d4985ae89002c2c1c36d4.binlog (61 KB)
+Redacting done. Duration: 00:00:00.1030696
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/a01ed5d0b0124cad898282510280a496.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/a01ed5d0b0124cad898282510280a496.binlog (70 KB)
+Redacting done. Duration: 00:00:00.1257759
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/f8f14a69b5fb431084eed4d070e1823c.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/f8f14a69b5fb431084eed4d070e1823c.binlog (65 KB)
+Redacting done. Duration: 00:00:00.1337244
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/917da52811904776a39376962b8c6f32.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/917da52811904776a39376962b8c6f32.binlog (48 KB)
+Redacting done. Duration: 00:00:00.0993670
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/927864c8a0d54d4096335eac4b7161db.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/927864c8a0d54d4096335eac4b7161db.binlog (77 KB)
+Redacting done. Duration: 00:00:00.1419843
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/8454b90a05744e288317dd6ac2196711.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/8454b90a05744e288317dd6ac2196711.binlog (52 KB)
+Redacting done. Duration: 00:00:00.0998352
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/e5108c07e7304c348f784df772ea0732.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/e5108c07e7304c348f784df772ea0732.binlog (52 KB)
+Redacting done. Duration: 00:00:00.1064208
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/1ef98e714a5d4927a3e7305eaa0e520c.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/1ef98e714a5d4927a3e7305eaa0e520c.binlog (47 KB)
+Redacting done. Duration: 00:00:00.0696770
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/2e257cae98274482bfb85559201a40c2.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/2e257cae98274482bfb85559201a40c2.binlog (41 KB)
+Redacting done. Duration: 00:00:00.0853080
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/fa5ddad625874f4ab5091e84efdfc8b4.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/fa5ddad625874f4ab5091e84efdfc8b4.binlog (60 KB)
+Redacting done. Duration: 00:00:00.0871227
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/dcdb680ab3a74501ba18553e09f6df2c.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/dcdb680ab3a74501ba18553e09f6df2c.binlog (39 KB)
+Redacting done. Duration: 00:00:00.0610952
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/e238785e12bf41b29c99c29c488add3e.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/e238785e12bf41b29c99c29c488add3e.binlog (65 KB)
+Redacting done. Duration: 00:00:00.0902322
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/daa523da73664fafab556f8f1e570f42.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/daa523da73664fafab556f8f1e570f42.binlog (60 KB)
+Redacting done. Duration: 00:00:00.0808507
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/078da82d6bd64f2a90194883dcdb7e74.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/078da82d6bd64f2a90194883dcdb7e74.binlog (49 KB)
+Redacting done. Duration: 00:00:00.0673560
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/3a4e4e93df39413cabb30485c97f1e59.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/3a4e4e93df39413cabb30485c97f1e59.binlog (54 KB)
+Redacting done. Duration: 00:00:00.0778615
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/694e20f4cf2e4047b7d6eadbef0499b2.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/694e20f4cf2e4047b7d6eadbef0499b2.binlog (42 KB)
+Redacting done. Duration: 00:00:00.0591076
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/3de14d9b3cac4505bac75864b2667d34.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/3de14d9b3cac4505bac75864b2667d34.binlog (59 KB)
+Redacting done. Duration: 00:00:00.0954249
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/b6ac6f9db56840b096a3f856aa87a852.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/b6ac6f9db56840b096a3f856aa87a852.binlog (67 KB)
+Redacting done. Duration: 00:00:00.0933468
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/8a9b75a60ac245fca3a805e33ce048f3.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/8a9b75a60ac245fca3a805e33ce048f3.binlog (55 KB)
+Redacting done. Duration: 00:00:00.0730510
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/27ad6865730c4fac818c7a0ed68bb3f5.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/27ad6865730c4fac818c7a0ed68bb3f5.binlog (62 KB)
+Redacting done. Duration: 00:00:00.0773768
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/bfd6ac07c0ee43beb937db501230d2f2.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/bfd6ac07c0ee43beb937db501230d2f2.binlog (48 KB)
+Redacting done. Duration: 00:00:00.0538211
+Redacting binlog /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/6f074f2c5196499892b83ae3603beed4.binlog to /mnt/vss/_work/1/s/artifacts/log/Debug/dumps/6f074f2c5196499892b83ae3603beed4.binlog (64 KB)
+Redacting done. Duration: 00:00:00.0942663
+Redacting all binlogs done. Duration: 00:00:02.4525366
+done.
+
+##[section]Finishing: Redact binlogs
+##[section]Starting: Generate Complog on Build Failure
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/51866bb9-851b-404a-90a5-70aa749f68b6.ps1'
+
+##[section]Finishing: Generate Complog on Build Failure
+##[section]Starting: Publish xUnit Test Results
+==============================================================================
+Task         : Publish Test Results
+Description  : Publish test results to Azure Pipelines
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/test/publish-test-results
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Result Attachments will be stored in LogStore
+Run Attachments will be stored in LogStore
+Obtained XUnit Test Run Start Date: 2026-12-17T22:59:04.0000000Z and Completed Date: 2026-12-17T22:59:37.0500000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:50:34.0000000Z and Completed Date: 2026-12-17T22:51:28.5110000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:50:27.0000000Z and Completed Date: 2026-12-17T22:50:32.7110000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:49:53.0000000Z and Completed Date: 2026-12-17T22:56:00.6630000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:49:28.0000000Z and Completed Date: 2026-12-17T22:49:52.5250000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:49:20.0000000Z and Completed Date: 2026-12-17T22:49:26.7870000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:49:14.0000000Z and Completed Date: 2026-12-17T22:49:18.8880000Z
+##[warning]Atleast for one assembly start time was not obtained due to tag not present or parsing issue, total run duration will now be summation of time taken by each assembly
+##[warning]Atleast for one assembly time tag is not present, total run duration will now be summation of time from all test runs
+Obtained XUnit Test Run Start Date: 2026-12-17T23:18:10.4163947Z and Completed Date: 2026-12-17T23:18:10.4163947Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:46:57.0000000Z and Completed Date: 2026-12-17T22:48:50.4860000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:40:24.0000000Z and Completed Date: 2026-12-17T22:56:41.8300000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:27:37.0000000Z and Completed Date: 2026-12-17T22:50:25.9020000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:59:02.0000000Z and Completed Date: 2026-12-17T22:59:38.4540000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:27:01.0000000Z and Completed Date: 2026-12-17T22:40:22.4180000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:24:02.0000000Z and Completed Date: 2026-12-17T22:58:13.4560000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:21:57.0000000Z and Completed Date: 2026-12-17T22:27:36.8820000Z
+##[warning]Atleast for one assembly start time was not obtained due to tag not present or parsing issue, total run duration will now be summation of time taken by each assembly
+##[warning]Atleast for one assembly time tag is not present, total run duration will now be summation of time from all test runs
+Obtained XUnit Test Run Start Date: 2026-12-17T23:18:13.2478955Z and Completed Date: 2026-12-17T23:18:13.2478955Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:19:34.0000000Z and Completed Date: 2026-12-17T22:21:55.8110000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:19:17.0000000Z and Completed Date: 2026-12-17T22:19:32.8140000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:17:44.0000000Z and Completed Date: 2026-12-17T22:19:14.7610000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:10:33.0000000Z and Completed Date: 2026-12-17T22:49:12.3510000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:10:28.0000000Z and Completed Date: 2026-12-17T22:10:32.7430000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:05:06.0000000Z and Completed Date: 2026-12-17T22:23:59.6280000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:58:46.0000000Z and Completed Date: 2026-12-17T22:59:02.3140000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:04:38.0000000Z and Completed Date: 2026-12-17T22:10:27.4550000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:03:41.0000000Z and Completed Date: 2026-12-17T22:05:05.9280000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:03:34.0000000Z and Completed Date: 2026-12-17T22:04:36.1840000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:03:12.0000000Z and Completed Date: 2026-12-17T22:03:33.4500000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:03:12.0000000Z and Completed Date: 2026-12-17T22:03:39.1630000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:03:01.0000000Z and Completed Date: 2026-12-17T22:03:11.7550000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:01:34.0000000Z and Completed Date: 2026-12-17T22:03:11.2720000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:01:25.0000000Z and Completed Date: 2026-12-17T22:17:43.1350000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:01:19.0000000Z and Completed Date: 2026-12-17T22:46:55.1840000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:00:26.0000000Z and Completed Date: 2026-12-17T22:21:17.9770000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:58:18.0000000Z and Completed Date: 2026-12-17T22:58:45.5060000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:00:16.0000000Z and Completed Date: 2026-12-17T22:01:17.5150000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:00:06.0000000Z and Completed Date: 2026-12-17T22:01:33.0290000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:00:01.0000000Z and Completed Date: 2026-12-17T22:03:00.0560000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:57:17.0000000Z and Completed Date: 2026-12-17T22:00:15.6830000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:56:44.0000000Z and Completed Date: 2026-12-17T21:57:16.0340000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:55:54.0000000Z and Completed Date: 2026-12-17T22:00:24.7250000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:55:51.0000000Z and Completed Date: 2026-12-17T21:56:42.9780000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:55:28.0000000Z and Completed Date: 2026-12-17T21:55:53.5450000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:55:21.0000000Z and Completed Date: 2026-12-17T21:55:50.2650000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:55:13.0000000Z and Completed Date: 2026-12-17T21:55:20.2300000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:58:01.0000000Z and Completed Date: 2026-12-17T22:59:01.0740000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:54:58.0000000Z and Completed Date: 2026-12-17T21:55:12.7640000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:53:58.0000000Z and Completed Date: 2026-12-17T22:00:03.4040000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:53:50.0000000Z and Completed Date: 2026-12-17T21:53:57.0920000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:53:42.0000000Z and Completed Date: 2026-12-17T21:53:48.9410000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:53:33.0000000Z and Completed Date: 2026-12-17T21:53:40.6350000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:51:01.0000000Z and Completed Date: 2026-12-17T22:01:23.3529999Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:49:04.0000000Z and Completed Date: 2026-12-17T21:55:26.2370000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:48:54.0000000Z and Completed Date: 2026-12-17T21:49:03.4840000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:48:47.0000000Z and Completed Date: 2026-12-17T21:53:31.7070000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:48:39.0000000Z and Completed Date: 2026-12-17T21:50:59.9259999Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:57:06.0000000Z and Completed Date: 2026-12-17T23:02:20.6840000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:48:12.0000000Z and Completed Date: 2026-12-17T21:59:59.5180000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:47:30.0000000Z and Completed Date: 2026-12-17T21:54:55.9740000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:47:14.0000000Z and Completed Date: 2026-12-17T21:47:29.1640000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:40.0000000Z and Completed Date: 2026-12-17T21:48:46.2990000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:30.0000000Z and Completed Date: 2026-12-17T21:46:38.3480000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:24.0000000Z and Completed Date: 2026-12-17T22:26:59.3370000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:22.0000000Z and Completed Date: 2026-12-17T21:48:37.1720000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:13.0000000Z and Completed Date: 2026-12-17T21:48:52.2490000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:13.0000000Z and Completed Date: 2026-12-17T21:46:22.4220000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:13.0000000Z and Completed Date: 2026-12-17T21:46:20.5170000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:56:43.0000000Z and Completed Date: 2026-12-17T22:57:05.0490000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:13.0000000Z and Completed Date: 2026-12-17T21:46:30.1200000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:13.0000000Z and Completed Date: 2026-12-17T21:47:12.8520000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T21:46:12.0000000Z and Completed Date: 2026-12-17T21:48:10.6950000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:56:02.0000000Z and Completed Date: 2026-12-17T23:02:37.0640000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:54:36.0000000Z and Completed Date: 2026-12-17T22:58:00.9030000Z
+Obtained XUnit Test Run Start Date: 2026-12-17T22:51:29.0000000Z and Completed Date: 2026-12-17T22:54:34.0710000Z
+Publishing test results to test run '48889190'.
+TestResults To Publish 177928, Test run id:48889190
+Test results publishing 1000, remaining: 176928. Test run id: 48889190
+Test results publishing 1000, remaining: 175928. Test run id: 48889190
+Test results publishing 1000, remaining: 174928. Test run id: 48889190
+##[section]Async Command Start: Publish test results
+Test results publishing 1000, remaining: 173928. Test run id: 48889190
+Test results publishing 1000, remaining: 172928. Test run id: 48889190
+Test results publishing 1000, remaining: 171928. Test run id: 48889190
+Test results publishing 1000, remaining: 170928. Test run id: 48889190
+Test results publishing 1000, remaining: 169928. Test run id: 48889190
+Test results publishing 1000, remaining: 168928. Test run id: 48889190
+Test results publishing 1000, remaining: 167928. Test run id: 48889190
+Test results publishing 1000, remaining: 166928. Test run id: 48889190
+Test results publishing 1000, remaining: 165928. Test run id: 48889190
+Test results publishing 1000, remaining: 164928. Test run id: 48889190
+Test results publishing 1000, remaining: 163928. Test run id: 48889190
+Test results publishing 1000, remaining: 162928. Test run id: 48889190
+Test results publishing 1000, remaining: 161928. Test run id: 48889190
+Test results publishing 1000, remaining: 160928. Test run id: 48889190
+Test results publishing 1000, remaining: 159928. Test run id: 48889190
+Test results publishing 1000, remaining: 158928. Test run id: 48889190
+Test results publishing 1000, remaining: 157928. Test run id: 48889190
+Test results publishing 1000, remaining: 156928. Test run id: 48889190
+Test results publishing 1000, remaining: 155928. Test run id: 48889190
+Test results publishing 1000, remaining: 154928. Test run id: 48889190
+Test results publishing 1000, remaining: 153928. Test run id: 48889190
+Test results publishing 1000, remaining: 152928. Test run id: 48889190
+Test results publishing 1000, remaining: 151928. Test run id: 48889190
+Test results publishing 1000, remaining: 150928. Test run id: 48889190
+Test results publishing 1000, remaining: 149928. Test run id: 48889190
+Test results publishing 1000, remaining: 148928. Test run id: 48889190
+Test results publishing 1000, remaining: 147928. Test run id: 48889190
+Test results publishing 1000, remaining: 146928. Test run id: 48889190
+Test results publishing 1000, remaining: 145928. Test run id: 48889190
+Test results publishing 1000, remaining: 144928. Test run id: 48889190
+Test results publishing 1000, remaining: 143928. Test run id: 48889190
+Test results publishing 1000, remaining: 142928. Test run id: 48889190
+Test results publishing 1000, remaining: 141928. Test run id: 48889190
+Test results publishing 1000, remaining: 140928. Test run id: 48889190
+Test results publishing 1000, remaining: 139928. Test run id: 48889190
+Test results publishing 1000, remaining: 138928. Test run id: 48889190
+Test results publishing 1000, remaining: 137928. Test run id: 48889190
+Test results publishing 1000, remaining: 136928. Test run id: 48889190
+Test results publishing 1000, remaining: 135928. Test run id: 48889190
+Test results publishing 1000, remaining: 134928. Test run id: 48889190
+Test results publishing 1000, remaining: 133928. Test run id: 48889190
+Test results publishing 1000, remaining: 132928. Test run id: 48889190
+Test results publishing 1000, remaining: 131928. Test run id: 48889190
+Test results publishing 1000, remaining: 130928. Test run id: 48889190
+Test results publishing 1000, remaining: 129928. Test run id: 48889190
+Test results publishing 1000, remaining: 128928. Test run id: 48889190
+Test results publishing 1000, remaining: 127928. Test run id: 48889190
+Test results publishing 1000, remaining: 126928. Test run id: 48889190
+Test results publishing 1000, remaining: 125928. Test run id: 48889190
+Test results publishing 1000, remaining: 124928. Test run id: 48889190
+Test results publishing 1000, remaining: 123928. Test run id: 48889190
+Test results publishing 1000, remaining: 122928. Test run id: 48889190
+Test results publishing 1000, remaining: 121928. Test run id: 48889190
+Test results publishing 1000, remaining: 120928. Test run id: 48889190
+Test results publishing 1000, remaining: 119928. Test run id: 48889190
+Test results publishing 1000, remaining: 118928. Test run id: 48889190
+Test results publishing 1000, remaining: 117928. Test run id: 48889190
+Test results publishing 1000, remaining: 116928. Test run id: 48889190
+Test results publishing 1000, remaining: 115928. Test run id: 48889190
+Test results publishing 1000, remaining: 114928. Test run id: 48889190
+Test results publishing 1000, remaining: 113928. Test run id: 48889190
+Test results publishing 1000, remaining: 112928. Test run id: 48889190
+Test results publishing 1000, remaining: 111928. Test run id: 48889190
+Test results publishing 1000, remaining: 110928. Test run id: 48889190
+Test results publishing 1000, remaining: 109928. Test run id: 48889190
+Test results publishing 1000, remaining: 108928. Test run id: 48889190
+Test results publishing 1000, remaining: 107928. Test run id: 48889190
+Test results publishing 1000, remaining: 106928. Test run id: 48889190
+Test results publishing 1000, remaining: 105928. Test run id: 48889190
+Test results publishing 1000, remaining: 104928. Test run id: 48889190
+Test results publishing 1000, remaining: 103928. Test run id: 48889190
+Test results publishing 1000, remaining: 102928. Test run id: 48889190
+Test results publishing 1000, remaining: 101928. Test run id: 48889190
+Test results publishing 1000, remaining: 100928. Test run id: 48889190
+Test results publishing 1000, remaining: 99928. Test run id: 48889190
+Test results publishing 1000, remaining: 98928. Test run id: 48889190
+Test results publishing 1000, remaining: 97928. Test run id: 48889190
+Test results publishing 1000, remaining: 96928. Test run id: 48889190
+Test results publishing 1000, remaining: 95928. Test run id: 48889190
+Test results publishing 1000, remaining: 94928. Test run id: 48889190
+Test results publishing 1000, remaining: 93928. Test run id: 48889190
+Test results publishing 1000, remaining: 92928. Test run id: 48889190
+Test results publishing 1000, remaining: 91928. Test run id: 48889190
+Test results publishing 1000, remaining: 90928. Test run id: 48889190
+Test results publishing 1000, remaining: 89928. Test run id: 48889190
+Test results publishing 1000, remaining: 88928. Test run id: 48889190
+Test results publishing 1000, remaining: 87928. Test run id: 48889190
+Test results publishing 1000, remaining: 86928. Test run id: 48889190
+Test results publishing 1000, remaining: 85928. Test run id: 48889190
+Test results publishing 1000, remaining: 84928. Test run id: 48889190
+Test results publishing 1000, remaining: 83928. Test run id: 48889190
+Test results publishing 1000, remaining: 82928. Test run id: 48889190
+Test results publishing 1000, remaining: 81928. Test run id: 48889190
+Test results publishing 1000, remaining: 80928. Test run id: 48889190
+Test results publishing 1000, remaining: 79928. Test run id: 48889190
+Test results publishing 1000, remaining: 78928. Test run id: 48889190
+Test results publishing 1000, remaining: 77928. Test run id: 48889190
+Test results publishing 1000, remaining: 76928. Test run id: 48889190
+Test results publishing 1000, remaining: 75928. Test run id: 48889190
+Test results publishing 1000, remaining: 74928. Test run id: 48889190
+Test results publishing 1000, remaining: 73928. Test run id: 48889190
+Test results publishing 1000, remaining: 72928. Test run id: 48889190
+Test results publishing 1000, remaining: 71928. Test run id: 48889190
+Test results publishing 1000, remaining: 70928. Test run id: 48889190
+Test results publishing 1000, remaining: 69928. Test run id: 48889190
+Test results publishing 1000, remaining: 68928. Test run id: 48889190
+Test results publishing 1000, remaining: 67928. Test run id: 48889190
+Test results publishing 1000, remaining: 66928. Test run id: 48889190
+Test results publishing 1000, remaining: 65928. Test run id: 48889190
+Test results publishing 1000, remaining: 64928. Test run id: 48889190
+Test results publishing 1000, remaining: 63928. Test run id: 48889190
+Test results publishing 1000, remaining: 62928. Test run id: 48889190
+Test results publishing 1000, remaining: 61928. Test run id: 48889190
+Test results publishing 1000, remaining: 60928. Test run id: 48889190
+Test results publishing 1000, remaining: 59928. Test run id: 48889190
+Test results publishing 1000, remaining: 58928. Test run id: 48889190
+Test results publishing 1000, remaining: 57928. Test run id: 48889190
+Test results publishing 1000, remaining: 56928. Test run id: 48889190
+Test results publishing 1000, remaining: 55928. Test run id: 48889190
+Test results publishing 1000, remaining: 54928. Test run id: 48889190
+Test results publishing 1000, remaining: 53928. Test run id: 48889190
+Test results publishing 1000, remaining: 52928. Test run id: 48889190
+Test results publishing 1000, remaining: 51928. Test run id: 48889190
+Test results publishing 1000, remaining: 50928. Test run id: 48889190
+Test results publishing 1000, remaining: 49928. Test run id: 48889190
+Test results publishing 1000, remaining: 48928. Test run id: 48889190
+Test results publishing 1000, remaining: 47928. Test run id: 48889190
+Test results publishing 1000, remaining: 46928. Test run id: 48889190
+Test results publishing 1000, remaining: 45928. Test run id: 48889190
+Test results publishing 1000, remaining: 44928. Test run id: 48889190
+Test results publishing 1000, remaining: 43928. Test run id: 48889190
+Test results publishing 1000, remaining: 42928. Test run id: 48889190
+Test results publishing 1000, remaining: 41928. Test run id: 48889190
+Test results publishing 1000, remaining: 40928. Test run id: 48889190
+Test results publishing 1000, remaining: 39928. Test run id: 48889190
+Test results publishing 1000, remaining: 38928. Test run id: 48889190
+Test results publishing 1000, remaining: 37928. Test run id: 48889190
+Test results publishing 1000, remaining: 36928. Test run id: 48889190
+Test results publishing 1000, remaining: 35928. Test run id: 48889190
+Test results publishing 1000, remaining: 34928. Test run id: 48889190
+Test results publishing 1000, remaining: 33928. Test run id: 48889190
+Test results publishing 1000, remaining: 32928. Test run id: 48889190
+Test results publishing 1000, remaining: 31928. Test run id: 48889190
+Test results publishing 1000, remaining: 30928. Test run id: 48889190
+Test results publishing 1000, remaining: 29928. Test run id: 48889190
+Test results publishing 1000, remaining: 28928. Test run id: 48889190
+Test results publishing 1000, remaining: 27928. Test run id: 48889190
+Test results publishing 1000, remaining: 26928. Test run id: 48889190
+Test results publishing 1000, remaining: 25928. Test run id: 48889190
+Test results publishing 1000, remaining: 24928. Test run id: 48889190
+Test results publishing 1000, remaining: 23928. Test run id: 48889190
+Test results publishing 1000, remaining: 22928. Test run id: 48889190
+Test results publishing 1000, remaining: 21928. Test run id: 48889190
+Test results publishing 1000, remaining: 20928. Test run id: 48889190
+Test results publishing 1000, remaining: 19928. Test run id: 48889190
+Test results publishing 1000, remaining: 18928. Test run id: 48889190
+Test results publishing 1000, remaining: 17928. Test run id: 48889190
+Test results publishing 1000, remaining: 16928. Test run id: 48889190
+Test results publishing 1000, remaining: 15928. Test run id: 48889190
+Test results publishing 1000, remaining: 14928. Test run id: 48889190
+Test results publishing 1000, remaining: 13928. Test run id: 48889190
+Test results publishing 1000, remaining: 12928. Test run id: 48889190
+Test results publishing 1000, remaining: 11928. Test run id: 48889190
+Test results publishing 1000, remaining: 10928. Test run id: 48889190
+Test results publishing 1000, remaining: 9928. Test run id: 48889190
+Test results publishing 1000, remaining: 8928. Test run id: 48889190
+Test results publishing 1000, remaining: 7928. Test run id: 48889190
+Test results publishing 1000, remaining: 6928. Test run id: 48889190
+Test results publishing 1000, remaining: 5928. Test run id: 48889190
+Test results publishing 1000, remaining: 4928. Test run id: 48889190
+Test results publishing 1000, remaining: 3928. Test run id: 48889190
+Test results publishing 1000, remaining: 2928. Test run id: 48889190
+Test results publishing 1000, remaining: 1928. Test run id: 48889190
+Test results publishing 1000, remaining: 928. Test run id: 48889190
+Test results publishing 928, remaining: 0. Test run id: 48889190
+Published Test Run : https://dev.azure.com/dnceng-public/public/_TestManagement/Runs?runId=48889190&_a=runCharts
+TestRunPublisher.IsTestRunFailed: checking if test run is failed using run summary input
+Number of failed tests which are non-flaky is: 2
+Failed Results are published
+##[section]Async Command End: Publish test results
+##[section]Finishing: Publish xUnit Test Results
+##[section]Starting: Publish Logs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: Test_Linux_Debug Attempt 1 Logs
+Uploading pipeline artifact from /mnt/vss/_work/1/s/artifacts/log/Debug for build #1737120
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session f15025d9-aa9f-4195-9e45-7cbcdff1d3bd
+Hashtype: Dedup64K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session f15025d9-aa9f-4195-9e45-7cbcdff1d3bd
+30 files processed.
+Processed 30 files from /mnt/vss/_work/1/s/artifacts/log/Debug successfully.
+Uploading 30 files from directory /mnt/vss/_work/1/s/artifacts/log/Debug.
+Uploaded 2,641,496 out of 974,387,639 bytes.
+Uploading 30 files from directory /mnt/vss/_work/1/s/artifacts/log/Debug.
+Uploaded 129,231,885 out of 974,387,639 bytes.
+Uploaded 183,066,599 out of 974,392,332 bytes
+Content upload is done!
+
+Content upload statistics:
+Total Content: 1,947.3 MB
+Physical Content Uploaded: 45.4 MB
+Logical Content Uploaded: 183.1 MB
+Compression Saved: 137.7 MB
+Deduplication Saved: 1,764.2 MB
+Number of Chunks Uploaded: 2,106
+Total Number of Chunks: 39,626
+
+Associated artifact 54172963 with build 1737120
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session f15025d9-aa9f-4195-9e45-7cbcdff1d3bd
+Uploading pipeline artifact finished.
+##[section]Finishing: Publish Logs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Test_Linux_Debug

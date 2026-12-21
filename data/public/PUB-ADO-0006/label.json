@@ -1,0 +1,49 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0006",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/roslyn",
+  "job_name": "Test_Linux_Debug",
+  "failed_step": "Test",
+  "log_sha256": "e44defa6347e0c0246636b54cc05a91f7979e30734f3ff2e576fe84b60b170be",
+  "log_line_count": 903,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1737120",
+  "commit_sha": "636c5a4a98f58067fd0c40f6e62fca2b15a88080"
+ },
+ "category": "FLAKY",
+ "subcategory": "timing_or_race",
+ "root_cause": "Two Roslyn unit-test work items exceed the global test deadline (test host timeout); the same commit passed on rerun.",
+ "suggested_fix": "Find the hanging test from the dumps; quarantine it if it hangs again.",
+ "evidence": [
+  {
+   "line_start": 424,
+   "line_end": 424,
+   "role": "cause",
+   "text": "##[error]Test host timeout detected for Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests_16"
+  },
+  {
+   "line_start": 397,
+   "line_end": 397,
+   "role": "symptom",
+   "text": "##[error]Global test timeout exceeded; collecting owned work-item dumps before termination."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1737120 (job 'Test_Linux_Debug' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

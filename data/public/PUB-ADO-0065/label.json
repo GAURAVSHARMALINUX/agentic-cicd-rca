@@ -1,0 +1,57 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0065",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/modflow-setup-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "9f85cbdf00e3d32ac6d68b46f29e1cd9aed31756053d33ded62f0eff3c876f31",
+  "log_line_count": 1811,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1650776",
+  "commit_sha": "00082cd83c121bf765e7185929cd4eabae5044fb"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "version_conflict",
+ "root_cause": "The test environment cannot be solved: modflow-export needs python>=3.11 while the job pins python 3.10; the solver keeps retrying until the container runs out of memory and is killed (exit 137).",
+ "suggested_fix": "Drop the python 3.10 variant or relax the modflow-export requirement; the OOM is a consequence, not the root cause.",
+ "evidence": [
+  {
+   "line_start": 1781,
+   "line_end": 1781,
+   "role": "cause",
+   "text": "└─ python =3.10,>=3.10 * is not installable because it conflicts with any installable versions previously reported."
+  },
+  {
+   "line_start": 1785,
+   "line_end": 1785,
+   "role": "symptom",
+   "text": "##[warning]Free memory is lower than 5%; Currently used: 98.11%"
+  },
+  {
+   "line_start": 1790,
+   "line_end": 1790,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '137'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "AGENT"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0022",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "linux-x64 release CdacStressTest ",
+  "failed_step": "Fail on test errors",
+  "log_sha256": "fcd8e61a5699d62427b42dc14b7f6df4d611aeddd518301d7436b29c03367ee6",
+  "log_line_count": 9956,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1732348",
+  "commit_sha": "c4ed3f7edf8f511a4abcb1f5e997fd620cd9f3d4"
+ },
+ "category": "FLAKY",
+ "subcategory": "external_service",
+ "root_cause": "Sending stress tests to Helix fails because the Helix API returns 'API rate limit exceeded'; the job then fails on test errors. The rerun passed.",
+ "suggested_fix": "Retry with backoff on rate-limit responses.",
+ "evidence": [
+  {
+   "line_start": 9776,
+   "line_end": 9776,
+   "role": "cause",
+   "text": "/__w/1/s/.packages/microsoft.dotnet.helix.sdk/12.0.0-beta.26610.125/tools/Microsoft.DotNet.Helix.Sdk.MonoQueue.targets(79,5): error : Body: {\"Message\":\"API rate limit exceeded. Maximum allowed 400 per 1m.\",\"ActivityId\":\"be4d3a4c106c63f83c25610923d31986\"} [/__w/1/s/src/native/managed/cdac/tests/StressTests/cdac-stress-helix.proj]"
+  },
+  {
+   "line_start": 9823,
+   "line_end": 9823,
+   "role": "symptom",
+   "text": "\u001b[31;1mWrite-Error: \u001b[31;1mOne or more cDAC stress test failures were detected. Failing the job.\u001b[0m"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1732348 (job 'linux-x64 release CdacStressTest ' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

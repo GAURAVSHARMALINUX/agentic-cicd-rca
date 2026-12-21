@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0045",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/msbuild",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "msbuild-quarantine",
+ "build_id": 1742782,
+ "job_name": "Run quarantined tests (Linux)",
+ "failed_step": "Build (quarantined tests only)",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742782",
+ "commit_sha": "31059e2165a358590379c2f9059a837436b839d5",
+ "finished_at": "2026-12-21T15:26:23.3679242Z",
+ "agent_os": "linux",
+ "log_sha256": "cafb8266cc37731436f450cd527a7cafff540ee192f6a1f678081fa19eea5576",
+ "log_line_count": 2422,
+ "issues": [
+  "src/Tasks/GenerateBootstrapper.cs(44,50): warning MSBuildTask0002: 'Directory.GetCurrentDirectory()' should use TaskEnvironment alternative: use TaskEnvironment.ProjectDirectory instead",
+  "src/Tasks/RegisterAssembly.cs(245,22): warning MSBuildTask0003: 'File.GetLastWriteTime(string)' may resolve a relative path against the shared working directory: wrap path argument with TaskEnvironment.GetAbsolutePath()",
+  "src/Tasks/RegisterAssembly.cs(245,59): warning MSBuildTask0003: 'File.GetLastWriteTime(string)' may resolve a relative path against the shared working directory: wrap path argument with TaskEnvironment.GetAbsolutePath()",
+  "src/Tasks/ResolveComReference.cs(749,44): warning MSBuildTask0002: 'Directory.GetCurrentDirectory()' should use TaskEnvironment alternative: use TaskEnvironment.ProjectDirectory instead",
+  "src/Tasks/ResolveComReference.cs(1053,66): warning MSBuildTask0003: 'File.GetLastWriteTime(string)' may resolve a relative path against the shared working directory: wrap path argument with TaskEnvironment.GetAbsolutePath()"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-DN-0003"
+}

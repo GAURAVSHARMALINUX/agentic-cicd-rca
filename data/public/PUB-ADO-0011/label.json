@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0011",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "Monitor Helix Jobs",
+  "failed_step": "Monitor Helix Jobs",
+  "log_sha256": "5d25e9fd1cec5786cad072c2333873482c80cda97c8d671529efea653967ab98",
+  "log_line_count": 1118,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742387",
+  "commit_sha": "c3264fc697b83ca874bec7cb97b321e99ca612ae"
+ },
+ "category": "AGENT",
+ "subcategory": "memory",
+ "root_cause": "Many Helix work items fail with exit code 137 (killed, out of memory) on the test machines, so the Helix monitor fails the job.",
+ "suggested_fix": "Reduce test memory or run on larger Helix queues.",
+ "evidence": [
+  {
+   "line_start": 607,
+   "line_end": 607,
+   "role": "cause",
+   "text": "##[warning]Work item 'System.Text.Json.Tests' in job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)' failed (Finished, exit code 137)."
+  },
+  {
+   "line_start": 1095,
+   "line_end": 1095,
+   "role": "symptom",
+   "text": "##[error](NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1')."
+  }
+ ],
+ "confidence": "low",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "CODE"
+ ]
+}

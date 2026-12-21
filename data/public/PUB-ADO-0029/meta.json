@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0029",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/sdk",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "dotnet-sdk-public-ci",
+ "build_id": 1739792,
+ "job_name": "Monitor Helix Jobs",
+ "failed_step": "Monitor Helix Jobs",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739792",
+ "commit_sha": "e6b0a2895bd2f39c47db1ef96147762abb5106e5",
+ "finished_at": "2026-12-20T00:59:02.1418561Z",
+ "agent_os": "linux",
+ "log_sha256": "04c0c92070537419a100c28c4a47fca6ced17e34d3d030befa675291958de031",
+ "log_line_count": 1347,
+ "issues": [
+  "Work item 'Microsoft.DotNet.Cli.Utils.Tests.dll.3' in job 'Linux x64 - azurelinux.4.amd64.open (b3e5bf5a-b458-42fc-9b6e-f5711a1a421f)' failed (Finished, exit code 2).",
+  "Work item 'dotnet.Tests.dll.12' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2).",
+  "Work item 'Microsoft.DotNet.PackageInstall.Tests.dll.2' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2).",
+  "Work item 'sdk-tasks.Tests.dll.2' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2).",
+  "Work item 'Microsoft.NET.Pack.Tests.dll' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2)."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9110"
+}

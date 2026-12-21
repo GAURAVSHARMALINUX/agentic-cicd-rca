@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0014",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/azure-storage-files-shares-cpp-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "azure-storage-files-shares-cpp-feedstock",
+ "build_id": 1643560,
+ "job_name": "linux linux_aarch64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1643560",
+ "commit_sha": "60f550120a6bf6c83fcafdd778bc53d241b9b5af",
+ "finished_at": "2026-12-10T04:41:23.6170419Z",
+ "agent_os": "linux",
+ "log_sha256": "62e5798436f1be398b122c062cac4e1963979794a81aab328b22ac4fd55ea85b",
+ "log_line_count": 725,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0062"
+}

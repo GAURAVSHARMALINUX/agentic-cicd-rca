@@ -1,0 +1,692 @@
+##[section]Starting: Test
+##[debug]Cleaning agent temp folder: /mnt/vss/_work/_temp
+##[debug]Skipping overwrite %TEMP% environment variable
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 159'
+Agent machine name: '69e3c2d4c000004'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.ubuntu.2204.amd64.open
+Image Version: 2026.1210.231306
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.3
+Interactive Mode: True
+Request Id: bb5de01d-80de-4925-bff2-3ed2c9835163
+Pool Name: NetCore-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33023597
+Network Isolation Policy: None
+##[endgroup]
+##[debug]Agent environment resources - Unable to get disk info, exception: Value cannot be null. (Parameter 'driveName'), Memory: Used 1133.00 MB out of 15993.00 MB, CPU: Usage 9.93%
+Agent running as: 'cloudtest'
+##[debug]Triggering repository: microsoft/go-images. repository type: GitHub
+Prepare build directory.
+##[debug]Delete existing build directory: '/mnt/vss/_work/1'
+##[debug]Creating build directory: '/mnt/vss/_work/1'
+##[debug]Delete existing artifacts directory: '/mnt/vss/_work/1/a'
+##[debug]Creating artifacts directory: '/mnt/vss/_work/1/a'
+##[debug]Delete existing test results directory: '/mnt/vss/_work/1/TestResults'
+##[debug]Creating test results directory: '/mnt/vss/_work/1/TestResults'
+##[debug]Creating binaries directory: '/mnt/vss/_work/1/b'
+##[debug]Creating source directory: '/mnt/vss/_work/1/s'
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+##[debug]Task 'CmdLine' has been downloaded into '/mnt/vss/_work/_tasks/CmdLine_d9bafed4-0b18-4f58-968d-86655b4d2ce9/2.283.0'.
+Downloading task: GoTool (0.283.0)
+##[debug]Task 'GoTool' has been downloaded into '/mnt/vss/_work/_tasks/GoTool_334727f4-9495-4f9d-a391-fc621d671474/0.283.0'.
+Downloading task: ComponentGovernanceComponentDetection (0.2621210.2)
+##[debug]Agent environment resources - Disk: / Available 240358.54 MB out of 253873.92 MB, Memory: Used 1163.00 MB out of 15993.00 MB, CPU: Usage 19.43%
+##[debug]Task 'ComponentGovernanceComponentDetection' has been downloaded into '/mnt/vss/_work/_tasks/ComponentGovernanceComponentDetection_f2f0881f-4b99-4a1c-80ea-f5b13fd6cec4/0.2621210.2'.
+##[debug]Agent environment resources - Disk: / Available 240358.50 MB out of 253873.92 MB, Memory: Used 1175.00 MB out of 15993.00 MB, CPU: Usage 3.72%
+##[debug]Task 'Checkout' has following condition: 'false'.
+##[debug]Parsing expression: <false>
+##[debug]Task 'Component Detection (auto-injected by policy)' has following condition: 'and(succeeded(), ne(variables['CG_RAN'], 'true'))'.
+##[debug]Parsing expression: <and(succeeded(), ne(variables['CG_RAN'], 'true'))>
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+##[debug]Log plugin 'TestResultLogPlugin' is disabled.
+##[debug]Log plugin 'TestFilePublisherPlugin' is disabled.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[debug]Evaluating condition for step: 'Checkout'
+##[debug]Evaluating: False
+##[debug]Evaluating Boolean:
+##[debug]Result: False
+Skipping step due to condition evaluation.
+Evaluating: False
+Result: False
+
+##[debug]Evaluating condition for step: 'Shallow Checkout'
+##[debug]Evaluating: SucceededNode()
+##[debug]Evaluating SucceededNode:
+##[debug]Result: True
+##[section]Starting: Shallow Checkout
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+##[debug]Using enhanced node selection path for handler node resolution.
+##[debug][Host] Starting node version selection
+##[debug][Host] Handler type: Node24HandlerData
+##[debug][Host] Host glibc compatibility - Node24: True, Node20: True
+##[debug][Host] Checking strategy: CustomNodeStrategy
+##[debug][CustomNodeStrategy] No custom node path found
+##[debug][Host] Strategy 'CustomNodeStrategy' cannot handle this context
+##[debug][Host] Checking strategy: Node24Strategy
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[debug][Host] Node path: /usr/local/vss-agent/5.282.0/externals/node24/bin/node
+##[debug][Host] Reason: Selected for Node24 task handler
+##[debug]Using node path: /usr/local/vss-agent/5.282.0/externals/node24/bin/node
+##[debug]system.debug=true
+##[debug]DistributedTask.Tasks.Node.SkipDebugLogsWhenDebugModeOff=True
+##[debug]agent.TempDirectory=/mnt/vss/_work/_temp
+##[debug]loading inputs and endpoints
+##[debug]loading SECRET_SYSTEM_ACCESSTOKEN
+##[debug]loading INPUT_SCRIPT
+##[debug]loading INPUT_WORKINGDIRECTORY
+##[debug]loading INPUT_FAILONSTDERR
+##[debug]loading ENDPOINT_AUTH_SYSTEMVSSCONNECTION
+##[debug]loading ENDPOINT_AUTH_SCHEME_SYSTEMVSSCONNECTION
+##[debug]loading ENDPOINT_AUTH_PARAMETER_SYSTEMVSSCONNECTION_ACCESSTOKEN
+##[debug]loaded 7
+##[debug]Agent.ProxyUrl=undefined
+##[debug]Agent.CAInfo=undefined
+##[debug]Agent.ClientCert=undefined
+##[debug]Agent.SkipCertValidation=undefined
+##[debug]check path : /mnt/vss/_work/_tasks/CmdLine_d9bafed4-0b18-4f58-968d-86655b4d2ce9/2.283.0/task.json
+##[debug]adding resource file: /mnt/vss/_work/_tasks/CmdLine_d9bafed4-0b18-4f58-968d-86655b4d2ce9/2.283.0/task.json
+##[debug]system.culture=en-US
+##[debug]failOnStderr=false
+##[debug]script=set -x
+
+git init
+git remote add ci-origin "https://github.com/microsoft/go-images"
+
+shallow_fetch() {
+  git "$@" fetch --progress --no-tags --depth=1 ci-origin "e1f8014f62f8103dc4ba800f04da5113b416f2a4"
+}
+
+if [ "$FETCH_BEARER_TOKEN" ]; then
+  shallow_fetch -c http.extraheader="AUTHORIZATION: bearer $FETCH_BEARER_TOKEN"
+else
+  shallow_fetch
+fi
+
+git checkout "e1f8014f62f8103dc4ba800f04da5113b416f2a4"
+##[debug]workingDirectory=/mnt/vss/_work/1/s
+##[debug]check path : /mnt/vss/_work/1/s
+Generating script.
+##[debug]Agent.Version=5.282.0
+##[debug]Detected Agent.Version=5.282.0
+##[debug]agent.tempDirectory=/mnt/vss/_work/_temp
+##[debug]check path : /mnt/vss/_work/_temp
+========================== Starting Command Output ===========================
+##[debug]which 'bash'
+##[debug]found: '/usr/bin/bash'
+##[debug]which '/usr/bin/bash'
+##[debug]found: '/usr/bin/bash'
+##[debug]/usr/bin/bash arg: --noprofile
+##[debug]/usr/bin/bash arg: --norc
+##[debug]/usr/bin/bash arg: /mnt/vss/_work/_temp/3d43dc8c-a480-4b89-ba06-e3549dc18d18.sh
+##[debug]exec tool: /usr/bin/bash
+##[debug]arguments:
+##[debug]   --noprofile
+##[debug]   --norc
+##[debug]   /mnt/vss/_work/_temp/3d43dc8c-a480-4b89-ba06-e3549dc18d18.sh
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/3d43dc8c-a480-4b89-ba06-e3549dc18d18.sh
++ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
++ git remote add ci-origin https://github.com/microsoft/go-images
++ '[' '' ']'
++ shallow_fetch
++ git fetch --progress --no-tags --depth=1 ci-origin e1f8014f62f8103dc4ba800f04da5113b416f2a4
+##[debug]Agent environment resources - Disk: / Available 240307.43 MB out of 253873.92 MB, Memory: Used 1219.00 MB out of 15993.00 MB, CPU: Usage 11.26%
+remote: Enumerating objects: 217, done.        
+remote: Counting objects:   0% (1/217)        
+remote: Counting objects:   1% (3/217)        
+remote: Counting objects:   2% (5/217)        
+remote: Counting objects:   3% (7/217)        
+remote: Counting objects:   4% (9/217)        
+remote: Counting objects:   5% (11/217)        
+remote: Counting objects:   6% (14/217)        
+remote: Counting objects:   7% (16/217)        
+remote: Counting objects:   8% (18/217)        
+remote: Counting objects:   9% (20/217)        
+remote: Counting objects:  10% (22/217)        
+remote: Counting objects:  11% (24/217)        
+remote: Counting objects:  12% (27/217)        
+remote: Counting objects:  13% (29/217)        
+remote: Counting objects:  14% (31/217)        
+remote: Counting objects:  15% (33/217)        
+remote: Counting objects:  16% (35/217)        
+remote: Counting objects:  17% (37/217)        
+remote: Counting objects:  18% (40/217)        
+remote: Counting objects:  19% (42/217)        
+remote: Counting objects:  20% (44/217)        
+remote: Counting objects:  21% (46/217)        
+remote: Counting objects:  22% (48/217)        
+remote: Counting objects:  23% (50/217)        
+remote: Counting objects:  24% (53/217)        
+remote: Counting objects:  25% (55/217)        
+remote: Counting objects:  26% (57/217)        
+remote: Counting objects:  27% (59/217)        
+remote: Counting objects:  28% (61/217)        
+remote: Counting objects:  29% (63/217)        
+remote: Counting objects:  30% (66/217)        
+remote: Counting objects:  31% (68/217)        
+remote: Counting objects:  32% (70/217)        
+remote: Counting objects:  33% (72/217)        
+remote: Counting objects:  34% (74/217)        
+remote: Counting objects:  35% (76/217)        
+remote: Counting objects:  36% (79/217)        
+remote: Counting objects:  37% (81/217)        
+remote: Counting objects:  38% (83/217)        
+remote: Counting objects:  39% (85/217)        
+remote: Counting objects:  40% (87/217)        
+remote: Counting objects:  41% (89/217)        
+remote: Counting objects:  42% (92/217)        
+remote: Counting objects:  43% (94/217)        
+remote: Counting objects:  44% (96/217)        
+remote: Counting objects:  45% (98/217)        
+remote: Counting objects:  46% (100/217)        
+remote: Counting objects:  47% (102/217)        
+remote: Counting objects:  48% (105/217)        
+remote: Counting objects:  49% (107/217)        
+remote: Counting objects:  50% (109/217)        
+remote: Counting objects:  51% (111/217)        
+remote: Counting objects:  52% (113/217)        
+remote: Counting objects:  53% (116/217)        
+remote: Counting objects:  54% (118/217)        
+remote: Counting objects:  55% (120/217)        
+remote: Counting objects:  56% (122/217)        
+remote: Counting objects:  57% (124/217)        
+remote: Counting objects:  58% (126/217)        
+remote: Counting objects:  59% (129/217)        
+remote: Counting objects:  60% (131/217)        
+remote: Counting objects:  61% (133/217)        
+remote: Counting objects:  62% (135/217)        
+remote: Counting objects:  63% (137/217)        
+remote: Counting objects:  64% (139/217)        
+remote: Counting objects:  65% (142/217)        
+remote: Counting objects:  66% (144/217)        
+remote: Counting objects:  67% (146/217)        
+remote: Counting objects:  68% (148/217)        
+remote: Counting objects:  69% (150/217)        
+remote: Counting objects:  70% (152/217)        
+remote: Counting objects:  71% (155/217)        
+remote: Counting objects:  72% (157/217)        
+remote: Counting objects:  73% (159/217)        
+remote: Counting objects:  74% (161/217)        
+remote: Counting objects:  75% (163/217)        
+remote: Counting objects:  76% (165/217)        
+remote: Counting objects:  77% (168/217)        
+remote: Counting objects:  78% (170/217)        
+remote: Counting objects:  79% (172/217)        
+remote: Counting objects:  80% (174/217)        
+remote: Counting objects:  81% (176/217)        
+remote: Counting objects:  82% (178/217)        
+remote: Counting objects:  83% (181/217)        
+remote: Counting objects:  84% (183/217)        
+remote: Counting objects:  85% (185/217)        
+remote: Counting objects:  86% (187/217)        
+remote: Counting objects:  87% (189/217)        
+remote: Counting objects:  88% (191/217)        
+remote: Counting objects:  89% (194/217)        
+remote: Counting objects:  90% (196/217)        
+remote: Counting objects:  91% (198/217)        
+remote: Counting objects:  92% (200/217)        
+remote: Counting objects:  93% (202/217)        
+remote: Counting objects:  94% (204/217)        
+remote: Counting objects:  95% (207/217)        
+remote: Counting objects:  96% (209/217)        
+remote: Counting objects:  97% (211/217)        
+remote: Counting objects:  98% (213/217)        
+remote: Counting objects:  99% (215/217)        
+remote: Counting objects: 100% (217/217)        
+remote: Counting objects: 100% (217/217), done.        
+remote: Compressing objects:   0% (1/179)        
+remote: Compressing objects:   1% (2/179)        
+remote: Compressing objects:   2% (4/179)        
+remote: Compressing objects:   3% (6/179)        
+remote: Compressing objects:   4% (8/179)        
+remote: Compressing objects:   5% (9/179)        
+remote: Compressing objects:   6% (11/179)        
+remote: Compressing objects:   7% (13/179)        
+remote: Compressing objects:   8% (15/179)        
+remote: Compressing objects:   9% (17/179)        
+remote: Compressing objects:  10% (18/179)        
+remote: Compressing objects:  11% (20/179)        
+remote: Compressing objects:  12% (22/179)        
+remote: Compressing objects:  13% (24/179)        
+remote: Compressing objects:  14% (26/179)        
+remote: Compressing objects:  15% (27/179)        
+remote: Compressing objects:  16% (29/179)        
+remote: Compressing objects:  17% (31/179)        
+remote: Compressing objects:  18% (33/179)        
+remote: Compressing objects:  19% (35/179)        
+remote: Compressing objects:  20% (36/179)        
+remote: Compressing objects:  21% (38/179)        
+remote: Compressing objects:  22% (40/179)        
+remote: Compressing objects:  23% (42/179)        
+remote: Compressing objects:  24% (43/179)        
+remote: Compressing objects:  25% (45/179)        
+remote: Compressing objects:  26% (47/179)        
+remote: Compressing objects:  27% (49/179)        
+remote: Compressing objects:  28% (51/179)        
+remote: Compressing objects:  29% (52/179)        
+remote: Compressing objects:  30% (54/179)        
+remote: Compressing objects:  31% (56/179)        
+remote: Compressing objects:  32% (58/179)        
+remote: Compressing objects:  33% (60/179)        
+remote: Compressing objects:  34% (61/179)        
+remote: Compressing objects:  35% (63/179)        
+remote: Compressing objects:  36% (65/179)        
+remote: Compressing objects:  37% (67/179)        
+remote: Compressing objects:  38% (69/179)        
+remote: Compressing objects:  39% (70/179)        
+remote: Compressing objects:  40% (72/179)        
+remote: Compressing objects:  41% (74/179)        
+remote: Compressing objects:  42% (76/179)        
+remote: Compressing objects:  43% (77/179)        
+remote: Compressing objects:  44% (79/179)        
+remote: Compressing objects:  45% (81/179)        
+remote: Compressing objects:  46% (83/179)        
+remote: Compressing objects:  47% (85/179)        
+remote: Compressing objects:  48% (86/179)        
+remote: Compressing objects:  49% (88/179)        
+remote: Compressing objects:  50% (90/179)        
+remote: Compressing objects:  51% (92/179)        
+remote: Compressing objects:  52% (94/179)        
+remote: Compressing objects:  53% (95/179)        
+remote: Compressing objects:  54% (97/179)        
+remote: Compressing objects:  55% (99/179)        
+remote: Compressing objects:  56% (101/179)        
+remote: Compressing objects:  57% (103/179)        
+remote: Compressing objects:  58% (104/179)        
+remote: Compressing objects:  59% (106/179)        
+remote: Compressing objects:  60% (108/179)        
+remote: Compressing objects:  61% (110/179)        
+remote: Compressing objects:  62% (111/179)        
+remote: Compressing objects:  63% (113/179)        
+remote: Compressing objects:  64% (115/179)        
+remote: Compressing objects:  65% (117/179)        
+remote: Compressing objects:  66% (119/179)        
+remote: Compressing objects:  67% (120/179)        
+remote: Compressing objects:  68% (122/179)        
+remote: Compressing objects:  69% (124/179)        
+remote: Compressing objects:  70% (126/179)        
+remote: Compressing objects:  71% (128/179)        
+remote: Compressing objects:  72% (129/179)        
+remote: Compressing objects:  73% (131/179)        
+remote: Compressing objects:  74% (133/179)        
+remote: Compressing objects:  75% (135/179)        
+remote: Compressing objects:  76% (137/179)        
+remote: Compressing objects:  77% (138/179)        
+remote: Compressing objects:  78% (140/179)        
+remote: Compressing objects:  79% (142/179)        
+remote: Compressing objects:  80% (144/179)        
+remote: Compressing objects:  81% (145/179)        
+remote: Compressing objects:  82% (147/179)        
+remote: Compressing objects:  83% (149/179)        
+remote: Compressing objects:  84% (151/179)        
+remote: Compressing objects:  85% (153/179)        
+remote: Compressing objects:  86% (154/179)        
+remote: Compressing objects:  87% (156/179)        
+remote: Compressing objects:  88% (158/179)        
+remote: Compressing objects:  89% (160/179)        
+remote: Compressing objects:  90% (162/179)        
+remote: Compressing objects:  91% (163/179)        
+remote: Compressing objects:  92% (165/179)        
+remote: Compressing objects:  93% (167/179)        
+remote: Compressing objects:  94% (169/179)        
+remote: Compressing objects:  95% (171/179)        
+remote: Compressing objects:  96% (172/179)        
+remote: Compressing objects:  97% (174/179)        
+remote: Compressing objects:  98% (176/179)        
+remote: Compressing objects:  99% (178/179)        
+remote: Compressing objects: 100% (179/179)        
+remote: Compressing objects: 100% (179/179), done.        
+Receiving objects:   0% (1/217)
+Receiving objects:   1% (3/217)
+Receiving objects:   2% (5/217)
+Receiving objects:   3% (7/217)
+Receiving objects:   4% (9/217)
+Receiving objects:   5% (11/217)
+Receiving objects:   6% (14/217)
+Receiving objects:   7% (16/217)
+Receiving objects:   8% (18/217)
+Receiving objects:   9% (20/217)
+Receiving objects:  10% (22/217)
+Receiving objects:  11% (24/217)
+Receiving objects:  12% (27/217)
+Receiving objects:  13% (29/217)
+Receiving objects:  14% (31/217)
+Receiving objects:  15% (33/217)
+Receiving objects:  16% (35/217)
+Receiving objects:  17% (37/217)
+Receiving objects:  18% (40/217)
+Receiving objects:  19% (42/217)
+Receiving objects:  20% (44/217)
+Receiving objects:  21% (46/217)
+Receiving objects:  22% (48/217)
+Receiving objects:  23% (50/217)
+Receiving objects:  24% (53/217)
+Receiving objects:  25% (55/217)
+Receiving objects:  26% (57/217)
+Receiving objects:  27% (59/217)
+Receiving objects:  28% (61/217)
+Receiving objects:  29% (63/217)
+Receiving objects:  30% (66/217)
+Receiving objects:  31% (68/217)
+Receiving objects:  32% (70/217)
+Receiving objects:  33% (72/217)
+Receiving objects:  34% (74/217)
+Receiving objects:  35% (76/217)
+Receiving objects:  36% (79/217)
+Receiving objects:  37% (81/217)
+Receiving objects:  38% (83/217)
+Receiving objects:  39% (85/217)
+Receiving objects:  40% (87/217)
+Receiving objects:  41% (89/217)
+Receiving objects:  42% (92/217)
+Receiving objects:  43% (94/217)
+Receiving objects:  44% (96/217)
+Receiving objects:  45% (98/217)
+Receiving objects:  46% (100/217)
+Receiving objects:  47% (102/217)
+Receiving objects:  48% (105/217)
+Receiving objects:  49% (107/217)
+Receiving objects:  50% (109/217)
+Receiving objects:  51% (111/217)
+Receiving objects:  52% (113/217)
+Receiving objects:  53% (116/217)
+Receiving objects:  54% (118/217)
+Receiving objects:  55% (120/217)
+Receiving objects:  56% (122/217)
+Receiving objects:  57% (124/217)
+Receiving objects:  58% (126/217)
+Receiving objects:  59% (129/217)
+Receiving objects:  60% (131/217)
+Receiving objects:  61% (133/217)
+Receiving objects:  62% (135/217)
+Receiving objects:  63% (137/217)
+Receiving objects:  64% (139/217)
+Receiving objects:  65% (142/217)
+Receiving objects:  66% (144/217)
+Receiving objects:  67% (146/217)
+Receiving objects:  68% (148/217)
+Receiving objects:  69% (150/217)
+Receiving objects:  70% (152/217)
+Receiving objects:  71% (155/217)
+Receiving objects:  72% (157/217)
+Receiving objects:  73% (159/217)
+remote: Total 217 (delta 25), reused 115 (delta 18), pack-reused 0 (from 0)        
+Receiving objects:  74% (161/217)
+Receiving objects:  75% (163/217)
+Receiving objects:  76% (165/217)
+Receiving objects:  77% (168/217)
+Receiving objects:  78% (170/217)
+Receiving objects:  79% (172/217)
+Receiving objects:  80% (174/217)
+Receiving objects:  81% (176/217)
+Receiving objects:  82% (178/217)
+Receiving objects:  83% (181/217)
+Receiving objects:  84% (183/217)
+Receiving objects:  85% (185/217)
+Receiving objects:  86% (187/217)
+Receiving objects:  87% (189/217)
+Receiving objects:  88% (191/217)
+Receiving objects:  89% (194/217)
+Receiving objects:  90% (196/217)
+Receiving objects:  91% (198/217)
+Receiving objects:  92% (200/217)
+Receiving objects:  93% (202/217)
+Receiving objects:  94% (204/217)
+Receiving objects:  95% (207/217)
+Receiving objects:  96% (209/217)
+Receiving objects:  97% (211/217)
+Receiving objects:  98% (213/217)
+Receiving objects:  99% (215/217)
+Receiving objects: 100% (217/217)
+Receiving objects: 100% (217/217), 185.31 KiB | 6.86 MiB/s, done.
+Resolving deltas:   0% (0/25)
+Resolving deltas:   4% (1/25)
+Resolving deltas:   8% (2/25)
+Resolving deltas:  12% (3/25)
+Resolving deltas:  16% (4/25)
+Resolving deltas:  20% (5/25)
+Resolving deltas:  24% (6/25)
+Resolving deltas:  28% (7/25)
+Resolving deltas:  32% (8/25)
+Resolving deltas:  36% (9/25)
+Resolving deltas:  40% (10/25)
+Resolving deltas:  44% (11/25)
+Resolving deltas:  48% (12/25)
+Resolving deltas:  52% (13/25)
+Resolving deltas:  56% (14/25)
+Resolving deltas:  60% (15/25)
+Resolving deltas:  64% (16/25)
+Resolving deltas:  68% (17/25)
+Resolving deltas:  72% (18/25)
+Resolving deltas:  76% (19/25)
+Resolving deltas:  80% (20/25)
+Resolving deltas:  84% (21/25)
+Resolving deltas:  88% (22/25)
+Resolving deltas:  92% (23/25)
+Resolving deltas:  96% (24/25)
+Resolving deltas: 100% (25/25)
+Resolving deltas: 100% (25/25), done.
+From https://github.com/microsoft/go-images
+ * branch            e1f8014f62f8103dc4ba800f04da5113b416f2a4 -> FETCH_HEAD
++ git checkout e1f8014f62f8103dc4ba800f04da5113b416f2a4
+Note: switching to 'e1f8014f62f8103dc4ba800f04da5113b416f2a4'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at e1f8014 Merge d195725eec3b2083cc9b0300ee6cfc57fe33c0e3 into b9ff2ca2b71b30ae88a1ea28ee35af7342c6cf60
+
+##[debug]Process exited with code 0 and signal null for tool '/usr/bin/bash'
+##[debug]STDIO streams have closed and received exit code 0 and signal null for tool '/usr/bin/bash'
+##[debug]task result: Succeeded
+##[debug]Processed: ##vso[task.complete result=Succeeded;done=true;]
+##[section]Finishing: Shallow Checkout
+##[debug]Evaluating condition for step: 'GoTool'
+##[debug]Evaluating: SucceededNode()
+##[debug]Evaluating SucceededNode:
+##[debug]Result: True
+##[section]Starting: GoTool
+==============================================================================
+Task         : Go tool installer
+Description  : Find in cache or download a specific version of Go and add it to the PATH
+Version      : 0.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/tool/go-tool
+==============================================================================
+##[debug]Using enhanced node selection path for handler node resolution.
+##[debug][Host] Starting node version selection
+##[debug][Host] Handler type: Node24HandlerData
+##[debug][Host] Host glibc compatibility - Node24: True, Node20: True
+##[debug][Host] Checking strategy: CustomNodeStrategy
+##[debug][CustomNodeStrategy] No custom node path found
+##[debug][Host] Strategy 'CustomNodeStrategy' cannot handle this context
+##[debug][Host] Checking strategy: Node24Strategy
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[debug][Host] Node path: /usr/local/vss-agent/5.282.0/externals/node24/bin/node
+##[debug][Host] Reason: Selected for Node24 task handler
+##[debug]Using node path: /usr/local/vss-agent/5.282.0/externals/node24/bin/node
+##[debug]system.debug=true
+##[debug]DistributedTask.Tasks.Node.SkipDebugLogsWhenDebugModeOff=True
+##[debug]agent.TempDirectory=/mnt/vss/_work/_temp
+##[debug]loading inputs and endpoints
+##[debug]loading SECRET_SYSTEM_ACCESSTOKEN
+##[debug]loading INPUT_VERSION
+##[debug]loading INPUT_GODOWNLOADURL
+##[debug]loading ENDPOINT_AUTH_SYSTEMVSSCONNECTION
+##[debug]loading ENDPOINT_AUTH_SCHEME_SYSTEMVSSCONNECTION
+##[debug]loading ENDPOINT_AUTH_PARAMETER_SYSTEMVSSCONNECTION_ACCESSTOKEN
+##[debug]loaded 6
+##[debug]Agent.ProxyUrl=undefined
+##[debug]Agent.CAInfo=undefined
+##[debug]Agent.ClientCert=undefined
+##[debug]Agent.SkipCertValidation=undefined
+##[debug]Agent.ProxyUrl=undefined
+##[debug]Agent.CAInfo=undefined
+##[debug]Agent.ClientCert=undefined
+##[debug]check path : /mnt/vss/_work/_tasks/GoTool_334727f4-9495-4f9d-a391-fc621d671474/0.283.0/node_modules/azure-pipelines-tool-lib/lib.json
+##[debug]adding resource file: /mnt/vss/_work/_tasks/GoTool_334727f4-9495-4f9d-a391-fc621d671474/0.283.0/node_modules/azure-pipelines-tool-lib/lib.json
+##[debug]system.culture=en-US
+##[debug]version=1.25
+##[debug]goDownloadUrl=https://go.dev/dl
+##[debug]GoTool.GoDownloadUrl=undefined
+##[debug]Downloading Go releases metadata from https://go.dev/dl/?mode=json&include=all
+##[debug]
+##[debug]Agent.Version=5.282.0
+##[debug]Detected Agent.Version=5.282.0
+##[debug]Agent.TempDirectory=/mnt/vss/_work/_temp
+##[debug]testing directory '/mnt/vss/_work/_temp'
+Downloading: https://go.dev/dl/?mode=json&include=all
+##[debug]destination /mnt/vss/_work/_temp/0c0703d0-90dd-437d-95c6-bcce5615a6c5
+##[debug]downloading
+##[debug]Agent environment resources - Disk: / Available 240307.36 MB out of 253873.92 MB, Memory: Used 1231.00 MB out of 15993.00 MB, CPU: Usage 0.99%
+##[debug]task result: Failed
+##[error]Error: Failed to download Go releases metadata: 
+##[debug]Processed: ##vso[task.issue type=error;source=TaskInternal;correlationId=a936512b-5ef3-4195-9896-7c85af18d037;]Error: Failed to download Go releases metadata: 
+##[debug]Processed: ##vso[task.complete result=Failed;]Error: Failed to download Go releases metadata: 
+##[section]Finishing: GoTool
+##[debug]Evaluating condition for step: 'Run ci-tools tests'
+##[debug]Evaluating: SucceededNode()
+##[debug]Evaluating SucceededNode:
+##[debug]Result: False
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[debug]Evaluating condition for step: 'Install dockerupdate'
+##[debug]Evaluating: SucceededNode()
+##[debug]Evaluating SucceededNode:
+##[debug]Result: False
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[debug]Evaluating condition for step: 'Run dockerupdate'
+##[debug]Evaluating: SucceededNode()
+##[debug]Evaluating SucceededNode:
+##[debug]Result: False
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[debug]Evaluating condition for step: 'Ensure no changes'
+##[debug]Evaluating: SucceededNode()
+##[debug]Evaluating SucceededNode:
+##[debug]Result: False
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[debug]Evaluating condition for step: 'Component Detection (auto-injected by policy)'
+##[debug]Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+##[debug]Evaluating and:
+##[debug]..Evaluating succeeded:
+##[debug]Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+##[debug]Result: False
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[debug]Evaluating condition for step: 'Checkout'
+##[debug]Evaluating: AlwaysNode()
+##[debug]Evaluating AlwaysNode:
+##[debug]Result: True
+##[section]Starting: Checkout
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[debug]Cleaned up /usr/local/vss-agent/5.282.0/externals/tee and /mnt/vss/_work/_temp/tee_temp_dir
+##[section]Finishing: Checkout
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Test

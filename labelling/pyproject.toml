@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rca-labels"
+version = "0.1.0"
+description = "Labelling schema, validator and agreement metrics for CI/CD failure RCA dataset (M.Tech dissertation)"
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.18", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "mypy>=1.8", "types-PyYAML", "types-jsonschema"]
+
+[project.scripts]
+rca-validate = "rca_labels.cli:validate_main"
+rca-agreement = "rca_labels.cli:agreement_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rca_labels = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+mypy_path = "src"

@@ -1,0 +1,1008 @@
+##[section]Starting: Linux release_configuration
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 82'
+Agent machine name: '68828cc1c000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.ubuntu.2204.amd64.open
+Image Version: 2026.1210.231306
+Local IP: <IP>
+Public Outgoing IP(s): 20.51.4.29
+Interactive Mode: True
+Request Id: ef9234fa-e333-443c-9338-6326f2b0ce84
+Pool Name: NetCore-Public2
+Location: northcentralus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: UseDotNet (2.281.2)
+Downloading task: CmdLine (2.283.0)
+Downloading task: PublishTestResults (2.284.0)
+Downloading task: CopyFiles (2.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout dotnet/Scaffolding@refs/pull/4016/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/Scaffolding (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.0.2 (GitHub; linux amd64; go 1.18.1)
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/Scaffolding
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/Scaffolding.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/4016/merge:refs/remotes/pull/4016/merge
+remote: Enumerating objects: 49812, done.        
+remote: Counting objects:   0% (1/1990)        
+remote: Counting objects:   1% (20/1990)        
+remote: Counting objects:   2% (40/1990)        
+remote: Counting objects:   3% (60/1990)        
+remote: Counting objects:   4% (80/1990)        
+remote: Counting objects:   5% (100/1990)        
+remote: Counting objects:   6% (120/1990)        
+remote: Counting objects:   7% (140/1990)        
+remote: Counting objects:   8% (160/1990)        
+remote: Counting objects:   9% (180/1990)        
+remote: Counting objects:  10% (199/1990)        
+remote: Counting objects:  11% (219/1990)        
+remote: Counting objects:  12% (239/1990)        
+remote: Counting objects:  13% (259/1990)        
+remote: Counting objects:  14% (279/1990)        
+remote: Counting objects:  15% (299/1990)        
+remote: Counting objects:  16% (319/1990)        
+remote: Counting objects:  17% (339/1990)        
+remote: Counting objects:  18% (359/1990)        
+remote: Counting objects:  19% (379/1990)        
+remote: Counting objects:  20% (398/1990)        
+remote: Counting objects:  21% (418/1990)        
+remote: Counting objects:  22% (438/1990)        
+remote: Counting objects:  23% (458/1990)        
+remote: Counting objects:  24% (478/1990)        
+remote: Counting objects:  25% (498/1990)        
+remote: Counting objects:  26% (518/1990)        
+remote: Counting objects:  27% (538/1990)        
+remote: Counting objects:  28% (558/1990)        
+remote: Counting objects:  29% (578/1990)        
+remote: Counting objects:  30% (597/1990)        
+remote: Counting objects:  31% (617/1990)        
+remote: Counting objects:  32% (637/1990)        
+remote: Counting objects:  33% (657/1990)        
+remote: Counting objects:  34% (677/1990)        
+remote: Counting objects:  35% (697/1990)        
+remote: Counting objects:  36% (717/1990)        
+remote: Counting objects:  37% (737/1990)        
+remote: Counting objects:  38% (757/1990)        
+remote: Counting objects:  39% (777/1990)        
+remote: Counting objects:  40% (796/1990)        
+remote: Counting objects:  41% (816/1990)        
+remote: Counting objects:  42% (836/1990)        
+remote: Counting objects:  43% (856/1990)        
+remote: Counting objects:  44% (876/1990)        
+remote: Counting objects:  45% (896/1990)        
+remote: Counting objects:  46% (916/1990)        
+remote: Counting objects:  47% (936/1990)        
+remote: Counting objects:  48% (956/1990)        
+remote: Counting objects:  49% (976/1990)        
+remote: Counting objects:  50% (995/1990)        
+remote: Counting objects:  51% (1015/1990)        
+remote: Counting objects:  52% (1035/1990)        
+remote: Counting objects:  53% (1055/1990)        
+remote: Counting objects:  54% (1075/1990)        
+remote: Counting objects:  55% (1095/1990)        
+remote: Counting objects:  56% (1115/1990)        
+remote: Counting objects:  57% (1135/1990)        
+remote: Counting objects:  58% (1155/1990)        
+remote: Counting objects:  59% (1175/1990)        
+remote: Counting objects:  60% (1194/1990)        
+remote: Counting objects:  61% (1214/1990)        
+remote: Counting objects:  62% (1234/1990)        
+remote: Counting objects:  63% (1254/1990)        
+remote: Counting objects:  64% (1274/1990)        
+remote: Counting objects:  65% (1294/1990)        
+remote: Counting objects:  66% (1314/1990)        
+remote: Counting objects:  67% (1334/1990)        
+remote: Counting objects:  68% (1354/1990)        
+remote: Counting objects:  69% (1374/1990)        
+remote: Counting objects:  70% (1393/1990)        
+remote: Counting objects:  71% (1413/1990)        
+remote: Counting objects:  72% (1433/1990)        
+remote: Counting objects:  73% (1453/1990)        
+remote: Counting objects:  74% (1473/1990)        
+remote: Counting objects:  75% (1493/1990)        
+remote: Counting objects:  76% (1513/1990)        
+remote: Counting objects:  77% (1533/1990)        
+remote: Counting objects:  78% (1553/1990)        
+remote: Counting objects:  79% (1573/1990)        
+remote: Counting objects:  80% (1592/1990)        
+remote: Counting objects:  81% (1612/1990)        
+remote: Counting objects:  82% (1632/1990)        
+remote: Counting objects:  83% (1652/1990)        
+remote: Counting objects:  84% (1672/1990)        
+remote: Counting objects:  85% (1692/1990)        
+remote: Counting objects:  86% (1712/1990)        
+remote: Counting objects:  87% (1732/1990)        
+remote: Counting objects:  88% (1752/1990)        
+remote: Counting objects:  89% (1772/1990)        
+remote: Counting objects:  90% (1791/1990)        
+remote: Counting objects:  91% (1811/1990)        
+remote: Counting objects:  92% (1831/1990)        
+remote: Counting objects:  93% (1851/1990)        
+remote: Counting objects:  94% (1871/1990)        
+remote: Counting objects:  95% (1891/1990)        
+remote: Counting objects:  96% (1911/1990)        
+remote: Counting objects:  97% (1931/1990)        
+remote: Counting objects:  98% (1951/1990)        
+remote: Counting objects:  99% (1971/1990)        
+remote: Counting objects: 100% (1990/1990)        
+remote: Counting objects: 100% (1990/1990), done.        
+remote: Compressing objects:   0% (1/1103)        
+remote: Compressing objects:   1% (12/1103)        
+remote: Compressing objects:   2% (23/1103)        
+remote: Compressing objects:   3% (34/1103)        
+remote: Compressing objects:   4% (45/1103)        
+remote: Compressing objects:   5% (56/1103)        
+remote: Compressing objects:   6% (67/1103)        
+remote: Compressing objects:   7% (78/1103)        
+remote: Compressing objects:   8% (89/1103)        
+remote: Compressing objects:   9% (100/1103)        
+remote: Compressing objects:  10% (111/1103)        
+remote: Compressing objects:  11% (122/1103)        
+remote: Compressing objects:  12% (133/1103)        
+remote: Compressing objects:  13% (144/1103)        
+remote: Compressing objects:  14% (155/1103)        
+remote: Compressing objects:  15% (166/1103)        
+remote: Compressing objects:  16% (177/1103)        
+remote: Compressing objects:  17% (188/1103)        
+remote: Compressing objects:  18% (199/1103)        
+remote: Compressing objects:  19% (210/1103)        
+remote: Compressing objects:  20% (221/1103)        
+remote: Compressing objects:  21% (232/1103)        
+remote: Compressing objects:  22% (243/1103)        
+remote: Compressing objects:  23% (254/1103)        
+remote: Compressing objects:  24% (265/1103)        
+remote: Compressing objects:  25% (276/1103)        
+remote: Compressing objects:  26% (287/1103)        
+remote: Compressing objects:  27% (298/1103)        
+remote: Compressing objects:  28% (309/1103)        
+remote: Compressing objects:  29% (320/1103)        
+remote: Compressing objects:  30% (331/1103)        
+remote: Compressing objects:  31% (342/1103)        
+remote: Compressing objects:  32% (353/1103)        
+remote: Compressing objects:  33% (364/1103)        
+remote: Compressing objects:  34% (376/1103)        
+remote: Compressing objects:  35% (387/1103)        
+remote: Compressing objects:  36% (398/1103)        
+remote: Compressing objects:  37% (409/1103)        
+remote: Compressing objects:  38% (420/1103)        
+remote: Compressing objects:  39% (431/1103)        
+remote: Compressing objects:  40% (442/1103)        
+remote: Compressing objects:  41% (453/1103)        
+remote: Compressing objects:  42% (464/1103)        
+remote: Compressing objects:  43% (475/1103)        
+remote: Compressing objects:  44% (486/1103)        
+remote: Compressing objects:  45% (497/1103)        
+remote: Compressing objects:  46% (508/1103)        
+remote: Compressing objects:  47% (519/1103)        
+remote: Compressing objects:  48% (530/1103)        
+remote: Compressing objects:  49% (541/1103)        
+remote: Compressing objects:  50% (552/1103)        
+remote: Compressing objects:  51% (563/1103)        
+remote: Compressing objects:  52% (574/1103)        
+remote: Compressing objects:  53% (585/1103)        
+remote: Compressing objects:  54% (596/1103)        
+remote: Compressing objects:  55% (607/1103)        
+remote: Compressing objects:  56% (618/1103)        
+remote: Compressing objects:  57% (629/1103)        
+remote: Compressing objects:  58% (640/1103)        
+remote: Compressing objects:  59% (651/1103)        
+remote: Compressing objects:  60% (662/1103)        
+remote: Compressing objects:  61% (673/1103)        
+remote: Compressing objects:  62% (684/1103)        
+remote: Compressing objects:  63% (695/1103)        
+remote: Compressing objects:  64% (706/1103)        
+remote: Compressing objects:  65% (717/1103)        
+remote: Compressing objects:  66% (728/1103)        
+remote: Compressing objects:  67% (740/1103)        
+remote: Compressing objects:  68% (751/1103)        
+remote: Compressing objects:  69% (762/1103)        
+remote: Compressing objects:  70% (773/1103)        
+remote: Compressing objects:  71% (784/1103)        
+remote: Compressing objects:  72% (795/1103)        
+remote: Compressing objects:  73% (806/1103)        
+remote: Compressing objects:  74% (817/1103)        
+remote: Compressing objects:  75% (828/1103)        
+remote: Compressing objects:  76% (839/1103)        
+remote: Compressing objects:  77% (850/1103)        
+remote: Compressing objects:  78% (861/1103)        
+remote: Compressing objects:  79% (872/1103)        
+remote: Compressing objects:  80% (883/1103)        
+remote: Compressing objects:  81% (894/1103)        
+remote: Compressing objects:  82% (905/1103)        
+remote: Compressing objects:  83% (916/1103)        
+remote: Compressing objects:  84% (927/1103)        
+remote: Compressing objects:  85% (938/1103)        
+remote: Compressing objects:  86% (949/1103)        
+remote: Compressing objects:  87% (960/1103)        
+remote: Compressing objects:  88% (971/1103)        
+remote: Compressing objects:  89% (982/1103)        
+remote: Compressing objects:  90% (993/1103)        
+remote: Compressing objects:  91% (1004/1103)        
+remote: Compressing objects:  92% (1015/1103)        
+remote: Compressing objects:  93% (1026/1103)        
+remote: Compressing objects:  94% (1037/1103)        
+remote: Compressing objects:  95% (1048/1103)        
+remote: Compressing objects:  96% (1059/1103)        
+remote: Compressing objects:  97% (1070/1103)        
+remote: Compressing objects:  98% (1081/1103)        
+remote: Compressing objects:  99% (1092/1103)        
+remote: Compressing objects: 100% (1103/1103)        
+remote: Compressing objects: 100% (1103/1103), done.        
+Receiving objects:   0% (1/49812)
+Receiving objects:   1% (499/49812)
+Receiving objects:   2% (997/49812)
+Receiving objects:   3% (1495/49812)
+Receiving objects:   4% (1993/49812)
+Receiving objects:   5% (2491/49812)
+Receiving objects:   6% (2989/49812)
+Receiving objects:   7% (3487/49812)
+Receiving objects:   8% (3985/49812)
+Receiving objects:   9% (4484/49812)
+Receiving objects:  10% (4982/49812)
+Receiving objects:  11% (5480/49812)
+Receiving objects:  12% (5978/49812)
+Receiving objects:  13% (6476/49812)
+Receiving objects:  14% (6974/49812)
+Receiving objects:  15% (7472/49812)
+Receiving objects:  16% (7970/49812)
+Receiving objects:  17% (8469/49812)
+Receiving objects:  18% (8967/49812)
+Receiving objects:  19% (9465/49812)
+Receiving objects:  20% (9963/49812)
+Receiving objects:  21% (10461/49812)
+Receiving objects:  22% (10959/49812)
+Receiving objects:  23% (11457/49812)
+Receiving objects:  24% (11955/49812)
+Receiving objects:  25% (12453/49812)
+Receiving objects:  26% (12952/49812)
+Receiving objects:  27% (13450/49812)
+Receiving objects:  28% (13948/49812)
+Receiving objects:  29% (14446/49812)
+Receiving objects:  30% (14944/49812)
+Receiving objects:  31% (15442/49812)
+Receiving objects:  32% (15940/49812)
+Receiving objects:  33% (16438/49812)
+Receiving objects:  34% (16937/49812)
+Receiving objects:  35% (17435/49812)
+Receiving objects:  36% (17933/49812)
+Receiving objects:  37% (18431/49812)
+Receiving objects:  38% (18929/49812)
+Receiving objects:  39% (19427/49812)
+Receiving objects:  40% (19925/49812)
+Receiving objects:  41% (20423/49812)
+Receiving objects:  42% (20922/49812)
+Receiving objects:  43% (21420/49812)
+Receiving objects:  44% (21918/49812)
+Receiving objects:  45% (22416/49812)
+Receiving objects:  46% (22914/49812)
+Receiving objects:  47% (23412/49812)
+Receiving objects:  48% (23910/49812)
+Receiving objects:  49% (24408/49812)
+Receiving objects:  50% (24906/49812)
+Receiving objects:  51% (25405/49812)
+Receiving objects:  52% (25903/49812)
+Receiving objects:  53% (26401/49812)
+Receiving objects:  54% (26899/49812)
+Receiving objects:  55% (27397/49812)
+Receiving objects:  56% (27895/49812)
+Receiving objects:  57% (28393/49812)
+Receiving objects:  58% (28891/49812)
+Receiving objects:  59% (29390/49812)
+Receiving objects:  60% (29888/49812)
+Receiving objects:  61% (30386/49812)
+Receiving objects:  62% (30884/49812)
+Receiving objects:  63% (31382/49812)
+Receiving objects:  64% (31880/49812)
+Receiving objects:  65% (32378/49812)
+Receiving objects:  66% (32876/49812)
+Receiving objects:  67% (33375/49812)
+Receiving objects:  68% (33873/49812)
+Receiving objects:  69% (34371/49812)
+Receiving objects:  70% (34869/49812)
+Receiving objects:  71% (35367/49812)
+Receiving objects:  72% (35865/49812)
+Receiving objects:  73% (36363/49812)
+Receiving objects:  74% (36861/49812)
+Receiving objects:  75% (37359/49812)
+Receiving objects:  76% (37858/49812)
+Receiving objects:  77% (38356/49812)
+Receiving objects:  78% (38854/49812)
+Receiving objects:  79% (39352/49812)
+Receiving objects:  80% (39850/49812)
+Receiving objects:  81% (40348/49812)
+Receiving objects:  82% (40846/49812)
+Receiving objects:  83% (41344/49812)
+Receiving objects:  84% (41843/49812)
+Receiving objects:  85% (42341/49812)
+Receiving objects:  86% (42839/49812)
+Receiving objects:  87% (43337/49812)
+Receiving objects:  88% (43835/49812)
+Receiving objects:  89% (44333/49812)
+Receiving objects:  90% (44831/49812)
+Receiving objects:  91% (45329/49812)
+Receiving objects:  92% (45828/49812)
+Receiving objects:  93% (46326/49812)
+Receiving objects:  94% (46824/49812)
+Receiving objects:  95% (47322/49812)
+Receiving objects:  96% (47820/49812)
+Receiving objects:  97% (48318/49812)
+Receiving objects:  98% (48816/49812)
+Receiving objects:  99% (49314/49812)
+remote: Total 49812 (delta 1504), reused 894 (delta 887), pack-reused 47822 (from 4)        
+Receiving objects: 100% (49812/49812)
+Receiving objects: 100% (49812/49812), 18.09 MiB | 36.75 MiB/s, done.
+Resolving deltas:   0% (0/38968)
+Resolving deltas:   1% (390/38968)
+Resolving deltas:   2% (780/38968)
+Resolving deltas:   3% (1170/38968)
+Resolving deltas:   4% (1559/38968)
+Resolving deltas:   5% (1949/38968)
+Resolving deltas:   6% (2339/38968)
+Resolving deltas:   7% (2728/38968)
+Resolving deltas:   8% (3118/38968)
+Resolving deltas:   9% (3508/38968)
+Resolving deltas:  10% (3897/38968)
+Resolving deltas:  11% (4287/38968)
+Resolving deltas:  12% (4677/38968)
+Resolving deltas:  13% (5066/38968)
+Resolving deltas:  14% (5456/38968)
+Resolving deltas:  15% (5846/38968)
+Resolving deltas:  16% (6235/38968)
+Resolving deltas:  17% (6625/38968)
+Resolving deltas:  18% (7015/38968)
+Resolving deltas:  19% (7404/38968)
+Resolving deltas:  20% (7794/38968)
+Resolving deltas:  21% (8184/38968)
+Resolving deltas:  22% (8573/38968)
+Resolving deltas:  23% (8963/38968)
+Resolving deltas:  24% (9353/38968)
+Resolving deltas:  25% (9742/38968)
+Resolving deltas:  26% (10132/38968)
+Resolving deltas:  27% (10522/38968)
+Resolving deltas:  28% (10912/38968)
+Resolving deltas:  29% (11301/38968)
+Resolving deltas:  30% (11691/38968)
+Resolving deltas:  31% (12081/38968)
+Resolving deltas:  32% (12470/38968)
+Resolving deltas:  33% (12860/38968)
+Resolving deltas:  34% (13250/38968)
+Resolving deltas:  35% (13639/38968)
+Resolving deltas:  36% (14029/38968)
+Resolving deltas:  37% (14419/38968)
+Resolving deltas:  38% (14808/38968)
+Resolving deltas:  39% (15198/38968)
+Resolving deltas:  40% (15588/38968)
+Resolving deltas:  41% (15977/38968)
+Resolving deltas:  42% (16367/38968)
+Resolving deltas:  43% (16757/38968)
+Resolving deltas:  44% (17146/38968)
+Resolving deltas:  45% (17536/38968)
+Resolving deltas:  46% (17926/38968)
+Resolving deltas:  47% (18315/38968)
+Resolving deltas:  48% (18705/38968)
+Resolving deltas:  49% (19095/38968)
+Resolving deltas:  50% (19484/38968)
+Resolving deltas:  51% (19874/38968)
+Resolving deltas:  52% (20264/38968)
+Resolving deltas:  53% (20654/38968)
+Resolving deltas:  54% (21043/38968)
+Resolving deltas:  55% (21433/38968)
+Resolving deltas:  56% (21823/38968)
+Resolving deltas:  57% (22212/38968)
+Resolving deltas:  58% (22602/38968)
+Resolving deltas:  59% (22992/38968)
+Resolving deltas:  60% (23381/38968)
+Resolving deltas:  61% (23771/38968)
+Resolving deltas:  62% (24161/38968)
+Resolving deltas:  63% (24550/38968)
+Resolving deltas:  64% (24940/38968)
+Resolving deltas:  65% (25330/38968)
+Resolving deltas:  66% (25719/38968)
+Resolving deltas:  67% (26109/38968)
+Resolving deltas:  68% (26499/38968)
+Resolving deltas:  69% (26888/38968)
+Resolving deltas:  70% (27278/38968)
+Resolving deltas:  71% (27668/38968)
+Resolving deltas:  72% (28057/38968)
+Resolving deltas:  73% (28447/38968)
+Resolving deltas:  74% (28837/38968)
+Resolving deltas:  75% (29226/38968)
+Resolving deltas:  76% (29616/38968)
+Resolving deltas:  77% (30006/38968)
+Resolving deltas:  78% (30396/38968)
+Resolving deltas:  79% (30785/38968)
+Resolving deltas:  80% (31175/38968)
+Resolving deltas:  81% (31565/38968)
+Resolving deltas:  82% (31954/38968)
+Resolving deltas:  83% (32344/38968)
+Resolving deltas:  84% (32734/38968)
+Resolving deltas:  85% (33123/38968)
+Resolving deltas:  86% (33513/38968)
+Resolving deltas:  87% (33904/38968)
+Resolving deltas:  88% (34292/38968)
+Resolving deltas:  89% (34682/38968)
+Resolving deltas:  90% (35072/38968)
+Resolving deltas:  91% (35461/38968)
+Resolving deltas:  92% (35851/38968)
+Resolving deltas:  93% (36241/38968)
+Resolving deltas:  94% (36630/38968)
+Resolving deltas:  95% (37020/38968)
+Resolving deltas:  96% (37410/38968)
+Resolving deltas:  97% (37799/38968)
+Resolving deltas:  98% (38189/38968)
+Resolving deltas:  99% (38579/38968)
+Resolving deltas: 100% (38968/38968)
+Resolving deltas: 100% (38968/38968), done.
+From https://github.com/dotnet/Scaffolding
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>                    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>            -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new ref]           <REF>    -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>             -> <REF>
+ * [new tag]           <REF>             -> <REF>
+ * [new tag]           <REF>             -> <REF>
+ * [new tag]           <REF>             -> <REF>
+ * [new tag]           <REF>             -> <REF>
+ * [new tag]           <REF>             -> <REF>
+ * [new tag]           <REF>             -> <REF>
+ * [new tag]           <REF>          -> <REF>
+ * [new tag]           <REF>               -> <REF>
+ * [new tag]           <REF>               -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>    -> <REF>
+ * [new tag]           <REF>    -> <REF>
+ * [new tag]           <REF>         -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>          -> <REF>
+ * [new tag]           <REF>          -> <REF>
+ * [new tag]           <REF>          -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                  -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF>                   -> <REF>
+ * [new tag]           <REF> -> <REF>
+ * [new tag]           <REF> -> <REF>
+ * [new tag]           <REF> -> <REF>
+ * [new tag]           <REF> -> <REF>
+ * [new tag]           <REF> -> <REF>
+ * [new tag]           <REF>               -> <REF>
+ * [new tag]           <REF>      -> <REF>
+ * [new tag]           <REF>      -> <REF>
+ * [new tag]           <REF>               -> <REF>
+ * [new tag]           <REF>      -> <REF>
+ * [new tag]           <REF>               -> <REF>
+ * [new tag]           <REF>               -> <REF>
+ * [new tag]           <REF>      -> <REF>
+ * [new tag]           <REF>      -> <REF>
+ * [new tag]           <REF>                  -> <REF>
+ * [new tag]           <REF>                  -> <REF>
+ * [new tag]           <REF>                  -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +206dc0113a6ccbb060921cbf3f98603de8e2a422
+remote: Enumerating objects: 37, done.        
+remote: Counting objects:   2% (1/37)        
+remote: Counting objects:   5% (2/37)        
+remote: Counting objects:   8% (3/37)        
+remote: Counting objects:  10% (4/37)        
+remote: Counting objects:  13% (5/37)        
+remote: Counting objects:  16% (6/37)        
+remote: Counting objects:  18% (7/37)        
+remote: Counting objects:  21% (8/37)        
+remote: Counting objects:  24% (9/37)        
+remote: Counting objects:  27% (10/37)        
+remote: Counting objects:  29% (11/37)        
+remote: Counting objects:  32% (12/37)        
+remote: Counting objects:  35% (13/37)        
+remote: Counting objects:  37% (14/37)        
+remote: Counting objects:  40% (15/37)        
+remote: Counting objects:  43% (16/37)        
+remote: Counting objects:  45% (17/37)        
+remote: Counting objects:  48% (18/37)        
+remote: Counting objects:  51% (19/37)        
+remote: Counting objects:  54% (20/37)        
+remote: Counting objects:  56% (21/37)        
+remote: Counting objects:  59% (22/37)        
+remote: Counting objects:  62% (23/37)        
+remote: Counting objects:  64% (24/37)        
+remote: Counting objects:  67% (25/37)        
+remote: Counting objects:  70% (26/37)        
+remote: Counting objects:  72% (27/37)        
+remote: Counting objects:  75% (28/37)        
+remote: Counting objects:  78% (29/37)        
+remote: Counting objects:  81% (30/37)        
+remote: Counting objects:  83% (31/37)        
+remote: Counting objects:  86% (32/37)        
+remote: Counting objects:  89% (33/37)        
+remote: Counting objects:  91% (34/37)        
+remote: Counting objects:  94% (35/37)        
+remote: Counting objects:  97% (36/37)        
+remote: Counting objects: 100% (37/37)        
+remote: Counting objects: 100% (37/37), done.        
+remote: Compressing objects:  11% (1/9)        
+remote: Compressing objects:  22% (2/9)        
+remote: Compressing objects:  33% (3/9)        
+remote: Compressing objects:  44% (4/9)        
+remote: Compressing objects:  55% (5/9)        
+remote: Compressing objects:  66% (6/9)        
+remote: Compressing objects:  77% (7/9)        
+remote: Compressing objects:  88% (8/9)        
+remote: Compressing objects: 100% (9/9)        
+remote: Compressing objects: 100% (9/9), done.        
+remote: Total 13 (delta 11), reused 6 (delta 4), pack-reused 0 (from 0)        
+From https://github.com/dotnet/Scaffolding
+ * branch              206dc0113a6ccbb060921cbf3f98603de8e2a422 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/pull/4016/merge
+Note: switching to 'refs/remotes/pull/4016/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 8edb45c8 Merge 56e3861a01610529945efb6bad394e957af35461 into a735abd1c0f50fe1d15d59b361275689ac16b538
+##[command]git submodule sync --recursive
+##[command]git --config-env=http.https://github.com.extraheader=env_var_http.https://github.com.extraheader submodule update --init --force  --recursive
+##[section]Finishing: Checkout dotnet/Scaffolding@refs/pull/4016/merge to s
+##[section]Starting: Install .NET 8 SDK
+==============================================================================
+Task         : Use .NET Core
+Description  : Acquires a specific version of the .NET Core SDK from the internet or the local cache and adds it to the PATH. Use this task to change the version of .NET Core used in subsequent tasks. Additionally provides proxy support.
+Version      : 2.281.2
+Author       : Microsoft Corporation
+Help         : https://aka.ms/AA4xgy0
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Tool to install: .NET Core sdk version 8.x.
+Found version 8.0.428 in channel 8.0 for user specified version spec: 8.x
+get-os-distro: Error: Distribution specific OS name and version could not be detected: UName = Linux
+Version 8.0.428 was not found in cache.
+Getting URL to download .NET Core sdk version: 8.0.428.
+Detecting OS platform to find correct download package for the OS.
+[command]/mnt/vss/_work/_tasks/UseDotNet_b0ce7256-7898-45d3-9cb5-176b752bfea6/2.281.2/externals/get-os-distro.sh
+Primary:linux-x64
+Legacy:-x64
+Detected platform (Primary): linux-x64
+Detected platform (Legacy): -x64
+Downloading: https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-linux-x64.tar.gz
+Extracting downloaded package /mnt/vss/_work/_temp/421019f6-82b8-4b17-825e-39460e343384.
+Extracting archive
+[command]/usr/bin/tar xC /mnt/vss/_work/_temp/010da702-027e-4d95-adc3-54cd415bd5d5 -f /mnt/vss/_work/_temp/421019f6-82b8-4b17-825e-39460e343384
+
+Successfully installed .NET Core sdk version 8.0.428.
+Creating global tool path and pre-pending to PATH.
+##[section]Finishing: Install .NET 8 SDK
+##[section]Starting: Install .NET 9 SDK
+==============================================================================
+Task         : Use .NET Core
+Description  : Acquires a specific version of the .NET Core SDK from the internet or the local cache and adds it to the PATH. Use this task to change the version of .NET Core used in subsequent tasks. Additionally provides proxy support.
+Version      : 2.281.2
+Author       : Microsoft Corporation
+Help         : https://aka.ms/AA4xgy0
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Tool to install: .NET Core sdk version 9.x.
+Found version 9.0.321 in channel 9.0 for user specified version spec: 9.x
+get-os-distro: Error: Distribution specific OS name and version could not be detected: UName = Linux
+Version 9.0.321 was not found in cache.
+Getting URL to download .NET Core sdk version: 9.0.321.
+Detecting OS platform to find correct download package for the OS.
+[command]/mnt/vss/_work/_tasks/UseDotNet_b0ce7256-7898-45d3-9cb5-176b752bfea6/2.281.2/externals/get-os-distro.sh
+Primary:linux-x64
+Legacy:-x64
+Detected platform (Primary): linux-x64
+Detected platform (Legacy): -x64
+Downloading: https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.321/dotnet-sdk-9.0.321-linux-x64.tar.gz
+Extracting downloaded package /mnt/vss/_work/_temp/339264d7-b6c7-4007-a417-d16ee3e05038.
+Extracting archive
+[command]/usr/bin/tar xC /mnt/vss/_work/_temp/56784f99-0670-4916-bb2a-d2ac2fc6afcd -f /mnt/vss/_work/_temp/339264d7-b6c7-4007-a417-d16ee3e05038
+
+Successfully installed .NET Core sdk version 9.0.321.
+Creating global tool path and pre-pending to PATH.
+##[section]Finishing: Install .NET 9 SDK
+##[section]Starting: Install .NET 10 SDK
+==============================================================================
+Task         : Use .NET Core
+Description  : Acquires a specific version of the .NET Core SDK from the internet or the local cache and adds it to the PATH. Use this task to change the version of .NET Core used in subsequent tasks. Additionally provides proxy support.
+Version      : 2.281.2
+Author       : Microsoft Corporation
+Help         : https://aka.ms/AA4xgy0
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Tool to install: .NET Core sdk version 10.x.
+Found version 10.0.405 in channel 10.0 for user specified version spec: 10.x
+get-os-distro: Error: Distribution specific OS name and version could not be detected: UName = Linux
+Version 10.0.405 was not found in cache.
+Getting URL to download .NET Core sdk version: 10.0.405.
+Detecting OS platform to find correct download package for the OS.
+[command]/mnt/vss/_work/_tasks/UseDotNet_b0ce7256-7898-45d3-9cb5-176b752bfea6/2.281.2/externals/get-os-distro.sh
+Primary:linux-x64
+Legacy:-x64
+Detected platform (Primary): linux-x64
+Detected platform (Legacy): -x64
+Downloading: https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+Extracting downloaded package /mnt/vss/_work/_temp/e614efc9-b190-4188-a6d1-c9cd1998c000.
+Extracting archive
+[command]/usr/bin/tar xC /mnt/vss/_work/_temp/9609f9e7-09e0-47b9-ad8b-261455c4611b -f /mnt/vss/_work/_temp/e614efc9-b190-4188-a6d1-c9cd1998c000
+
+Successfully installed .NET Core sdk version 10.0.405.
+Creating global tool path and pre-pending to PATH.
+##[section]Finishing: Install .NET 10 SDK
+##[section]Starting: Build
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+eng/common/build.sh --configuration Release --prepareMachine --restore --build --test --pack --ci
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/add0bf21-addf-4572-8328-d9932ebdafbc.sh
+Downloading 'https://builds.dotnet.microsoft.com/dotnet/scripts/v1/dotnet-install.sh'
+  Attempting to install 'sdk v11.0.100-rc.3.26522.148' from public_location.
+dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-rc.3.26522.148/dotnet-sdk-11.0.100-rc.3.26522.148-linux-x64.tar.gz
+dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-rc.3.26522.148/dotnet-sdk-11.0.100-rc.3.26522.148-linux-x64.tar.gz size is 210871952 bytes.
+dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-rc.3.26522.148/dotnet-sdk-11.0.100-rc.3.26522.148-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 210871952 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 11.0.100-rc.3.26522.148
+dotnet-install: Adding to current process PATH: `/mnt/vss/_work/1/s/.dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+Downloading package Microsoft.DotNet.Arcade.Sdk, version 11.0.0-beta.26565.102.
+Package 'Microsoft.DotNet.Arcade.Sdk' (11.0.0-beta.26565.102) successfully downloaded to '/mnt/vss/_work/1/s//.packages/'.
+  Determining projects to restore...
+  Restored /mnt/vss/_work/1/s/artifacts/toolset/11.0.0-beta.26565.102/Tools.proj (in 186 ms).
+  Restored /mnt/vss/_work/1/s/artifacts/toolset/11.0.0-beta.26565.102/AfterSigning.proj (in 186 ms).
+  Restored /mnt/vss/_work/1/s/artifacts/toolset/11.0.0-beta.26565.102/AfterSolutionBuild.proj (in 186 ms).
+  Determining projects to restore...
+/mnt/vss/_work/1/s/.dotnet/sdk/11.0.100-rc.3.26522.148/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets(95,5): error NETSDK1087: Multiple FrameworkReference items for 'Microsoft.AspNetCore.App' were included in the project. [/mnt/vss/_work/1/s/test/Scaffolding/VS.Web.CG.Mvc.Test/VS.Web.CG.Mvc.Tests.csproj::TargetFramework=net11.0]
+##[error].dotnet/sdk/11.0.100-rc.3.26522.148/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets(95,5): error NETSDK1087: Multiple FrameworkReference items for 'Microsoft.AspNetCore.App' were included in the project.
+
+Build FAILED.
+
+/mnt/vss/_work/1/s/.dotnet/sdk/11.0.100-rc.3.26522.148/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets(95,5): error NETSDK1087: Multiple FrameworkReference items for 'Microsoft.AspNetCore.App' were included in the project. [/mnt/vss/_work/1/s/test/Scaffolding/VS.Web.CG.Mvc.Test/VS.Web.CG.Mvc.Tests.csproj::TargetFramework=net11.0]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:12.96
+Build failed with exit code 1. Check errors above.
+Killing running build processes...
+
+##[section]Finishing: Build
+##[section]Starting: Publish XUnit Test Results
+==============================================================================
+Task         : Publish Test Results
+Description  : Publish test results to Azure Pipelines
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/test/publish-test-results
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[warning]No test result files matching '[ '*.xml' ]' were found.
+##[section]Finishing: Publish XUnit Test Results
+##[section]Starting: Publish TRX Test Results
+==============================================================================
+Task         : Publish Test Results
+Description  : Publish test results to Azure Pipelines
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/test/publish-test-results
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[warning]No test result files matching '[ '*.trx' ]' were found.
+##[section]Finishing: Publish TRX Test Results
+##[section]Starting: Gather logs for publish to artifacts
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+found 1 files
+Copying /mnt/vss/_work/1/s/artifacts/log/Release/Build.binlog to /mnt/vss/_work/1/a/artifacts/log/Release/Build.binlog
+##[section]Finishing: Gather logs for publish to artifacts
+##[section]Starting: Publish Logs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: Linux_Linux release_configuration_Attempt1
+Uploading pipeline artifact from /mnt/vss/_work/1/a/artifacts/log/Release for build #1742475
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 7f4deb68-046c-470e-a5c1-666d5017aefc
+Hashtype: Dedup64K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session 7f4deb68-046c-470e-a5c1-666d5017aefc
+1 files processed.
+Processed 1 files from /mnt/vss/_work/1/a/artifacts/log/Release successfully.
+Uploaded 3,670,865 out of 3,670,865 bytes
+Content upload is done!
+
+Content upload statistics:
+Total Content: 7.3 MB
+Physical Content Uploaded: 3.7 MB
+Logical Content Uploaded: 3.7 MB
+Compression Saved: 0.0 bytes
+Deduplication Saved: 3.7 MB
+Number of Chunks Uploaded: 51
+Total Number of Chunks: 151
+
+Associated artifact 54401804 with build 1742475
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 7f4deb68-046c-470e-a5c1-666d5017aefc
+Uploading pipeline artifact finished.
+##[section]Finishing: Publish Logs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/Scaffolding@refs/pull/4016/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/Scaffolding (GitHub)
+##[section]Finishing: Checkout dotnet/Scaffolding@refs/pull/4016/merge to s
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Linux release_configuration

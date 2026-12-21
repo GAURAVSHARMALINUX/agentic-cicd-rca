@@ -1,0 +1,49 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0036",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-net",
+  "job_name": "Test Ubuntu2404_NET90_ProjectRef_Release_ib3",
+  "failed_step": "Build & Test (net9.0)",
+  "log_sha256": "00b3b464d5d3f24e615296ad4fcc79ce9a9b920efcab150ead82b94811cb1e28",
+  "log_line_count": 7419,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202558",
+  "commit_sha": "eedcee6a5737cc51ec94aa84a2ee22302ea60143"
+ },
+ "category": "FLAKY",
+ "subcategory": "timing_or_race",
+ "root_cause": "A single test, DisposeCancelsBothActiveAndQueuedSend, fails in the net9.0 run; the rerun of the same commit passed.",
+ "suggested_fix": "Investigate the dispose/cancel race in that test.",
+ "evidence": [
+  {
+   "line_start": 4158,
+   "line_end": 4158,
+   "role": "cause",
+   "text": "Failed DisposeCancelsBothActiveAndQueuedSend [15 ms]"
+  },
+  {
+   "line_start": 4777,
+   "line_end": 4777,
+   "role": "symptom",
+   "text": "Test Run Failed."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202558 (job 'Test Ubuntu2404_NET90_ProjectRef_Release_ib3' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

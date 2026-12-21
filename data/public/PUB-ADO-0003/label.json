@@ -1,0 +1,49 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0003",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/performance",
+  "job_name": "Performance scenarios ubuntu  2204 x64 Open main",
+  "failed_step": "Run performance job script",
+  "log_sha256": "447d2b36683a5f41003f74be69bdef7a0afd566b128fd39fcac1ae3fdfc86ec2",
+  "log_line_count": 837,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1732189",
+  "commit_sha": "9007838d479ae1023d772d6a81267d53a36b2456"
+ },
+ "category": "FLAKY",
+ "subcategory": "external_service",
+ "root_cause": "The performance job cannot fetch the commit date from github.com (Forbidden/Not Found, likely rate limiting), so setup raises RuntimeError; the rerun passed.",
+ "suggested_fix": "Use the API with a token or fall back to the local git log for the commit date.",
+ "evidence": [
+  {
+   "line_start": 751,
+   "line_end": 751,
+   "role": "cause",
+   "text": "[2026/12/15 22:17:27][WARNING] URL Error trying to get commit date from https://github.com/dotnet/dotnet/commit/57c3fcb7312f0d80c0f9b86996b41b425d42afe7.patch; Reason: Forbidden; Attempt 0"
+  },
+  {
+   "line_start": 778,
+   "line_end": 778,
+   "role": "symptom",
+   "text": "RuntimeError: Could not get timestamp for commit 57c3fcb7312f0d80c0f9b86996b41b425d42afe7"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1732189 (job 'Performance scenarios ubuntu  2204 x64 Open main' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

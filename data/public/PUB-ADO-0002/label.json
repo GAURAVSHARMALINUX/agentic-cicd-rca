@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0002",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/qutip-feedstock",
+  "job_name": "linux linux_ppc64le_python3.14.____cp314",
+  "failed_step": "Run docker build",
+  "log_sha256": "099d4a0b6d26dff091c1db3e95f38ddf9c12c58870e396992e78593da17b04c7",
+  "log_line_count": 1489,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1648281",
+  "commit_sha": "763770724883876b7ce30c2970a16a21789a8c29"
+ },
+ "category": "CONFIG",
+ "subcategory": "variable_or_parameter",
+ "root_cause": "A requirement in the recipe is written as 'meson-python' with a malformed version operator, so conda-build rejects the dependency spec.",
+ "suggested_fix": "Fix the meson-python requirement syntax in meta.yaml.",
+ "evidence": [
+  {
+   "line_start": 1465,
+   "line_end": 1465,
+   "role": "cause",
+   "text": "Error: bad character '>=' in package version dependency 'meson-python'"
+  },
+  {
+   "line_start": 1468,
+   "line_end": 1468,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

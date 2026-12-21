@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0079",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-python",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "python - autorest - pr",
+ "build_id": 7205688,
+ "job_name": "Run AutoRest",
+ "failed_step": "Prepare Environment",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7205688",
+ "commit_sha": "13a955ee02bcd42b556105fb94ad29a6904c008a",
+ "finished_at": "2026-12-21T03:54:45.9088362Z",
+ "agent_os": "linux",
+ "log_sha256": "96369dd0a1e42ec68a676734826a216ed1a66f8661c768bd649de7a9753951af",
+ "log_line_count": 9313,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0022"
+}

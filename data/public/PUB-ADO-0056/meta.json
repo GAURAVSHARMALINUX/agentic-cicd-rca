@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0056",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/autorest",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "AutoRest v3 - CI Validation",
+ "build_id": 7184782,
+ "job_name": "Node 24.x",
+ "failed_step": "Regression Test - @autorest/typescript",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7184782",
+ "commit_sha": "1aa49b2e67e01adf7d7cd1acc7f265a63d7c5f64",
+ "finished_at": "2026-12-15T15:21:46.2072074Z",
+ "agent_os": "linux",
+ "log_sha256": "09edf9fba24dfe6a137880d115eb72446f4cb27d4caceed72c3df168153ffdd2",
+ "log_line_count": 1966,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9005"
+}

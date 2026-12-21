@@ -1,0 +1,2213 @@
+##[section]Starting: SB_CentOSStream10_Online_MsftSdk_x64
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public-XL 3'
+Agent machine name: '14a76288c000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D8as_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 57.167.113.23
+Interactive Mode: True
+Request Id: 2a9b4add-c420-4b8d-95cc-c82e44f5f498
+Pool Name: NetCore-Public-XL2
+Location: centralus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Downloading task: CopyFiles (2.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Initialize containers
+DockerActionRetries variable value: True
+##[command]/bin/docker version --format '{{.Server.APIVersion}}'
+'1.44'
+Docker daemon API version: '1.44'
+##[command]/bin/docker version --format '{{.Client.APIVersion}}'
+'1.44'
+Docker client API version: '1.44'
+##[command]/bin/docker ps --all --quiet --no-trunc --filter "label=4984f8"
+##[command]/bin/docker network prune --force --filter "label=4984f8"
+Pulling container image: mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream-10-amd64
+DockerActionRetries variable value: True
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream-10-amd64
+centos-stream-10-amd64: Pulling from dotnet-buildtools/prereqs
+529aa02f2663: Pulling fs layer
+787d32df2688: Pulling fs layer
+529aa02f2663: Verifying Checksum
+529aa02f2663: Download complete
+787d32df2688: Verifying Checksum
+787d32df2688: Download complete
+529aa02f2663: Pull complete
+787d32df2688: Pull complete
+Digest: sha256:030f7c275558af7bad36978fcda18d39a5df939ce318716184ba0504ef5b125a
+Status: Downloaded newer image for mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream-10-amd64
+mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream-10-amd64
+Final exit code for Docker pull: 0
+##[command]/bin/docker info -f "{{range .Plugins.Network}}{{println .}}{{end}}"
+bridge
+host
+ipvlan
+macvlan
+null
+overlay
+##[command]/bin/docker network create --label 4984f8 vsts_network_2f9dc6552ece4471b67af254369748a0
+e87066b15c97406f7b8a56fcf8696df05dd854d6a4c2c3019aa8bff84fc068fb
+##[command]/bin/docker inspect --format="{{index .Config.Labels \"com.azure.dev.pipelines.agent.handler.node.path\"}}" mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream-10-amd64
+Creating Docker container...
+##[command]/bin/docker create --name 66ee6b8c3a2947da9fd0b6b396daba17_mcrmicrosoftcomdotnetbuildtoolsprereqscentosstream10amd64_a1868d --label 4984f8 --network vsts_network_2f9dc6552ece4471b67af254369748a0 --privileged --ulimit nofile=65536:65536 -v "/mnt/vss/_work/1":"/__w/1" -v "/mnt/vss/_work/_temp":"/__w/_temp" -v "/mnt/vss/_work/_tasks":"/__w/_tasks" -v "/mnt/vss/_work/_tool":"/__t" -v "/usr/local/vss-agent/5.282.0/externals":"/__a/externals":ro -v "/mnt/vss/_work/.taskkey":"/__w/.taskkey" mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream-10-amd64 bash -c "sleep infinity"
+e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4
+Starting Docker container...
+DockerActionRetries variable value: True
+##[command]/bin/docker start e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4
+e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4
+Final exit code for Docker start: 0
+Container started successfully
+##[command]/bin/docker ps --all --filter id=e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 Up Less than a second
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 bash -c "/__a/externals/node24/bin/node --version"
+[Container] Selected Node version: Node24 (Strategy: Node24Strategy)
+Container node selection: Node24 - Node24 available in container via UseNode24ToStartContainer knob
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 sh -c "command -v bash"
+##[command]whoami 
+cloudtest
+##[command]id -u cloudtest
+2001
+##[command]id -g cloudtest
+2001
+##[command]id -gn cloudtest
+cloudtest
+Try to create a user with UID '2001' inside the container.
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 bash -c "getent passwd 2001 | cut -d: -f1 "
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 bash -c "if [[ -e '/etc/alpine-release' ]]; then echo 'Alpine-based image detected.'; fi"
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 useradd -m -u 2001 cloudtest_azpcontainer
+Grant user 'cloudtest_azpcontainer' SUDO privilege and allow it run any command without authentication.
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 groupadd azure_pipelines_sudo
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 usermod -a -G azure_pipelines_sudo cloudtest_azpcontainer
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 su -c "echo '%azure_pipelines_sudo ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers"
+##[command]/bin/docker exec  e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4 bash -c "/__a/externals/node24/bin/node -v"
+Container startup completed successfully
+##[section]Finishing: Initialize containers
+##[section]Starting: Enable parallel git checkout
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+git config --global checkout.workers 0
+========================== Starting Command Output ===========================
+[command]/bin/bash --noprofile --norc /mnt/vss/_work/_temp/505db521-8e53-4c5c-8752-439a79b01f53.sh
+
+##[section]Finishing: Enable parallel git checkout
+##[section]Starting: Checkout dotnet/dotnet@refs/pull/11994/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/dotnet (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/dotnet
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/dotnet.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Failed to connect to github.com port 443 after 31 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 4.425 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+remote: Counting objects:  88% (175069/198942)        
+remote: Counting objects:  89% (177059/198942)        
+remote: Counting objects:  90% (179048/198942)        
+remote: Counting objects:  91% (181038/198942)        
+remote: Counting objects:  92% (183027/198942)        
+remote: Counting objects:  93% (185017/198942)        
+remote: Counting objects:  94% (187006/198942)        
+remote: Counting objects:  95% (188995/198942)        
+remote: Counting objects:  96% (190985/198942)        
+remote: Counting objects:  97% (192974/198942)        
+remote: Counting objects:  98% (194964/198942)        
+remote: Counting objects:  99% (196953/198942)        
+remote: Counting objects: 100% (198942/198942)        
+remote: Counting objects: 100% (198942/198942), done.        
+remote: Compressing objects:   0% (1/140017)        
+remote: Compressing objects:   1% (1401/140017)        
+remote: Compressing objects:   2% (2801/140017)        
+remote: Compressing objects:   2% (4008/140017)        
+remote: Compressing objects:   3% (4201/140017)        
+remote: Compressing objects:   4% (5601/140017)        
+remote: Compressing objects:   5% (7001/140017)        
+remote: Compressing objects:   6% (8402/140017)        
+remote: Compressing objects:   6% (9118/140017)        
+remote: Compressing objects:   7% (9802/140017)        
+remote: Compressing objects:   7% (10743/140017)        
+remote: Compressing objects:   8% (11202/140017)        
+remote: Compressing objects:   9% (12602/140017)        
+remote: Compressing objects:  10% (14002/140017)        
+remote: Compressing objects:  11% (15402/140017)        
+remote: Compressing objects:  11% (15530/140017)        
+remote: Compressing objects:  12% (16803/140017)        
+remote: Compressing objects:  13% (18203/140017)        
+remote: Compressing objects:  14% (19603/140017)        
+remote: Compressing objects:  14% (20173/140017)        
+remote: Compressing objects:  15% (21003/140017)        
+remote: Compressing objects:  15% (22081/140017)        
+remote: Compressing objects:  16% (22403/140017)        
+remote: Compressing objects:  16% (23707/140017)        
+remote: Compressing objects:  17% (23803/140017)        
+remote: Compressing objects:  17% (25106/140017)        
+remote: Compressing objects:  18% (25204/140017)        
+remote: Compressing objects:  19% (26604/140017)        
+remote: Compressing objects:  19% (26886/140017)        
+remote: Compressing objects:  19% (27875/140017)        
+remote: Compressing objects:  20% (28004/140017)        
+remote: Compressing objects:  21% (29404/140017)        
+remote: Compressing objects:  21% (29442/140017)        
+remote: Compressing objects:  22% (30804/140017)        
+remote: Compressing objects:  22% (31759/140017)        
+remote: Compressing objects:  23% (32204/140017)        
+remote: Compressing objects:  24% (33605/140017)        
+remote: Compressing objects:  24% (33686/140017)        
+remote: Compressing objects:  25% (35005/140017)        
+remote: Compressing objects:  26% (36405/140017)        
+remote: Compressing objects:  26% (37614/140017)        
+remote: Compressing objects:  27% (37805/140017)        
+remote: Compressing objects:  28% (39205/140017)        
+remote: Compressing objects:  29% (40605/140017)        
+remote: Compressing objects:  29% (41522/140017)        
+remote: Compressing objects:  30% (42006/140017)        
+remote: Compressing objects:  31% (43406/140017)        
+remote: Compressing objects:  32% (44806/140017)        
+remote: Compressing objects:  32% (44922/140017)        
+remote: Compressing objects:  33% (46206/140017)        
+remote: Compressing objects:  34% (47606/140017)        
+remote: Compressing objects:  34% (48903/140017)        
+remote: Compressing objects:  35% (49006/140017)        
+remote: Compressing objects:  36% (50407/140017)        
+remote: Compressing objects:  37% (51807/140017)        
+remote: Compressing objects:  37% (52275/140017)        
+remote: Compressing objects:  38% (53207/140017)        
+remote: Compressing objects:  39% (54607/140017)        
+remote: Compressing objects:  39% (55809/140017)        
+remote: Compressing objects:  40% (56007/140017)        
+remote: Compressing objects:  41% (57407/140017)        
+remote: Compressing objects:  42% (58808/140017)        
+remote: Compressing objects:  42% (58943/140017)        
+remote: Compressing objects:  43% (60208/140017)        
+remote: Compressing objects:  44% (61608/140017)        
+remote: Compressing objects:  44% (61789/140017)        
+remote: Compressing objects:  45% (63008/140017)        
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+fatal: protocol error: bad pack header
+##[warning]Git fetch failed with exit code 128, back off 4.245 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Failed to connect to github.com port 443 after 25 ms: Could not connect to server
+##[error]Git fetch failed with exit code: 128
+##[warning]RetryHelper encountered task failure, will retry (attempt #: 1 out of 5) after 1000 ms
+Syncing repository: dotnet/dotnet (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git config --get remote.origin.url
+##[command]git clean -ffdx
+##[command]git reset --hard HEAD
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+##[warning]Unable to run "git clean -ffdx" and "git reset --hard HEAD" successfully, delete source folder instead.
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/dotnet
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/dotnet.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Failed to connect to github.com port 443 after 28 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 4.881 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+remote: Counting objects:  88% (175069/198942)        
+remote: Counting objects:  89% (177059/198942)        
+remote: Counting objects:  90% (179048/198942)        
+remote: Counting objects:  91% (181038/198942)        
+remote: Counting objects:  92% (183027/198942)        
+remote: Counting objects:  93% (185017/198942)        
+remote: Counting objects:  94% (187006/198942)        
+remote: Counting objects:  95% (188995/198942)        
+remote: Counting objects:  96% (190985/198942)        
+remote: Counting objects:  97% (192974/198942)        
+remote: Counting objects:  98% (194964/198942)        
+remote: Counting objects:  99% (196953/198942)        
+remote: Counting objects: 100% (198942/198942)        
+remote: Counting objects: 100% (198942/198942), done.        
+remote: Compressing objects:   0% (1/140017)        
+remote: Compressing objects:   1% (1401/140017)        
+remote: Compressing objects:   2% (2801/140017)        
+remote: Compressing objects:   2% (3782/140017)        
+remote: Compressing objects:   3% (4201/140017)        
+remote: Compressing objects:   4% (5601/140017)        
+remote: Compressing objects:   5% (7001/140017)        
+remote: Compressing objects:   6% (8402/140017)        
+remote: Compressing objects:   6% (9106/140017)        
+remote: Compressing objects:   7% (9802/140017)        
+remote: Compressing objects:   7% (10743/140017)        
+remote: Compressing objects:   8% (11202/140017)        
+remote: Compressing objects:   9% (12602/140017)        
+remote: Compressing objects:  10% (14002/140017)        
+remote: Compressing objects:  11% (15402/140017)        
+remote: Compressing objects:  11% (15644/140017)        
+remote: Compressing objects:  12% (16803/140017)        
+remote: Compressing objects:  13% (18203/140017)        
+remote: Compressing objects:  14% (19603/140017)        
+remote: Compressing objects:  14% (20247/140017)        
+remote: Compressing objects:  15% (21003/140017)        
+remote: Compressing objects:  15% (22082/140017)        
+remote: Compressing objects:  16% (22403/140017)        
+remote: Compressing objects:  16% (23742/140017)        
+remote: Compressing objects:  17% (23803/140017)        
+remote: Compressing objects:  17% (25145/140017)        
+remote: Compressing objects:  18% (25204/140017)        
+remote: Compressing objects:  19% (26604/140017)        
+remote: Compressing objects:  19% (26882/140017)        
+remote: Compressing objects:  19% (27941/140017)        
+remote: Compressing objects:  20% (28004/140017)        
+remote: Compressing objects:  21% (29404/140017)        
+remote: Compressing objects:  21% (29553/140017)        
+remote: Compressing objects:  22% (30804/140017)        
+remote: Compressing objects:  22% (31980/140017)        
+remote: Compressing objects:  23% (32204/140017)        
+remote: Compressing objects:  24% (33605/140017)        
+remote: Compressing objects:  24% (33921/140017)        
+remote: Compressing objects:  25% (35005/140017)        
+remote: Compressing objects:  26% (36405/140017)        
+remote: Compressing objects:  27% (37805/140017)        
+remote: Compressing objects:  27% (37991/140017)        
+remote: Compressing objects:  28% (39205/140017)        
+remote: Compressing objects:  29% (40605/140017)        
+remote: Compressing objects:  29% (41908/140017)        
+remote: Compressing objects:  30% (42006/140017)        
+remote: Compressing objects:  31% (43406/140017)        
+remote: Compressing objects:  32% (44806/140017)        
+remote: Compressing objects:  32% (45310/140017)        
+remote: Compressing objects:  33% (46206/140017)        
+remote: Compressing objects:  34% (47606/140017)        
+remote: Compressing objects:  35% (49006/140017)        
+remote: Compressing objects:  35% (49259/140017)        
+remote: Compressing objects:  36% (50407/140017)        
+remote: Compressing objects:  37% (51807/140017)        
+remote: Compressing objects:  37% (52810/140017)        
+remote: Compressing objects:  38% (53207/140017)        
+remote: Compressing objects:  39% (54607/140017)        
+remote: Compressing objects:  40% (56007/140017)        
+remote: Compressing objects:  40% (56523/140017)        
+remote: Compressing objects:  41% (57407/140017)        
+remote: Compressing objects:  42% (58808/140017)        
+remote: Compressing objects:  42% (59386/140017)        
+remote: Compressing objects:  43% (60208/140017)        
+remote: Compressing objects:  44% (61608/140017)        
+remote: Compressing objects:  44% (62513/140017)        
+remote: Compressing objects:  45% (63008/140017)        
+remote: Compressing objects:  46% (64408/140017)        
+remote: Compressing objects:  47% (65808/140017)        
+remote: Compressing objects:  47% (66725/140017)        
+remote: Compressing objects:  48% (67209/140017)        
+remote: Compressing objects:  49% (68609/140017)        
+remote: Compressing objects:  50% (70009/140017)        
+remote: Compressing objects:  50% (71186/140017)        
+remote: Compressing objects:  51% (71409/140017)        
+remote: Compressing objects:  52% (72809/140017)        
+remote: Compressing objects:  53% (74210/140017)        
+remote: Compressing objects:  54% (75610/140017)        
+remote: Compressing objects:  54% (76429/140017)        
+remote: Compressing objects:  55% (77010/140017)        
+remote: Compressing objects:  56% (78410/140017)        
+remote: Compressing objects:  56% (79655/140017)        
+remote: Compressing objects:  57% (79810/140017)        
+remote: Compressing objects:  58% (81210/140017)        
+remote: Compressing objects:  59% (82611/140017)        
+remote: Compressing objects:  59% (83630/140017)        
+remote: Compressing objects:  60% (84011/140017)        
+remote: Compressing objects:  61% (85411/140017)        
+remote: Compressing objects:  62% (86811/140017)        
+remote: Compressing objects:  63% (88211/140017)        
+remote: Compressing objects:  64% (89611/140017)        
+remote: Compressing objects:  64% (90362/140017)        
+remote: Compressing objects:  65% (91012/140017)        
+remote: Compressing objects:  66% (92412/140017)        
+remote: Compressing objects:  67% (93812/140017)        
+remote: Compressing objects:  67% (94228/140017)        
+remote: Compressing objects:  68% (95212/140017)        
+remote: Compressing objects:  69% (96612/140017)        
+remote: Compressing objects:  70% (98012/140017)        
+remote: Compressing objects:  71% (99413/140017)        
+remote: Compressing objects:  72% (100813/140017)        
+remote: Compressing objects:  72% (101200/140017)        
+remote: Compressing objects:  73% (102213/140017)        
+remote: Compressing objects:  73% (102342/140017)        
+remote: Compressing objects:  74% (103613/140017)        
+remote: Compressing objects:  74% (104536/140017)        
+remote: Compressing objects:  75% (105013/140017)        
+remote: Compressing objects:  76% (106413/140017)        
+remote: Compressing objects:  76% (106801/140017)        
+remote: Compressing objects:  77% (107814/140017)        
+remote: Compressing objects:  77% (108394/140017)        
+remote: Compressing objects:  78% (109214/140017)        
+remote: Compressing objects:  79% (110614/140017)        
+remote: Compressing objects:  80% (112014/140017)        
+remote: Compressing objects:  80% (112094/140017)        
+remote: Compressing objects:  81% (113414/140017)        
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+fatal: protocol error: bad pack header
+##[warning]Git fetch failed with exit code 128, back off 5.167 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+remote: Counting objects:  88% (175069/198942)        
+remote: Counting objects:  89% (177059/198942)        
+remote: Counting objects:  90% (179048/198942)        
+remote: Counting objects:  91% (181038/198942)        
+remote: Counting objects:  92% (183027/198942)        
+remote: Counting objects:  93% (185017/198942)        
+remote: Counting objects:  94% (187006/198942)        
+remote: Counting objects:  95% (188995/198942)        
+remote: Counting objects:  96% (190985/198942)        
+remote: Counting objects:  97% (192974/198942)        
+remote: Counting objects:  98% (194964/198942)        
+remote: Counting objects:  99% (196953/198942)        
+remote: Counting objects: 100% (198942/198942)        
+remote: Counting objects: 100% (198942/198942), done.        
+remote: Compressing objects:   0% (1/140017)        
+remote: Compressing objects:   1% (1401/140017)        
+remote: Compressing objects:   2% (2801/140017)        
+remote: Compressing objects:   2% (3782/140017)        
+remote: Compressing objects:   3% (4201/140017)        
+remote: Compressing objects:   4% (5601/140017)        
+remote: Compressing objects:   5% (7001/140017)        
+remote: Compressing objects:   6% (8402/140017)        
+remote: Compressing objects:   6% (9106/140017)        
+remote: Compressing objects:   7% (9802/140017)        
+remote: Compressing objects:   7% (10743/140017)        
+remote: Compressing objects:   8% (11202/140017)        
+remote: Compressing objects:   9% (12602/140017)        
+remote: Compressing objects:  10% (14002/140017)        
+remote: Compressing objects:  11% (15402/140017)        
+remote: Compressing objects:  11% (15644/140017)        
+remote: Compressing objects:  12% (16803/140017)        
+remote: Compressing objects:  13% (18203/140017)        
+remote: Compressing objects:  14% (19603/140017)        
+remote: Compressing objects:  14% (20247/140017)        
+remote: Compressing objects:  15% (21003/140017)        
+remote: Compressing objects:  15% (22082/140017)        
+remote: Compressing objects:  16% (22403/140017)        
+remote: Compressing objects:  16% (23742/140017)        
+remote: Compressing objects:  17% (23803/140017)        
+remote: Compressing objects:  17% (25145/140017)        
+remote: Compressing objects:  18% (25204/140017)        
+remote: Compressing objects:  19% (26604/140017)        
+remote: Compressing objects:  19% (26882/140017)        
+remote: Compressing objects:  19% (27941/140017)        
+remote: Compressing objects:  20% (28004/140017)        
+remote: Compressing objects:  21% (29404/140017)        
+remote: Compressing objects:  21% (29553/140017)        
+remote: Compressing objects:  22% (30804/140017)        
+remote: Compressing objects:  22% (31980/140017)        
+remote: Compressing objects:  23% (32204/140017)        
+remote: Compressing objects:  24% (33605/140017)        
+remote: Compressing objects:  24% (33921/140017)        
+remote: Compressing objects:  25% (35005/140017)        
+remote: Compressing objects:  26% (36405/140017)        
+remote: Compressing objects:  27% (37805/140017)        
+remote: Compressing objects:  27% (37991/140017)        
+remote: Compressing objects:  28% (39205/140017)        
+remote: Compressing objects:  29% (40605/140017)        
+remote: Compressing objects:  29% (41908/140017)        
+remote: Compressing objects:  30% (42006/140017)        
+remote: Compressing objects:  31% (43406/140017)        
+remote: Compressing objects:  32% (44806/140017)        
+remote: Compressing objects:  32% (45310/140017)        
+remote: Compressing objects:  33% (46206/140017)        
+remote: Compressing objects:  34% (47606/140017)        
+remote: Compressing objects:  35% (49006/140017)        
+remote: Compressing objects:  35% (49259/140017)        
+remote: Compressing objects:  36% (50407/140017)        
+remote: Compressing objects:  37% (51807/140017)        
+remote: Compressing objects:  37% (52810/140017)        
+remote: Compressing objects:  38% (53207/140017)        
+remote: Compressing objects:  39% (54607/140017)        
+remote: Compressing objects:  40% (56007/140017)        
+remote: Compressing objects:  40% (56523/140017)        
+remote: Compressing objects:  41% (57407/140017)        
+remote: Compressing objects:  42% (58808/140017)        
+remote: Compressing objects:  42% (59386/140017)        
+remote: Compressing objects:  43% (60208/140017)        
+remote: Compressing objects:  44% (61608/140017)        
+remote: Compressing objects:  44% (62513/140017)        
+remote: Compressing objects:  45% (63008/140017)        
+remote: Compressing objects:  46% (64408/140017)        
+remote: Compressing objects:  47% (65808/140017)        
+remote: Compressing objects:  47% (66725/140017)        
+remote: Compressing objects:  48% (67209/140017)        
+remote: Compressing objects:  49% (68609/140017)        
+remote: Compressing objects:  50% (70009/140017)        
+remote: Compressing objects:  50% (71186/140017)        
+remote: Compressing objects:  51% (71409/140017)        
+remote: Compressing objects:  52% (72809/140017)        
+remote: Compressing objects:  53% (74210/140017)        
+remote: Compressing objects:  54% (75610/140017)        
+remote: Compressing objects:  54% (76429/140017)        
+remote: Compressing objects:  55% (77010/140017)        
+remote: Compressing objects:  56% (78410/140017)        
+remote: Compressing objects:  56% (79655/140017)        
+remote: Compressing objects:  57% (79810/140017)        
+remote: Compressing objects:  58% (81210/140017)        
+remote: Compressing objects:  59% (82611/140017)        
+remote: Compressing objects:  59% (83630/140017)        
+remote: Compressing objects:  60% (84011/140017)        
+remote: Compressing objects:  61% (85411/140017)        
+remote: Compressing objects:  62% (86811/140017)        
+remote: Compressing objects:  63% (88211/140017)        
+remote: Compressing objects:  64% (89611/140017)        
+remote: Compressing objects:  64% (90362/140017)        
+remote: Compressing objects:  65% (91012/140017)        
+remote: Compressing objects:  66% (92412/140017)        
+remote: Compressing objects:  67% (93812/140017)        
+remote: Compressing objects:  67% (94228/140017)        
+remote: Compressing objects:  68% (95212/140017)        
+remote: Compressing objects:  69% (96612/140017)        
+remote: Compressing objects:  70% (98012/140017)        
+remote: Compressing objects:  71% (99413/140017)        
+remote: Compressing objects:  72% (100813/140017)        
+remote: Compressing objects:  72% (101200/140017)        
+remote: Compressing objects:  73% (102213/140017)        
+remote: Compressing objects:  73% (102342/140017)        
+remote: Compressing objects:  74% (103613/140017)        
+remote: Compressing objects:  74% (104536/140017)        
+remote: Compressing objects:  75% (105013/140017)        
+remote: Compressing objects:  76% (106413/140017)        
+remote: Compressing objects:  76% (106801/140017)        
+remote: Compressing objects:  77% (107814/140017)        
+remote: Compressing objects:  77% (108394/140017)        
+remote: Compressing objects:  78% (109214/140017)        
+remote: Compressing objects:  79% (110614/140017)        
+remote: Compressing objects:  80% (112014/140017)        
+remote: Compressing objects:  80% (112094/140017)        
+remote: Compressing objects:  81% (113414/140017)        
+remote: Compressing objects:  82% (114814/140017)        
+remote: Compressing objects:  83% (116215/140017)        
+remote: Compressing objects:  83% (116862/140017)        
+remote: Compressing objects:  84% (117615/140017)        
+remote: Compressing objects:  85% (119015/140017)        
+remote: Compressing objects:  86% (120415/140017)        
+remote: Compressing objects:  87% (121815/140017)        
+remote: Compressing objects:  88% (123215/140017)        
+remote: Compressing objects:  89% (124616/140017)        
+remote: Compressing objects:  90% (126016/140017)        
+remote: Compressing objects:  91% (127416/140017)        
+remote: Compressing objects:  92% (128816/140017)        
+remote: Compressing objects:  93% (130216/140017)        
+remote: Compressing objects:  94% (131616/140017)        
+remote: Compressing objects:  95% (133017/140017)        
+remote: Compressing objects:  96% (134417/140017)        
+remote: Compressing objects:  97% (135817/140017)        
+remote: Compressing objects:  98% (137217/140017)        
+remote: Compressing objects:  99% (138617/140017)        
+remote: Compressing objects: 100% (140017/140017)        
+remote: Compressing objects: 100% (140017/140017), done.        
+Receiving objects:   0% (1/198942)
+Receiving objects:   1% (1990/198942)
+Receiving objects:   2% (3979/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:   3% (5969/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:   4% (7958/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:   5% (9948/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:   6% (11937/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:   7% (13926/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:   8% (15916/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:   9% (17905/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:   9% (18391/198942), 20.68 MiB | 41.34 MiB/s
+Receiving objects:  10% (19895/198942), 36.39 MiB | 36.39 MiB/s
+Receiving objects:  11% (21884/198942), 36.39 MiB | 36.39 MiB/s
+Receiving objects:  12% (23874/198942), 36.39 MiB | 36.39 MiB/s
+Receiving objects:  13% (25863/198942), 51.81 MiB | 34.54 MiB/s
+Receiving objects:  14% (27852/198942), 51.81 MiB | 34.54 MiB/s
+Receiving objects:  15% (29842/198942), 51.81 MiB | 34.54 MiB/s
+Receiving objects:  15% (30029/198942), 72.48 MiB | 36.24 MiB/s
+Receiving objects:  16% (31831/198942), 113.50 MiB | 45.40 MiB/s
+Receiving objects:  16% (33099/198942), 113.50 MiB | 45.40 MiB/s
+Receiving objects:  17% (33821/198942), 151.66 MiB | 50.55 MiB/s
+Receiving objects:  18% (35810/198942), 151.66 MiB | 50.55 MiB/s
+Receiving objects:  19% (37799/198942), 151.66 MiB | 50.55 MiB/s
+Receiving objects:  20% (39789/198942), 164.95 MiB | 47.13 MiB/s
+Receiving objects:  21% (41778/198942), 164.95 MiB | 47.13 MiB/s
+Receiving objects:  22% (43768/198942), 164.95 MiB | 47.13 MiB/s
+Receiving objects:  23% (45757/198942), 164.95 MiB | 47.13 MiB/s
+Receiving objects:  24% (47747/198942), 164.95 MiB | 47.13 MiB/s
+Receiving objects:  25% (49736/198942), 164.95 MiB | 47.13 MiB/s
+Receiving objects:  25% (50642/198942), 164.95 MiB | 47.13 MiB/s
+Receiving objects:  26% (51725/198942), 181.07 MiB | 45.26 MiB/s
+Receiving objects:  27% (53715/198942), 181.07 MiB | 45.26 MiB/s
+Receiving objects:  28% (55704/198942), 181.07 MiB | 45.26 MiB/s
+Receiving objects:  29% (57694/198942), 181.07 MiB | 45.26 MiB/s
+Receiving objects:  30% (59683/198942), 198.05 MiB | 44.01 MiB/s
+Receiving objects:  31% (61673/198942), 198.05 MiB | 44.01 MiB/s
+Receiving objects:  31% (62951/198942), 216.30 MiB | 43.47 MiB/s
+Receiving objects:  32% (63662/198942), 216.30 MiB | 43.47 MiB/s
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+##[error]Git fetch failed with exit code: 128
+##[warning]RetryHelper encountered task failure, will retry (attempt #: 2 out of 5) after 4000 ms
+Syncing repository: dotnet/dotnet (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git config --get remote.origin.url
+##[command]git clean -ffdx
+##[command]git reset --hard HEAD
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+##[warning]Unable to run "git clean -ffdx" and "git reset --hard HEAD" successfully, delete source folder instead.
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/dotnet
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/dotnet.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Failed to connect to github.com port 443 after 25 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 6.383 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+remote: Counting objects:  88% (175069/198942)        
+remote: Counting objects:  89% (177059/198942)        
+remote: Counting objects:  90% (179048/198942)        
+remote: Counting objects:  91% (181038/198942)        
+remote: Counting objects:  92% (183027/198942)        
+remote: Counting objects:  93% (185017/198942)        
+remote: Counting objects:  94% (187006/198942)        
+remote: Counting objects:  95% (188995/198942)        
+remote: Counting objects:  96% (190985/198942)        
+remote: Counting objects:  97% (192974/198942)        
+remote: Counting objects:  98% (194964/198942)        
+remote: Counting objects:  99% (196953/198942)        
+remote: Counting objects: 100% (198942/198942)        
+remote: Counting objects: 100% (198942/198942), done.        
+remote: Compressing objects:   0% (1/140017)        
+remote: Compressing objects:   1% (1401/140017)        
+remote: Compressing objects:   2% (2801/140017)        
+remote: Compressing objects:   2% (3782/140017)        
+remote: Compressing objects:   3% (4201/140017)        
+remote: Compressing objects:   4% (5601/140017)        
+remote: Compressing objects:   5% (7001/140017)        
+remote: Compressing objects:   6% (8402/140017)        
+remote: Compressing objects:   6% (9106/140017)        
+remote: Compressing objects:   7% (9802/140017)        
+remote: Compressing objects:   7% (10743/140017)        
+remote: Compressing objects:   8% (11202/140017)        
+remote: Compressing objects:   9% (12602/140017)        
+remote: Compressing objects:  10% (14002/140017)        
+remote: Compressing objects:  11% (15402/140017)        
+remote: Compressing objects:  11% (15644/140017)        
+remote: Compressing objects:  12% (16803/140017)        
+remote: Compressing objects:  13% (18203/140017)        
+remote: Compressing objects:  14% (19603/140017)        
+remote: Compressing objects:  14% (20247/140017)        
+remote: Compressing objects:  15% (21003/140017)        
+remote: Compressing objects:  15% (22082/140017)        
+remote: Compressing objects:  16% (22403/140017)        
+remote: Compressing objects:  16% (23742/140017)        
+remote: Compressing objects:  17% (23803/140017)        
+remote: Compressing objects:  17% (25145/140017)        
+remote: Compressing objects:  18% (25204/140017)        
+remote: Compressing objects:  19% (26604/140017)        
+remote: Compressing objects:  19% (26882/140017)        
+remote: Compressing objects:  19% (27941/140017)        
+remote: Compressing objects:  20% (28004/140017)        
+remote: Compressing objects:  21% (29404/140017)        
+remote: Compressing objects:  21% (29553/140017)        
+remote: Compressing objects:  22% (30804/140017)        
+remote: Compressing objects:  22% (31980/140017)        
+remote: Compressing objects:  23% (32204/140017)        
+remote: Compressing objects:  24% (33605/140017)        
+remote: Compressing objects:  24% (33921/140017)        
+remote: Compressing objects:  25% (35005/140017)        
+remote: Compressing objects:  26% (36405/140017)        
+remote: Compressing objects:  27% (37805/140017)        
+remote: Compressing objects:  27% (37991/140017)        
+remote: Compressing objects:  28% (39205/140017)        
+remote: Compressing objects:  29% (40605/140017)        
+remote: Compressing objects:  29% (41908/140017)        
+remote: Compressing objects:  30% (42006/140017)        
+remote: Compressing objects:  31% (43406/140017)        
+remote: Compressing objects:  32% (44806/140017)        
+remote: Compressing objects:  32% (45310/140017)        
+remote: Compressing objects:  33% (46206/140017)        
+remote: Compressing objects:  34% (47606/140017)        
+remote: Compressing objects:  35% (49006/140017)        
+remote: Compressing objects:  35% (49259/140017)        
+remote: Compressing objects:  36% (50407/140017)        
+remote: Compressing objects:  37% (51807/140017)        
+remote: Compressing objects:  37% (52810/140017)        
+remote: Compressing objects:  38% (53207/140017)        
+remote: Compressing objects:  39% (54607/140017)        
+remote: Compressing objects:  40% (56007/140017)        
+remote: Compressing objects:  40% (56523/140017)        
+remote: Compressing objects:  41% (57407/140017)        
+remote: Compressing objects:  42% (58808/140017)        
+remote: Compressing objects:  42% (59386/140017)        
+remote: Compressing objects:  43% (60208/140017)        
+remote: Compressing objects:  44% (61608/140017)        
+remote: Compressing objects:  44% (62513/140017)        
+remote: Compressing objects:  45% (63008/140017)        
+remote: Compressing objects:  46% (64408/140017)        
+remote: Compressing objects:  47% (65808/140017)        
+remote: Compressing objects:  47% (66725/140017)        
+remote: Compressing objects:  48% (67209/140017)        
+remote: Compressing objects:  49% (68609/140017)        
+remote: Compressing objects:  50% (70009/140017)        
+remote: Compressing objects:  50% (71186/140017)        
+remote: Compressing objects:  51% (71409/140017)        
+remote: Compressing objects:  52% (72809/140017)        
+remote: Compressing objects:  53% (74210/140017)        
+remote: Compressing objects:  54% (75610/140017)        
+remote: Compressing objects:  54% (76429/140017)        
+remote: Compressing objects:  55% (77010/140017)        
+remote: Compressing objects:  56% (78410/140017)        
+remote: Compressing objects:  56% (79655/140017)        
+remote: Compressing objects:  57% (79810/140017)        
+remote: Compressing objects:  58% (81210/140017)        
+remote: Compressing objects:  59% (82611/140017)        
+remote: Compressing objects:  59% (83630/140017)        
+remote: Compressing objects:  60% (84011/140017)        
+remote: Compressing objects:  61% (85411/140017)        
+remote: Compressing objects:  62% (86811/140017)        
+remote: Compressing objects:  63% (88211/140017)        
+remote: Compressing objects:  64% (89611/140017)        
+remote: Compressing objects:  64% (90362/140017)        
+remote: Compressing objects:  65% (91012/140017)        
+remote: Compressing objects:  66% (92412/140017)        
+remote: Compressing objects:  67% (93812/140017)        
+remote: Compressing objects:  67% (94228/140017)        
+remote: Compressing objects:  68% (95212/140017)        
+remote: Compressing objects:  69% (96612/140017)        
+remote: Compressing objects:  70% (98012/140017)        
+remote: Compressing objects:  71% (99413/140017)        
+remote: Compressing objects:  72% (100813/140017)        
+remote: Compressing objects:  72% (101200/140017)        
+remote: Compressing objects:  73% (102213/140017)        
+remote: Compressing objects:  73% (102342/140017)        
+remote: Compressing objects:  74% (103613/140017)        
+remote: Compressing objects:  74% (104536/140017)        
+remote: Compressing objects:  75% (105013/140017)        
+remote: Compressing objects:  76% (106413/140017)        
+remote: Compressing objects:  76% (106801/140017)        
+remote: Compressing objects:  77% (107814/140017)        
+remote: Compressing objects:  77% (108394/140017)        
+remote: Compressing objects:  78% (109214/140017)        
+remote: Compressing objects:  79% (110614/140017)        
+remote: Compressing objects:  80% (112014/140017)        
+remote: Compressing objects:  80% (112094/140017)        
+remote: Compressing objects:  81% (113414/140017)        
+remote: Compressing objects:  82% (114814/140017)        
+remote: Compressing objects:  83% (116215/140017)        
+remote: Compressing objects:  83% (116862/140017)        
+remote: Compressing objects:  84% (117615/140017)        
+remote: Compressing objects:  85% (119015/140017)        
+remote: Compressing objects:  86% (120415/140017)        
+remote: Compressing objects:  87% (121815/140017)        
+remote: Compressing objects:  88% (123215/140017)        
+remote: Compressing objects:  89% (124616/140017)        
+remote: Compressing objects:  90% (126016/140017)        
+remote: Compressing objects:  91% (127416/140017)        
+remote: Compressing objects:  92% (128816/140017)        
+remote: Compressing objects:  93% (130216/140017)        
+remote: Compressing objects:  94% (131616/140017)        
+remote: Compressing objects:  95% (133017/140017)        
+remote: Compressing objects:  96% (134417/140017)        
+remote: Compressing objects:  97% (135817/140017)        
+remote: Compressing objects:  98% (137217/140017)        
+remote: Compressing objects:  99% (138617/140017)        
+remote: Compressing objects: 100% (140017/140017)        
+remote: Compressing objects: 100% (140017/140017), done.        
+Receiving objects:   0% (1/198942)
+Receiving objects:   1% (1990/198942)
+Receiving objects:   2% (3979/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:   3% (5969/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:   4% (7958/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:   5% (9948/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:   6% (11937/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:   7% (13926/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:   8% (15916/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:   9% (17905/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:   9% (18982/198942), 20.83 MiB | 41.66 MiB/s
+Receiving objects:  10% (19895/198942), 36.86 MiB | 36.85 MiB/s
+Receiving objects:  11% (21884/198942), 36.86 MiB | 36.85 MiB/s
+Receiving objects:  12% (23874/198942), 36.86 MiB | 36.85 MiB/s
+Receiving objects:  13% (25863/198942), 52.75 MiB | 35.17 MiB/s
+Receiving objects:  14% (27852/198942), 52.75 MiB | 35.17 MiB/s
+Receiving objects:  15% (29842/198942), 52.75 MiB | 35.17 MiB/s
+Receiving objects:  15% (30029/198942), 75.29 MiB | 37.64 MiB/s
+Receiving objects:  16% (31831/198942), 119.46 MiB | 47.78 MiB/s
+Receiving objects:  17% (33821/198942), 119.46 MiB | 47.78 MiB/s
+Receiving objects:  17% (35235/198942), 119.46 MiB | 47.78 MiB/s
+Receiving objects:  18% (35810/198942), 153.99 MiB | 51.33 MiB/s
+Receiving objects:  19% (37799/198942), 153.99 MiB | 51.33 MiB/s
+Receiving objects:  20% (39789/198942), 153.99 MiB | 51.33 MiB/s
+Receiving objects:  21% (41778/198942), 153.99 MiB | 51.33 MiB/s
+Receiving objects:  22% (43768/198942), 167.69 MiB | 47.91 MiB/s
+Receiving objects:  23% (45757/198942), 167.69 MiB | 47.91 MiB/s
+Receiving objects:  24% (47747/198942), 167.69 MiB | 47.91 MiB/s
+Receiving objects:  25% (49736/198942), 167.69 MiB | 47.91 MiB/s
+Receiving objects:  26% (51725/198942), 167.69 MiB | 47.91 MiB/s
+Receiving objects:  26% (52302/198942), 167.69 MiB | 47.91 MiB/s
+Receiving objects:  27% (53715/198942), 184.07 MiB | 46.02 MiB/s
+Receiving objects:  28% (55704/198942), 184.07 MiB | 46.02 MiB/s
+Receiving objects:  29% (57694/198942), 184.07 MiB | 46.02 MiB/s
+Receiving objects:  30% (59683/198942), 203.25 MiB | 45.17 MiB/s
+Receiving objects:  31% (61673/198942), 203.25 MiB | 45.17 MiB/s
+Receiving objects:  31% (62989/198942), 217.45 MiB | 43.69 MiB/s
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+error: 15662 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+##[warning]Git fetch failed with exit code 128, back off 9.512 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+remote: Counting objects:  88% (175069/198942)        
+remote: Counting objects:  89% (177059/198942)        
+remote: Counting objects:  90% (179048/198942)        
+remote: Counting objects:  91% (181038/198942)        
+remote: Counting objects:  92% (183027/198942)        
+remote: Counting objects:  93% (185017/198942)        
+remote: Counting objects:  94% (187006/198942)        
+remote: Counting objects:  95% (188995/198942)        
+remote: Counting objects:  96% (190985/198942)        
+remote: Counting objects:  97% (192974/198942)        
+remote: Counting objects:  98% (194964/198942)        
+remote: Counting objects:  99% (196953/198942)        
+remote: Counting objects: 100% (198942/198942)        
+remote: Counting objects: 100% (198942/198942), done.        
+remote: Compressing objects:   0% (1/140017)        
+remote: Compressing objects:   1% (1401/140017)        
+remote: Compressing objects:   2% (2801/140017)        
+remote: Compressing objects:   2% (3782/140017)        
+remote: Compressing objects:   3% (4201/140017)        
+remote: Compressing objects:   4% (5601/140017)        
+remote: Compressing objects:   5% (7001/140017)        
+remote: Compressing objects:   6% (8402/140017)        
+remote: Compressing objects:   6% (9106/140017)        
+remote: Compressing objects:   7% (9802/140017)        
+remote: Compressing objects:   7% (10743/140017)        
+remote: Compressing objects:   8% (11202/140017)        
+remote: Compressing objects:   9% (12602/140017)        
+remote: Compressing objects:  10% (14002/140017)        
+remote: Compressing objects:  11% (15402/140017)        
+remote: Compressing objects:  11% (15644/140017)        
+remote: Compressing objects:  12% (16803/140017)        
+remote: Compressing objects:  13% (18203/140017)        
+remote: Compressing objects:  14% (19603/140017)        
+remote: Compressing objects:  14% (20247/140017)        
+remote: Compressing objects:  15% (21003/140017)        
+remote: Compressing objects:  15% (22082/140017)        
+remote: Compressing objects:  16% (22403/140017)        
+remote: Compressing objects:  16% (23742/140017)        
+remote: Compressing objects:  17% (23803/140017)        
+remote: Compressing objects:  17% (25145/140017)        
+remote: Compressing objects:  18% (25204/140017)        
+remote: Compressing objects:  19% (26604/140017)        
+remote: Compressing objects:  19% (26882/140017)        
+remote: Compressing objects:  19% (27941/140017)        
+remote: Compressing objects:  20% (28004/140017)        
+remote: Compressing objects:  21% (29404/140017)        
+remote: Compressing objects:  21% (29553/140017)        
+remote: Compressing objects:  22% (30804/140017)        
+remote: Compressing objects:  22% (31980/140017)        
+remote: Compressing objects:  23% (32204/140017)        
+remote: Compressing objects:  24% (33605/140017)        
+remote: Compressing objects:  24% (33921/140017)        
+remote: Compressing objects:  25% (35005/140017)        
+remote: Compressing objects:  26% (36405/140017)        
+remote: Compressing objects:  27% (37805/140017)        
+remote: Compressing objects:  27% (37991/140017)        
+remote: Compressing objects:  28% (39205/140017)        
+remote: Compressing objects:  29% (40605/140017)        
+remote: Compressing objects:  29% (41908/140017)        
+remote: Compressing objects:  30% (42006/140017)        
+remote: Compressing objects:  31% (43406/140017)        
+remote: Compressing objects:  32% (44806/140017)        
+remote: Compressing objects:  32% (45310/140017)        
+remote: Compressing objects:  33% (46206/140017)        
+remote: Compressing objects:  34% (47606/140017)        
+remote: Compressing objects:  35% (49006/140017)        
+remote: Compressing objects:  35% (49259/140017)        
+remote: Compressing objects:  36% (50407/140017)        
+remote: Compressing objects:  37% (51807/140017)        
+remote: Compressing objects:  37% (52810/140017)        
+remote: Compressing objects:  38% (53207/140017)        
+remote: Compressing objects:  39% (54607/140017)        
+remote: Compressing objects:  40% (56007/140017)        
+remote: Compressing objects:  40% (56523/140017)        
+remote: Compressing objects:  41% (57407/140017)        
+remote: Compressing objects:  42% (58808/140017)        
+remote: Compressing objects:  42% (59386/140017)        
+remote: Compressing objects:  43% (60208/140017)        
+remote: Compressing objects:  44% (61608/140017)        
+remote: Compressing objects:  44% (62513/140017)        
+remote: Compressing objects:  45% (63008/140017)        
+remote: Compressing objects:  46% (64408/140017)        
+remote: Compressing objects:  47% (65808/140017)        
+remote: Compressing objects:  47% (66725/140017)        
+remote: Compressing objects:  48% (67209/140017)        
+remote: Compressing objects:  49% (68609/140017)        
+remote: Compressing objects:  50% (70009/140017)        
+remote: Compressing objects:  50% (71186/140017)        
+remote: Compressing objects:  51% (71409/140017)        
+remote: Compressing objects:  52% (72809/140017)        
+remote: Compressing objects:  53% (74210/140017)        
+remote: Compressing objects:  54% (75610/140017)        
+remote: Compressing objects:  54% (76429/140017)        
+remote: Compressing objects:  55% (77010/140017)        
+remote: Compressing objects:  56% (78410/140017)        
+remote: Compressing objects:  56% (79655/140017)        
+remote: Compressing objects:  57% (79810/140017)        
+remote: Compressing objects:  58% (81210/140017)        
+remote: Compressing objects:  59% (82611/140017)        
+remote: Compressing objects:  59% (83630/140017)        
+remote: Compressing objects:  60% (84011/140017)        
+remote: Compressing objects:  61% (85411/140017)        
+remote: Compressing objects:  62% (86811/140017)        
+remote: Compressing objects:  63% (88211/140017)        
+remote: Compressing objects:  64% (89611/140017)        
+remote: Compressing objects:  64% (90362/140017)        
+remote: Compressing objects:  65% (91012/140017)        
+remote: Compressing objects:  66% (92412/140017)        
+remote: Compressing objects:  67% (93812/140017)        
+remote: Compressing objects:  67% (94228/140017)        
+remote: Compressing objects:  68% (95212/140017)        
+remote: Compressing objects:  69% (96612/140017)        
+remote: Compressing objects:  70% (98012/140017)        
+remote: Compressing objects:  71% (99413/140017)        
+remote: Compressing objects:  72% (100813/140017)        
+remote: Compressing objects:  72% (101200/140017)        
+remote: Compressing objects:  73% (102213/140017)        
+remote: Compressing objects:  73% (102342/140017)        
+remote: Compressing objects:  74% (103613/140017)        
+remote: Compressing objects:  74% (104536/140017)        
+remote: Compressing objects:  75% (105013/140017)        
+remote: Compressing objects:  76% (106413/140017)        
+remote: Compressing objects:  76% (106801/140017)        
+remote: Compressing objects:  77% (107814/140017)        
+remote: Compressing objects:  77% (108394/140017)        
+remote: Compressing objects:  78% (109214/140017)        
+remote: Compressing objects:  79% (110614/140017)        
+remote: Compressing objects:  80% (112014/140017)        
+remote: Compressing objects:  80% (112094/140017)        
+remote: Compressing objects:  81% (113414/140017)        
+remote: Compressing objects:  82% (114814/140017)        
+remote: Compressing objects:  83% (116215/140017)        
+remote: Compressing objects:  83% (116862/140017)        
+remote: Compressing objects:  84% (117615/140017)        
+remote: Compressing objects:  85% (119015/140017)        
+remote: Compressing objects:  86% (120415/140017)        
+remote: Compressing objects:  87% (121815/140017)        
+remote: Compressing objects:  88% (123215/140017)        
+remote: Compressing objects:  89% (124616/140017)        
+remote: Compressing objects:  90% (126016/140017)        
+remote: Compressing objects:  91% (127416/140017)        
+remote: Compressing objects:  92% (128816/140017)        
+remote: Compressing objects:  93% (130216/140017)        
+remote: Compressing objects:  94% (131616/140017)        
+remote: Compressing objects:  95% (133017/140017)        
+remote: Compressing objects:  96% (134417/140017)        
+remote: Compressing objects:  97% (135817/140017)        
+remote: Compressing objects:  98% (137217/140017)        
+remote: Compressing objects:  99% (138617/140017)        
+remote: Compressing objects: 100% (140017/140017)        
+remote: Compressing objects: 100% (140017/140017), done.        
+Receiving objects:   0% (1/198942)
+Receiving objects:   1% (1990/198942)
+Receiving objects:   2% (3979/198942), 20.40 MiB | 40.80 MiB/s
+Receiving objects:   3% (5969/198942), 20.40 MiB | 40.80 MiB/s
+Receiving objects:   4% (7958/198942), 20.40 MiB | 40.80 MiB/s
+Receiving objects:   5% (9948/198942), 20.40 MiB | 40.80 MiB/s
+Receiving objects:   6% (11937/198942), 20.40 MiB | 40.80 MiB/s
+Receiving objects:   7% (13926/198942), 20.40 MiB | 40.80 MiB/s
+Receiving objects:   8% (15916/198942), 20.40 MiB | 40.80 MiB/s
+Receiving objects:   8% (16792/198942), 20.40 MiB | 40.80 MiB/s
+Receiving objects:   9% (17905/198942), 35.57 MiB | 35.56 MiB/s
+Receiving objects:  10% (19895/198942), 35.57 MiB | 35.56 MiB/s
+Receiving objects:  11% (21884/198942), 35.57 MiB | 35.56 MiB/s
+Receiving objects:  12% (23874/198942), 35.57 MiB | 35.56 MiB/s
+Receiving objects:  13% (25863/198942), 51.11 MiB | 34.07 MiB/s
+Receiving objects:  14% (27852/198942), 51.11 MiB | 34.07 MiB/s
+Receiving objects:  15% (29842/198942), 51.11 MiB | 34.07 MiB/s
+Receiving objects:  15% (30029/198942), 70.57 MiB | 35.28 MiB/s
+Receiving objects:  15% (30036/198942), 142.05 MiB | 47.36 MiB/s
+Receiving objects:  16% (31831/198942), 142.05 MiB | 47.36 MiB/s
+Receiving objects:  17% (33821/198942), 142.05 MiB | 47.36 MiB/s
+Receiving objects:  18% (35810/198942), 142.05 MiB | 47.36 MiB/s
+Receiving objects:  19% (37799/198942), 158.23 MiB | 45.23 MiB/s
+Receiving objects:  20% (39789/198942), 158.23 MiB | 45.23 MiB/s
+Receiving objects:  21% (41778/198942), 158.23 MiB | 45.23 MiB/s
+Receiving objects:  22% (43768/198942), 158.23 MiB | 45.23 MiB/s
+Receiving objects:  23% (45757/198942), 158.23 MiB | 45.23 MiB/s
+Receiving objects:  24% (47747/198942), 158.23 MiB | 45.23 MiB/s
+Receiving objects:  24% (48223/198942), 158.23 MiB | 45.23 MiB/s
+Receiving objects:  25% (49736/198942), 173.19 MiB | 43.32 MiB/s
+Receiving objects:  26% (51725/198942), 173.19 MiB | 43.32 MiB/s
+Receiving objects:  27% (53715/198942), 173.19 MiB | 43.32 MiB/s
+Receiving objects:  28% (55704/198942), 173.19 MiB | 43.32 MiB/s
+Receiving objects:  29% (57694/198942), 190.61 MiB | 42.37 MiB/s
+Receiving objects:  30% (59683/198942), 190.61 MiB | 42.37 MiB/s
+Receiving objects:  31% (61673/198942), 190.61 MiB | 42.37 MiB/s
+Receiving objects:  31% (62501/198942), 190.61 MiB | 42.37 MiB/s
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+error: 4935 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+##[error]Git fetch failed with exit code: 128
+##[warning]RetryHelper encountered task failure, will retry (attempt #: 3 out of 5) after 9000 ms
+Syncing repository: dotnet/dotnet (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git config --get remote.origin.url
+##[command]git clean -ffdx
+##[command]git reset --hard HEAD
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+##[warning]Unable to run "git clean -ffdx" and "git reset --hard HEAD" successfully, delete source folder instead.
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/dotnet
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/dotnet.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Failed to connect to github.com port 443 after 25 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 1.188 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Failed to connect to github.com port 443 after 37 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 3.941 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+error: RPC failed; curl 18 transfer closed with outstanding read data remaining
+fatal: protocol error: bad pack header
+##[error]Git fetch failed with exit code: 128
+##[warning]RetryHelper encountered task failure, will retry (attempt #: 4 out of 5) after 16000 ms
+Syncing repository: dotnet/dotnet (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git config --get remote.origin.url
+##[command]git clean -ffdx
+##[command]git reset --hard HEAD
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+##[warning]Unable to run "git clean -ffdx" and "git reset --hard HEAD" successfully, delete source folder instead.
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/dotnet
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/dotnet.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Failed to connect to github.com port 443 after 28 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 8.893 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+remote: Counting objects:  88% (175069/198942)        
+remote: Counting objects:  89% (177059/198942)        
+remote: Counting objects:  90% (179048/198942)        
+remote: Counting objects:  91% (181038/198942)        
+remote: Counting objects:  92% (183027/198942)        
+remote: Counting objects:  93% (185017/198942)        
+remote: Counting objects:  94% (187006/198942)        
+remote: Counting objects:  95% (188995/198942)        
+remote: Counting objects:  96% (190985/198942)        
+remote: Counting objects:  97% (192974/198942)        
+remote: Counting objects:  98% (194964/198942)        
+remote: Counting objects:  99% (196953/198942)        
+remote: Counting objects: 100% (198942/198942)        
+remote: Counting objects: 100% (198942/198942), done.        
+remote: Compressing objects:   0% (1/140017)        
+remote: Compressing objects:   1% (1401/140017)        
+remote: Compressing objects:   2% (2801/140017)        
+remote: Compressing objects:   3% (4201/140017)        
+remote: Compressing objects:   3% (4296/140017)        
+remote: Compressing objects:   4% (5601/140017)        
+remote: Compressing objects:   5% (7001/140017)        
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+fatal: protocol error: bad pack header
+##[warning]Git fetch failed with exit code 128, back off 9.973 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Recv failure: Connection reset by peer
+##[error]Git fetch failed with exit code: 128
+##[warning]RetryHelper encountered task failure, will retry (attempt #: 5 out of 5) after 25000 ms
+Syncing repository: dotnet/dotnet (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git config --get remote.origin.url
+##[command]git clean -ffdx
+##[command]git reset --hard HEAD
+fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+##[warning]Unable to run "git clean -ffdx" and "git reset --hard HEAD" successfully, delete source folder instead.
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/dotnet
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/dotnet.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+remote: Counting objects:  88% (175069/198942)        
+remote: Counting objects:  89% (177059/198942)        
+remote: Counting objects:  90% (179048/198942)        
+remote: Counting objects:  91% (181038/198942)        
+remote: Counting objects:  92% (183027/198942)        
+remote: Counting objects:  93% (185017/198942)        
+remote: Counting objects:  94% (187006/198942)        
+remote: Counting objects:  95% (188995/198942)        
+remote: Counting objects:  96% (190985/198942)        
+remote: Counting objects:  97% (192974/198942)        
+remote: Counting objects:  98% (194964/198942)        
+remote: Counting objects:  99% (196953/198942)        
+remote: Counting objects: 100% (198942/198942)        
+remote: Counting objects: 100% (198942/198942), done.        
+remote: Compressing objects:   0% (1/140017)        
+remote: Compressing objects:   1% (1401/140017)        
+remote: Compressing objects:   2% (2801/140017)        
+remote: Compressing objects:   2% (3921/140017)        
+remote: Compressing objects:   3% (4201/140017)        
+remote: Compressing objects:   4% (5601/140017)        
+remote: Compressing objects:   5% (7001/140017)        
+remote: Compressing objects:   6% (8402/140017)        
+remote: Compressing objects:   6% (9128/140017)        
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+fatal: protocol error: bad pack header
+##[warning]Git fetch failed with exit code 128, back off 5.507 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+fatal: unable to access 'https://github.com/dotnet/dotnet/': Failed to connect to github.com port 443 after 29 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 7.402 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +85c4027581cf17cfc054c0565c637e51256c8a01:refs/remotes/origin/85c4027581cf17cfc054c0565c637e51256c8a01
+remote: Enumerating objects: 198942, done.        
+remote: Counting objects:   0% (1/198942)        
+remote: Counting objects:   1% (1990/198942)        
+remote: Counting objects:   2% (3979/198942)        
+remote: Counting objects:   3% (5969/198942)        
+remote: Counting objects:   4% (7958/198942)        
+remote: Counting objects:   5% (9948/198942)        
+remote: Counting objects:   6% (11937/198942)        
+remote: Counting objects:   7% (13926/198942)        
+remote: Counting objects:   8% (15916/198942)        
+remote: Counting objects:   9% (17905/198942)        
+remote: Counting objects:  10% (19895/198942)        
+remote: Counting objects:  11% (21884/198942)        
+remote: Counting objects:  12% (23874/198942)        
+remote: Counting objects:  13% (25863/198942)        
+remote: Counting objects:  14% (27852/198942)        
+remote: Counting objects:  15% (29842/198942)        
+remote: Counting objects:  16% (31831/198942)        
+remote: Counting objects:  17% (33821/198942)        
+remote: Counting objects:  18% (35810/198942)        
+remote: Counting objects:  19% (37799/198942)        
+remote: Counting objects:  20% (39789/198942)        
+remote: Counting objects:  21% (41778/198942)        
+remote: Counting objects:  22% (43768/198942)        
+remote: Counting objects:  23% (45757/198942)        
+remote: Counting objects:  24% (47747/198942)        
+remote: Counting objects:  25% (49736/198942)        
+remote: Counting objects:  26% (51725/198942)        
+remote: Counting objects:  27% (53715/198942)        
+remote: Counting objects:  28% (55704/198942)        
+remote: Counting objects:  29% (57694/198942)        
+remote: Counting objects:  30% (59683/198942)        
+remote: Counting objects:  31% (61673/198942)        
+remote: Counting objects:  32% (63662/198942)        
+remote: Counting objects:  33% (65651/198942)        
+remote: Counting objects:  34% (67641/198942)        
+remote: Counting objects:  35% (69630/198942)        
+remote: Counting objects:  36% (71620/198942)        
+remote: Counting objects:  37% (73609/198942)        
+remote: Counting objects:  38% (75598/198942)        
+remote: Counting objects:  39% (77588/198942)        
+remote: Counting objects:  40% (79577/198942)        
+remote: Counting objects:  41% (81567/198942)        
+remote: Counting objects:  42% (83556/198942)        
+remote: Counting objects:  43% (85546/198942)        
+remote: Counting objects:  44% (87535/198942)        
+remote: Counting objects:  45% (89524/198942)        
+remote: Counting objects:  46% (91514/198942)        
+remote: Counting objects:  47% (93503/198942)        
+remote: Counting objects:  48% (95493/198942)        
+remote: Counting objects:  49% (97482/198942)        
+remote: Counting objects:  50% (99471/198942)        
+remote: Counting objects:  51% (101461/198942)        
+remote: Counting objects:  52% (103450/198942)        
+remote: Counting objects:  53% (105440/198942)        
+remote: Counting objects:  54% (107429/198942)        
+remote: Counting objects:  55% (109419/198942)        
+remote: Counting objects:  56% (111408/198942)        
+remote: Counting objects:  57% (113397/198942)        
+remote: Counting objects:  58% (115387/198942)        
+remote: Counting objects:  59% (117376/198942)        
+remote: Counting objects:  60% (119366/198942)        
+remote: Counting objects:  61% (121355/198942)        
+remote: Counting objects:  62% (123345/198942)        
+remote: Counting objects:  63% (125334/198942)        
+remote: Counting objects:  64% (127323/198942)        
+remote: Counting objects:  65% (129313/198942)        
+remote: Counting objects:  66% (131302/198942)        
+remote: Counting objects:  67% (133292/198942)        
+remote: Counting objects:  68% (135281/198942)        
+remote: Counting objects:  69% (137270/198942)        
+remote: Counting objects:  70% (139260/198942)        
+remote: Counting objects:  71% (141249/198942)        
+remote: Counting objects:  72% (143239/198942)        
+remote: Counting objects:  73% (145228/198942)        
+remote: Counting objects:  74% (147218/198942)        
+remote: Counting objects:  75% (149207/198942)        
+remote: Counting objects:  76% (151196/198942)        
+remote: Counting objects:  77% (153186/198942)        
+remote: Counting objects:  78% (155175/198942)        
+remote: Counting objects:  79% (157165/198942)        
+remote: Counting objects:  80% (159154/198942)        
+remote: Counting objects:  81% (161144/198942)        
+remote: Counting objects:  82% (163133/198942)        
+remote: Counting objects:  83% (165122/198942)        
+remote: Counting objects:  84% (167112/198942)        
+remote: Counting objects:  85% (169101/198942)        
+remote: Counting objects:  86% (171091/198942)        
+remote: Counting objects:  87% (173080/198942)        
+remote: Counting objects:  88% (175069/198942)        
+remote: Counting objects:  89% (177059/198942)        
+remote: Counting objects:  90% (179048/198942)        
+remote: Counting objects:  91% (181038/198942)        
+remote: Counting objects:  92% (183027/198942)        
+remote: Counting objects:  93% (185017/198942)        
+remote: Counting objects:  94% (187006/198942)        
+remote: Counting objects:  95% (188995/198942)        
+remote: Counting objects:  96% (190985/198942)        
+remote: Counting objects:  97% (192974/198942)        
+remote: Counting objects:  98% (194964/198942)        
+remote: Counting objects:  99% (196953/198942)        
+remote: Counting objects: 100% (198942/198942)        
+remote: Counting objects: 100% (198942/198942), done.        
+remote: Compressing objects:   0% (1/140017)        
+remote: Compressing objects:   1% (1401/140017)        
+remote: Compressing objects:   2% (2801/140017)        
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+fatal: protocol error: bad pack header
+##[error]Git fetch failed with exit code: 128
+##[section]Finishing: Checkout dotnet/dotnet@refs/pull/11994/merge to s
+##[section]Starting: Create artifact staging directories
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /__w/_temp/fe24f6fa-41a3-41e8-a167-6c3250072c3b.sh
+
+##[section]Finishing: Create artifact staging directories
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[section]Starting: Copy logs to BuildLogs staging
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[error]Error: Not found SourceFolder: /__w/1/s/artifacts/log
+##[section]Finishing: Copy logs to BuildLogs staging
+##[section]Starting: Copy unmerged artifacts to staging directory
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[error]Error: Not found SourceFolder: /__w/1/s/artifacts
+##[section]Finishing: Copy unmerged artifacts to staging directory
+##[section]Starting: Publish BuildLogs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: SB_CentOSStream10_Online_MsftSdk_x64_BuildLogs_Attempt1
+Uploading pipeline artifact from /mnt/vss/_work/1/a/BuildLogs for build #1739134
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 49147fd4-f6da-44cc-8a7e-e65bdce25e3e
+Hashtype: Dedup64K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session 49147fd4-f6da-44cc-8a7e-e65bdce25e3e
+Processed 0 files from /mnt/vss/_work/1/a/BuildLogs successfully.
+Uploaded 0 out of 61 bytes
+Content upload is done!
+
+Content upload statistics:
+Total Content: 61.0 bytes
+Physical Content Uploaded: 0.0 bytes
+Logical Content Uploaded: 0.0 bytes
+Compression Saved: 0.0 bytes
+Deduplication Saved: 61.0 bytes
+Number of Chunks Uploaded: 0
+Total Number of Chunks: 1
+
+Associated artifact 54249699 with build 1739134
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 49147fd4-f6da-44cc-8a7e-e65bdce25e3e
+Uploading pipeline artifact finished.
+##[section]Finishing: Publish BuildLogs
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+##[section]Starting: Publish Artifacts (On Failure)
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: SB_CentOSStream10_Online_MsftSdk_x64_Artifacts_Attempt1
+Uploading pipeline artifact from /mnt/vss/_work/1/a/prepublish for build #1739134
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 3cf6783b-8a84-4319-970e-a6b8867932b2
+Hashtype: Dedup64K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session 3cf6783b-8a84-4319-970e-a6b8867932b2
+Processed 0 files from /mnt/vss/_work/1/a/prepublish successfully.
+Uploaded 0 out of 61 bytes
+Content upload is done!
+
+Content upload statistics:
+Total Content: 61.0 bytes
+Physical Content Uploaded: 0.0 bytes
+Logical Content Uploaded: 0.0 bytes
+Compression Saved: 0.0 bytes
+Deduplication Saved: 61.0 bytes
+Number of Chunks Uploaded: 0
+Total Number of Chunks: 1
+
+Associated artifact 54249701 with build 1739134
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 3cf6783b-8a84-4319-970e-a6b8867932b2
+Uploading pipeline artifact finished.
+##[section]Finishing: Publish Artifacts (On Failure)
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/dotnet@refs/pull/11994/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout dotnet/dotnet@refs/pull/11994/merge to s
+##[section]Starting: Stop Containers
+Stop and remove container: 66ee6b8c3a2947da9fd0b6b396daba17_mcrmicrosoftcomdotnetbuildtoolsprereqscentosstream10amd64_a1868d
+##[command]/bin/docker rm --force e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4
+e858ddee2f8f3b672324d22d5f972ade92cbe30f71dc37dcd3c17820de7472d4
+Remove container network: vsts_network_2f9dc6552ece4471b67af254369748a0
+##[command]/bin/docker network rm vsts_network_2f9dc6552ece4471b67af254369748a0
+vsts_network_2f9dc6552ece4471b67af254369748a0
+##[section]Finishing: Stop Containers
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: SB_CentOSStream10_Online_MsftSdk_x64

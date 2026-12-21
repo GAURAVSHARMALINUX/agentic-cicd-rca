@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0004",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-rest-api-specs",
+  "job_name": "Job",
+  "failed_step": "Publish failed spec-gen-sdk-logs Artifacts",
+  "log_sha256": "4942a2797ba2638d41476457fd11ffff1f6f2f16c7f4ce21ef74cefed30ea715",
+  "log_line_count": 355,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7206268",
+  "commit_sha": "7cf7f4709e555712d53eeffc9cf45bfe7a62efb4"
+ },
+ "category": "CONFIG",
+ "subcategory": "variable_or_parameter",
+ "root_cause": "pnpm refuses the lockfile because its settings differ from the current pnpm configuration (ERR_PNPM_LOCKFILE_CONFIG_MISMATCH); the later artifact step then fails because no logs were produced.",
+ "suggested_fix": "Regenerate pnpm-lock.yaml with the configured settings or align .npmrc/pnpm settings.",
+ "evidence": [
+  {
+   "line_start": 270,
+   "line_end": 270,
+   "role": "cause",
+   "text": "Error: ERR_PNPM_LOCKFILE_CONFIG_MISMATCH"
+  },
+  {
+   "line_start": 319,
+   "line_end": 319,
+   "role": "symptom",
+   "text": "##[error]Path does not exist: /mnt/vss/_work/1/s/out/logs"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

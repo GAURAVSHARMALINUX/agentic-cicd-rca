@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0031",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/pyignite-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "pyignite-feedstock",
+ "build_id": 1646975,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1646975",
+ "commit_sha": "1684dd662bd915f9cd0f172ac2edf7975f3343aa",
+ "finished_at": "2026-12-13T18:40:04.7708342Z",
+ "agent_os": "linux",
+ "log_sha256": "9389f1cacfec297b43be91f30b8a409e9ccb2ad84e46ee4dae3ae623c144c55a",
+ "log_line_count": 1735,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0034"
+}

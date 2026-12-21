@@ -1,0 +1,259 @@
+##[section]Starting: Source-Build (Managed)
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 702'
+Agent machine name: '16a33910c000001'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.ubuntu.2204.amd64.open
+Image Version: 2026.1210.231306
+Local IP: <IP>
+Public Outgoing IP(s): 20.51.4.29
+Interactive Mode: True
+Request Id: 0d0eb153-bca2-4e6c-aec4-588088b52a47
+Pool Name: NetCore-Public2
+Location: northcentralus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Downloading task: PowerShell (2.284.0)
+Downloading task: Bash (3.285.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Initialize containers
+DockerActionRetries variable value: True
+##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+'1.51'
+Docker daemon API version: '1.51'
+##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+'1.51'
+Docker client API version: '1.51'
+##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=4984f8"
+##[command]/usr/bin/docker network prune --force --filter "label=4984f8"
+Pulling container image: mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+DockerActionRetries variable value: True
+##[command]/usr/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+centos-stream9: Pulling from dotnet-buildtools/prereqs
+2300a2407e38: Pulling fs layer
+76bce1740029: Pulling fs layer
+2300a2407e38: Verifying Checksum
+2300a2407e38: Download complete
+2300a2407e38: Pull complete
+76bce1740029: Verifying Checksum
+76bce1740029: Download complete
+76bce1740029: Pull complete
+Digest: sha256:346cdb8a9cc7c5409054bb840b6e1a69901fcabab79822fbe5506f0c5b5ed365
+Status: Downloaded newer image for mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+Final exit code for Docker pull: 0
+##[command]/usr/bin/docker info -f "{{range .Plugins.Network}}{{println .}}{{end}}"
+bridge
+host
+ipvlan
+macvlan
+null
+overlay
+##[command]/usr/bin/docker network create --label 4984f8 vsts_network_8adbec159b354999be14cd10b0c9715e
+2f0cc34ea851938041b88e125e92858d82353a3a0249eed4e2eb363e823e1a28
+##[command]/usr/bin/docker inspect --format="{{index .Config.Labels \"com.azure.dev.pipelines.agent.handler.node.path\"}}" mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+Creating Docker container...
+##[command]/usr/bin/docker create --name af57ccfa9253476b8b81bbf22ea2d0a9_mcrmicrosoftcomdotnetbuildtoolsprereqscentosstream9_150c74 --label 4984f8 --network vsts_network_8adbec159b354999be14cd10b0c9715e  -v "/mnt/vss/_work/1":"/__w/1" -v "/mnt/vss/_work/_temp":"/__w/_temp" -v "/mnt/vss/_work/_tasks":"/__w/_tasks" -v "/opt/hostedtoolcache":"/__t" -v "/usr/local/vss-agent/5.282.0/externals":"/__a/externals":ro -v "/mnt/vss/_work/.taskkey":"/__w/.taskkey" mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9 bash -c "sleep infinity"
+874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1
+Starting Docker container...
+DockerActionRetries variable value: True
+##[command]/usr/bin/docker start 874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1
+874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1
+Final exit code for Docker start: 0
+Container started successfully
+##[command]/usr/bin/docker ps --all --filter id=874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 Up Less than a second
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 bash -c "/__a/externals/node24/bin/node --version"
+[Container] Selected Node version: Node24 (Strategy: Node24Strategy)
+Container node selection: Node24 - Node24 available in container via UseNode24ToStartContainer knob
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 sh -c "command -v bash"
+##[command]whoami 
+cloudtest
+##[command]id -u cloudtest
+1000
+##[command]id -g cloudtest
+1000
+##[command]id -gn cloudtest
+cloudtest
+Try to create a user with UID '1000' inside the container.
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 bash -c "getent passwd 1000 | cut -d: -f1 "
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 bash -c "if [[ -e '/etc/alpine-release' ]]; then echo 'Alpine-based image detected.'; fi"
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 useradd -m -u 1000 cloudtest_azpcontainer
+Grant user 'cloudtest_azpcontainer' SUDO privilege and allow it run any command without authentication.
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 groupadd azure_pipelines_sudo
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 usermod -a -G azure_pipelines_sudo cloudtest_azpcontainer
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 su -c "echo '%azure_pipelines_sudo ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers"
+##[command]/usr/bin/docker exec  874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1 bash -c "/__a/externals/node24/bin/node -v"
+Container startup completed successfully
+##[section]Finishing: Initialize containers
+##[section]Starting: Checkout dotnet/roslyn@refs/pull/86913/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/roslyn (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.0.2 (GitHub; linux amd64; go 1.18.1)
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/roslyn
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/roslyn.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=5  +c1e576221aba95319895a0c5680c02f62fe2bb2c:refs/remotes/origin/c1e576221aba95319895a0c5680c02f62fe2bb2c
+error: RPC failed; curl 18 transfer closed with outstanding read data remaining
+fatal: protocol error: bad pack header
+##[warning]Git fetch failed with exit code 128, back off 2.62 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=5  +c1e576221aba95319895a0c5680c02f62fe2bb2c:refs/remotes/origin/c1e576221aba95319895a0c5680c02f62fe2bb2c
+error: RPC failed; curl 18 transfer closed with outstanding read data remaining
+fatal: protocol error: bad pack header
+##[warning]Git fetch failed with exit code 128, back off 1.749 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=5  +c1e576221aba95319895a0c5680c02f62fe2bb2c:refs/remotes/origin/c1e576221aba95319895a0c5680c02f62fe2bb2c
+error: RPC failed; curl 18 transfer closed with outstanding read data remaining
+fatal: protocol error: bad pack header
+##[error]Git fetch failed with exit code: 128
+##[section]Finishing: Checkout dotnet/roslyn@refs/pull/86913/merge to s
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeededOrFailed(), eq(variables['Agent.OS'], 'Windows_NT'))
+Expanded: and(True, eq('Linux', 'Windows_NT'))
+Result: False
+
+##[section]Starting: Redact binlogs
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash /__w/_temp/3218fb69-4d90-4c7c-be6b-905422f838dc.sh
+No binlogs found under '/__w/1/s/artifacts/log/Release'. Nothing to redact.
+
+##[section]Finishing: Redact binlogs
+##[section]Starting: Publish BuildLogs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: BuildLogs_SourceBuild_Managed_Attempt1
+##[error]Path does not exist: /mnt/vss/_work/1/s/artifacts/log/Release
+##[section]Finishing: Publish BuildLogs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/roslyn@refs/pull/86913/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout dotnet/roslyn@refs/pull/86913/merge to s
+##[section]Starting: Stop Containers
+Stop and remove container: af57ccfa9253476b8b81bbf22ea2d0a9_mcrmicrosoftcomdotnetbuildtoolsprereqscentosstream9_150c74
+##[command]/usr/bin/docker rm --force 874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1
+874af3e0cbc9794622d1a625767761e5a1d2ca0f7a9870d4b4b46eaa5a2ccff1
+Remove container network: vsts_network_8adbec159b354999be14cd10b0c9715e
+##[command]/usr/bin/docker network rm vsts_network_8adbec159b354999be14cd10b0c9715e
+vsts_network_8adbec159b354999be14cd10b0c9715e
+##[section]Finishing: Stop Containers
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Source-Build (Managed)

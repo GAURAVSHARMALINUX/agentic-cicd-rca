@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0050",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/basemap-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "basemap-feedstock",
+ "build_id": 1650205,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1650205",
+ "commit_sha": "3bb4e8b74ad451b7c27b49743d801ecad2fdd4f4",
+ "finished_at": "2026-12-17T18:48:39.0029435Z",
+ "agent_os": "linux",
+ "log_sha256": "3b35a96a4a8723d86af561894c856bf7cf03c53ff78a618ce02c92b41605001c",
+ "log_line_count": 3187,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0015"
+}

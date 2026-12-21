@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0020",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/android",
+  "job_name": "Linux > Build",
+  "failed_step": "build solution",
+  "log_sha256": "dd95244cc613c640c602fbc1961820a1cde11eb96c6c3f22b75f0f492f166a63",
+  "log_line_count": 19250,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1741900",
+  "commit_sha": "d7cc17e2a813bb9c8394da380d7729c6f2a22bf8"
+ },
+ "category": "AGENT",
+ "subcategory": "image_or_toolchain",
+ "root_cause": "The Android toolchain on the agent ships CMake 4.x, which rejects the project's old CMake policy setting (CMP0159), so native configuration fails and ninja has no build file.",
+ "suggested_fix": "Pin CMake 3.x in the toolchain image or update CMakeLists.txt policies.",
+ "evidence": [
+  {
+   "line_start": 2022,
+   "line_end": 2022,
+   "role": "cause",
+   "text": "/mnt/vss/_work/1/s/android/src/native/native.targets(109,5): error :   Policy CMP0159 is not set: file(STRINGS) with REGEX updates [/mnt/vss/_work/1/s/android/src/native/native-clr.csproj]"
+  },
+  {
+   "line_start": 18882,
+   "line_end": 18882,
+   "role": "symptom",
+   "text": "/mnt/vss/_work/1/s/android/src/native/native.targets(192,5): error : ninja: error: loading 'build.ninja': No such file or directory [/mnt/vss/_work/1/s/android/src/native/native-clr.csproj]"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "CODE"
+ ]
+}

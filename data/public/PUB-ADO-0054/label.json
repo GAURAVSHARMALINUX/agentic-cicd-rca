@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0054",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-rust",
+  "job_name": "Analyze",
+  "failed_step": "Run source analysis",
+  "log_sha256": "5265d77a761632098baffac90c62509d32e0370fb00aec32da3647996479153a",
+  "log_line_count": 4409,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202362",
+  "commit_sha": "33688f68fa540df0f4dc17984a0322ca156f8b19"
+ },
+ "category": "CODE",
+ "subcategory": "lint_or_static_check",
+ "root_cause": "The checked-in API listing for azure_storage_blob does not match the code, so the source analysis API check fails.",
+ "suggested_fix": "Regenerate the API files (Export-API.ps1) and commit them.",
+ "evidence": [
+  {
+   "line_start": 3943,
+   "line_end": 3943,
+   "role": "cause",
+   "text": "##[error]API files are out of date for 'azure_storage_blob'."
+  },
+  {
+   "line_start": 3965,
+   "line_end": 3965,
+   "role": "symptom",
+   "text": "##[error]PowerShell exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

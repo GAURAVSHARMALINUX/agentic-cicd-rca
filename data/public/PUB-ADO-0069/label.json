@@ -1,0 +1,57 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0069",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-go",
+  "job_name": "Test glibc_arm64",
+  "failed_step": "Enable arm64 emulation",
+  "log_sha256": "40aafe2083971afc0bbe937445e16515ffcc641eb51267494d2afa5e494f2f3d",
+  "log_line_count": 7306,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7175685",
+  "commit_sha": "816697eb3d7ec146a8cab6ff8ac9efa4fd768d71"
+ },
+ "category": "AGENT",
+ "subcategory": "network_or_dns",
+ "root_cause": "apt-get gets 403 Forbidden for security.ubuntu.com packages from the network-isolation proxy on the agent, so binfmt/qemu cannot be installed; the proxy, not the Ubuntu mirror, refuses the request.",
+ "suggested_fix": "Allow security.ubuntu.com in the agent's egress proxy policy (or use the internal apt mirror).",
+ "evidence": [
+  {
+   "line_start": 6502,
+   "line_end": 6502,
+   "role": "cause",
+   "text": "403  Forbidden [IP: <IP> 18080]"
+  },
+  {
+   "line_start": 6540,
+   "line_end": 6540,
+   "role": "symptom",
+   "text": "E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?"
+  },
+  {
+   "line_start": 6542,
+   "line_end": 6542,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '100'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "CREDENTIALS"
+ ]
+}

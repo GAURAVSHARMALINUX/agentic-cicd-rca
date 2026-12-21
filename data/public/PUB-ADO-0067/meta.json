@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0067",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/simpleitk-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "simpleitk-feedstock",
+ "build_id": 1650167,
+ "job_name": "linux linux_aarch64_python3.13.____cp313",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1650167",
+ "commit_sha": "83ad89d25ecdfe28d15b57655b780c42f2dad136",
+ "finished_at": "2026-12-17T19:26:21.5742442Z",
+ "agent_os": "linux",
+ "log_sha256": "47e8e009c69538552adb1968c4183c460f27ef924394c322af8cd1d0816650e7",
+ "log_line_count": 1787,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0014"
+}

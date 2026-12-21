@@ -1,0 +1,24 @@
+{
+ "run_id": "PUB-ADO-0026",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-net",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "branded - http-client-csharp - ci",
+ "build_id": 7203476,
+ "job_name": "Build",
+ "failed_step": "Run initialize script",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7203476",
+ "commit_sha": "055c886db34b8e7c27a0131266fa65d2e1e527d2",
+ "finished_at": "2026-12-19T00:01:38.2766129Z",
+ "agent_os": "linux",
+ "log_sha256": "668fe4d5d2bd0a49e41051abac6ce07595415e2ac411fe7935e21482e6b6b6e2",
+ "log_line_count": 1171,
+ "issues": [
+  "Command failed to execute (00:00:45.1637398): npm ci\r\n",
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0029"
+}

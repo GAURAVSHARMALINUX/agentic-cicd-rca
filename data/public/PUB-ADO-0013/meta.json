@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0013",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-rest-api-specs",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "Pkg Feed Availaibility",
+ "build_id": 7202921,
+ "job_name": "Verify package availability AzureSdkForJs",
+ "failed_step": "Fetch locked packages from https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202921",
+ "commit_sha": "73c2608a42928144f6fada7d15c8ad39ad40a50a",
+ "finished_at": "2026-12-18T20:50:09.1256059Z",
+ "agent_os": "linux",
+ "log_sha256": "17fd78462e36501c414df29b3cb9796d793303bc722ed5f856f53e8d9dfdfc16",
+ "log_line_count": 855,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0033"
+}

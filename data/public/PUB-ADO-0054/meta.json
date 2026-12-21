@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0054",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-rust",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "rust - pullrequest",
+ "build_id": 7202362,
+ "job_name": "Analyze",
+ "failed_step": "Run source analysis",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202362",
+ "commit_sha": "33688f68fa540df0f4dc17984a0322ca156f8b19",
+ "finished_at": "2026-12-18T18:26:53.9458033Z",
+ "agent_os": "linux",
+ "log_sha256": "5265d77a761632098baffac90c62509d32e0370fb00aec32da3647996479153a",
+ "log_line_count": 4409,
+ "issues": [
+  "Detected characters in arguments that may not be executed correctly by the shell. Please escape special characters using backtick (`). More information is available here: https://aka.ms/ado/75787",
+  "Command failed to execute (00:00:11.5237091): cargo run --manifest-path /mnt/vss/_work/1/s/eng/tools/generate_api/Cargo.toml -- --manifest-path /mnt/vss/_work/1/s/sdk/storage/azure_storage_blob/Cargo.toml --check\r\n",
+  "API files are out of date for 'azure_storage_blob'.\r\n\r\nRegenerate them locally with:\r\n    cargo run --manifest-path \"eng/tools/generate_api/Cargo.toml\" -- --manifest-path \"sdk/storage/azure_storage_blob/Cargo.toml\"\r\n\r\nThen add api.md in a new commit to this pull request.",
+  "Command failed to execute (00:01:23.4171866): & '/mnt/vss/_work/1/s/eng/scripts/Export-API.ps1' -Check -PackageName 'azure_messaging_eventhubs_checkpointstore_blob','azure_storage_blob'\r\n",
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0034"
+}

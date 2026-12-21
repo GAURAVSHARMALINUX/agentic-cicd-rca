@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0005",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/at-spi2-atk-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "at-spi2-atk-feedstock",
+ "build_id": 1645203,
+ "job_name": "linux linux_ppc64le_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1645203",
+ "commit_sha": "c41a99263b4fc3ff10c92e5ae9c491f95243448c",
+ "finished_at": "2026-12-11T09:56:57.125411Z",
+ "agent_os": "linux",
+ "log_sha256": "c70c84a8e283d87e9476247b4cbedc3a4c92e5b8a872a2ff08f4817f5e54bcb5",
+ "log_line_count": 1797,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0054"
+}

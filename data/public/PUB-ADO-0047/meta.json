@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0047",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-cpp",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "cpp - core - ci",
+ "build_id": 7141652,
+ "job_name": "CMakeGenerate Linux",
+ "failed_step": "Install dependencies from apt",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7141652",
+ "commit_sha": "f19756c4c0c30edfe923bdfb87e2881e48965035",
+ "finished_at": "2026-12-03T21:24:11.4596376Z",
+ "agent_os": "linux",
+ "log_sha256": "376dffb446515e1d149e413ad74d9bbde401bfe01f574dc1e9579275664c8882",
+ "log_line_count": 2136,
+ "issues": [
+  "PowerShell exited with code '1'.",
+  "RetryHelper encountered task failure, will retry (attempt #: 1 out of 10) after 1000 ms",
+  "PowerShell exited with code '1'.",
+  "RetryHelper encountered task failure, will retry (attempt #: 2 out of 10) after 4000 ms",
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9010"
+}

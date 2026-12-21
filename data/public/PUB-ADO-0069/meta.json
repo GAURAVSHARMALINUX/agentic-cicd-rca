@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0069",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-go",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "go - azcosmos - ci",
+ "build_id": 7175685,
+ "job_name": "Test glibc_arm64",
+ "failed_step": "Enable arm64 emulation",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7175685",
+ "commit_sha": "816697eb3d7ec146a8cab6ff8ac9efa4fd768d71",
+ "finished_at": "2026-12-12T07:11:12.0277618Z",
+ "agent_os": "linux",
+ "log_sha256": "40aafe2083971afc0bbe937445e16515ffcc641eb51267494d2afa5e494f2f3d",
+ "log_line_count": 7306,
+ "issues": [
+  "Bash exited with code '100'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9009"
+}

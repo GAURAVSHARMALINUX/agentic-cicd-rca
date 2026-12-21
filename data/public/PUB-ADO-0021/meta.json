@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0021",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-java",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "java - pullrequest",
+ "build_id": 7204709,
+ "job_name": "Analyze",
+ "failed_step": "Verify versions in POM files",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7204709",
+ "commit_sha": "ac0b3798fb900b81e780e34b08af3169a015fc2b",
+ "finished_at": "2026-12-19T20:06:22.330436Z",
+ "agent_os": "linux",
+ "log_sha256": "87bd3f0e01ebce2a439c0fac6e372e5b899c29880dcf07bbc208eacd7b70a750",
+ "log_line_count": 2458,
+ "issues": [
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0026"
+}

@@ -1,0 +1,42 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0082",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-rest-api-specs",
+  "job_name": "Job",
+  "failed_step": "Swagger Prettier Check",
+  "log_sha256": "b90bca6ce47ed2c08f451d2ec67804edb6e31a426195a83de3f09f72d2dc5582",
+  "log_line_count": 1488,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7201172",
+  "commit_sha": "531dad4c3a314c4f80d6de06450c77545cd67334"
+ },
+ "category": "CODE",
+ "subcategory": "lint_or_static_check",
+ "root_cause": "New Compute example JSON files are not Prettier-formatted, so the Swagger Prettier check fails.",
+ "suggested_fix": "Run prettier --write on the listed example files.",
+ "evidence": [
+  {
+   "line_start": 1426,
+   "line_end": 1426,
+   "role": "cause",
+   "text": "##[error]specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json(1,1): error : Code style issues found, please run prettier."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

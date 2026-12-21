@@ -1,0 +1,783 @@
+##[section]Starting: Test All
+##[section]Starting: Initialize job
+Agent name: 'azsdk-pool 16'
+Agent machine name: 'f89d02f8c000002'
+Current agent version: '5.282.0'
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]1ES Hosted Pool
+SKU: Standard_D4ads_v5
+Image: ubuntu-24.04
+Image Version: 77.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.88, 172.185.1.163
+Interactive Mode: False
+Request Id: 753cb0e5-4972-4ec0-a6c1-1a1f746b5e1d
+Pool Name: azsdk-pool
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33023597
+Network Isolation Policy: None
+##[endgroup]
+Current image version: '20261129.29.1'
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: 1ESHostedPoolValidation (1.0.33063215)
+Downloading task: 1ESGPTRunTask (4.0.250)
+Downloading task: 1ESNetworkIsolation-linux-x64 (1.0.203)
+Downloading task: PowerShell (2.284.0)
+Downloading task: DownloadPipelineArtifact (1.284.0)
+Downloading task: UseNode (1.284.0)
+Downloading task: NuGetAuthenticate (1.282.3)
+Downloading task: UseDotNet (2.281.2)
+Downloading task: Cache (2.282.1)
+Downloading task: npmAuthenticate (0.283.3)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: 1ESSecretScanning (1.96.10)
+Downloading task: SdtReport (2.305.10)
+Downloading task: PostAnalysis (2.305.10)
+Downloading task: ComponentGovernanceComponentDetection (0.2621210.2)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Agent Pool Validation
+==============================================================================
+Task         : 1ES Hosted Pool Validation
+Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+Version      : 1.0.33063215
+Author       : 1ES Resource Management
+Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Agent Pool Validation
+##[section]Starting: 1ES PT Pre-Job (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+alwaysDownloadScripts is enabled, will attempt to download scripts from feed
+Attempting to download scripts from NuGet feed...
+Fetching pipeline run data...
+Attempting to fetch pipeline run data (attempt 0/4)...
+Successfully fetched pipeline run data
+Pipeline run data fetched successfully
+Found target alias: 1ESPipelineTemplates
+Pipeline template version: aeb9595032bb9fa22c51137818116ba709596e48
+Org  : azure-sdk
+Feed : Guardian1ESPTUpstreamOrgFeed
+Pkg  : 1ESPT.RunTask 1.0.0-aeb9595032bb9fa22c51137818116ba709596e48
+Dest : /opt/hostedtoolcache/1espt/scripts
+
+Attempt 0/3 : GET https://pkgs.dev.azure.com/azure-sdk/_packaging/Guardian1ESPTUpstreamOrgFeed/nuget/v3/index.json
+Download succeeded.
+Attempt 0/3 : GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1espt.runtask/1.0.0-aeb9595032bb9fa22c51137818116ba709596e48/1espt.runtask.1.0.0-aeb9595032bb9fa22c51137818116ba709596e48.nupkg
+Download succeeded.
+
+Scripts folder extracted to /opt/hostedtoolcache/1espt/scripts
+Successfully downloaded scripts from NuGet feed
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/one_es_pt_pre_job/oneESPTPreJob.ps1 -TargetName host -StepTargets [] -StepsLength 18 -SkipStatelessValidation False -OS linux
+##[section]Pre-Job Implementation Selection
+Reason: Python available - using Python implementation
+
+Using Python implementation: /opt/hostedtoolcache/1espt/scripts/one_es_pt_pre_job/one_es_pt_pre_job.py
+Executing: /opt/1espt/python/.venv/bin/python "/opt/hostedtoolcache/1espt/scripts/one_es_pt_pre_job/one_es_pt_pre_job.py" --target_name host --step_targets "[]" --steps_length 18 --skip_stateless_validation False --os linux
+##[group]setup asan environment
+[08:28:24.269] No ASan configuration provided. Skipping.
+##[endgroup]
+
+##[group]calculate usable processors
+[08:28:24.276] Found 4 processors. Setting usable processor count for scanning to 3
+##[endgroup]
+
+##[group]initialize vhd configuration
+[08:28:24.277] Initializing VHD configuration...
+##[endgroup]
+
+##[group]setup cache directory
+[08:28:24.275] /mnt/vss/_work/1/1es_pt_binary_analysis_cache is cache_directory
+##[endgroup]
+
+##[group]fetch default repository branch
+[08:28:24.281] Fetching default branch for repo.
+[08:28:24.281] URI: https://dev.azure.com/azure-sdk/ Repo: Azure/azure-sdk-for-net RepositoryId: Azure/azure-sdk-for-net
+[08:28:24.419] Failed to fetch default repository branch: HTTP Error 404: Not Found
+[08:28:24.419] Falling back to running the CodeQL checks.
+[08:28:24.419] Set default branch to: refs/pull/65681/merge
+[08:28:24.419] Current branch is refs/pull/65681/merge
+##[endgroup]
+
+##[group]infer 1espt ado ring
+[08:28:24.277] Starting inference of 1ES PT ADO ring...
+[08:28:24.277] Python location: /opt/1espt/python/.venv/bin/python
+[08:28:24.277] ADO ring utils path: /opt/hostedtoolcache/1espt/scripts/one_es_pt_ado_ring.py
+[08:28:24.277] Executing Python script: /opt/1espt/python/.venv/bin/python /opt/hostedtoolcache/1espt/scripts/one_es_pt_ado_ring.py
+[08:28:24.540] Python script completed in 0.26 seconds
+[08:28:24.540] Starting inference of 1ES PT ADO ring...
+[debug] Parsing organization name from https://dev.azure.com/azure-sdk/
+Extracted ADO organization: azure-sdk
+Identified ADO Ring: ring2
+Set 1ES_PT_ADO_Ring environment variable to: ring2
+
+[08:28:24.541] Set 1ES_PT_ADO_Ring in process environment to: ring2
+##[endgroup]
+
+##[group]get hosted pool info
+[08:28:24.268] Retrieving hosted pool information...
+[08:28:24.271] Running the Linux Geneva monitoring agent probe.
+[08:28:24.375] Hosted-pool Geneva check passed: Geneva Mon/mdsd: passed; AMA core: passed; Geneva certificate: not checked.
+[08:28:24.375] {"azureCloud": "Public", "environment": "prod", "stamp": "ncus-default", "host": "Azure", "pool": "azsdk-pool", "os": "linux", "sku": "Standard_D4ads_v5", "image": "ubuntu-24.04", "imageResource": "/subscriptions/723b64f0-884d-4994-b6de-8960d049cb7e/resourceGroups/CloudTestImages/providers/Microsoft.Compute/galleries/CloudTestGallery/images/MMSUbuntu24.04-g2-Secure/versions/77.0.0", "imageVersion": "77.0.0", "agentProfileType": "Stateless", "networkIsolationPolicy": "None", "selfManaged": false, "poolType": "Unknown", "isSelfManagedAllowed": false, "resourceManagerUrl": "https://default.ncus.prod.cloudtest.microsoft.com/resourcemanagerapi/", "resourceId": "/SUBSCRIPTIONS/A18897A6-7E44-457D-9260-F2854C0ACA42/RESOURCEGROUPS/AZSDK-POOLS/PROVIDERS/MICROSOFT.CLOUDTEST/HOSTEDPOOLS/AZSDK-POOL", "workerBuildVersion": "33023597", "publicIps": ["52.159.208.88", "172.185.1.163"]}
+[08:28:24.375] Setting default PIP_REPORT value of 'component-detection-pip-report.json'.
+[08:28:24.375] 1ESHostedPool detected.
+[08:28:24.375] Checking for disallowed pools...
+[08:28:24.375] Executing PowerShell script: pwsh -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/blockDisallowedPools.ps1 -BypassDisallowedPoolsCheck False -pool azsdk-pool
+[08:28:24.375] Script path: /opt/hostedtoolcache/1espt/scripts/blockDisallowedPools.ps1
+[08:28:25.192] PowerShell script completed in 0.82 seconds
+[08:28:25.193] Running block disallowed pools script
+
+[08:28:25.193] 1ES PT artifact detected.
+##[endgroup]
+
+##[group]validate host architecture
+[08:28:25.193] Specified hostArchitecture 'amd64' matches with the machine architecture
+##[endgroup]
+
+##[group]validate stateless agent
+[08:28:25.193] Validating stateless agent configuration...
+[08:28:25.193] Running agent host job on a stateless agent
+##[endgroup]
+
+##[group]check image prerequisites and age
+[08:28:25.196] Image ubuntu-24.04 with version 77.0.0 is 8.8 days old - age check passed.
+##[endgroup]
+
+##[group]setup golang proxy module
+[08:28:24.279] Executing PowerShell script: pwsh -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/golangModuleProxyStartStop.ps1 -action startIfEnabled -startedBy 1ES Pipeline Templates
+[08:28:24.279] Script path: /opt/hostedtoolcache/1espt/scripts/golangModuleProxyStartStop.ps1
+[08:28:25.439] PowerShell script completed in 1.16 seconds
+[08:28:25.439] Reading auto-onboarded pipelines from: /opt/hostedtoolcache/1espt/scripts/data/goProxyAutoOnboardedPipelines.json
+Pipeline ProjectId='29ec6040-b234-4e31-b139-33dc4287b756' BuildDefinitionId='7607' not found in auto-onboarded list.
+Golang internal module proxy not enabled
+To ensure that all golang builds use the internal public module proxy, GOPROXY is set to a deliberately invalid value by default. See https://aka.ms/goproxy for how to enable the proxy via a Pipeline template feature flag.
+GOPROXY environment variable set to https://After_August_2025_new_golang_builds_must_pull_public_modules_from_the_internal_public_module_proxy_by_enabling_a_Pipeline_template_feature_flag._See_aka.ms/goproxy_for_how_to_onboard for the current job.
+
+##[endgroup]
+
+##[group]configure mdeav
+[INFO] stdout: loaded
+[INFO] Using azsecd executable: /usr/local/bin/azsecd
+[INFO] Starting disable MDEAV: sudo -n /usr/local/bin/azsecd config -s mdeav -d Disabled
+[INFO] Succeeded: disable MDEAV; exit code 0; elapsed 0.07s.
+[INFO] Starting restart azsecd: sudo -n systemctl restart azsecd.service
+[INFO] Succeeded: restart azsecd; exit code 0; elapsed 2.07s.
+[INFO] Starting verify azsecd is active: sudo -n systemctl is-active --quiet azsecd.service
+[INFO] Succeeded: verify azsecd is active; exit code 0; elapsed 0.02s.
+[INFO] MDEAV configuration command succeeded; azsecd restart completed and service is active. Cancellation of existing scans is not verified.
+##[endgroup]
+
+##[group]install build tools
+[08:28:26.811] Installing 1ES Build Tools...
+[08:28:26.812] 1ES Build Tools installer root directory exists: /opt/hostedtoolcache/1ES.BuildToolsInstaller
+[08:28:26.818] 1ES Build Tools installer versioned directory exists: /opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0
+[08:28:26.818] Executing PowerShell script: pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/downloadBuildToolsInstaller.ps1
+[08:28:26.818] Script path: /opt/hostedtoolcache/1espt/scripts/downloadBuildToolsInstaller.ps1
+[08:28:26.818] Subprocess timeout: 600s
+[08:28:35.766] PowerShell script completed in 8.95 seconds
+Set environment variable: ONEES_TOOL_LOCATION_GUARDIAN_DEFAULT_LINUX=/opt/hostedtoolcache/guardian/0.293.26345.2
+Set environment variable: ONEES_TOOL_CONFIG_LOCATION_GUARDIAN=/tmp/downloaded_config/public/tools/guardian
+Set environment variable: SBOMTOOLKIT_PIPELINERUNNER_TOOLLOCATION=/opt/hostedtoolcache/sbomtoolkitpipelinerunner/1.0.42
+Set environment variable: ONEES_TOOL_CONFIG_LOCATION_SBOMTOOLKITPIPELINERUNNER=/tmp/downloaded_config/public/tools/sbomtoolkitpipelinerunner
+[08:28:35.766] [08:28:27.201] Detected installer package: microsoft.1es.buildtoolsinstaller.linux-x64 (architecture: X64)
+[08:28:27.267] 1ES Build Tools installer directory /opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0 already exists. Skipping installer download.
+[08:28:27.268] Parsing required tools from JSON
+[08:28:27.283] Required tools JSON (UTF-8 Base64): base64:WwogIHsKICAgICJ0b29sIjogImd1YXJkaWFuIiwKICAgICJwYWNrYWdlU2VsZWN0b3IiOiAicnVudGltZVJpZCIsCiAgICAib3V0cHV0VmFyaWFibGUiOiAiT05FRVNfVE9PTF9MT0NBVElPTl9ndWFyZGlhbl9kZWZhdWx0X2xpbnV4IiwKICAgICJydW5Ub29sSW5mbyI6IFsKICAgICAgewogICAgICAgICJob29rIjogInByZUpvYiIsCiAgICAgICAgImpvYlR5cGUiOiAiYnVpbGRKb2IiLAogICAgICAgICJwd3NoIjogImlmICgkZW52OkdETl8xRVNUT09MX1ZFUlNJT04pIHtcbiAgV3JpdGUtSG9zdCBcIkd1YXJkaWFuIGFscmVhZHkgY29uZmlndXJlZCB3aXRoIHZlcnNpb24gJCgkZW52OkdETl8xRVNUT09MX1ZFUlNJT04pLCBza2lwcGluZy5cIlxuICBleGl0IDBcbn1cbiRzcmMgPSAkZW52Ok9ORUVTX1RPT0xfTE9DQVRJT05cbmlmIChbc3RyaW5nXTo6SXNOdWxsT3JXaGl0ZVNwYWNlKCRzcmMpIC1vciAkc3JjLlRyaW1TdGFydCgpLlN0YXJ0c1dpdGgoJyQoJykpIHtcbiAgV3JpdGUtSG9zdCBcIkVycm9yOiBPTkVFU19UT09MX0xPQ0FUSU9OIGlzIG5vdCBzZXQgb3IgaXMgZW1wdHkuXCJcbiAgZXhpdCAxXG59XG4kc3JjID0gJHNyYy5UcmltRW5kKCcvJywgJ1xcJylcbiR2ZXJzaW9uID0gU3BsaXQtUGF0aCAkc3JjIC1MZWFmXG5Xcml0ZS1Ib3N0IFwiIyN2c29bdGFzay5zZXR2YXJpYWJsZSB2YXJpYWJsZT1HRE5fMUVTVE9PTF9WRVJTSU9OXSR2ZXJzaW9uXCJcbiIKICAgICAgfQogICAgXQogIH0sCiAgewogICAgInRvb2wiOiAic2JvbXRvb2xraXRwaXBlbGluZXJ1bm5lciIsCiAgICAicGFja2FnZVNlbGVjdG9yIjogInJ1bnRpbWVSaWQiLAogICAgIm91dHB1dFZhcmlhYmxlIjogIlNib21Ub29sa2l0X1BpcGVsaW5lUnVubmVyX1Rvb2xMb2NhdGlvbiIsCiAgICAidG9vbE93bmVyRGV0YWlscyI6ICJha2EubXMvc2JvbSIsCiAgICAicnVuVG9vbEluZm8iOiBbCiAgICAgIHsKICAgICAgICAiaG9vayI6ICJwcmVKb2IiLAogICAgICAgICJqb2JUeXBlIjogImJ1aWxkSm9iIgogICAgICB9CiAgICBdCiAgfQpd
+[08:28:27.301] Detected process bitness context: (isWindowsHost: False, is64BitOS: True, is64BitProcess: True, isWow64Process: False)
+[08:28:27.404] Built installer configuration: [
+  {
+    "outputVariable": "ONEES_TOOL_LOCATION_guardian_default_linux",
+    "packageSelector": "linux-x64",
+    "tool": "guardian",
+    "version": "ring2",
+    "configOutputVariable": "ONEES_TOOL_CONFIG_LOCATION_guardian"
+  },
+  {
+    "outputVariable": "SbomToolkit_PipelineRunner_ToolLocation",
+    "packageSelector": "linux-x64",
+    "tool": "sbomtoolkitpipelinerunner",
+    "version": "ring2",
+    "configOutputVariable": "ONEES_TOOL_CONFIG_LOCATION_sbomtoolkitpipelinerunner"
+  }
+]
+[08:28:27.416] Written installer configuration to /mnt/vss/_work/_temp/installerConfiguration.json
+[08:28:27.417] Setting executable permission on /opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0/1ES.BuildToolsInstaller
+[08:28:27.431] Running installer: /opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0/1ES.BuildToolsInstaller install --config /mnt/vss/_work/_temp/installerConfiguration.json
+[08:28:29.42] NuGet certificate revocation mode: offline (BuildToolsInstaller default).
+[08:28:30.73] Resolving latest version of the configuration package
+[08:28:30.73] Using latest version of the configuration package
+[08:28:31.65] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/index.json
+[08:28:32.14] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/index.json 488ms
+[08:28:32.18] Download started for package '1ES.Tools.Config' and version '2026.12.15-33068491' to '/tmp/downloaded_config'.
+[08:28:32.18] Finding resource against source repository 'SourceFeed=https://pkgs.dev.azure.com/azure-sdk/_packaging/Guardian1ESPTUpstreamOrgFeed/nuget/v3/index.json'. Authentication is on: True
+[08:28:32.18] [Information]:  CACHE https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/index.json
+[08:28:32.20] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/2026.12.15-33068491/1es.tools.config.2026.12.15-33068491.nupkg
+[08:28:32.38] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/2026.12.15-33068491/1es.tools.config.2026.12.15-33068491.nupkg 171ms
+[08:28:32.46] Finished downloading package '1ES.Tools.Config' with version '2026.12.15-33068491' in 281ms
+[08:28:33.24] Download started for package 'Microsoft.SbomToolkit.PipelineRunner.linux-x64' and version '1.0.42' to '/opt/hostedtoolcache/sbomtoolkitpipelinerunner/1.0.42'.
+[08:28:33.24] Finding resource against source repository 'SourceFeed=https://pkgs.dev.azure.com/azure-sdk/_packaging/Guardian1ESPTUpstreamOrgFeed/nuget/v3/index.json'. Authentication is on: True
+[08:28:33.25] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.sbomtoolkit.pipelinerunner.linux-x64/index.json
+[08:28:33.25] Download started for package 'Microsoft.Guardian.Cli.linux-x64' and version '0.293.26345.2' to '/opt/hostedtoolcache/guardian/0.293.26345.2'.
+[08:28:33.25] Finding resource against source repository 'SourceFeed=https://pkgs.dev.azure.com/azure-sdk/_packaging/Guardian1ESPTUpstreamOrgFeed/nuget/v3/index.json'. Authentication is on: True
+[08:28:33.25] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.guardian.cli.linux-x64/index.json
+[08:28:33.36] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.sbomtoolkit.pipelinerunner.linux-x64/index.json 117ms
+[08:28:33.36] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.sbomtoolkit.pipelinerunner.linux-x64/1.0.42/microsoft.sbomtoolkit.pipelinerunner.linux-x64.1.0.42.nupkg
+[08:28:33.38] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.guardian.cli.linux-x64/index.json 132ms
+[08:28:33.39] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.guardian.cli.linux-x64/0.293.26345.2/microsoft.guardian.cli.linux-x64.0.293.26345.2.nupkg
+[08:28:33.48] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.sbomtoolkit.pipelinerunner.linux-x64/1.0.42/microsoft.sbomtoolkit.pipelinerunner.linux-x64.1.0.42.nupkg 118ms
+[08:28:33.50] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.guardian.cli.linux-x64/0.293.26345.2/microsoft.guardian.cli.linux-x64.0.293.26345.2.nupkg 107ms
+[08:28:35.21] Finished downloading package 'Microsoft.Guardian.Cli.linux-x64' with version '0.293.26345.2' in 1958ms
+Setting $(ONEES_TOOL_LOCATION_guardian_default_linux)=/opt/hostedtoolcache/guardian/0.293.26345.2
+Setting $(ONEES_TOOL_CONFIG_LOCATION_guardian)=/tmp/downloaded_config/public/tools/guardian
+[08:28:35.51] Finished downloading package 'Microsoft.SbomToolkit.PipelineRunner.linux-x64' with version '1.0.42' in 2261ms
+Setting $(SbomToolkit_PipelineRunner_ToolLocation)=/opt/hostedtoolcache/sbomtoolkitpipelinerunner/1.0.42
+Setting $(ONEES_TOOL_CONFIG_LOCATION_sbomtoolkitpipelinerunner)=/tmp/downloaded_config/public/tools/sbomtoolkitpipelinerunner
+[08:28:35.529] Installer completed successfully
+
+[08:28:35.766] /usr/bin/chmod: changing permissions of '/opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0/1ES.BuildToolsInstaller': Operation not permitted
+
+##[endgroup]
+
+##[group]Run tool sbomtoolkitpipelinerunner (preJob)
+[08:28:35.768] Executing tool 'sbomtoolkitpipelinerunner'
+[DEBUG] Running command (UTF-8 JSON Base64): base64:WyIvb3B0LzFlc3B0L3B5dGhvbi8udmVudi9iaW4vcHl0aG9uIiwiL29wdC9ob3N0ZWR0b29sY2FjaGUvMWVzcHQvc2NyaXB0cy9vbmVfZXNfcHRfY29tbW9uL3J1bl8xZXNfdG9vbC5weSIsIi0tdG9vbCIsInNib210b29sa2l0cGlwZWxpbmVydW5uZXIiLCItLW9zIiwibGludXgiLCItLXZlcnNpb24iLCJkZWZhdWx0IiwiLS1wYWNrYWdlLXNlbGVjdG9yIiwicnVudGltZVJpZCIsIi0tdG9vbC1sb2NhdGlvbi12YXIiLCJTYm9tVG9vbGtpdF9QaXBlbGluZVJ1bm5lcl9Ub29sTG9jYXRpb24iLCItLXRvb2wtcm9sbG91dC12YXIiLCJTYm9tVG9vbGtpdF9QaXBlbGluZVJ1bm5lcl9Ub29sTG9jYXRpb25fUEhBU0VEX1JPTExPVVQiLCItLXRvb2wtY29uZmlnLXZhciIsIiJd
+[08:28:35.768] Tool 'sbomtoolkitpipelinerunner' started (timeout: 300s)
+[INFO] ==== Running tool: sbomtoolkitpipelinerunner, version: default, on OS: linux ====
+[INFO] Tool validation completed successfully
+[08:28:35.891] Tool 'sbomtoolkitpipelinerunner' finished in 0.12s with exit code 0
+##[endgroup]
+
+##[group]Run tool guardian (preJob)
+[08:28:35.767] Executing tool 'guardian'
+[DEBUG] Running command (UTF-8 JSON Base64): base64:WyIvb3B0LzFlc3B0L3B5dGhvbi8udmVudi9iaW4vcHl0aG9uIiwiL29wdC9ob3N0ZWR0b29sY2FjaGUvMWVzcHQvc2NyaXB0cy9vbmVfZXNfcHRfY29tbW9uL3J1bl8xZXNfdG9vbC5weSIsIi0tdG9vbCIsImd1YXJkaWFuIiwiLS1vcyIsImxpbnV4IiwiLS12ZXJzaW9uIiwiZGVmYXVsdCIsIi0tcGFja2FnZS1zZWxlY3RvciIsInJ1bnRpbWVSaWQiLCItLXRvb2wtbG9jYXRpb24tdmFyIiwiT05FRVNfVE9PTF9MT0NBVElPTl9ndWFyZGlhbl9kZWZhdWx0X2xpbnV4IiwiLS10b29sLXJvbGxvdXQtdmFyIiwiT05FRVNfVE9PTF9MT0NBVElPTl9ndWFyZGlhbl9kZWZhdWx0X2xpbnV4X1BIQVNFRF9ST0xMT1VUIiwiLS10b29sLWNvbmZpZy12YXIiLCIiLCItLXB3c2giLCJpZiAoJGVudjpHRE5fMUVTVE9PTF9WRVJTSU9OKSB7XG4gIFdyaXRlLUhvc3QgXCJHdWFyZGlhbiBhbHJlYWR5IGNvbmZpZ3VyZWQgd2l0aCB2ZXJzaW9uICQoJGVudjpHRE5fMUVTVE9PTF9WRVJTSU9OKSwgc2tpcHBpbmcuXCJcbiAgZXhpdCAwXG59XG4kc3JjID0gJGVudjpPTkVFU19UT09MX0xPQ0FUSU9OXG5pZiAoW3N0cmluZ106OklzTnVsbE9yV2hpdGVTcGFjZSgkc3JjKSAtb3IgJHNyYy5UcmltU3RhcnQoKS5TdGFydHNXaXRoKCckKCcpKSB7XG4gIFdyaXRlLUhvc3QgXCJFcnJvcjogT05FRVNfVE9PTF9MT0NBVElPTiBpcyBub3Qgc2V0IG9yIGlzIGVtcHR5LlwiXG4gIGV4aXQgMVxufVxuJHNyYyA9ICRzcmMuVHJpbUVuZCgnLycsICdcXCcpXG4kdmVyc2lvbiA9IFNwbGl0LVBhdGggJHNyYyAtTGVhZlxuV3JpdGUtSG9zdCBcIiMjdnNvW3Rhc2suc2V0dmFyaWFibGUgdmFyaWFibGU9R0ROXzFFU1RPT0xfVkVSU0lPTl0kdmVyc2lvblwiXG4iXQ==
+[08:28:35.767] Tool 'guardian' started (timeout: 300s)
+[INFO] ==== Running tool: guardian, version: default, on OS: linux ====
+[DEBUG] Set ONEES_TOOL_LOCATION to: /opt/hostedtoolcache/guardian/0.293.26345.2
+[INFO] ==== Tool execution completed with exit code: 0 ====
+[08:28:36.379] Tool 'guardian' finished in 0.61s with exit code 0
+##[endgroup]
+
+##[group]run tools
+[INFO] Running tools for hook: preJob, OS: linux
+[INFO] Parsing tools configuration from JSON string
+[INFO] Executed 2 tool(s)
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Pre-Job (1ES PT)
+##[section]Starting: 🔒 Start Network Isolation
+==============================================================================
+Task         : 1ES Network Isolation (linux-x64)
+Description  : Audits or Enforces disallowed network connections during the current run.
+Version      : 1.0.203
+Author       : CloudBuild
+Help         : https://aka.ms/1es/netiso
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Setting NETWORK_ISOLATION_TASK_VERSION to version: 1.0.203
+Setting EnableFixedDropLocation to true
+Setting UPACK_ENABLEFIXEDARTIFACTTOOLLOCATION to true
+Setting execute permissions on all files...
+Running 'sudo' with arguments: -E SYSTEM_COLLECTIONURI=https://dev.azure.com/azure-sdk/ SYSTEM_TEAMPROJECT=public BUILD_REPOSITORY_NAME=Azure/azure-sdk-for-net BUILD_BUILDID=7189236 SYSTEM_DEFINITIONID=7607 ONEES_PT_ADO_RING=ring2 /mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/NetworkIsolationExe Enforce -UserName cloudtest -Policies Permissive, CFSClean, CFSClean2, CFSClean3
+##[group]Running Network Isolation Tool
+##[INFO] Setting up telemetry with buildId=[7189236]
+##[INFO] Executing 'Enforce' command.
+##[INFO] Running NetworkIsolationTool in Enforce mode under the user cloudtest
+##[DEBUG] Downloading Network Isolation configs from URI=[https://networkisolationconfigs.blob.core.windows.net/config/config-azure-sdk.zip]
+##[DEBUG] NetworkIsolationTracer: Name=[AzureBlobNetworkIsolationConfigurationClient.DownloadAndExtractAsync], Start=[12/16/2026 08:28:37.0219327], Duration=[00:00:00.4300179], SpanId=[c7a77737e39c0f64], ParentSpanId=[4336ff5bb439f60b], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: BlobSizeBytes=[904802]
+##[INFO] Attempting to load configuration. Root=[/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies], Namespace=[azure-sdk/public/Azure%2Fazure-sdk-for-net/7607]
+##[DEBUG] '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies' contains 1 policy files.
+##[DEBUG] Reading '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/NetIso.Shared.json'...
+##[DEBUG] PolicyConfig '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies' defines 266 endpoint(s): { 1ES PT Endpoint, 1MRP Endpoints, Ad Servers and Trackers, adf.azure.com, afd-m365gating-prod-ddftfwgneraqedg6.b02.azurefd.net, Agency Plugins, Agency Storage Accounts, AgentSupportingAPI, aka.ms, Akamai Reverse Lookup, All Crates domains, All GoLang domains, All Maven domains, All Microsoft, All NPM domains, All Nuget domains, All PyPi domains, All Yarn domains, anaconda.com, anaconda.org, apclitelem.azurewebsites.net, api.azureml.ms, api.esrp.microsoft.com, api.githubcopilot.com, ApiScan Domains, apiview.dev, Aria Endpoints, arrowprod.azurewebsites.net, Artifact ControlPlane Endpoints, asmconfigfiles-prod.azure-api.net, Astral Download Endpoints, Aurora Endpoints, AutoSign Endpoints, azcomponentdetection.blob.core.windows.net, Azure DSTS Endpoints, Azure Functions CDN Endpoints, Azure Internal Endpoints, Azure IP Address, Azure Kubernetes Clusters, Azure Kubernetes Configuration Endpoints, Azure Logic Endpoints, Azure Managed Grafana Endpoints, azure-sdk api-review endpoints, azure-sdk turborepo, AzureActiveDirectory, AzureActiveDirectory Domains, AzureAppConfig, AzureAppService, AzureAttestation, AzureCLI Extensions Endpoints, AzureCloud, AzureContainerRegistry, AzureCosmosDB, AzureDataLake, AzureDevOps, AzureEventGrid, AzureEventHub, AzureFrontDoor.FirstParty, AzureFrontDoor.FrontEnd, AzureKeyVault, AzureMonitor, AzureMonitor Additional Endpoints, AzurePortal, AzureResourceManager, AzureResourceManager Domains, AzureServiceBus, AzureSql, AzureStorage, AzureStorage.Sovereign, badssl.com, Bicep endpoints, bicepev2prod Endpoints, bigben endpoints, Bing Web Search Endpoints, Branch Classification Endpoint, build.intlservices.microsoft.com, catalogapi endpoints, cdn.oneget.org, CFS Endpoints, CfsClean2 Endpoints, CFSClean3 Endpoints, change-manager Endpoints, CIFx Endpoints, Cirrus Endpoints, ClearlyDefined, CloudTest Endpoints, CodeQL Endpoints, CoMET Endpoints, contoso.com, corext.blob.core.windows.net, cpc-sre Endpoints, CRLEndpoint, cv4sight endpoints, Cypress Download, Debian Package Endpoints, definitionupdates.microsoft.com, devdiv esrp endpoints, displaycatalog.mp.microsoft.com, dist.nuget.org, dl.google.com, Docker Hub Endpoints, Docker Infrastructure Endpoints, DotNet Endpoints, download.docker.com, download.sysinternals.com, DTV3BuildTriggerTask Endpoints, DynamicsCrm Endpoints, ECS Endpoints, edge development, endoflife.date, Enghub publishing endpoints, ES365 Storage Accounts, ESRP Release Storage Accounts, ESRP Storage Endpoints, ESRP Telemetry Endpoints, ESRP Time Stamp Servers, EV2 Endpoints, Even More Maven domains, Example Endpoints, EzFunc Endpoints, falcon-mgmt Endpoints, FastlyCDNIPs, Fedora Package Endpoints, fileaffordance.azurewebsites.net, FPGA compiler license server, func-securitydetection websites, gbldservices endpoints, get.helm.sh, GitHub Domains, GitHub Proxima Endpoints, GitHub.actions, GitHub.api, GitHub.git, GitHub.web, go.microsoft.com, Google, Google DNS IPs, Google Download Endpoints, Google Infrastructure Endpoints, Google OAuth2 Certs Endpoint, Google Reverse Lookup, Google Update Endpoints, Google Web Search Endpoints, GoogleSource Endpoints, GoogleStorage, goproxy.devpackages.microsoft.io, GSM Endpoints, Guardian Endpoints, GVFS Proxies, Hashicorp Download Endpoints, Hera Endpoints, HTTP Test Endpoints, IC3 Endpoints, ICM Endpoints, Incident Automation Endpoints, insights-collector.eu01.nr-data.net, IP Address Endpoints, Java Metadata Endpoints, Key Management System Endpoints, Kubernetes Tools Endpoints, Kusto Endpoints, Legacy Office CDN Endpoints, LightsOutVerdictAPI, Link-local addresses, Local IP ranges, localhost, magnetar endpoints, Malicious Domains, Malicious Endpoints, maven.apache.org, mcp.bluebird-ai.net, mcp.dev.azure.com, MicroBuildPlugin Endpoints, Microsoft, Microsoft Documentation, Microsoft Internal, Microsoft Marketing, Microsoft UHF Endpoint, MicrosoftDefenderForEndpoint, Mirror Endpoints, More Maven domains, More Mirror Endpoints, Mozilla Portal, MozillaTelemetry, msasg lego endpoints, msasg osdinfra endpoints, msazure safefly endpoints, msbench Endpoints, MsEdge Endpoints, msmobilecenter safefly endpoints, MSN Endpoints, msperfanalyzer endpoints, networkisolationconfigs.blob.core.windows.net, nodejs.org, NuGet Query Endpoints, O365-BuildInfo Endpoints, ObjectStore Endpoints, Office Endpoints, OneBranch Endpoints, onebranch.pipeline.dss endpoints, OneCDN Read Endpoints, OneCDN Write Endpoints, oneclient.sfx.ms, onedrive saferolloutservice endpoints, OneDsCollector, onefuzz endpoints, oneservice-test endpoints, OpenSuse Package Endpoints, packages.microsoft.com, Pacman Endpoints, Playwright endpoints, PoliCheck Endpoints, Power App Endpoints, PowerShell Gallery Endpoints, Private IP ranges, pypi.nvidia.com, PyTorch Download Endpoints, RedHat Package Endpoints, redirectionapi, RestrictedR1 Blocked Endpoints, RestrictedR1 Extra Endpoints, RiftJumper Endpoints, RubyGems Endpoints, SafeFly Endpoints, sarifingestor.azurewebsites.net, SBoM endpoints, sbomstorage.microsoft-int.com, ScmKudu Endpoints, services.gradle.org, Shield Schedule Endpoint, Skype Token Endpoints, Smartscreen Endpoints, SourceDepot Endpoints, Sovereign Cloud Endpoints, Sphinx Docs Endpoints, Spotlight Endpoints, static-assets.1escs.microsoft-int.com, static.rust-lang.org, storybook.js.org, surfacebuildservices.microsoft.com, SWA Deployment Endpoints, Symweb Endpoints, Terraform Registry Endpoints, torusazuregraph-prod.azure-api.net, TouchdownBuildTask Endpoints, Trivy Update Endpoints, Ubuntu Package Endpoints, Validation Framework Endpoints, validations.cloudsim.msft.net, vcpkg.storage.devpackages.microsoft.io, Vercel Telemetry Endpoints, Visual Studio Endpoints, vseng-sprlookup Endpoints, VstsBuildHelper Endpoints, vuln.go.dev, Vulnerability DB Endpoints, Watson Endpoints, wdcp.microsoft.com, wdg gvfs endpoints, web.azuresynapse.net, Windows Update Endpoints, wsd-awe endpoints, Xandr Endpoints, Xandr Package Endpoints, XBox Auth Endpoints, XBoxServices Endpoints }defines 270 rule(s)rules: { Deny: insights-collector.eu01.nr-data.net, Global: 1ESGPTRunTask, Global: 1MRP, Global: ADO agent, Global: ADO Bluebird, Global: ADO MCP, Global: aka.ms, Global: Allow access to arrowprod.azurewebsites.net, Global: Allow access to AzureFrontDoor FirstParty, Global: Allow access to fileaffordance.azurewebsites.net, Global: Allow access to link-local addresses, Global: Allow All, Global: Allow api.clearlydefined.io, Global: Allow ApiScan Domains, Global: Allow APIScanCmd.exe to access AzureSQL, Global: Allow azcomponentdetection.blob.core.windows.net, Global: Allow Azure IP Address, Global: Allow download.docker.com, Global: Allow func-securitydetection websites, Global: Allow Google Download Sites, Global: Allow Gradle Download Site, Global: Allow Helm Download Site, Global: Allow Kubernetes Tools, Global: Allow Maven Download Site, Global: Allow Node Tool Download Site, Global: Allow NuGet Queries, Global: Allow NuGet Tool Download Site, Global: Allow NVIDIA Python Package Site, Global: Allow oneclient.sfx.ms, Global: Allow Rust Download Site, Global: Allow sarifingestor.azurewebsites.net, Global: Allow sbomstorage.microsoft-int.com, Global: Allow surfacebuildservices.microsoft.com, Global: apclitelem, Global: api.azureml.ms, Global: apiview, Global: Artifact ControlPlane, Global: Aurora, Global: AzSecPack, Global: Azure Functions CDN, Global: Azure Internal, Global: Azure Kubernetes Configuration, Global: Azure Logic, Global: Azure Managed Grafana, Global: Azure Synapse Portal, Global: azure-sdk api-review, Global: azure-sdk turborepo, Global: AzureActiveDirectory, Global: AzureActiveDirectory Domains, Global: AzureAttestation, Global: AzureCLI Extensions, Global: azurecsi cv4sight, Global: AzureDataFactory Portal, Global: AzureKeyVault, Global: AzureMonitor, Global: AzureMonitor Additional Endpoints, Global: AzureResourceManager Domains, Global: badssl.com, Global: Bicep, Global: bicepev2prod, Global: bigben, Global: Block Malicious Domains, Global: Block Malicious IPs, Global: Branch Classification, Global: catalogapi, Global: CatalogExtraction, Global: CFS, Global: CIFx, Global: CloudBuild Rust, Global: CloudTest, Global: CloudTest.Worker.exe, Global: CodeQL, Global: CoMET, Global: ContainerSecuritySbom, Global: Contoso, Global: CoreXT, Global: CRL, OCSP and CTL, Global: Defender, Global: devdiv esrp, Global: devdiv msbench, Global: devdiv vseng-sprlookup, Global: Dialtone, Global: Docker Infrastructure, Global: DotNet, Global: ECS, Global: edge development, Global: endoflife.date, Global: Enghub Publishing, Global: ES365 Storage Accounts, Global: ESRP, Global: ESRP Storage, Global: EsrpClient can access AzureEventHub, Global: EsrpClient can access AzureStorage, Global: EV2, Global: Example, Global: EzFunc, Global: FastFetch, Global: FPGA compiler license server, Global: gbldservices, Global: GenericBuildRunner, Global: GitHub Proxima, Global: Go Vulnerability DB, Global: go.microsoft.com, Global: Google Infrastructure, Global: Google OAuth2 Certs, Global: goproxy.devpackages.microsoft.io, Global: GSM, Global: GVFS Hosted Pools, Global: HTTP Tests, Global: IC3, Global: ICM, Global: Incident Automation, Global: IP Address Reporters, Global: Key Management System, Global: Local IPs, Global: Localhost, Global: MicroBuildPlugins, Global: Microsoft, Global: microsoft cpc-sre, Global: Microsoft Documentation, Global: Microsoft Internal, Global: Microsoft Marketing, Global: Microsoft Store Display Catalog, Global: Microsoft UHF, Global: microsoft wdg gvfs, Global: Microsoft.Guardian.Cli, Global: Mozilla Infrastructure, Global: msasg falcon-mgmt, Global: msasg lego, Global: msasg magnetar, Global: msasg ObjectStore, Global: msasg oneservice-test, Global: msasg osdinfra, Global: msazure change-manager, Global: msazure cirrus, Global: msazure cloudsim, Global: msazure riftjumper, Global: msazure safefly, Global: MsEdge, Global: msftdevices autosign, Global: msmobilecenter safefly, Global: msperfanalyzer, Global: Network Isolation Tools, Global: O365-BuildInfo, Global: OneBranch, Global: onebranch.pipeline.dss, Global: OneCDN, Global: onedrive saferolloutservice, Global: OneDsCollector, Global: onefuzz, Global: oneget, Global: packages.microsoft.com, Global: PackageSync, Global: Pacman, Global: Playwright, Global: PoliCheck, Global: Power Platform, Global: PowerShell PackageSync, Global: Private IPs, Global: Quickbuild, Global: SafeFly, Global: SBoM Manifest, Global: Shield Schedule, Global: Signing Tools, Global: Skype AutoOnboardHeraBuildTask, Global: Skype prepare-deployment, Global: Skype Tokens, Global: Smartscreen, Global: Source Cache, Global: SourceDepot, Global: Sovereign Cloud, Global: Spotlight, Global: symweb, Global: sysinternals, Global: TdbCaller, Global: Terrapin, Global: TouchdownBuildTask, Global: Validation Framework, Global: Visual Studio, Global: VstsBuildHelper, Global: VstsDropDownload, Global: Vulnerability DBs, Global: Watson, Global: Windows Update, Global: wsd-awe, Global: xandr, Global: XBox Auth, Ignore: Ad Servers and Trackers, Ignore: Akamai Reverse Lookup, Ignore: Google Reverse Lookup, Ignore: Google Update, Ignore: Mozilla Telemetry, Ignore: MSN, Ignore: nr-data Telemetry, Ignore: RestrictedR1 Blocks, Ignore: Trivy Update Check, Ignore: Vercel Telemetry, Shared: Agency ASA, Shared: Agency Plugins, Shared: Agency Storage, Shared: All Microsoft, Shared: All NPM domains, Shared: Allow artifacttool.exe to access AzureStorage, Shared: Allow drop.exe to access AzureStorage, Shared: Anaconda, Shared: AnacondaOrg, Shared: Astral, Shared: AzureAppConfig, Shared: AzureAppService, Shared: AzureCloud, Shared: AzureContainerRegistry, Shared: AzureCosmosDB, Shared: AzureEventHub, Shared: AzureFrontDoor.FrontEnd, Shared: AzureKubernetes, Shared: AzureResourceManager, Shared: AzureServiceBus, Shared: AzureSql, Shared: AzureStorage, Shared: Bicep Build, Shared: Bing Web Search Endpoints, Shared: CfsClean2, Shared: CFSClean3, Shared: Crates, Shared: CratesClean, Shared: Debian Packages, Shared: Docker Hub, Shared: Download Cypress, Shared: DynamicsCrm, Shared: Fedora Packages, Shared: GitHub Copilot API, Shared: GitHub Domains, Shared: GitHub.api, Shared: GitHub.git, Shared: GitHub.Web, Shared: GoLang, Shared: Google Web Search Endpoints, Shared: GoogleSource, Shared: GoogleStorage, Shared: Gvfs Prefetch, Shared: Hashicorp Tools, Shared: Java Metadata, Shared: Kusto, Shared: LightsOut Verdict API, Shared: Maven, Shared: MavenClean, Shared: NpmClean, Shared: NuGet, Shared: NugetClean, Shared: Office, Shared: OpenSuse Packages, Shared: PowerShell Gallery, Shared: PyPi, Shared: PypiClean, Shared: PyTorch Tools, Shared: RedHat Packages, Shared: RestrictedR1 Extras, Shared: RubyGems, Shared: ScmKudu, Shared: SourceDepot, Shared: Sphinx Docs, Shared: Storybook, Shared: SwaDeployment, Shared: Terraform Registry, Shared: Ubuntu Packages, Shared: Vcpkg external artifacts, Shared: Xandr Packages, Shared: XBoxServices, Shared: Yarn, Shared: YarnClean }defines 105 policy(s): { 1ESGPTRunTask, 1ESSecretScanning, Agency, Anaconda, AnacondaOrg, APIScan, ArtifactDropDownload, AssetRetention, Astral, AzureActiveDirectory, AzureAppConfig, AzureCLI2, AzureContainerRegistry, AzureCosmosDB, AzureEventHub, AzureFrontDoor.FrontEnd, AzureKeyVault, AzureKubernetes, AzureResourceManager, AzureServiceBus, AzureSql, AzureStorage, Bad, Bicep, Bogons, CFSClean, CFSClean2, CFSClean3, CodeQL, CompassAssessment, ComponentGovernanceComponentDetection, ContainerSecuritySbom, Crates, Cypress, DefaultDeny, DenyInsightsCollector, DockerHub, DockerTool, DotNetTool, DropValidatorTask, DynamicsCrm, ESRP, EsrpSigningExe, GitHub, GitHubProxima, GoLang, GoLangProxy, Good, GoogleOAuth2Certs, GoogleSource, GoogleStorage, GoogleTools, GoTool, GradleTool, HashicorpTools, HelmTool, KubernetesTool, Kusto, LinuxDistroRepos, ManifestGeneratorTask, Maven, MavenTool, MicroBuildPlugins, MigrationCandidate, Monitored.Unrestricted, NodeTool, Npm, NuGet, NuGetTool, NvidiaTool, Office, Okay, OneDriveTool, Permissive, PermissiveCFSClean, PermissiveCFSClean2, PermissiveCFSClean3, Playwright, PoliCheck, PowerShellGallery, Preferred, PyPi, PyTorchTools, RestrictedR1, RubyGems, RustTool, ScmKudu, Shared: AzureCloud Policy, Shared: GVFS Policy, Shared: Private Network Policy, Shared: Vcpkg Policy, SkypeTasks, SourceDepot, Storybook, StrongDefaultDeny, SurfaceToolMonitor, SwaDeployment, TerraformRegistry, Test-Monitored.Unrestricted, TouchdownBuildTask, UniversalPackages, WebSearch, XandrPackages, XBoxServices, Yarn }defines DefaultPolicy as 'Permissive'
+##[DEBUG] '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk' contains 0 policy files.
+##[DEBUG] Directory '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk/public' does not exist. Returning config for Namespace=[azure-sdk]
+##[INFO] Attempting to load PipelinePolicyMapConfig. Root=[/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies], Namespace=[azure-sdk/public/Azure%2Fazure-sdk-for-net/7607]
+##[DEBUG] /tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk/policymap.json: Found 2998 pipelines.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationConfigs.Create], Start=[12/16/2026 08:28:37.4614122], Duration=[00:00:00.2302384], SpanId=[1e7184d94f455afd], ParentSpanId=[4336ff5bb439f60b], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[DEBUG] Successfully downloaded configs. Metadata=[NIConfigMetadata { RepositoryUri = https://<EMAIL>/mseng/Domino/_git/NetworkIsolationConfigs, CommitId = b3fcfac430a1d9f762192c9ae95b9cb58ab3d4ff, Version = V2 }]
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.GetConfigsAsync], Start=[12/16/2026 08:28:37.0158344], Duration=[00:00:00.6776963], SpanId=[4336ff5bb439f60b], ParentSpanId=[f4e86dc2aae1e297], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ResolveFeatureFlags], Start=[12/16/2026 08:28:37.6940249], Duration=[00:00:00.0008668], SpanId=[b3dd4d896c67fadf], ParentSpanId=[f4e86dc2aae1e297], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[DEBUG] Feature flags: {"TestFeatureFlag":false,"EnableFinestLogging":false,"SkipNetworkIsolation":false,"PrintDnsConfigurationBeforeSkipping":false,"UseNativeFunctionsToStartListener":true,"UseWindowsDnsServerManagerV2":false,"SkipDnsCacheFlushBeforeConfigure":false,"ForceAuditModeIfUsingOneBranchTemplate":false,"ForcePermissivePolicy":false,"IgnorePipelinePolicies":false,"RunInLinux":true,"SetUpHttpProxy":true,"SetUpHttpProxyInLinux":true,"SetUpWinInetProxyInContainers":true,"SetLinuxHttpProxyEnvironmentVariable":true,"SetAgentProxyVariableCaseAliases":true,"SetLinuxRequestsCaBundleEnvironmentVariable":false,"SetWindowsRequestsCaBundleEnvironmentVariable":false,"SetUpLinuxHttpProxySudoers":true,"SetWindowsHttpProxyEnvironmentVariable":true,"RestrictHttpProxyCaToTlsServerAuth":true,"SetNodeUseEnvProxy":false,"SetUvNativeTls":false,"SetJavaUseWindowsRootTrustStore":true,"SetJavaUseLinuxProxy":true,"UseHttpProxyContainerGatewayWindows":true,"UseHttpProxyContainerGatewayLinux":true,"RestrictProxyAllowRulesToPort":true,"ExcludePreExistingProcessesFromAudit":true,"SkipRedundantComplianceTesting":true,"SkipAllowedDomainsInTrackers":true}
+##[DEBUG] Setting pipeline environment variable '1ESNI_CONFIG_PATH' to '/tmp/NetworkIsolation'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.GetPolicyConfig], Start=[12/16/2026 08:28:37.7025083], Duration=[00:00:00.0000473], SpanId=[d328ebe1be66cb2e], ParentSpanId=[f4e86dc2aae1e297], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[DEBUG] Rule 'Shared: GoLang' with status 'Probationary' is past its expiry date '06/12/2026 00:00:00'
+##[DEBUG] Ignoring policy not compliant with limit policy. Policy=[Permissive], LimitPolicy=[DefaultDeny]
+##[DEBUG] Selected policies. Policies=[(Preferred:PerPipelineConfig), (CFSClean:PipelineArguments), (CFSClean2:PipelineArguments), (CFSClean3:PipelineArguments), (GitHub:PerPipelineConfig)]
+##[DEBUG] NetworkIsolationTracer: Name=[PolicySelector.SelectPoliciesAsync], Start=[12/16/2026 08:28:37.7086366], Duration=[00:00:00.0258090], SpanId=[35e5c6f58d9d6e1e], ParentSpanId=[f4e86dc2aae1e297], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ValidatePoliciesAndAddDescriptionSummaryAsync], Start=[12/16/2026 08:28:37.7348287], Duration=[00:00:00.0036546], SpanId=[eafcbc0ad91b1e35], ParentSpanId=[f4e86dc2aae1e297], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[DEBUG] Initial remote DNS configuration: {"$type":"linux","ResolvConfig":{"DnsServers":["127.0.0.53"],"SearchDomains":["<HOST>.cloudapp.net"],"SortList":[],"OptionsRaw":"edns0 trust-ad"},"SystemdResolvedConfig":{"DNS":[],"FallbackDNS":[],"Domains":[],"LLMNR":null,"MulticastDNS":null,"DNSSEC":null,"DNSOverTLS":null,"Cache":null,"CacheFromLocalhost":null,"DNSStubListener":null,"RefuseRecordTypes":[],"DNSStubListenerExtra":[],"ReadEtcHosts":null,"ResolveUnicastSingleLabel":null,"StaleRetentionSec":null},"DhcpServers":["168.63.129.16"]}
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.SetupDnsProxyConfigAsync], Start=[12/16/2026 08:28:37.7388411], Duration=[00:00:00.0245534], SpanId=[63881f57480c5c80], ParentSpanId=[f4e86dc2aae1e297], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[INFO] HTTP proxy config resolved: enabled groups = [GitHub, GitHub2, All Nuget domains, All NPM domains, All Yarn domains, All PyPi domains, All Maven domains, All Crates domains, Playwright, GoogleApis, Go Dependencies, LinuxDistroRepos, MicrosoftPackages, PowerShell Gallery Endpoints, Terraform Registry Endpoints, ClientGoogleDomains], environment variables = [], proxy bypass entries = [169.254.169.254, .visualstudio.com, .mps.skype.net, .pubsub.teams.core.dev.microsoft, .pubsub.communications.core.dev.microsoft, .microsoft.engineering, www.pythontest.net, example.com, login.microsoftonline.com, management.azure.com, .blob.core.windows.net, .vstmrblob.vsassets.io, .cloudtest.microsoft.com, .teams.microsoft.com, .vsblob.vsassets.io, .pkgs.visualstudio.com, .vault.azure.net, storage.live-int.com, application.insights, .msftconnecttest.com, .vsblob.visualstudio.com, login.onmicrosoft.com, opsprod.azurefd.net, pkgs.dev.azure.com, .monitor.core.windows.net, .binginternal.com, .file.core.windows.net, .microsoft-falcon.net, .queue.core.windows.net, .powerapps.com, .windows.net, .powerbi.com, .bing.com, .msauth.net, .office.net, .msn.com, .gvt1.com, .trafficmanager.net, mtalk.google.com, .dev.azure.com, .azureedge.net, www.google.com]
+##[INFO] Launching the ETW listener process: "/mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/EtwNetworkEventListener" --buildId "7189236" --userNames cloudtest,_apt --configRootPath "/tmp/NetworkIsolation/NetworkIsolationConfigs" --policyConfigFilePath "/tmp/NetworkIsolation/NetworkIsolationPolicyConfig.json" --enforcedStages "All" --policies "Preferred,CFSClean,CFSClean2,CFSClean3,GitHub" --requiredPolicies "CFSClean,CFSClean2,CFSClean3,DefaultDeny" --userSpecifiedPolicies "Permissive,CFSClean,CFSClean2,CFSClean3" --suggestedPolicies "Preferred,GitHub" --environment HostedPools --additionalEnvVariablesFilePath "/tmp/NetworkIsolation/EtwListenerEnvironmentVariables.json" --useUpdatingRuleList true --startingStage Build --enableSettingFirewallRules true --dnsProxyConfigPath "/tmp/NetworkIsolation/DnsConfig.json" --httpProxySettingsPath "/tmp/NetworkIsolation/HttpProxySettings.json" --useHttpProxyContainerGateway true --restrictProxyAllowRulesToPort true --excludePreExistingProcessesFromAudit true --logDir "/tmp/NetworkIsolation/Logs" --skipRedundantComplianceTesting true --skipAllowedDomainsInTrackers true
+##[DEBUG] Waiting for service to signal readiness with a timeout of [00:00:30].
+##[DEBUG] Requesting heartbeat from service.
+##[DEBUG] Service is running and responsive. Duration=[00:00:07.7667335]
+##[DEBUG] Network Event Listener started.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationServiceLauncher.LaunchAndWaitForReadinessAsync], Start=[12/16/2026 08:28:37.7659905], Duration=[00:00:07.8257660], SpanId=[180c64c08f02acb9], ParentSpanId=[f4e86dc2aae1e297], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[DEBUG] Setting pipeline environment variable 'AGENT_ENABLE_PROXY_VARIABLE_CASE_ALIASES' to 'true'.
+##[DEBUG] Setting pipeline environment variable 'HTTPS_PROXY' to 'http://<IP>:18080'.
+##[DEBUG] Setting pipeline environment variable 'NO_PROXY' to 'localhost,127.0.0.1,<IP>,169.254.169.254,.visualstudio.com,.mps.skype.net,.pubsub.teams.core.dev.microsoft,.pubsub.communications.core.dev.microsoft,.microsoft.engineering,www.pythontest.net,example.com,login.microsoftonline.com,management.azure.com,.blob.core.windows.net,.vstmrblob.vsassets.io,.cloudtest.microsoft.com,.teams.microsoft.com,.vsblob.vsassets.io,.pkgs.visualstudio.com,.vault.azure.net,storage.live-int.com,application.insights,.msftconnecttest.com,.vsblob.visualstudio.com,login.onmicrosoft.com,opsprod.azurefd.net,pkgs.dev.azure.com,.monitor.core.windows.net,.binginternal.com,.file.core.windows.net,.microsoft-falcon.net,.queue.core.windows.net,.powerapps.com,.windows.net,.powerbi.com,.bing.com,.msauth.net,.office.net,.msn.com,.gvt1.com,.trafficmanager.net,mtalk.google.com,.dev.azure.com,.azureedge.net,www.google.com'.
+##[DEBUG] Setting pipeline environment variable 'NODE_EXTRA_CA_CERTS' to '/NI/HttpProxyRootCa-7189236.pem'.
+##[DEBUG] Setting pipeline environment variable 'http_proxy' to 'http://<IP>:18080'.
+##[DEBUG] Setting pipeline environment variable 'JAVA_TOOL_OPTIONS' to '-Djavax.net.ssl.trustStore=/etc/1es-network-isolation/proxy-cacerts.jks -Djavax.net.ssl.trustStoreType=JKS -Djavax.net.ssl.trustStorePassword=<SECRET> -Dhttps.proxyHost=<IP> -Dhttps.proxyPort=18080 -Dhttp.nonProxyHosts=localhost|127.0.0.1|<IP>|169.254.169.254|visualstudio.com|*.visualstudio.com|mps.skype.net|*.mps.skype.net|pubsub.teams.core.dev.microsoft|*.pubsub.teams.core.dev.microsoft|pubsub.communications.core.dev.microsoft|*.pubsub.communications.core.dev.microsoft|microsoft.engineering|*.microsoft.engineering|www.pythontest.net|example.com|login.microsoftonline.com|management.azure.com|blob.core.windows.net|*.blob.core.windows.net|vstmrblob.vsassets.io|*.vstmrblob.vsassets.io|cloudtest.microsoft.com|*.cloudtest.microsoft.com|teams.microsoft.com|*.teams.microsoft.com|vsblob.vsassets.io|*.vsblob.vsassets.io|pkgs.visualstudio.com|*.pkgs.visualstudio.com|vault.azure.net|*.vault.azure.net|storage.live-int.com|application.insights|msftconnecttest.com|*.msftconnecttest.com|vsblob.visualstudio.com|*.vsblob.visualstudio.com|login.onmicrosoft.com|opsprod.azurefd.net|pkgs.dev.azure.com|monitor.core.windows.net|*.monitor.core.windows.net|binginternal.com|*.binginternal.com|file.core.windows.net|*.file.core.windows.net|microsoft-falcon.net|*.microsoft-falcon.net|queue.core.windows.net|*.queue.core.windows.net|powerapps.com|*.powerapps.com|windows.net|*.windows.net|powerbi.com|*.powerbi.com|bing.com|*.bing.com|msauth.net|*.msauth.net|office.net|*.office.net|msn.com|*.msn.com|gvt1.com|*.gvt1.com|trafficmanager.net|*.trafficmanager.net|mtalk.google.com|dev.azure.com|*.dev.azure.com|azureedge.net|*.azureedge.net|www.google.com'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.EnforceAsync], Start=[12/16/2026 08:28:37.0137272], Duration=[00:00:08.5921416], SpanId=[f4e86dc2aae1e297], ParentSpanId=[0000000000000000], TraceId=[0e09635d97aa5af2704bdb4b07eaf8c1], AdditionalInfo: 
+##[INFO] Successfully completed 'Enforce' command.
+##[endgroup]
+##[section]AppliedPolicies=[Preferred, CFSClean, CFSClean2, CFSClean3, GitHub]
+##[group]Policy Details
+UserSpecifiedPolicies=[CFSClean, CFSClean2, CFSClean3, Permissive]
+SuggestedPolicies=[GitHub, Preferred]
+RequiredPolicies=[CFSClean, CFSClean2, CFSClean3, DefaultDeny]
+Policy=[Preferred] Source=[PerPipelineConfig] Description=[The least permissive policy which is ideal as per our current security standards. Allows only the absolute necessary connections for the build to function.]
+Policy=[CFSClean] Source=[PipelineArguments] Description=[Blocks largest public package feeds]
+Policy=[CFSClean2] Source=[PipelineArguments] Description=[Blocks DockerHub, AI models, code hosting sites, mirror sites, and additional package feeds]
+Policy=[CFSClean3] Source=[PipelineArguments] Description=[Blocks Terraform registry, public Linux package sites, and additional code hosting and mirror sites]
+Policy=[GitHub] Source=[PerPipelineConfig] Description=[NI policy to allow access to GitHub]
+##[endgroup]
+##[warning]The following policies are not compatible with policy 'DefaultDeny' and were ignored: Permissive
+##[command]Using HTTP proxy. Contact <EMAIL> if your connections cannot be proxied.
+##[section]Finishing: 🔒 Start Network Isolation
+Skipping step due to condition evaluation.
+Evaluating: False
+Result: False
+
+##[section]Starting: Sparse checkout Azure/azure-sdk-for-net
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/ea005f3e-2384-40e5-85a1-29f0d98b43ad.ps1'
+Repository Azure/azure-sdk-for-net is being initialized in /mnt/vss/_work/1/s
+==> git clone --no-checkout --filter=tree:0 https://github.com/Azure/azure-sdk-for-net .
+Cloning into '.'...
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: expected flush after ref listing
+[33;1mWARNING: Attempt 1 failed: . Trying again in 5 seconds...[0m
+Cloning into '.'...
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: expected flush after ref listing
+[33;1mWARNING: Attempt 2 failed: . Trying again in 10 seconds...[0m
+Cloning into '.'...
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: expected flush after ref listing
+[33;1mWARNING: Attempt 3 failed: . Trying again in 20 seconds...[0m
+Cloning into '.'...
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: expected flush after ref listing
+
+##[error]PowerShell exited with code '1'.
+##[section]Finishing: Sparse checkout Azure/azure-sdk-for-net
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[section]Starting: Set Artifact Name
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/c2e15944-2f83-4fb1-9efc-17d005e1dd28.ps1'
+Setting artifact name to test_artifacts_All-FailedAttempt1 because there were failures.
+
+##[section]Finishing: Set Artifact Name
+##[section]Starting: SDL Binary Analysis Checks via inline task (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+Scripts folder already exists and is not empty, using existing scripts
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/sdlBinaryAnalysisChecks.ps1 -PublishLogsArtifactName drop_Test_Test_1_sdl_analysis -MustRunBinaryScan
+Variable OneES_JobScannedCount doesn't exist. Set variable OneES_JobScannedCount to 0
+
+##[section]Finishing: SDL Binary Analysis Checks via inline task (1ES PT)
+##[section]Starting: Auto-baselining mode and SDL pre-checks (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+Scripts folder already exists and is not empty, using existing scripts
+[command]/opt/1espt/python/.venv/bin/python /opt/hostedtoolcache/1espt/scripts/autobaselining_mode_and_sdl_breakglass_checks.py
+Running autobaselining step...
+'localRetailBaselineFilePath': /mnt/vss/_work/1/s/.config/guardian/.gdnbaselines does not exist or not found because repo is not checked out. Setting OneES_Local_Fallback_Retail_Baseline_File_Path to empty string.
+'localRetailBaselineFilePath': /mnt/vss/_work/1/s/.config/guardian/.gdnbaselines does not exist or not found because repo is not checked out. Setting OneES_Local_Fallback_Retail_Baseline_File_Path to empty string.
+retail_baseline_file_path = .config/guardian/.gdnbaselines
+This is a multi-repo scenario as 'parameters.sdl.sourceRepositoriesToScan.include' or 'parameters.sdl.sourceRepositoriesToScan.exclude' is not empty.
+This is a multi-repo scenario with self repo on GitHub which we do not support yet. Hence, skipping AutoBaselining.
+
+##[section]Async Command Start: Add Build Tag
+Build '7189236' has following tags now: 1ES.PT.MultipleSourceRepositories
+##[section]Async Command End: Add Build Tag
+##[section]Finishing: Auto-baselining mode and SDL pre-checks (1ES PT)
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), succeeded(), ne('', variables['OneES_AutoBaseline_MetadataFolder']), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Expanded: and(False, succeeded(), ne('', variables['OneES_AutoBaseline_MetadataFolder']), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(and(succeededOrFailed(), True), succeeded())
+Expanded: and(and(True, True), False)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(and(succeededOrFailed(), True), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Expanded: and(False, and(and(succeededOrFailed(), True), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(and(succeededOrFailed(), True), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Expanded: and(False, and(and(succeededOrFailed(), True), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(and(succeededOrFailed(), True), succeeded(), ne(variables['System.PullRequest.IsFork'], True))
+Expanded: and(and(True, True), False, ne(variables['System.PullRequest.IsFork'], True))
+Result: False
+
+##[section]Starting: 🔒 Publish test_artifacts_All Artifacts
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: test_artifacts_All-FailedAttempt1
+Uploading pipeline artifact from /mnt/vss/_work/1/a for build #7189236
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 251ac9ec-bd86-4e2c-be1d-39309b335b11
+Hashtype: Dedup1024K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session 251ac9ec-bd86-4e2c-be1d-39309b335b11
+Processed 0 files from /mnt/vss/_work/1/a successfully.
+Uploaded 0 out of 61 bytes
+Content upload is done!
+
+Content upload statistics:
+Total Content: 61.0 bytes
+Physical Content Uploaded: 0.0 bytes
+Logical Content Uploaded: 0.0 bytes
+Compression Saved: 0.0 bytes
+Deduplication Saved: 61.0 bytes
+Number of Chunks Uploaded: 0
+Total Number of Chunks: 1
+
+Associated artifact 33799032 with build 7189236
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 251ac9ec-bd86-4e2c-be1d-39309b335b11
+Uploading pipeline artifact finished.
+##[section]Finishing: 🔒 Publish test_artifacts_All Artifacts
+##[section]Starting: 1ES PT Post-UserSteps (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+Scripts folder already exists and is not empty, using existing scripts
+[command]/opt/1espt/python/.venv/bin/python /opt/hostedtoolcache/1espt/scripts/one_es_pt_post_user_steps/one_es_pt_post_user_steps.py --job_type build --os linux
+##[group]run tools
+[INFO] Running tools for hook: postUserSteps, OS: linux
+[DEBUG] No tools configuration provided
+[INFO] No tools configured to run for hook 'postUserSteps'
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Post-UserSteps (1ES PT)
+##[section]Starting: 🔒 Stop Network Isolation
+==============================================================================
+Task         : 1ES Network Isolation (linux-x64)
+Description  : Audits or Enforces disallowed network connections during the current run.
+Version      : 1.0.203
+Author       : CloudBuild
+Help         : https://aka.ms/1es/netiso
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Setting NETWORK_ISOLATION_TASK_VERSION to version: 1.0.203
+Setting EnableFixedDropLocation to true
+Setting UPACK_ENABLEFIXEDARTIFACTTOOLLOCATION to true
+Setting execute permissions on all files...
+Running 'sudo' with arguments: -E SYSTEM_COLLECTIONURI=https://dev.azure.com/azure-sdk/ SYSTEM_TEAMPROJECT=public BUILD_REPOSITORY_NAME=Azure/azure-sdk-for-net BUILD_BUILDID=7189236 SYSTEM_DEFINITIONID=7607 ONEES_PT_ADO_RING=ring2 /mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/NetworkIsolationExe Stop
+##[group]Running Network Isolation Tool
+##[INFO] Setting up telemetry with buildId=[7189236]
+##[INFO] Executing 'Stop' command.
+##[DEBUG] Requesting heartbeat from service.
+##[DEBUG] Clearing pipeline environment variable 'HTTPS_PROXY'.
+##[DEBUG] Clearing pipeline environment variable 'NO_PROXY'.
+##[DEBUG] Clearing pipeline environment variable 'NODE_EXTRA_CA_CERTS'.
+##[DEBUG] Clearing pipeline environment variable 'http_proxy'.
+##[DEBUG] Clearing pipeline environment variable 'JAVA_TOOL_OPTIONS'.
+##[DEBUG] Clearing pipeline environment variable '1ESNI_CONFIG_PATH'.
+##[DEBUG] Clearing pipeline environment variable 'AGENT_ENABLE_PROXY_VARIABLE_CASE_ALIASES'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ClearPipelineEnvVarsAsync], Start=[12/16/2026 08:29:27.8627455], Duration=[00:00:00.0863715], SpanId=[3d2ba421204389d9], ParentSpanId=[0af4fb24da8b5572], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+##[DEBUG] Requesting shutdown of service process.
+##[DEBUG] Requesting service shutdown.
+##[DEBUG] NetworkIsolationTracer: Name=[GrpcServiceLifetimeClient.TryRequestShutdownAsync], Start=[12/16/2026 08:29:27.9591810], Duration=[00:00:01.1787995], SpanId=[e99df2e39ddedc83], ParentSpanId=[0af4fb24da8b5572], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+NetworkIsolationRuns telemetry emission attempt confirmed.
+##[DEBUG] NetworkIsolationTracer: Name=[LinuxFirewallManager.UnconfigureFirewallAsync], Start=[12/16/2026 08:29:29.2681362], Duration=[00:00:00.0019650], SpanId=[43d05e1a50382111], ParentSpanId=[0af4fb24da8b5572], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+##[INFO] eBPF map successful updates by current process: Allowlist=[0], Denylist=[0], BlockedUsers=[0], Processes=[184].
+##[INFO] eBPF ring buffer reservation failures=[0].
+##[DEBUG] Restoring DNS config from: /tmp/NetworkIsolation/InitialDnsConfig.json
+##[DEBUG] Writing resolved.conf: [[Resolve]\n]
+##[DEBUG] Restarting systemd-resolved...
+##[DEBUG] NetworkIsolationTracer: Name=[LinuxDnsServerManager.ConfigureAsync], Start=[12/16/2026 08:29:29.4696550], Duration=[00:00:00.1208157], SpanId=[0da2f19e9e48f6b3], ParentSpanId=[6c475bcd702f8267], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.RestoreDnsConfigurationAsync], Start=[12/16/2026 08:29:29.4370816], Duration=[00:00:00.1577594], SpanId=[6c475bcd702f8267], ParentSpanId=[0af4fb24da8b5572], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+##[DEBUG] Removed 0 NI proxy root CA certificate(s).
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.CleanupHttpProxyTrustStoreAsync], Start=[12/16/2026 08:29:29.5952337], Duration=[00:00:00.0058750], SpanId=[aa54f925cefe7966], ParentSpanId=[0af4fb24da8b5572], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.CleanupHttpProxyCertificateFile], Start=[12/16/2026 08:29:29.6012683], Duration=[00:00:00.0006420], SpanId=[c76a406d97abd6ef], ParentSpanId=[0af4fb24da8b5572], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.WriteToConsole], Start=[12/16/2026 08:29:29.6020100], Duration=[00:00:00.0374152], SpanId=[4740c79f6262c4e5], ParentSpanId=[0af4fb24da8b5572], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.StopAsync], Start=[12/16/2026 08:29:27.8225983], Duration=[00:00:01.8177503], SpanId=[0af4fb24da8b5572], ParentSpanId=[0000000000000000], TraceId=[43300434cbbd603f2b99259d45d28996], AdditionalInfo: 
+##[INFO] Successfully completed 'Stop' command.
+##[endgroup]
+
+--------------------
+Blocked connections:
+--------------------
+No blocked connections were recorded.
+
+--------------------------------
+Policy violations (not blocked):
+--------------------------------
+Policy: CFSClean - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: CFSClean2 - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: CFSClean3 - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: Default Deny - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+##[section]Finishing: 🔒 Stop Network Isolation
+##[section]Starting: 🔒 Set Artifacts name suffix (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+Scripts folder already exists and is not empty, using existing scripts
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/sdl/setGuardianLogStatus.ps1
+Guardian logs present: False
+
+##[section]Finishing: 🔒 Set Artifacts name suffix (1ES PT)
+Skipping step due to condition evaluation.
+Evaluating: and(eq(variables['ONEES_HASACTIVESDLTASK'], 'True'), eq(variables['IsGuardianLogsPresent'], 'True'))
+Expanded: and(eq('True', 'True'), eq('False', 'True'))
+Result: False
+
+##[section]Starting: 1ES PT Post-Job (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+Scripts folder already exists and is not empty, using existing scripts
+[command]/opt/1espt/python/.venv/bin/python /opt/hostedtoolcache/1espt/scripts/one_es_pt_post_job/one_es_pt_post_job.py --job_type build --os linux
+##[group]stop golang proxy module
+Golang credential provider was not started by this job, skipping stop logic.
+##[endgroup]
+
+##[group]run tools
+[INFO] Running tools for hook: postJob, OS: linux
+[DEBUG] No tools configuration provided
+[INFO] No tools configured to run for hook 'postJob'
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Post-Job (1ES PT)
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+No index.json file was found and no files were restored
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: Cache NuGet packages
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: Cache NuGet packages
+##[section]Starting: Checkout
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 10 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Test All

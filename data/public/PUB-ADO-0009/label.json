@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0009",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-net",
+  "job_name": "Build",
+  "failed_step": "Build client plugin",
+  "log_sha256": "4b4eb1a084f6bd3700fd2f3a3eac04de64a49cae93ed1c958d685d5d05a26274",
+  "log_line_count": 1011,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7203479",
+  "commit_sha": "055c886db34b8e7c27a0131266fa65d2e1e527d2"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "NuGet restore is configured with a local source folder that does not exist on the agent (NU1301), so the client plugin build fails.",
+ "suggested_fix": "Create/download the local package folder before restore or remove it from NuGet.config.",
+ "evidence": [
+  {
+   "line_start": 819,
+   "line_end": 819,
+   "role": "cause",
+   "text": "/mnt/vss/_work/1/s/eng/packages/plugins/client/Client.Plugin/test/Client.Plugin.Tests.csproj : error NU1301: The local source '/mnt/vss/_work/_temp/csharp-debug-20261218-231329' doesn't exist. [/mnt/vss/_work/1/s/eng/packages/plugins/client/Client.Plugin/Client.Plugin.slnx]"
+  },
+  {
+   "line_start": 849,
+   "line_end": 849,
+   "role": "symptom",
+   "text": "##[error]PowerShell exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

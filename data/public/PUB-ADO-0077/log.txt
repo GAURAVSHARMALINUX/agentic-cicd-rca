@@ -1,0 +1,695 @@
+##[section]Starting: Build
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 35'
+Agent machine name: '1b2d28b2c000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 20.51.4.29
+Interactive Mode: True
+Request Id: 3e25ddf3-8bb2-4fc7-b661-98c94fb340dc
+Pool Name: NetCore-Public2
+Location: northcentralus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: PowerShell (2.284.0)
+Downloading task: CmdLine (2.283.0)
+Downloading task: DownloadPipelineArtifact (2.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout dotnet/docker-tools@refs/pull/2301/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/docker-tools (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/docker-tools
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/docker-tools.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/2301/merge:refs/remotes/pull/2301/merge
+remote: Enumerating objects: 22667, done.        
+remote: Counting objects:   0% (1/3449)        
+remote: Counting objects:   1% (35/3449)        
+remote: Counting objects:   2% (69/3449)        
+remote: Counting objects:   3% (104/3449)        
+remote: Counting objects:   4% (138/3449)        
+remote: Counting objects:   5% (173/3449)        
+remote: Counting objects:   6% (207/3449)        
+remote: Counting objects:   7% (242/3449)        
+remote: Counting objects:   8% (276/3449)        
+remote: Counting objects:   9% (311/3449)        
+remote: Counting objects:  10% (345/3449)        
+remote: Counting objects:  11% (380/3449)        
+remote: Counting objects:  12% (414/3449)        
+remote: Counting objects:  13% (449/3449)        
+remote: Counting objects:  14% (483/3449)        
+remote: Counting objects:  15% (518/3449)        
+remote: Counting objects:  16% (552/3449)        
+remote: Counting objects:  17% (587/3449)        
+remote: Counting objects:  18% (621/3449)        
+remote: Counting objects:  19% (656/3449)        
+remote: Counting objects:  20% (690/3449)        
+remote: Counting objects:  21% (725/3449)        
+remote: Counting objects:  22% (759/3449)        
+remote: Counting objects:  23% (794/3449)        
+remote: Counting objects:  24% (828/3449)        
+remote: Counting objects:  25% (863/3449)        
+remote: Counting objects:  26% (897/3449)        
+remote: Counting objects:  27% (932/3449)        
+remote: Counting objects:  28% (966/3449)        
+remote: Counting objects:  29% (1001/3449)        
+remote: Counting objects:  30% (1035/3449)        
+remote: Counting objects:  31% (1070/3449)        
+remote: Counting objects:  32% (1104/3449)        
+remote: Counting objects:  33% (1139/3449)        
+remote: Counting objects:  34% (1173/3449)        
+remote: Counting objects:  35% (1208/3449)        
+remote: Counting objects:  36% (1242/3449)        
+remote: Counting objects:  37% (1277/3449)        
+remote: Counting objects:  38% (1311/3449)        
+remote: Counting objects:  39% (1346/3449)        
+remote: Counting objects:  40% (1380/3449)        
+remote: Counting objects:  41% (1415/3449)        
+remote: Counting objects:  42% (1449/3449)        
+remote: Counting objects:  43% (1484/3449)        
+remote: Counting objects:  44% (1518/3449)        
+remote: Counting objects:  45% (1553/3449)        
+remote: Counting objects:  46% (1587/3449)        
+remote: Counting objects:  47% (1622/3449)        
+remote: Counting objects:  48% (1656/3449)        
+remote: Counting objects:  49% (1691/3449)        
+remote: Counting objects:  50% (1725/3449)        
+remote: Counting objects:  51% (1759/3449)        
+remote: Counting objects:  52% (1794/3449)        
+remote: Counting objects:  53% (1828/3449)        
+remote: Counting objects:  54% (1863/3449)        
+remote: Counting objects:  55% (1897/3449)        
+remote: Counting objects:  56% (1932/3449)        
+remote: Counting objects:  57% (1966/3449)        
+remote: Counting objects:  58% (2001/3449)        
+remote: Counting objects:  59% (2035/3449)        
+remote: Counting objects:  60% (2070/3449)        
+remote: Counting objects:  61% (2104/3449)        
+remote: Counting objects:  62% (2139/3449)        
+remote: Counting objects:  63% (2173/3449)        
+remote: Counting objects:  64% (2208/3449)        
+remote: Counting objects:  65% (2242/3449)        
+remote: Counting objects:  66% (2277/3449)        
+remote: Counting objects:  67% (2311/3449)        
+remote: Counting objects:  68% (2346/3449)        
+remote: Counting objects:  69% (2380/3449)        
+remote: Counting objects:  70% (2415/3449)        
+remote: Counting objects:  71% (2449/3449)        
+remote: Counting objects:  72% (2484/3449)        
+remote: Counting objects:  73% (2518/3449)        
+remote: Counting objects:  74% (2553/3449)        
+remote: Counting objects:  75% (2587/3449)        
+remote: Counting objects:  76% (2622/3449)        
+remote: Counting objects:  77% (2656/3449)        
+remote: Counting objects:  78% (2691/3449)        
+remote: Counting objects:  79% (2725/3449)        
+remote: Counting objects:  80% (2760/3449)        
+remote: Counting objects:  81% (2794/3449)        
+remote: Counting objects:  82% (2829/3449)        
+remote: Counting objects:  83% (2863/3449)        
+remote: Counting objects:  84% (2898/3449)        
+remote: Counting objects:  85% (2932/3449)        
+remote: Counting objects:  86% (2967/3449)        
+remote: Counting objects:  87% (3001/3449)        
+remote: Counting objects:  88% (3036/3449)        
+remote: Counting objects:  89% (3070/3449)        
+remote: Counting objects:  90% (3105/3449)        
+remote: Counting objects:  91% (3139/3449)        
+remote: Counting objects:  92% (3174/3449)        
+remote: Counting objects:  93% (3208/3449)        
+remote: Counting objects:  94% (3243/3449)        
+remote: Counting objects:  95% (3277/3449)        
+remote: Counting objects:  96% (3312/3449)        
+remote: Counting objects:  97% (3346/3449)        
+remote: Counting objects:  98% (3381/3449)        
+remote: Counting objects:  99% (3415/3449)        
+remote: Counting objects: 100% (3449/3449)        
+remote: Counting objects: 100% (3449/3449), done.        
+remote: Compressing objects:   0% (1/895)        
+remote: Compressing objects:   1% (9/895)        
+remote: Compressing objects:   2% (18/895)        
+remote: Compressing objects:   3% (27/895)        
+remote: Compressing objects:   4% (36/895)        
+remote: Compressing objects:   5% (45/895)        
+remote: Compressing objects:   6% (54/895)        
+remote: Compressing objects:   7% (63/895)        
+remote: Compressing objects:   8% (72/895)        
+remote: Compressing objects:   9% (81/895)        
+remote: Compressing objects:  10% (90/895)        
+remote: Compressing objects:  11% (99/895)        
+remote: Compressing objects:  12% (108/895)        
+remote: Compressing objects:  13% (117/895)        
+remote: Compressing objects:  14% (126/895)        
+remote: Compressing objects:  15% (135/895)        
+remote: Compressing objects:  16% (144/895)        
+remote: Compressing objects:  17% (153/895)        
+remote: Compressing objects:  18% (162/895)        
+remote: Compressing objects:  19% (171/895)        
+remote: Compressing objects:  20% (179/895)        
+remote: Compressing objects:  21% (188/895)        
+remote: Compressing objects:  22% (197/895)        
+remote: Compressing objects:  23% (206/895)        
+remote: Compressing objects:  24% (215/895)        
+remote: Compressing objects:  25% (224/895)        
+remote: Compressing objects:  26% (233/895)        
+remote: Compressing objects:  27% (242/895)        
+remote: Compressing objects:  28% (251/895)        
+remote: Compressing objects:  29% (260/895)        
+remote: Compressing objects:  30% (269/895)        
+remote: Compressing objects:  31% (278/895)        
+remote: Compressing objects:  32% (287/895)        
+remote: Compressing objects:  33% (296/895)        
+remote: Compressing objects:  34% (305/895)        
+remote: Compressing objects:  35% (314/895)        
+remote: Compressing objects:  36% (323/895)        
+remote: Compressing objects:  37% (332/895)        
+remote: Compressing objects:  38% (341/895)        
+remote: Compressing objects:  39% (350/895)        
+remote: Compressing objects:  40% (358/895)        
+remote: Compressing objects:  41% (367/895)        
+remote: Compressing objects:  42% (376/895)        
+remote: Compressing objects:  43% (385/895)        
+remote: Compressing objects:  44% (394/895)        
+remote: Compressing objects:  45% (403/895)        
+remote: Compressing objects:  46% (412/895)        
+remote: Compressing objects:  47% (421/895)        
+remote: Compressing objects:  48% (430/895)        
+remote: Compressing objects:  49% (439/895)        
+remote: Compressing objects:  50% (448/895)        
+remote: Compressing objects:  51% (457/895)        
+remote: Compressing objects:  52% (466/895)        
+remote: Compressing objects:  53% (475/895)        
+remote: Compressing objects:  54% (484/895)        
+remote: Compressing objects:  55% (493/895)        
+remote: Compressing objects:  56% (502/895)        
+remote: Compressing objects:  57% (511/895)        
+remote: Compressing objects:  58% (520/895)        
+remote: Compressing objects:  59% (529/895)        
+remote: Compressing objects:  60% (537/895)        
+remote: Compressing objects:  61% (546/895)        
+remote: Compressing objects:  62% (555/895)        
+remote: Compressing objects:  63% (564/895)        
+remote: Compressing objects:  64% (573/895)        
+remote: Compressing objects:  65% (582/895)        
+remote: Compressing objects:  66% (591/895)        
+remote: Compressing objects:  67% (600/895)        
+remote: Compressing objects:  68% (609/895)        
+remote: Compressing objects:  69% (618/895)        
+remote: Compressing objects:  70% (627/895)        
+remote: Compressing objects:  71% (636/895)        
+remote: Compressing objects:  72% (645/895)        
+remote: Compressing objects:  73% (654/895)        
+remote: Compressing objects:  74% (663/895)        
+remote: Compressing objects:  75% (672/895)        
+remote: Compressing objects:  76% (681/895)        
+remote: Compressing objects:  77% (690/895)        
+remote: Compressing objects:  78% (699/895)        
+remote: Compressing objects:  79% (708/895)        
+remote: Compressing objects:  80% (716/895)        
+remote: Compressing objects:  81% (725/895)        
+remote: Compressing objects:  82% (734/895)        
+remote: Compressing objects:  83% (743/895)        
+remote: Compressing objects:  84% (752/895)        
+remote: Compressing objects:  85% (761/895)        
+remote: Compressing objects:  86% (770/895)        
+remote: Compressing objects:  87% (779/895)        
+remote: Compressing objects:  88% (788/895)        
+remote: Compressing objects:  89% (797/895)        
+remote: Compressing objects:  90% (806/895)        
+remote: Compressing objects:  91% (815/895)        
+remote: Compressing objects:  92% (824/895)        
+remote: Compressing objects:  93% (833/895)        
+remote: Compressing objects:  94% (842/895)        
+remote: Compressing objects:  95% (851/895)        
+remote: Compressing objects:  96% (860/895)        
+remote: Compressing objects:  97% (869/895)        
+remote: Compressing objects:  98% (878/895)        
+remote: Compressing objects:  99% (887/895)        
+remote: Compressing objects: 100% (895/895)        
+remote: Compressing objects: 100% (895/895), done.        
+Receiving objects:   0% (1/22667)
+Receiving objects:   1% (227/22667)
+Receiving objects:   2% (454/22667)
+Receiving objects:   3% (681/22667)
+Receiving objects:   4% (907/22667)
+Receiving objects:   5% (1134/22667)
+Receiving objects:   6% (1361/22667)
+Receiving objects:   7% (1587/22667)
+Receiving objects:   8% (1814/22667)
+Receiving objects:   9% (2041/22667)
+Receiving objects:  10% (2267/22667)
+Receiving objects:  11% (2494/22667)
+Receiving objects:  12% (2721/22667)
+Receiving objects:  13% (2947/22667)
+Receiving objects:  14% (3174/22667)
+Receiving objects:  15% (3401/22667)
+Receiving objects:  16% (3627/22667)
+Receiving objects:  17% (3854/22667)
+Receiving objects:  18% (4081/22667)
+Receiving objects:  19% (4307/22667)
+Receiving objects:  20% (4534/22667)
+Receiving objects:  21% (4761/22667)
+Receiving objects:  22% (4987/22667)
+Receiving objects:  23% (5214/22667)
+Receiving objects:  24% (5441/22667)
+Receiving objects:  25% (5667/22667)
+Receiving objects:  26% (5894/22667)
+Receiving objects:  27% (6121/22667)
+Receiving objects:  28% (6347/22667)
+Receiving objects:  29% (6574/22667)
+Receiving objects:  30% (6801/22667)
+Receiving objects:  31% (7027/22667)
+Receiving objects:  32% (7254/22667)
+Receiving objects:  33% (7481/22667)
+Receiving objects:  34% (7707/22667)
+Receiving objects:  35% (7934/22667)
+Receiving objects:  36% (8161/22667)
+Receiving objects:  37% (8387/22667)
+Receiving objects:  38% (8614/22667)
+Receiving objects:  39% (8841/22667)
+Receiving objects:  40% (9067/22667)
+Receiving objects:  41% (9294/22667)
+Receiving objects:  42% (9521/22667)
+Receiving objects:  43% (9747/22667)
+Receiving objects:  44% (9974/22667)
+Receiving objects:  45% (10201/22667)
+Receiving objects:  46% (10427/22667)
+Receiving objects:  47% (10654/22667)
+Receiving objects:  48% (10881/22667)
+Receiving objects:  49% (11107/22667)
+Receiving objects:  50% (11334/22667)
+Receiving objects:  51% (11561/22667)
+Receiving objects:  52% (11787/22667)
+Receiving objects:  53% (12014/22667)
+Receiving objects:  54% (12241/22667)
+Receiving objects:  55% (12467/22667)
+Receiving objects:  56% (12694/22667)
+Receiving objects:  57% (12921/22667)
+Receiving objects:  58% (13147/22667)
+Receiving objects:  59% (13374/22667)
+Receiving objects:  60% (13601/22667)
+Receiving objects:  61% (13827/22667)
+Receiving objects:  62% (14054/22667)
+Receiving objects:  63% (14281/22667)
+Receiving objects:  64% (14507/22667)
+Receiving objects:  65% (14734/22667)
+Receiving objects:  66% (14961/22667)
+Receiving objects:  67% (15187/22667)
+Receiving objects:  68% (15414/22667)
+Receiving objects:  69% (15641/22667)
+Receiving objects:  70% (15867/22667)
+Receiving objects:  71% (16094/22667)
+Receiving objects:  72% (16321/22667)
+Receiving objects:  73% (16547/22667)
+Receiving objects:  74% (16774/22667)
+Receiving objects:  75% (17001/22667)
+Receiving objects:  76% (17227/22667)
+Receiving objects:  77% (17454/22667)
+Receiving objects:  78% (17681/22667)
+Receiving objects:  79% (17907/22667)
+Receiving objects:  80% (18134/22667)
+Receiving objects:  81% (18361/22667)
+Receiving objects:  82% (18587/22667)
+Receiving objects:  83% (18814/22667)
+Receiving objects:  84% (19041/22667)
+Receiving objects:  85% (19267/22667)
+Receiving objects:  86% (19494/22667)
+Receiving objects:  87% (19721/22667)
+Receiving objects:  88% (19947/22667)
+Receiving objects:  89% (20174/22667)
+Receiving objects:  90% (20401/22667)
+Receiving objects:  91% (20627/22667)
+Receiving objects:  92% (20854/22667)
+Receiving objects:  93% (21081/22667)
+Receiving objects:  94% (21307/22667)
+Receiving objects:  95% (21534/22667)
+Receiving objects:  96% (21761/22667)
+Receiving objects:  97% (21987/22667)
+remote: Total 22667 (delta 2861), reused 2828 (delta 2518), pack-reused 19218 (from 2)        
+Receiving objects:  98% (22214/22667)
+Receiving objects:  99% (22441/22667)
+Receiving objects: 100% (22667/22667)
+Receiving objects: 100% (22667/22667), 9.21 MiB | 20.91 MiB/s, done.
+Resolving deltas:   0% (0/17187)
+Resolving deltas:   1% (172/17187)
+Resolving deltas:   2% (344/17187)
+Resolving deltas:   3% (516/17187)
+Resolving deltas:   4% (688/17187)
+Resolving deltas:   5% (860/17187)
+Resolving deltas:   6% (1032/17187)
+Resolving deltas:   7% (1204/17187)
+Resolving deltas:   8% (1375/17187)
+Resolving deltas:   9% (1547/17187)
+Resolving deltas:  10% (1719/17187)
+Resolving deltas:  11% (1891/17187)
+Resolving deltas:  12% (2063/17187)
+Resolving deltas:  13% (2235/17187)
+Resolving deltas:  14% (2407/17187)
+Resolving deltas:  15% (2579/17187)
+Resolving deltas:  16% (2750/17187)
+Resolving deltas:  17% (2922/17187)
+Resolving deltas:  18% (3094/17187)
+Resolving deltas:  19% (3266/17187)
+Resolving deltas:  20% (3438/17187)
+Resolving deltas:  21% (3610/17187)
+Resolving deltas:  22% (3782/17187)
+Resolving deltas:  23% (3954/17187)
+Resolving deltas:  24% (4125/17187)
+Resolving deltas:  25% (4297/17187)
+Resolving deltas:  26% (4469/17187)
+Resolving deltas:  27% (4641/17187)
+Resolving deltas:  28% (4813/17187)
+Resolving deltas:  29% (4985/17187)
+Resolving deltas:  30% (5157/17187)
+Resolving deltas:  31% (5328/17187)
+Resolving deltas:  32% (5500/17187)
+Resolving deltas:  33% (5672/17187)
+Resolving deltas:  34% (5844/17187)
+Resolving deltas:  35% (6016/17187)
+Resolving deltas:  36% (6188/17187)
+Resolving deltas:  37% (6360/17187)
+Resolving deltas:  38% (6532/17187)
+Resolving deltas:  39% (6703/17187)
+Resolving deltas:  40% (6875/17187)
+Resolving deltas:  41% (7047/17187)
+Resolving deltas:  42% (7220/17187)
+Resolving deltas:  43% (7391/17187)
+Resolving deltas:  44% (7563/17187)
+Resolving deltas:  45% (7735/17187)
+Resolving deltas:  46% (7907/17187)
+Resolving deltas:  47% (8078/17187)
+Resolving deltas:  48% (8250/17187)
+Resolving deltas:  49% (8422/17187)
+Resolving deltas:  50% (8594/17187)
+Resolving deltas:  51% (8766/17187)
+Resolving deltas:  52% (8938/17187)
+Resolving deltas:  53% (9110/17187)
+Resolving deltas:  54% (9281/17187)
+Resolving deltas:  55% (9453/17187)
+Resolving deltas:  56% (9625/17187)
+Resolving deltas:  57% (9797/17187)
+Resolving deltas:  58% (9969/17187)
+Resolving deltas:  59% (10141/17187)
+Resolving deltas:  60% (10313/17187)
+Resolving deltas:  61% (10485/17187)
+Resolving deltas:  62% (10656/17187)
+Resolving deltas:  63% (10828/17187)
+Resolving deltas:  64% (11000/17187)
+Resolving deltas:  65% (11173/17187)
+Resolving deltas:  66% (11344/17187)
+Resolving deltas:  67% (11516/17187)
+Resolving deltas:  68% (11688/17187)
+Resolving deltas:  69% (11860/17187)
+Resolving deltas:  70% (12031/17187)
+Resolving deltas:  71% (12203/17187)
+Resolving deltas:  72% (12375/17187)
+Resolving deltas:  73% (12547/17187)
+Resolving deltas:  74% (12719/17187)
+Resolving deltas:  75% (12891/17187)
+Resolving deltas:  76% (13063/17187)
+Resolving deltas:  77% (13234/17187)
+Resolving deltas:  78% (13406/17187)
+Resolving deltas:  79% (13578/17187)
+Resolving deltas:  80% (13751/17187)
+Resolving deltas:  81% (13922/17187)
+Resolving deltas:  82% (14094/17187)
+Resolving deltas:  83% (14266/17187)
+Resolving deltas:  84% (14439/17187)
+Resolving deltas:  85% (14609/17187)
+Resolving deltas:  86% (14782/17187)
+Resolving deltas:  87% (14953/17187)
+Resolving deltas:  88% (15125/17187)
+Resolving deltas:  89% (15297/17187)
+Resolving deltas:  90% (15469/17187)
+Resolving deltas:  91% (15641/17187)
+Resolving deltas:  92% (15813/17187)
+Resolving deltas:  93% (15984/17187)
+Resolving deltas:  94% (16156/17187)
+Resolving deltas:  95% (16328/17187)
+Resolving deltas:  96% (16500/17187)
+Resolving deltas:  97% (16673/17187)
+Resolving deltas:  98% (16844/17187)
+Resolving deltas:  99% (17016/17187)
+Resolving deltas: 100% (17187/17187)
+Resolving deltas: 100% (17187/17187), done.
+From https://github.com/dotnet/docker-tools
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>              -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>                    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new ref]           <REF>    -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +07ad839851c718241d7b42f78bddd686520afefb
+fatal: unable to access 'https://github.com/dotnet/docker-tools/': Failed to connect to github.com port 443 after 22 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 3.309 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +07ad839851c718241d7b42f78bddd686520afefb
+fatal: unable to access 'https://github.com/dotnet/docker-tools/': Failed to connect to github.com port 443 after 18 ms: Could not connect to server
+##[warning]Git fetch failed with exit code 128, back off 2.817 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +07ad839851c718241d7b42f78bddd686520afefb
+fatal: unable to access 'https://github.com/dotnet/docker-tools/': Connection timed out after 300011 milliseconds
+##[error]Git fetch failed with exit code: 128
+##[section]Finishing: Checkout dotnet/docker-tools@refs/pull/2301/merge to s
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), True)
+Expanded: and(False, True)
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['MergeImageInfoFiles.noImageInfos'], 'true'), ne(variables['Build.Reason'], 'PullRequest'))
+Expanded: and(False, ne(variables['MergeImageInfoFiles.noImageInfos'], 'true'), ne(variables['Build.Reason'], 'PullRequest'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['MergeImageInfoFiles.noImageInfos'], 'true'))
+Expanded: and(False, ne(variables['MergeImageInfoFiles.noImageInfos'], 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['MergeImageInfoFiles.noImageInfos'], 'true'))
+Expanded: and(False, ne(variables['MergeImageInfoFiles.noImageInfos'], 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/docker-tools@refs/pull/2301/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout dotnet/docker-tools@refs/pull/2301/merge to s
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Build

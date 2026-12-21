@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0015",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/staged-recipes",
+  "job_name": "linux_64",
+  "failed_step": "Run docker build",
+  "log_sha256": "b840c990e63321cee36869d671912b24b6199451b095c623d4e503e49519b420",
+  "log_line_count": 1025,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651260",
+  "commit_sha": "dbeffa8c6decac315e3cb85dfb54248b1a035a1c"
+ },
+ "category": "AGENT",
+ "subcategory": "network_or_dns",
+ "root_cause": "git inside the build container times out after 300 s connecting to the source host, so the build step fails.",
+ "suggested_fix": "Rerun; check the agent's network connectivity.",
+ "evidence": [
+  {
+   "line_start": 994,
+   "line_end": 994,
+   "role": "cause",
+   "text": "fatal: unable to access '***/': Connection timed out after 300031 milliseconds"
+  },
+  {
+   "line_start": 996,
+   "line_end": 996,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '128'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

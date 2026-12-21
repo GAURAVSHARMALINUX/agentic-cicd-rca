@@ -1,0 +1,655 @@
+##[section]Starting: Monitor Helix Jobs
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 190'
+Agent machine name: '4e80a321c000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.3
+Interactive Mode: True
+Request Id: b8daf8d7-7c2e-4d37-a8a6-1ecdbd2b9552
+Pool Name: NetCore-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33023597
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: DownloadPipelineArtifact (2.284.0)
+Downloading task: Bash (3.282.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621210.2)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout dotnet/arcade@refs/pull/17933/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/arcade (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+##[command]git remote add origin https://github.com/dotnet/arcade
+##[command]git sparse-checkout init --cone
+##[command]git sparse-checkout set eng .config
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/arcade.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1 --filter=blob:none +00f72ecd99e26c7fb400571d7eb0d22652396246:refs/remotes/origin/00f72ecd99e26c7fb400571d7eb0d22652396246
+remote: Enumerating objects: 350, done.        
+remote: Counting objects:   0% (1/350)        
+remote: Counting objects:   1% (4/350)        
+remote: Counting objects:   2% (7/350)        
+remote: Counting objects:   3% (11/350)        
+remote: Counting objects:   4% (14/350)        
+remote: Counting objects:   5% (18/350)        
+remote: Counting objects:   6% (21/350)        
+remote: Counting objects:   7% (25/350)        
+remote: Counting objects:   8% (28/350)        
+remote: Counting objects:   9% (32/350)        
+remote: Counting objects:  10% (35/350)        
+remote: Counting objects:  11% (39/350)        
+remote: Counting objects:  12% (42/350)        
+remote: Counting objects:  13% (46/350)        
+remote: Counting objects:  14% (49/350)        
+remote: Counting objects:  15% (53/350)        
+remote: Counting objects:  16% (56/350)        
+remote: Counting objects:  17% (60/350)        
+remote: Counting objects:  18% (63/350)        
+remote: Counting objects:  19% (67/350)        
+remote: Counting objects:  20% (70/350)        
+remote: Counting objects:  21% (74/350)        
+remote: Counting objects:  22% (77/350)        
+remote: Counting objects:  23% (81/350)        
+remote: Counting objects:  24% (84/350)        
+remote: Counting objects:  25% (88/350)        
+remote: Counting objects:  26% (91/350)        
+remote: Counting objects:  27% (95/350)        
+remote: Counting objects:  28% (98/350)        
+remote: Counting objects:  29% (102/350)        
+remote: Counting objects:  30% (105/350)        
+remote: Counting objects:  31% (109/350)        
+remote: Counting objects:  32% (112/350)        
+remote: Counting objects:  33% (116/350)        
+remote: Counting objects:  34% (119/350)        
+remote: Counting objects:  35% (123/350)        
+remote: Counting objects:  36% (126/350)        
+remote: Counting objects:  37% (130/350)        
+remote: Counting objects:  38% (133/350)        
+remote: Counting objects:  39% (137/350)        
+remote: Counting objects:  40% (140/350)        
+remote: Counting objects:  41% (144/350)        
+remote: Counting objects:  42% (147/350)        
+remote: Counting objects:  43% (151/350)        
+remote: Counting objects:  44% (154/350)        
+remote: Counting objects:  45% (158/350)        
+remote: Counting objects:  46% (161/350)        
+remote: Counting objects:  47% (165/350)        
+remote: Counting objects:  48% (168/350)        
+remote: Counting objects:  49% (172/350)        
+remote: Counting objects:  50% (175/350)        
+remote: Counting objects:  51% (179/350)        
+remote: Counting objects:  52% (182/350)        
+remote: Counting objects:  53% (186/350)        
+remote: Counting objects:  54% (189/350)        
+remote: Counting objects:  55% (193/350)        
+remote: Counting objects:  56% (196/350)        
+remote: Counting objects:  57% (200/350)        
+remote: Counting objects:  58% (203/350)        
+remote: Counting objects:  59% (207/350)        
+remote: Counting objects:  60% (210/350)        
+remote: Counting objects:  61% (214/350)        
+remote: Counting objects:  62% (217/350)        
+remote: Counting objects:  63% (221/350)        
+remote: Counting objects:  64% (224/350)        
+remote: Counting objects:  65% (228/350)        
+remote: Counting objects:  66% (231/350)        
+remote: Counting objects:  67% (235/350)        
+remote: Counting objects:  68% (238/350)        
+remote: Counting objects:  69% (242/350)        
+remote: Counting objects:  70% (245/350)        
+remote: Counting objects:  71% (249/350)        
+remote: Counting objects:  72% (252/350)        
+remote: Counting objects:  73% (256/350)        
+remote: Counting objects:  74% (259/350)        
+remote: Counting objects:  75% (263/350)        
+remote: Counting objects:  76% (266/350)        
+remote: Counting objects:  77% (270/350)        
+remote: Counting objects:  78% (273/350)        
+remote: Counting objects:  79% (277/350)        
+remote: Counting objects:  80% (280/350)        
+remote: Counting objects:  81% (284/350)        
+remote: Counting objects:  82% (287/350)        
+remote: Counting objects:  83% (291/350)        
+remote: Counting objects:  84% (294/350)        
+remote: Counting objects:  85% (298/350)        
+remote: Counting objects:  86% (301/350)        
+remote: Counting objects:  87% (305/350)        
+remote: Counting objects:  88% (308/350)        
+remote: Counting objects:  89% (312/350)        
+remote: Counting objects:  90% (315/350)        
+remote: Counting objects:  91% (319/350)        
+remote: Counting objects:  92% (322/350)        
+remote: Counting objects:  93% (326/350)        
+remote: Counting objects:  94% (329/350)        
+remote: Counting objects:  95% (333/350)        
+remote: Counting objects:  96% (336/350)        
+remote: Counting objects:  97% (340/350)        
+remote: Counting objects:  98% (343/350)        
+remote: Counting objects:  99% (347/350)        
+remote: Counting objects: 100% (350/350)        
+remote: Counting objects: 100% (350/350), done.        
+remote: Compressing objects:   0% (1/300)        
+remote: Compressing objects:   1% (3/300)        
+remote: Compressing objects:   2% (6/300)        
+remote: Compressing objects:   3% (9/300)        
+remote: Compressing objects:   4% (12/300)        
+remote: Compressing objects:   5% (15/300)        
+remote: Compressing objects:   6% (18/300)        
+remote: Compressing objects:   7% (21/300)        
+remote: Compressing objects:   8% (24/300)        
+remote: Compressing objects:   9% (27/300)        
+remote: Compressing objects:  10% (30/300)        
+remote: Compressing objects:  11% (33/300)        
+remote: Compressing objects:  12% (36/300)        
+remote: Compressing objects:  13% (39/300)        
+remote: Compressing objects:  14% (42/300)        
+remote: Compressing objects:  15% (45/300)        
+remote: Compressing objects:  16% (48/300)        
+remote: Compressing objects:  17% (51/300)        
+remote: Compressing objects:  18% (54/300)        
+remote: Compressing objects:  19% (57/300)        
+remote: Compressing objects:  20% (60/300)        
+remote: Compressing objects:  21% (63/300)        
+remote: Compressing objects:  22% (66/300)        
+remote: Compressing objects:  23% (69/300)        
+remote: Compressing objects:  24% (72/300)        
+remote: Compressing objects:  25% (75/300)        
+remote: Compressing objects:  26% (78/300)        
+remote: Compressing objects:  27% (81/300)        
+remote: Compressing objects:  28% (84/300)        
+remote: Compressing objects:  29% (87/300)        
+remote: Compressing objects:  30% (90/300)        
+remote: Compressing objects:  31% (93/300)        
+remote: Compressing objects:  32% (96/300)        
+remote: Compressing objects:  33% (99/300)        
+remote: Compressing objects:  34% (102/300)        
+remote: Compressing objects:  35% (105/300)        
+remote: Compressing objects:  36% (108/300)        
+remote: Compressing objects:  37% (111/300)        
+remote: Compressing objects:  38% (114/300)        
+remote: Compressing objects:  39% (117/300)        
+remote: Compressing objects:  40% (120/300)        
+remote: Compressing objects:  41% (123/300)        
+remote: Compressing objects:  42% (126/300)        
+remote: Compressing objects:  43% (129/300)        
+remote: Compressing objects:  44% (132/300)        
+remote: Compressing objects:  45% (135/300)        
+remote: Compressing objects:  46% (138/300)        
+remote: Compressing objects:  47% (141/300)        
+remote: Compressing objects:  48% (144/300)        
+remote: Compressing objects:  49% (147/300)        
+remote: Compressing objects:  50% (150/300)        
+remote: Compressing objects:  51% (153/300)        
+remote: Compressing objects:  52% (156/300)        
+remote: Compressing objects:  53% (159/300)        
+remote: Compressing objects:  54% (162/300)        
+remote: Compressing objects:  55% (165/300)        
+remote: Compressing objects:  56% (168/300)        
+remote: Compressing objects:  57% (171/300)        
+remote: Compressing objects:  58% (174/300)        
+remote: Compressing objects:  59% (177/300)        
+remote: Compressing objects:  60% (180/300)        
+remote: Compressing objects:  61% (183/300)        
+remote: Compressing objects:  62% (186/300)        
+remote: Compressing objects:  63% (189/300)        
+remote: Compressing objects:  64% (192/300)        
+remote: Compressing objects:  65% (195/300)        
+remote: Compressing objects:  66% (198/300)        
+remote: Compressing objects:  67% (201/300)        
+remote: Compressing objects:  68% (204/300)        
+remote: Compressing objects:  69% (207/300)        
+remote: Compressing objects:  70% (210/300)        
+remote: Compressing objects:  71% (213/300)        
+remote: Compressing objects:  72% (216/300)        
+remote: Compressing objects:  73% (219/300)        
+remote: Compressing objects:  74% (222/300)        
+remote: Compressing objects:  75% (225/300)        
+remote: Compressing objects:  76% (228/300)        
+remote: Compressing objects:  77% (231/300)        
+remote: Compressing objects:  78% (234/300)        
+remote: Compressing objects:  79% (237/300)        
+remote: Compressing objects:  80% (240/300)        
+remote: Compressing objects:  81% (243/300)        
+remote: Compressing objects:  82% (246/300)        
+remote: Compressing objects:  83% (249/300)        
+remote: Compressing objects:  84% (252/300)        
+remote: Compressing objects:  85% (255/300)        
+remote: Compressing objects:  86% (258/300)        
+remote: Compressing objects:  87% (261/300)        
+remote: Compressing objects:  88% (264/300)        
+remote: Compressing objects:  89% (267/300)        
+remote: Compressing objects:  90% (270/300)        
+remote: Compressing objects:  91% (273/300)        
+remote: Compressing objects:  92% (276/300)        
+remote: Compressing objects:  93% (279/300)        
+remote: Compressing objects:  94% (282/300)        
+remote: Compressing objects:  95% (285/300)        
+remote: Compressing objects:  96% (288/300)        
+remote: Compressing objects:  97% (291/300)        
+remote: Compressing objects:  98% (294/300)        
+remote: Compressing objects:  99% (297/300)        
+remote: Compressing objects: 100% (300/300)        
+remote: Compressing objects: 100% (300/300), done.        
+Receiving objects:   0% (1/350)
+Receiving objects:   1% (4/350)
+Receiving objects:   2% (7/350)
+Receiving objects:   3% (11/350)
+Receiving objects:   4% (14/350)
+Receiving objects:   5% (18/350)
+Receiving objects:   6% (21/350)
+Receiving objects:   7% (25/350)
+Receiving objects:   8% (28/350)
+Receiving objects:   9% (32/350)
+Receiving objects:  10% (35/350)
+Receiving objects:  11% (39/350)
+Receiving objects:  12% (42/350)
+Receiving objects:  13% (46/350)
+Receiving objects:  14% (49/350)
+Receiving objects:  15% (53/350)
+Receiving objects:  16% (56/350)
+Receiving objects:  17% (60/350)
+Receiving objects:  18% (63/350)
+Receiving objects:  19% (67/350)
+Receiving objects:  20% (70/350)
+Receiving objects:  21% (74/350)
+Receiving objects:  22% (77/350)
+Receiving objects:  23% (81/350)
+Receiving objects:  24% (84/350)
+remote: Total 350 (delta 0), reused 223 (delta 0), pack-reused 0 (from 0)        
+Receiving objects:  25% (88/350)
+Receiving objects:  26% (91/350)
+Receiving objects:  27% (95/350)
+Receiving objects:  28% (98/350)
+Receiving objects:  29% (102/350)
+Receiving objects:  30% (105/350)
+Receiving objects:  31% (109/350)
+Receiving objects:  32% (112/350)
+Receiving objects:  33% (116/350)
+Receiving objects:  34% (119/350)
+Receiving objects:  35% (123/350)
+Receiving objects:  36% (126/350)
+Receiving objects:  37% (130/350)
+Receiving objects:  38% (133/350)
+Receiving objects:  39% (137/350)
+Receiving objects:  40% (140/350)
+Receiving objects:  41% (144/350)
+Receiving objects:  42% (147/350)
+Receiving objects:  43% (151/350)
+Receiving objects:  44% (154/350)
+Receiving objects:  45% (158/350)
+Receiving objects:  46% (161/350)
+Receiving objects:  47% (165/350)
+Receiving objects:  48% (168/350)
+Receiving objects:  49% (172/350)
+Receiving objects:  50% (175/350)
+Receiving objects:  51% (179/350)
+Receiving objects:  52% (182/350)
+Receiving objects:  53% (186/350)
+Receiving objects:  54% (189/350)
+Receiving objects:  55% (193/350)
+Receiving objects:  56% (196/350)
+Receiving objects:  57% (200/350)
+Receiving objects:  58% (203/350)
+Receiving objects:  59% (207/350)
+Receiving objects:  60% (210/350)
+Receiving objects:  61% (214/350)
+Receiving objects:  62% (217/350)
+Receiving objects:  63% (221/350)
+Receiving objects:  64% (224/350)
+Receiving objects:  65% (228/350)
+Receiving objects:  66% (231/350)
+Receiving objects:  67% (235/350)
+Receiving objects:  68% (238/350)
+Receiving objects:  69% (242/350)
+Receiving objects:  70% (245/350)
+Receiving objects:  71% (249/350)
+Receiving objects:  72% (252/350)
+Receiving objects:  73% (256/350)
+Receiving objects:  74% (259/350)
+Receiving objects:  75% (263/350)
+Receiving objects:  76% (266/350)
+Receiving objects:  77% (270/350)
+Receiving objects:  78% (273/350)
+Receiving objects:  79% (277/350)
+Receiving objects:  80% (280/350)
+Receiving objects:  81% (284/350)
+Receiving objects:  82% (287/350)
+Receiving objects:  83% (291/350)
+Receiving objects:  84% (294/350)
+Receiving objects:  85% (298/350)
+Receiving objects:  86% (301/350)
+Receiving objects:  87% (305/350)
+Receiving objects:  88% (308/350)
+Receiving objects:  89% (312/350)
+Receiving objects:  90% (315/350)
+Receiving objects:  91% (319/350)
+Receiving objects:  92% (322/350)
+Receiving objects:  93% (326/350)
+Receiving objects:  94% (329/350)
+Receiving objects:  95% (333/350)
+Receiving objects:  96% (336/350)
+Receiving objects:  97% (340/350)
+Receiving objects:  98% (343/350)
+Receiving objects:  99% (347/350)
+Receiving objects: 100% (350/350)
+Receiving objects: 100% (350/350), 87.86 KiB | 1.46 MiB/s, done.
+From https://github.com/dotnet/arcade
+ * [new ref]         <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1 --filter=blob:none +00f72ecd99e26c7fb400571d7eb0d22652396246
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/dotnet/arcade
+ * branch            00f72ecd99e26c7fb400571d7eb0d22652396246 -> FETCH_HEAD
+##[command]git --config-env=http.extraheader=env_var_http.extraheader checkout --progress --force refs/remotes/origin/00f72ecd99e26c7fb400571d7eb0d22652396246
+Note: switching to 'refs/remotes/origin/00f72ecd99e26c7fb400571d7eb0d22652396246'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 00f72ec Merge 7709f177c590950a8a1acfea5d25708afe0c4626 into f591bc696b3c2f2d1cebf27763b9a015042707ad
+##[section]Finishing: Checkout dotnet/arcade@refs/pull/17933/merge to s
+##[section]Starting: Download Helix Job Monitor artifact
+==============================================================================
+Task         : Download Pipeline Artifacts
+Description  : Download build and pipeline artifacts
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/download-pipeline-artifact
+==============================================================================
+Download from the specified build: #1734528
+Download artifact to: /mnt/vss/_work/_temp/helix-job-monitor-nupkg
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session bd495253-0151-43df-bc23-3a62b28013ad
+Hashtype: Dedup64K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session bd495253-0151-43df-bc23-3a62b28013ad
+Minimatch patterns: [packages/Release/NonShipping/Microsoft.DotNet.Helix.JobMonitor.*.nupkg]
+Filtered 1 files from the Minimatch filters supplied.
+Downloaded 0.0 MB out of 3.7 MB (0%).
+Downloaded 3.7 MB out of 3.7 MB (100%).
+
+Download statistics:
+Total Content: 3.7 MB
+Physical Content Downloaded: 3.7 MB
+Compression Saved: 0.0 MB
+Local Caching Saved: 0.0 MB
+Chunks Downloaded: 49
+Nodes Downloaded: 0
+
+Download completed.
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session bd495253-0151-43df-bc23-3a62b28013ad
+Downloading artifact finished.
+##[section]Finishing: Download Helix Job Monitor artifact
+##[section]Starting: Install Helix Job Monitor
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.282.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/bin/bash /mnt/vss/_work/_temp/aa7e147c-8042-4d41-8d86-43739595363e.sh
+Using locally built 'Microsoft.DotNet.Helix.JobMonitor' version '12.0.0-ci' from '/mnt/vss/_work/_temp/helix-job-monitor-nupkg/packages/Release/NonShipping'.
+Downloading 'https://builds.dotnet.microsoft.com/dotnet/scripts/v1/dotnet-install.sh'
+  Attempting to install 'sdk v12.0.100-alpha.1.26609.104' from public_location.
+dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: The resource at primary link 'https://builds.dotnet.microsoft.com/dotnet/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz' is not available.
+dotnet-install: Attempting to download using primary link https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: Remote file https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz size is 218670446 bytes.
+dotnet-install: Extracting archive from https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 218670446 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 12.0.100-alpha.1.26609.104
+dotnet-install: Adding to current process PATH: `/mnt/vss/_work/1/s/.dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+You can invoke the tool using the following command: dotnet-helix-job-monitor
+Tool 'microsoft.dotnet.helix.jobmonitor' (version '12.0.0-ci') was successfully installed.
+Tool DLL: /mnt/vss/_work/_temp/helix-job-monitor-tool/.store/microsoft.dotnet.helix.jobmonitor/12.0.0-ci/microsoft.dotnet.helix.jobmonitor/12.0.0-ci/tools/net10.0/any/Microsoft.DotNet.Helix.JobMonitor.dll
+
+##[section]Finishing: Install Helix Job Monitor
+##[section]Starting: Monitor Helix Jobs
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.282.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+bash "$BUILD_SOURCESDIRECTORY/eng/common/run-helix-job-monitor.sh"
+========================== Starting Command Output ===========================
+[command]/bin/bash /mnt/vss/_work/_temp/efbe9fe9-37bf-4b88-bcb8-1d436536aaff.sh
+[40m[32minfo[39m[22m[49m: Monitoring Helix jobs for stage Test of build 1734528:
+      https://dev.azure.com/dnceng-public/public/_build/results?buildId=1734528
+[40m[32minfo[39m[22m[49m: 📖 Read more about what this monitor job does: https://github.com/dotnet/arcade/blob/main/src/Microsoft.DotNet.Helix/Sdk/Readme.md#helix-job-monitor-for-azure-devops
+[40m[32minfo[39m[22m[49m: 🔁 Checking for failed Helix jobs to resubmit the failed work items...
+[40m[32minfo[39m[22m[49m: No failed jobs found to resubmit
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 1 running / 1 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 2 Azure DevOps job(s) before the monitor can finish:
+      - Linux Build_Debug [state=inProgress, result=none]
+      - Windows_NT Build_Release [state=pending, result=none]
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 1 running / 1 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 2 Azure DevOps job(s) before the monitor can finish:
+      - Linux Build_Debug [state=inProgress, result=none]
+      - Windows_NT Build_Release [state=pending, result=none]
+[40m[32minfo[39m[22m[49m: Job Linux Build_Debug - azurelinux.4.amd64.open (77c5839e-5b80-4934-b4c2-0169dab62819) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/77c5839e-5b80-4934-b4c2-0169dab62819/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Linux Build_Debug - azurelinux.4.amd64.open (77c5839e-5b80-4934-b4c2-0169dab62819)' succeeded (28 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/77c5839e-5b80-4934-b4c2-0169dab62819/details
+[40m[32minfo[39m[22m[49m: Job Linux Build_Debug - osx.26.arm64.open (f97320bb-d65e-442c-b19c-21f8b60ad763) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/f97320bb-d65e-442c-b19c-21f8b60ad763/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Linux Build_Debug - osx.26.arm64.open (f97320bb-d65e-442c-b19c-21f8b60ad763)' succeeded (28 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/f97320bb-d65e-442c-b19c-21f8b60ad763/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Linux Build_Debug - azurelinux.4.amd64.open (77c5839e-5b80-4934-b4c2-0169dab62819)': 28 work item(s), 28 recognized result file(s), and 756 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 1 processed / 2 completed / 2 running / 0 waiting
+                 Helix work items: 28 processed / 56 completed / 28 running / 29 waiting
+                 Azure DevOps jobs: 1 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job Linux Build_Debug - azurelinux.4.amd64.open (eaa9c2f9-0bc4-4f21-9ddf-a9505890c66b) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/eaa9c2f9-0bc4-4f21-9ddf-a9505890c66b/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Linux Build_Debug - azurelinux.4.amd64.open (eaa9c2f9-0bc4-4f21-9ddf-a9505890c66b)' succeeded (28 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/eaa9c2f9-0bc4-4f21-9ddf-a9505890c66b/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Linux Build_Debug - azurelinux.4.amd64.open (eaa9c2f9-0bc4-4f21-9ddf-a9505890c66b)': 28 work item(s), 28 recognized result file(s), and 756 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Linux Build_Debug - osx.26.arm64.open (f97320bb-d65e-442c-b19c-21f8b60ad763)': 28 work item(s), 28 recognized result file(s), and 756 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job Windows_NT Build_Release - azurelinux.4.amd64.open (0383a544-994d-4adc-a5a7-9cfc418aa291) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/0383a544-994d-4adc-a5a7-9cfc418aa291/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Windows_NT Build_Release - azurelinux.4.amd64.open (0383a544-994d-4adc-a5a7-9cfc418aa291)' succeeded (28 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/0383a544-994d-4adc-a5a7-9cfc418aa291/details
+[40m[32minfo[39m[22m[49m: Job Windows_NT Build_Release - osx.26.arm64.open (d161fbee-2dd6-490b-93c6-34487857222c) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/d161fbee-2dd6-490b-93c6-34487857222c/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Windows_NT Build_Release - osx.26.arm64.open (d161fbee-2dd6-490b-93c6-34487857222c)' succeeded (28 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/d161fbee-2dd6-490b-93c6-34487857222c/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Windows_NT Build_Release - osx.26.arm64.open (d161fbee-2dd6-490b-93c6-34487857222c)': 28 work item(s), 28 recognized result file(s), and 756 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Windows_NT Build_Release - azurelinux.4.amd64.open (0383a544-994d-4adc-a5a7-9cfc418aa291)': 28 work item(s), 28 recognized result file(s), and 756 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job Windows_NT Build_Release - azurelinux.4.amd64.open (9c1b90dc-c368-4c2d-9b36-63f21c1f49b0) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/9c1b90dc-c368-4c2d-9b36-63f21c1f49b0/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Windows_NT Build_Release - azurelinux.4.amd64.open (9c1b90dc-c368-4c2d-9b36-63f21c1f49b0)' succeeded (28 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/9c1b90dc-c368-4c2d-9b36-63f21c1f49b0/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Windows_NT Build_Release - azurelinux.4.amd64.open (9c1b90dc-c368-4c2d-9b36-63f21c1f49b0)': 28 work item(s), 28 recognized result file(s), and 756 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 0 running / 58 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 0 running / 58 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 0 running / 58 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 0 running / 58 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 29 running / 29 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 29 running / 29 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 29 running / 29 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 29 running / 29 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 29 running / 29 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 29 running / 29 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 29 running / 29 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 6 processed / 6 completed / 2 running / 0 waiting
+                 Helix work items: 168 processed / 168 completed / 58 running / 0 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job Linux Build_Debug - windows.11.amd64.client.open (29508c5d-87c8-446f-b3e0-75a3b1d3cfab) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/29508c5d-87c8-446f-b3e0-75a3b1d3cfab/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Linux Build_Debug - windows.11.amd64.client.open (29508c5d-87c8-446f-b3e0-75a3b1d3cfab)' succeeded (29 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/29508c5d-87c8-446f-b3e0-75a3b1d3cfab/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Linux Build_Debug - windows.11.amd64.client.open (29508c5d-87c8-446f-b3e0-75a3b1d3cfab)': 29 work item(s), 28 recognized result file(s), and 756 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 7 processed / 7 completed / 1 running / 0 waiting
+                 Helix work items: 197 processed / 197 completed / 29 running / 0 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 7 processed / 7 completed / 1 running / 0 waiting
+                 Helix work items: 197 processed / 197 completed / 29 running / 0 waiting
+                 Azure DevOps jobs: 2 completed / 0 running / 0 waiting
+##[error]Helix Job Monitor timed out after 85 minute(s) (01:25:00). 1 Helix job(s) were unfinished or unprocessed:
+      - Windows_NT Build_Release - windows.11.amd64.client.open (948d3cc8-9a9e-4c46-9c0e-60220392a228) [status=running, initialWorkItems=29]
+        https://helix.dot.net/api/2019-06-17/jobs/948d3cc8-9a9e-4c46-9c0e-60220392a228/details
+      
+##[warning]Cancellation requested. Attempting to cancel 1 in-flight Helix job(s).
+[40m[1m[33mwarn[39m[22m[49m: 🛑 Requested cancellation of Helix job Windows_NT Build_Release - windows.11.amd64.client.open (948d3cc8-9a9e-4c46-9c0e-60220392a228).
+      https://helix.dot.net/api/2019-06-17/jobs/948d3cc8-9a9e-4c46-9c0e-60220392a228/details
+[40m[32minfo[39m[22m[49m: ⏱️ Partial performance metrics captured during cancellation (01:25:00.2533153 monitor elapsed, 01:04:18.8071646 observed upload pipeline activity):
+         Completed before cancellation: 6014 test result(s); 225 work item(s); rates unavailable for a partial snapshot
+         Azure DevOps HTTP: 337 request attempt(s) (96 control, 208 result batch, 33 attachment), 2 retry attempt(s), 2 failed attempt(s), 6.28 MiB request payload; aggregate request time 00:01:15.2085837, max 00:00:01.2556980
+         Helix/storage: 650 retry-wrapped remote request attempt(s), 0 retry attempt(s), 0 failed attempt(s); 223 result blob download attempt(s), 0 failed
+         Rate limiting: 0 server-directed deferral(s), 00:00:00 cumulative guidance, max 00:00:00; 0 shared-gate worker wait(s), aggregate 00:00:00, max 00:00:00
+         Pipeline aggregate worker time (max single operation): download 00:29:52.5956541 (00:03:14.5516422), parse/aggregate 00:00:00.2643602 (00:00:00.0359310), publish 00:01:01.1439781 (00:00:03.1104075), create run 00:00:01.4866450 (00:00:00.2844235), complete run 00:00:04.5481257 (00:00:00.7700471).
+##[error](NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1').
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Monitor Helix Jobs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/arcade@refs/pull/17933/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/arcade (GitHub)
+##[section]Finishing: Checkout dotnet/arcade@refs/pull/17933/merge to s
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Monitor Helix Jobs

@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0005",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/at-spi2-atk-feedstock",
+  "job_name": "linux linux_ppc64le_",
+  "failed_step": "Run docker build",
+  "log_sha256": "c70c84a8e283d87e9476247b4cbedc3a4c92e5b8a872a2ff08f4817f5e54bcb5",
+  "log_line_count": 1797,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1645203",
+  "commit_sha": "c41a99263b4fc3ff10c92e5ae9c491f95243448c"
+ },
+ "category": "CODE",
+ "subcategory": "packaging_script",
+ "root_cause": "The build script passes the meson option enable_docs, which the new at-spi2-atk release no longer defines, so meson setup aborts.",
+ "suggested_fix": "Remove or rename the obsolete -Denable_docs option in build.sh.",
+ "evidence": [
+  {
+   "line_start": 1724,
+   "line_end": 1724,
+   "role": "cause",
+   "text": "meson.build:1:0: ERROR: Unknown option: \"enable_docs\"."
+  },
+  {
+   "line_start": 1776,
+   "line_end": 1776,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

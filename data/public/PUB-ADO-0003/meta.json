@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0003",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/performance",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "performance-ci",
+ "build_id": 1732189,
+ "job_name": "Performance scenarios ubuntu  2204 x64 Open main",
+ "failed_step": "Run performance job script",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1732189",
+ "commit_sha": "9007838d479ae1023d772d6a81267d53a36b2456",
+ "finished_at": "2026-12-16T23:31:20.32978Z",
+ "agent_os": "linux",
+ "log_sha256": "447d2b36683a5f41003f74be69bdef7a0afd566b128fd39fcac1ae3fdfc86ec2",
+ "log_line_count": 837,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9109"
+}

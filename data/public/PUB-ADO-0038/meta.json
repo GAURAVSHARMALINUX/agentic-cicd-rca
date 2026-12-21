@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0038",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-tools",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "tools - eng-common-tests - ci",
+ "build_id": 7199812,
+ "job_name": "Test Linux",
+ "failed_step": "Run eval result unit tests (no evaluations)",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7199812",
+ "commit_sha": "516d8db6959382725b5208a66fa6e67f1296da26",
+ "finished_at": "2026-12-18T05:20:03.2947212Z",
+ "agent_os": "linux",
+ "log_sha256": "37be4ffc3dc442b4634e6ae6bd36cbd7164f49c1bd55ca5d5cf2551ec7cf8e6d",
+ "log_line_count": 3355,
+ "issues": [
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0039"
+}

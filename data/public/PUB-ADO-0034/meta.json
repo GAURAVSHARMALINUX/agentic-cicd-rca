@@ -1,0 +1,21 @@
+{
+ "run_id": "PUB-ADO-0034",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-rest-api-specs",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "SDK Validation - Rust",
+ "build_id": 7206578,
+ "job_name": "Job",
+ "failed_step": "Generate SDK",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7206578",
+ "commit_sha": "036d9541e6f4fbab44a9a93ee6dcd10fd641d208",
+ "finished_at": "2026-12-21T11:02:28.8891287Z",
+ "agent_os": "linux",
+ "log_sha256": "456f3136788af6b75bc25121c20fc62c2971fac792c472a6e42725e65994f5f6",
+ "log_line_count": 764,
+ "issues": [],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0010"
+}

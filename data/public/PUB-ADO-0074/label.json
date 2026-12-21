@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0074",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/inference-server-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "3e00c4912cb45c5935394ee73d117ec7597e27329da3e5adc54b72ad705fdd7a",
+  "log_line_count": 1933,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1653338",
+  "commit_sha": "5435700843873882024c46b266bbf3316c4e715b"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "version_conflict",
+ "root_cause": "inference-server 1.3.3 requires werkzeug~=3.0 but the test env resolved werkzeug 2.3.8, so pip check fails and the package is marked broken.",
+ "suggested_fix": "Add werkzeug >=3.0,<4 to the run requirements so the solver installs a compatible version.",
+ "evidence": [
+  {
+   "line_start": 1878,
+   "line_end": 1878,
+   "role": "cause",
+   "text": "inference-server 1.3.3 has requirement werkzeug~=3.0, but you have werkzeug 2.3.8."
+  },
+  {
+   "line_start": 1910,
+   "line_end": 1910,
+   "role": "symptom",
+   "text": "conda_build.exceptions.CondaBuildUserError: TESTS FAILED: inference-server-1.3.3-pyhd8ed1ab_0.conda"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

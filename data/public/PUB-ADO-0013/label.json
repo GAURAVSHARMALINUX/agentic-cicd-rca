@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0013",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-rest-api-specs",
+  "job_name": "Verify package availability AzureSdkForJs",
+  "failed_step": "Fetch locked packages from https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/",
+  "log_sha256": "17fd78462e36501c414df29b3cb9796d793303bc722ed5f856f53e8d9dfdfc16",
+  "log_line_count": 855,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202921",
+  "commit_sha": "73c2608a42928144f6fada7d15c8ad39ad40a50a"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "mirror_unavailable",
+ "root_cause": "The package-availability check finds that a locked typespec-client-generator-cli tarball returns HTTP 404 from the Azure Artifacts feed.",
+ "suggested_fix": "Re-ingest the missing package version into the feed from npmjs.",
+ "evidence": [
+  {
+   "line_start": 815,
+   "line_end": 815,
+   "role": "cause",
+   "text": "╰─▶ Tarball server returned HTTP 404 for https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/@azure-tools/typespec-client-generator-cli/-/typespec-client-generator-cli-0.34.0.tgz"
+  },
+  {
+   "line_start": 818,
+   "line_end": 818,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

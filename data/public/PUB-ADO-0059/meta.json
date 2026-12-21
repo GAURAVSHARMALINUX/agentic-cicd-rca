@@ -1,0 +1,24 @@
+{
+ "run_id": "PUB-ADO-0059",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/maui",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "maui-pr-devicetests",
+ "build_id": 1738936,
+ "job_name": "Android API 33 core coreclr",
+ "failed_step": "Run Android tests directly",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1738936",
+ "commit_sha": "37e4994f8dd0f3d3066a245a84d202822030f181",
+ "finished_at": "2026-12-18T22:31:34.7532208Z",
+ "agent_os": "linux",
+ "log_sha256": "8c4f24040998bdca9d4a10de9ff265c5b4fdc1dab418bb8039e39ff109f934b3",
+ "log_line_count": 16198,
+ "issues": [
+  "Test suite had 1 failure(s).",
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9103"
+}

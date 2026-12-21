@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0076",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/gdal-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "gdal-feedstock",
+ "build_id": 1641742,
+ "job_name": "linux linux_ppc64le_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1641742",
+ "commit_sha": "1ca4310ffad0ec4cdeab287cfe428b5338584159",
+ "finished_at": "2026-12-07T07:38:14.5260658Z",
+ "agent_os": "linux",
+ "log_sha256": "6383f67f37a02a0f03132d7d9e30b845ebb56feb55c3e9a3665935460594aa52",
+ "log_line_count": 18895,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0074"
+}

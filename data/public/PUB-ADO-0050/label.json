@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0050",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/basemap-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "3b35a96a4a8723d86af561894c856bf7cf03c53ff78a618ce02c92b41605001c",
+  "log_line_count": 3187,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1650205",
+  "commit_sha": "3bb4e8b74ad451b7c27b49743d801ecad2fdd4f4"
+ },
+ "category": "CODE",
+ "subcategory": "compile_error",
+ "root_cause": "basemap's C extension uses PyDataType_TYPEOBJ, which is not declared by the NumPy headers in the build env, so gcc fails with an implicit declaration error.",
+ "suggested_fix": "Update the generated _geoslib.c / Cython sources for the NumPy 2 C API, or pin numpy to the version the sources were generated for.",
+ "evidence": [
+  {
+   "line_start": 2990,
+   "line_end": 2990,
+   "role": "cause",
+   "text": "src/_geoslib.c:3668:15: error: implicit declaration of function 'PyDataType_TYPEOBJ'; did you mean 'PyDataType_FIELDS'? [-Wimplicit-function-declaration]"
+  },
+  {
+   "line_start": 3166,
+   "line_end": 3166,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

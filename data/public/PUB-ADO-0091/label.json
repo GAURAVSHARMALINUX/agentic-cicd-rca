@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0091",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "linux-x64 release Runtime_Release ",
+  "failed_step": "Build product",
+  "log_sha256": "a28f0f84c844d48a5b318de2995be0eb226cce57e2396a1d289adc44ee2d91e8",
+  "log_line_count": 6099,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742289",
+  "commit_sha": "2b8ba337c1c03fc0ba2d33e3f2784618ca521861"
+ },
+ "category": "CODE",
+ "subcategory": "compile_error",
+ "root_cause": "The PR's change to MsQuicConfiguration.cs declares a local variable twice and passes a possibly null argument, so the C# compiler fails.",
+ "suggested_fix": "Fix the duplicated local variable and the nullable argument in MsQuicConfiguration.cs.",
+ "evidence": [
+  {
+   "line_start": 5964,
+   "line_end": 5964,
+   "role": "cause",
+   "text": "/__w/1/s/src/libraries/System.Net.Quic/src/System/Net/Quic/Internal/MsQuicConfiguration.cs(243,49): error CS0128: A local variable or function named 'certificateCopy' is already defined in this scope [/__w/1/s/src/libraries/System.Net.Quic/src/System.Net.Quic.csproj::TargetFramework=net12.0-unix]"
+  },
+  {
+   "line_start": 5979,
+   "line_end": 5979,
+   "role": "symptom",
+   "text": "Build FAILED."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

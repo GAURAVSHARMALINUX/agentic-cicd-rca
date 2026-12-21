@@ -1,0 +1,25 @@
+{
+ "run_id": "PUB-ADO-0086",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/aspnetcore",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "aspnetcore-components-e2e",
+ "build_id": 1731675,
+ "job_name": "Test: Blazor E2E tests on Linux (client and WebAssembly)",
+ "failed_step": "Run E2E tests (client and WebAssembly)",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1731675",
+ "commit_sha": "4c7e83f8f13eea627ce0b2148877adbf3b5892df",
+ "finished_at": "2026-12-18T01:32:50.3599191Z",
+ "agent_os": "linux",
+ "log_sha256": "f3f277d0b49bdb85b8b25cb4dc7bceb15c3b6fae470ec59387ef325100030a22",
+ "log_line_count": 2212,
+ "issues": [
+  "Free memory is lower than 5%; Currently used: 95.93%",
+  "The agent worker exited with code 137, which means it ran out of memory. Make sure the agent (container) host has sufficient memory configured.",
+  "Exit code 137 returned from process: file name '/bin/docker', arguments 'exec -i -u 2001  -w /home/cloudtest_azpcontainer e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a /__a/externals/node24/bin/node /__w/_temp/containerHandlerInvoker.js'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9101"
+}

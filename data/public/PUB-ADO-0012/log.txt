@@ -1,0 +1,231 @@
+##[section]Starting: Source-Build (Managed_MonoRuntime)
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 843'
+Agent machine name: '529ffef7c000001'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.3
+Interactive Mode: True
+Request Id: 2b1bba90-c250-4b8b-ab52-c3b86ef85842
+Pool Name: NetCore-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Initialize containers
+DockerActionRetries variable value: True
+##[command]/bin/docker version --format '{{.Server.APIVersion}}'
+'1.44'
+Docker daemon API version: '1.44'
+##[command]/bin/docker version --format '{{.Client.APIVersion}}'
+'1.44'
+Docker client API version: '1.44'
+##[command]/bin/docker ps --all --quiet --no-trunc --filter "label=4984f8"
+##[command]/bin/docker network prune --force --filter "label=4984f8"
+Pulling container image: mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+DockerActionRetries variable value: True
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+centos-stream9: Pulling from dotnet-buildtools/prereqs
+2300a2407e38: Pulling fs layer
+76bce1740029: Pulling fs layer
+2300a2407e38: Verifying Checksum
+2300a2407e38: Download complete
+2300a2407e38: Pull complete
+76bce1740029: Verifying Checksum
+76bce1740029: Download complete
+76bce1740029: Pull complete
+Digest: sha256:346cdb8a9cc7c5409054bb840b6e1a69901fcabab79822fbe5506f0c5b5ed365
+Status: Downloaded newer image for mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+Final exit code for Docker pull: 0
+##[command]/bin/docker info -f "{{range .Plugins.Network}}{{println .}}{{end}}"
+bridge
+host
+ipvlan
+macvlan
+null
+overlay
+##[command]/bin/docker network create --label 4984f8 vsts_network_1933bb01b7834512a6c703744e983214
+289edd8d21569e115c0493ebf2ba61aa5e0b0f92c7da2860016a98720c49699d
+##[command]/bin/docker inspect --format="{{index .Config.Labels \"com.azure.dev.pipelines.agent.handler.node.path\"}}" mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9
+Creating Docker container...
+##[command]/bin/docker create --name 6b3ea4439eda488e97c3e4b5ec63ba8d_mcrmicrosoftcomdotnetbuildtoolsprereqscentosstream9_b90c39 --label 4984f8 --network vsts_network_1933bb01b7834512a6c703744e983214  -v "/mnt/vss/_work/1":"/__w/1" -v "/mnt/vss/_work/_temp":"/__w/_temp" -v "/mnt/vss/_work/_tasks":"/__w/_tasks" -v "/mnt/vss/_work/_tool":"/__t" -v "/usr/local/vss-agent/5.282.0/externals":"/__a/externals":ro -v "/mnt/vss/_work/.taskkey":"/__w/.taskkey" mcr.microsoft.com/dotnet-buildtools/prereqs:centos-stream9 bash -c "sleep infinity"
+bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5
+Starting Docker container...
+DockerActionRetries variable value: True
+##[command]/bin/docker start bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5
+bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5
+Final exit code for Docker start: 0
+Container started successfully
+##[command]/bin/docker ps --all --filter id=bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 Up Less than a second
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 bash -c "/__a/externals/node24/bin/node --version"
+[Container] Selected Node version: Node24 (Strategy: Node24Strategy)
+Container node selection: Node24 - Node24 available in container via UseNode24ToStartContainer knob
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 sh -c "command -v bash"
+##[command]whoami 
+cloudtest
+##[command]id -u cloudtest
+2001
+##[command]id -g cloudtest
+2001
+##[command]id -gn cloudtest
+cloudtest
+Try to create a user with UID '2001' inside the container.
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 bash -c "getent passwd 2001 | cut -d: -f1 "
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 bash -c "if [[ -e '/etc/alpine-release' ]]; then echo 'Alpine-based image detected.'; fi"
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 useradd -m -u 2001 cloudtest_azpcontainer
+Grant user 'cloudtest_azpcontainer' SUDO privilege and allow it run any command without authentication.
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 groupadd azure_pipelines_sudo
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 usermod -a -G azure_pipelines_sudo cloudtest_azpcontainer
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 su -c "echo '%azure_pipelines_sudo ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers"
+##[command]/bin/docker exec  bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5 bash -c "/__a/externals/node24/bin/node -v"
+Container startup completed successfully
+##[section]Finishing: Initialize containers
+##[section]Starting: Checkout dotnet/fsharp@refs/pull/20941/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/fsharp (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/fsharp
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/fsharp.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/20941/merge:refs/remotes/pull/20941/merge
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: the remote end hung up unexpectedly
+##[warning]Git fetch failed with exit code 128, back off 1.854 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/20941/merge:refs/remotes/pull/20941/merge
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: the remote end hung up unexpectedly
+##[warning]Git fetch failed with exit code 128, back off 4.707 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/20941/merge:refs/remotes/pull/20941/merge
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+fatal: the remote end hung up unexpectedly
+##[error]Git fetch failed with exit code: 128
+##[section]Finishing: Checkout dotnet/fsharp@refs/pull/20941/merge to s
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[section]Starting: Publish BuildLogs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: BuildLogs_SourceBuild_Managed_MonoRuntime_Attempt1
+##[error]Path does not exist: /mnt/vss/_work/1/s/artifacts/log/Release
+##[section]Finishing: Publish BuildLogs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/fsharp@refs/pull/20941/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout dotnet/fsharp@refs/pull/20941/merge to s
+##[section]Starting: Stop Containers
+Stop and remove container: 6b3ea4439eda488e97c3e4b5ec63ba8d_mcrmicrosoftcomdotnetbuildtoolsprereqscentosstream9_b90c39
+##[command]/bin/docker rm --force bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5
+bdcdf024e8514bf4add0ee955382ce7ad7c6ac79bfebb9b09a01e61ba84f6ac5
+Remove container network: vsts_network_1933bb01b7834512a6c703744e983214
+##[command]/bin/docker network rm vsts_network_1933bb01b7834512a6c703744e983214
+vsts_network_1933bb01b7834512a6c703744e983214
+##[section]Finishing: Stop Containers
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Source-Build (Managed_MonoRuntime)

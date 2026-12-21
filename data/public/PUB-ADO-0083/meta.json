@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0083",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/napari-pystackreg-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "napari-pystackreg-feedstock",
+ "build_id": 1649998,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1649998",
+ "commit_sha": "146da616ba583c9886a9bde527a333812d634b4a",
+ "finished_at": "2026-12-17T13:18:03.8068875Z",
+ "agent_os": "linux",
+ "log_sha256": "d0b553e37111a0c6d53ea5d9327bd33cf376e27f51feb37ea8b46da1f3e3dd97",
+ "log_line_count": 567,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0017"
+}

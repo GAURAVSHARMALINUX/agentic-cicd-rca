@@ -1,0 +1,664 @@
+##[section]Starting: linux-x64 release CoreLib_Libraries_AnalyzersLinker
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 793'
+Agent machine name: '9e5abc84c000002'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 20.51.4.29
+Interactive Mode: True
+Request Id: 5e4abfb5-3e22-46b3-8c6f-8e62c5c21283
+Pool Name: NetCore-Public2
+Location: northcentralus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: Cache (2.282.1)
+Downloading task: CmdLine (2.283.0)
+Downloading task: CopyFiles (2.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Initialize containers
+DockerActionRetries variable value: True
+##[command]/bin/docker version --format '{{.Server.APIVersion}}'
+'1.44'
+Docker daemon API version: '1.44'
+##[command]/bin/docker version --format '{{.Client.APIVersion}}'
+'1.44'
+Docker client API version: '1.44'
+##[command]/bin/docker ps --all --quiet --no-trunc --filter "label=4984f8"
+##[command]/bin/docker network prune --force --filter "label=4984f8"
+Pulling container image: mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+DockerActionRetries variable value: True
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+mcr.microsoft.com/dotnet-buildtools/prereqs@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab: Pulling from dotnet-buildtools/prereqs
+517b871c26ea: Pulling fs layer
+96aae9022e0e: Pulling fs layer
+c3f6a8ed2784: Pulling fs layer
+2486aedb75d2: Pulling fs layer
+a869f0c0972d: Pulling fs layer
+98da7a400e0a: Pulling fs layer
+6ed614f34c0a: Pulling fs layer
+b926f4a44bff: Pulling fs layer
+ba2167ddc137: Pulling fs layer
+c293ba466d96: Pulling fs layer
+75be8aab03b4: Pulling fs layer
+2486aedb75d2: Waiting
+a869f0c0972d: Waiting
+98da7a400e0a: Waiting
+6ed614f34c0a: Waiting
+b926f4a44bff: Waiting
+ba2167ddc137: Waiting
+c293ba466d96: Waiting
+75be8aab03b4: Waiting
+96aae9022e0e: Download complete
+c3f6a8ed2784: Verifying Checksum
+c3f6a8ed2784: Download complete
+517b871c26ea: Verifying Checksum
+517b871c26ea: Download complete
+a869f0c0972d: Verifying Checksum
+a869f0c0972d: Download complete
+98da7a400e0a: Verifying Checksum
+98da7a400e0a: Download complete
+b926f4a44bff: Verifying Checksum
+b926f4a44bff: Download complete
+ba2167ddc137: Verifying Checksum
+ba2167ddc137: Download complete
+6ed614f34c0a: Verifying Checksum
+6ed614f34c0a: Download complete
+c293ba466d96: Verifying Checksum
+c293ba466d96: Download complete
+75be8aab03b4: Verifying Checksum
+75be8aab03b4: Download complete
+2486aedb75d2: Verifying Checksum
+2486aedb75d2: Download complete
+517b871c26ea: Pull complete
+96aae9022e0e: Pull complete
+c3f6a8ed2784: Pull complete
+2486aedb75d2: Pull complete
+a869f0c0972d: Pull complete
+98da7a400e0a: Pull complete
+6ed614f34c0a: Pull complete
+b926f4a44bff: Pull complete
+ba2167ddc137: Pull complete
+c293ba466d96: Pull complete
+75be8aab03b4: Pull complete
+Digest: sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+Status: Downloaded newer image for mcr.microsoft.com/dotnet-buildtools/prereqs@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+Final exit code for Docker pull: 0
+##[command]/bin/docker info -f "{{range .Plugins.Network}}{{println .}}{{end}}"
+bridge
+host
+ipvlan
+macvlan
+null
+overlay
+##[command]/bin/docker network create --label 4984f8 vsts_network_a5458f29ea1f4592931d7f4ca88a5436
+92fd6cc477a25691a8b983681cac9579540e99257de09212acc918f7daf62185
+##[command]/bin/docker inspect --format="{{index .Config.Labels \"com.azure.dev.pipelines.agent.handler.node.path\"}}" mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+Creating Docker container...
+##[command]/bin/docker create --name linux_x64_dev_innerloop_mcrmicrosoftcomdotnetbuildtoolsprereqsubuntu2604amd64sha256b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab_a5c6e6 --label 4984f8 --network vsts_network_a5458f29ea1f4592931d7f4ca88a5436  -v "/mnt/vss/_work/1":"/__w/1" -v "/mnt/vss/_work/_temp":"/__w/_temp" -v "/mnt/vss/_work/_tasks":"/__w/_tasks" -v "/mnt/vss/_work/_tool":"/__t" -v "/usr/local/vss-agent/5.282.0/externals":"/__a/externals":ro -v "/mnt/vss/_work/.taskkey":"/__w/.taskkey" mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab bash -c "sleep infinity"
+cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2
+Starting Docker container...
+DockerActionRetries variable value: True
+##[command]/bin/docker start cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2
+cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2
+Final exit code for Docker start: 0
+Container started successfully
+##[command]/bin/docker ps --all --filter id=cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 Up Less than a second
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 bash -c "/__a/externals/node24/bin/node --version"
+[Container] Selected Node version: Node24 (Strategy: Node24Strategy)
+Container node selection: Node24 - Node24 available in container via UseNode24ToStartContainer knob
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 sh -c "command -v bash"
+##[command]whoami 
+cloudtest
+##[command]id -u cloudtest
+2001
+##[command]id -g cloudtest
+2001
+##[command]id -gn cloudtest
+cloudtest
+Try to create a user with UID '2001' inside the container.
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 bash -c "getent passwd 2001 | cut -d: -f1 "
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 bash -c "if [[ -e '/etc/alpine-release' ]]; then echo 'Alpine-based image detected.'; fi"
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 useradd -m -u 2001 cloudtest_azpcontainer
+Grant user 'cloudtest_azpcontainer' SUDO privilege and allow it run any command without authentication.
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 groupadd azure_pipelines_sudo
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 usermod -a -G azure_pipelines_sudo cloudtest_azpcontainer
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 su -c "echo '%azure_pipelines_sudo ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers"
+##[command]/bin/docker exec  cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2 bash -c "/__a/externals/node24/bin/node -v"
+Container startup completed successfully
+##[section]Finishing: Initialize containers
+##[section]Starting: Checkout dotnet/runtime@main to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/runtime (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/runtime
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/runtime.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=20  +a268ae1458a33159602499e9490254383df152b8:refs/remotes/origin/a268ae1458a33159602499e9490254383df152b8
+remote: Enumerating objects: 64039, done.        
+remote: Counting objects:   0% (1/64039)        
+remote: Counting objects:   1% (641/64039)        
+remote: Counting objects:   2% (1281/64039)        
+remote: Counting objects:   3% (1922/64039)        
+remote: Counting objects:   4% (2562/64039)        
+remote: Counting objects:   5% (3202/64039)        
+remote: Counting objects:   6% (3843/64039)        
+remote: Counting objects:   7% (4483/64039)        
+remote: Counting objects:   8% (5124/64039)        
+remote: Counting objects:   9% (5764/64039)        
+remote: Counting objects:  10% (6404/64039)        
+remote: Counting objects:  11% (7045/64039)        
+remote: Counting objects:  12% (7685/64039)        
+remote: Counting objects:  13% (8326/64039)        
+remote: Counting objects:  14% (8966/64039)        
+remote: Counting objects:  15% (9606/64039)        
+remote: Counting objects:  16% (10247/64039)        
+remote: Counting objects:  17% (10887/64039)        
+remote: Counting objects:  18% (11528/64039)        
+remote: Counting objects:  19% (12168/64039)        
+remote: Counting objects:  20% (12808/64039)        
+remote: Counting objects:  21% (13449/64039)        
+remote: Counting objects:  22% (14089/64039)        
+remote: Counting objects:  23% (14729/64039)        
+remote: Counting objects:  24% (15370/64039)        
+remote: Counting objects:  25% (16010/64039)        
+remote: Counting objects:  26% (16651/64039)        
+remote: Counting objects:  27% (17291/64039)        
+remote: Counting objects:  28% (17931/64039)        
+remote: Counting objects:  29% (18572/64039)        
+remote: Counting objects:  30% (19212/64039)        
+remote: Counting objects:  31% (19853/64039)        
+remote: Counting objects:  32% (20493/64039)        
+remote: Counting objects:  33% (21133/64039)        
+remote: Counting objects:  34% (21774/64039)        
+remote: Counting objects:  35% (22414/64039)        
+remote: Counting objects:  36% (23055/64039)        
+remote: Counting objects:  37% (23695/64039)        
+remote: Counting objects:  38% (24335/64039)        
+remote: Counting objects:  39% (24976/64039)        
+remote: Counting objects:  40% (25616/64039)        
+remote: Counting objects:  41% (26256/64039)        
+remote: Counting objects:  42% (26897/64039)        
+remote: Counting objects:  43% (27537/64039)        
+remote: Counting objects:  44% (28178/64039)        
+remote: Counting objects:  45% (28818/64039)        
+remote: Counting objects:  46% (29458/64039)        
+remote: Counting objects:  47% (30099/64039)        
+remote: Counting objects:  48% (30739/64039)        
+remote: Counting objects:  49% (31380/64039)        
+remote: Counting objects:  50% (32020/64039)        
+remote: Counting objects:  51% (32660/64039)        
+remote: Counting objects:  52% (33301/64039)        
+remote: Counting objects:  53% (33941/64039)        
+remote: Counting objects:  54% (34582/64039)        
+remote: Counting objects:  55% (35222/64039)        
+remote: Counting objects:  56% (35862/64039)        
+remote: Counting objects:  57% (36503/64039)        
+remote: Counting objects:  58% (37143/64039)        
+remote: Counting objects:  59% (37784/64039)        
+remote: Counting objects:  60% (38424/64039)        
+remote: Counting objects:  61% (39064/64039)        
+remote: Counting objects:  62% (39705/64039)        
+remote: Counting objects:  63% (40345/64039)        
+remote: Counting objects:  64% (40985/64039)        
+remote: Counting objects:  65% (41626/64039)        
+remote: Counting objects:  66% (42266/64039)        
+remote: Counting objects:  67% (42907/64039)        
+remote: Counting objects:  68% (43547/64039)        
+remote: Counting objects:  69% (44187/64039)        
+remote: Counting objects:  70% (44828/64039)        
+remote: Counting objects:  71% (45468/64039)        
+remote: Counting objects:  72% (46109/64039)        
+remote: Counting objects:  73% (46749/64039)        
+remote: Counting objects:  74% (47389/64039)        
+remote: Counting objects:  75% (48030/64039)        
+remote: Counting objects:  76% (48670/64039)        
+remote: Counting objects:  77% (49311/64039)        
+remote: Counting objects:  78% (49951/64039)        
+remote: Counting objects:  79% (50591/64039)        
+remote: Counting objects:  80% (51232/64039)        
+remote: Counting objects:  81% (51872/64039)        
+remote: Counting objects:  82% (52512/64039)        
+remote: Counting objects:  83% (53153/64039)        
+remote: Counting objects:  84% (53793/64039)        
+remote: Counting objects:  85% (54434/64039)        
+remote: Counting objects:  86% (55074/64039)        
+remote: Counting objects:  87% (55714/64039)        
+remote: Counting objects:  88% (56355/64039)        
+remote: Counting objects:  89% (56995/64039)        
+remote: Counting objects:  90% (57636/64039)        
+remote: Counting objects:  91% (58276/64039)        
+remote: Counting objects:  92% (58916/64039)        
+remote: Counting objects:  93% (59557/64039)        
+remote: Counting objects:  94% (60197/64039)        
+remote: Counting objects:  95% (60838/64039)        
+remote: Counting objects:  96% (61478/64039)        
+remote: Counting objects:  97% (62118/64039)        
+remote: Counting objects:  98% (62759/64039)        
+remote: Counting objects:  99% (63399/64039)        
+remote: Counting objects: 100% (64039/64039)        
+remote: Counting objects: 100% (64039/64039), done.        
+remote: Compressing objects:   0% (1/41570)        
+remote: Compressing objects:   1% (416/41570)        
+remote: Compressing objects:   2% (832/41570)        
+remote: Compressing objects:   3% (1248/41570)        
+remote: Compressing objects:   4% (1663/41570)        
+remote: Compressing objects:   4% (1997/41570)        
+remote: Compressing objects:   5% (2079/41570)        
+remote: Compressing objects:   6% (2495/41570)        
+remote: Compressing objects:   7% (2910/41570)        
+remote: Compressing objects:   8% (3326/41570)        
+remote: Compressing objects:   9% (3742/41570)        
+remote: Compressing objects:  10% (4157/41570)        
+remote: Compressing objects:  11% (4573/41570)        
+remote: Compressing objects:  11% (4915/41570)        
+remote: Compressing objects:  12% (4989/41570)        
+remote: Compressing objects:  13% (5405/41570)        
+remote: Compressing objects:  14% (5820/41570)        
+remote: Compressing objects:  15% (6236/41570)        
+remote: Compressing objects:  16% (6652/41570)        
+remote: Compressing objects:  17% (7067/41570)        
+remote: Compressing objects:  18% (7483/41570)        
+remote: Compressing objects:  18% (7569/41570)        
+remote: Compressing objects:  19% (7899/41570)        
+remote: Compressing objects:  20% (8314/41570)        
+remote: Compressing objects:  21% (8730/41570)        
+remote: Compressing objects:  22% (9146/41570)        
+remote: Compressing objects:  23% (9562/41570)        
+remote: Compressing objects:  24% (9977/41570)        
+error: RPC failed; curl 18 transfer closed with outstanding read data remaining
+fatal: protocol error: bad pack header
+##[warning]Git fetch failed with exit code 128, back off 4.36 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=20  +a268ae1458a33159602499e9490254383df152b8:refs/remotes/origin/a268ae1458a33159602499e9490254383df152b8
+remote: Enumerating objects: 64039, done.        
+remote: Counting objects:   0% (1/64039)        
+remote: Counting objects:   1% (641/64039)        
+remote: Counting objects:   2% (1281/64039)        
+remote: Counting objects:   3% (1922/64039)        
+remote: Counting objects:   4% (2562/64039)        
+remote: Counting objects:   5% (3202/64039)        
+remote: Counting objects:   6% (3843/64039)        
+remote: Counting objects:   7% (4483/64039)        
+remote: Counting objects:   8% (5124/64039)        
+remote: Counting objects:   9% (5764/64039)        
+remote: Counting objects:  10% (6404/64039)        
+remote: Counting objects:  11% (7045/64039)        
+remote: Counting objects:  12% (7685/64039)        
+remote: Counting objects:  13% (8326/64039)        
+remote: Counting objects:  14% (8966/64039)        
+remote: Counting objects:  15% (9606/64039)        
+remote: Counting objects:  16% (10247/64039)        
+remote: Counting objects:  17% (10887/64039)        
+remote: Counting objects:  18% (11528/64039)        
+remote: Counting objects:  19% (12168/64039)        
+remote: Counting objects:  20% (12808/64039)        
+remote: Counting objects:  21% (13449/64039)        
+remote: Counting objects:  22% (14089/64039)        
+remote: Counting objects:  23% (14729/64039)        
+remote: Counting objects:  24% (15370/64039)        
+remote: Counting objects:  25% (16010/64039)        
+remote: Counting objects:  26% (16651/64039)        
+remote: Counting objects:  27% (17291/64039)        
+remote: Counting objects:  28% (17931/64039)        
+remote: Counting objects:  29% (18572/64039)        
+remote: Counting objects:  30% (19212/64039)        
+remote: Counting objects:  31% (19853/64039)        
+remote: Counting objects:  32% (20493/64039)        
+remote: Counting objects:  33% (21133/64039)        
+remote: Counting objects:  34% (21774/64039)        
+remote: Counting objects:  35% (22414/64039)        
+remote: Counting objects:  36% (23055/64039)        
+remote: Counting objects:  37% (23695/64039)        
+remote: Counting objects:  38% (24335/64039)        
+remote: Counting objects:  39% (24976/64039)        
+remote: Counting objects:  40% (25616/64039)        
+remote: Counting objects:  41% (26256/64039)        
+remote: Counting objects:  42% (26897/64039)        
+remote: Counting objects:  43% (27537/64039)        
+remote: Counting objects:  44% (28178/64039)        
+remote: Counting objects:  45% (28818/64039)        
+remote: Counting objects:  46% (29458/64039)        
+remote: Counting objects:  47% (30099/64039)        
+remote: Counting objects:  48% (30739/64039)        
+remote: Counting objects:  49% (31380/64039)        
+remote: Counting objects:  50% (32020/64039)        
+remote: Counting objects:  51% (32660/64039)        
+remote: Counting objects:  52% (33301/64039)        
+remote: Counting objects:  53% (33941/64039)        
+remote: Counting objects:  54% (34582/64039)        
+remote: Counting objects:  55% (35222/64039)        
+remote: Counting objects:  56% (35862/64039)        
+remote: Counting objects:  57% (36503/64039)        
+remote: Counting objects:  58% (37143/64039)        
+remote: Counting objects:  59% (37784/64039)        
+remote: Counting objects:  60% (38424/64039)        
+remote: Counting objects:  61% (39064/64039)        
+remote: Counting objects:  62% (39705/64039)        
+remote: Counting objects:  63% (40345/64039)        
+remote: Counting objects:  64% (40985/64039)        
+remote: Counting objects:  65% (41626/64039)        
+remote: Counting objects:  66% (42266/64039)        
+remote: Counting objects:  67% (42907/64039)        
+remote: Counting objects:  68% (43547/64039)        
+remote: Counting objects:  69% (44187/64039)        
+remote: Counting objects:  70% (44828/64039)        
+remote: Counting objects:  71% (45468/64039)        
+remote: Counting objects:  72% (46109/64039)        
+remote: Counting objects:  73% (46749/64039)        
+remote: Counting objects:  74% (47389/64039)        
+remote: Counting objects:  75% (48030/64039)        
+remote: Counting objects:  76% (48670/64039)        
+remote: Counting objects:  77% (49311/64039)        
+remote: Counting objects:  78% (49951/64039)        
+remote: Counting objects:  79% (50591/64039)        
+remote: Counting objects:  80% (51232/64039)        
+remote: Counting objects:  81% (51872/64039)        
+remote: Counting objects:  82% (52512/64039)        
+remote: Counting objects:  83% (53153/64039)        
+remote: Counting objects:  84% (53793/64039)        
+remote: Counting objects:  85% (54434/64039)        
+remote: Counting objects:  86% (55074/64039)        
+remote: Counting objects:  87% (55714/64039)        
+remote: Counting objects:  88% (56355/64039)        
+remote: Counting objects:  89% (56995/64039)        
+remote: Counting objects:  90% (57636/64039)        
+remote: Counting objects:  91% (58276/64039)        
+remote: Counting objects:  92% (58916/64039)        
+remote: Counting objects:  93% (59557/64039)        
+remote: Counting objects:  94% (60197/64039)        
+remote: Counting objects:  95% (60838/64039)        
+remote: Counting objects:  96% (61478/64039)        
+remote: Counting objects:  97% (62118/64039)        
+remote: Counting objects:  98% (62759/64039)        
+remote: Counting objects:  99% (63399/64039)        
+remote: Counting objects: 100% (64039/64039)        
+remote: Counting objects: 100% (64039/64039), done.        
+remote: Compressing objects:   0% (1/41570)        
+remote: Compressing objects:   1% (416/41570)        
+remote: Compressing objects:   2% (832/41570)        
+remote: Compressing objects:   3% (1248/41570)        
+remote: Compressing objects:   4% (1663/41570)        
+remote: Compressing objects:   4% (1947/41570)        
+remote: Compressing objects:   5% (2079/41570)        
+remote: Compressing objects:   6% (2495/41570)        
+remote: Compressing objects:   7% (2910/41570)        
+remote: Compressing objects:   8% (3326/41570)        
+remote: Compressing objects:   9% (3742/41570)        
+remote: Compressing objects:   9% (4114/41570)        
+remote: Compressing objects:  10% (4157/41570)        
+remote: Compressing objects:  11% (4573/41570)        
+remote: Compressing objects:  12% (4989/41570)        
+remote: Compressing objects:  13% (5405/41570)        
+remote: Compressing objects:  14% (5820/41570)        
+remote: Compressing objects:  15% (6236/41570)        
+remote: Compressing objects:  16% (6652/41570)        
+remote: Compressing objects:  17% (7067/41570)        
+remote: Compressing objects:  17% (7114/41570)        
+remote: Compressing objects:  18% (7483/41570)        
+remote: Compressing objects:  19% (7899/41570)        
+remote: Compressing objects:  20% (8314/41570)        
+remote: Compressing objects:  21% (8730/41570)        
+remote: Compressing objects:  22% (9146/41570)        
+remote: Compressing objects:  23% (9562/41570)        
+remote: Compressing objects:  24% (9977/41570)        
+remote: Compressing objects:  25% (10393/41570)        
+remote: Compressing objects:  26% (10809/41570)        
+remote: Compressing objects:  26% (10893/41570)        
+remote: Compressing objects:  27% (11224/41570)        
+remote: Compressing objects:  28% (11640/41570)        
+remote: Compressing objects:  29% (12056/41570)        
+remote: Compressing objects:  30% (12471/41570)        
+remote: Compressing objects:  31% (12887/41570)        
+remote: Compressing objects:  32% (13303/41570)        
+remote: Compressing objects:  33% (13719/41570)        
+remote: Compressing objects:  34% (14134/41570)        
+remote: Compressing objects:  35% (14550/41570)        
+error: RPC failed; curl 18 transfer closed with outstanding read data remaining
+fatal: protocol error: bad pack header
+##[warning]Git fetch failed with exit code 128, back off 3.151 seconds before retry.
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=20  +a268ae1458a33159602499e9490254383df152b8:refs/remotes/origin/a268ae1458a33159602499e9490254383df152b8
+fatal: unable to access 'https://github.com/dotnet/runtime/': Failed to connect to github.com port 443 after 31 ms: Could not connect to server
+##[error]Git fetch failed with exit code: 128
+##[section]Finishing: Checkout dotnet/runtime@main to s
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+##[section]Starting: Gather CMakeConfigureLog for publish to artifacts
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[error]Error: Not found SourceFolder: /__w/1/s/artifacts/obj
+##[section]Finishing: Gather CMakeConfigureLog for publish to artifacts
+##[section]Starting: Roslyn compiler cache stats
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /__w/_temp/ba443847-e296-4edf-b268-56058c7caaa3.sh
+Roslyn compiler cache statistics are unavailable.
+
+##[section]Finishing: Roslyn compiler cache stats
+##[section]Starting: Sccache stats
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+sccache --show-stats || true
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /__w/_temp/7bc828da-b369-4dc3-9fc5-5f80b0765dfe.sh
+/__w/_temp/7bc828da-b369-4dc3-9fc5-5f80b0765dfe.sh: line 1: sccache: command not found
+
+##[section]Finishing: Sccache stats
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['ROSLYN_CACHE_PATH'], ''))
+Expanded: and(False, ne(variables['ROSLYN_CACHE_PATH'], ''))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['ILLINK_EXPERIMENTAL_CACHE'], 'true'))
+Expanded: and(False, eq(variables['ILLINK_EXPERIMENTAL_CACHE'], 'true'))
+Result: False
+
+##[section]Starting: Gather logs for publish to artifacts
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[error]Error: Not found SourceFolder: /__w/1/s/artifacts/log
+##[section]Finishing: Gather logs for publish to artifacts
+##[section]Starting: Publish logs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: Logs_Build_Attempt1_linux__x64_release_CoreLib_Libraries_AnalyzersLinker
+##[error]Path does not exist: /mnt/vss/_work/1/a/artifacts/log
+##[section]Finishing: Publish logs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Sccache cache
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: Sccache cache
+##[section]Starting: ILLink task cache
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: ILLink task cache
+##[section]Starting: Roslyn compiler cache
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: Roslyn compiler cache
+##[section]Starting: Checkout dotnet/runtime@main to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout dotnet/runtime@main to s
+##[section]Starting: Stop Containers
+Stop and remove container: linux_x64_dev_innerloop_mcrmicrosoftcomdotnetbuildtoolsprereqsubuntu2604amd64sha256b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab_a5c6e6
+##[command]/bin/docker rm --force cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2
+cd97c969877b4535ac5a91316e1863f598f230fb2ba2244038e4647fa41bfee2
+Remove container network: vsts_network_a5458f29ea1f4592931d7f4ca88a5436
+##[command]/bin/docker network rm vsts_network_a5458f29ea1f4592931d7f4ca88a5436
+vsts_network_a5458f29ea1f4592931d7f4ca88a5436
+##[section]Finishing: Stop Containers
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: linux-x64 release CoreLib_Libraries_AnalyzersLinker

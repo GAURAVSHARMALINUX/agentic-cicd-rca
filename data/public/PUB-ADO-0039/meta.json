@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0039",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/lib-detect-testenv-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "lib-detect-testenv-feedstock",
+ "build_id": 1639368,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1639368",
+ "commit_sha": "0486c11816abee16bdb201e623f70cc237c58338",
+ "finished_at": "2026-12-03T10:06:41.4130236Z",
+ "agent_os": "linux",
+ "log_sha256": "2da24c8239b8d5232c95df49fdcbd815dcca99fc5314f3ba47dea3540c605db0",
+ "log_line_count": 1680,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9023"
+}

@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0035",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/astropy-feedstock",
+  "job_name": "linux linux_64_python3.11.____cpython",
+  "failed_step": "Run docker build",
+  "log_sha256": "91caa7ae8076469dc6a91fd415b20ba70b3f51c8f6bd852cc09594bea9fe947c",
+  "log_line_count": 9424,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1640338",
+  "commit_sha": "7a113eb467c99220bcf877bfb01e0ce347fa286b"
+ },
+ "category": "CODE",
+ "subcategory": "test_assertion",
+ "root_cause": "An astropy parquet round-trip test fails: the column dtype comes back as object instead of U3, so the package tests fail.",
+ "suggested_fix": "Investigate the parquet string dtype change (likely newer pyarrow) and fix or xfail the test.",
+ "evidence": [
+  {
+   "line_start": 8955,
+   "line_end": 8955,
+   "role": "cause",
+   "text": "E           AssertionError: assert dtype('O') == 'U3'"
+  },
+  {
+   "line_start": 9401,
+   "line_end": 9401,
+   "role": "symptom",
+   "text": "conda_build.exceptions.CondaBuildUserError: TESTS FAILED: astropy-7.2.0-pyhd8ed1ab_0.conda"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "DEPENDENCY"
+ ]
+}

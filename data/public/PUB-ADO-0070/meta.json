@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0070",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "runtime-coreclr superpmi-diffs",
+ "build_id": 1742655,
+ "job_name": "SuperPMI tpdiff linux x64",
+ "failed_step": "Copying superpmi.log of all partitions",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742655",
+ "commit_sha": "047247166ccc54f6b0f29eda5f6507d2a7a49f11",
+ "finished_at": "2026-12-21T14:04:10.2330462Z",
+ "agent_os": "linux",
+ "log_sha256": "d82aa491e2eb4e06d41b7daa43731e60ac39455ed24fa05592e15f8b64f8f3b7",
+ "log_line_count": 3490,
+ "issues": [
+  "Error: Not found SourceFolder: /mnt/vss/_work/1/s/artifacts/helixresults/"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-DN-0011"
+}

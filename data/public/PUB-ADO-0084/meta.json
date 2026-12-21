@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0084",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/r-pryr-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "r-pryr-feedstock",
+ "build_id": 1647207,
+ "job_name": "linux linux_ppc64le_r_base4.6",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1647207",
+ "commit_sha": "337b440a16af62fcab0d9efeda9e9c3c0dd96d71",
+ "finished_at": "2026-12-14T01:37:07.7612985Z",
+ "agent_os": "linux",
+ "log_sha256": "7e61abe1d6abb37101446bed19bdcc6c1b560857f23ba8b5a376daa33315dfbf",
+ "log_line_count": 1963,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0030"
+}

@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0025",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/arcade",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "arcade-pr",
+ "build_id": 1742009,
+ "job_name": "Linux Build_Debug",
+ "failed_step": "Unix Build / Publish",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742009",
+ "commit_sha": "ec25a7c82eb4efddbaf96db851a83077db9e1048",
+ "finished_at": "2026-12-21T05:24:25.509967Z",
+ "agent_os": "linux",
+ "log_sha256": "f42648dc5c8699330eafde148d9ed52d3931b290ec0d6e2236fe8a71ac526a99",
+ "log_line_count": 1020,
+ "issues": [
+  "src/Microsoft.DotNet.Build.Tasks.Feed.Tests/Microsoft.DotNet.Build.Tasks.Feed.Tests.csproj(0,0): error NU1109: Detected package downgrade: Microsoft.Extensions.FileSystemGlobbing from 11.0.0 to centrally defined 10.0.14. Update the centrally managed package version to a higher version. \n Microsoft.D",
+  "src/Microsoft.DotNet.Build.Tasks.Feed.Tests/Microsoft.DotNet.Build.Tasks.Feed.Tests.csproj(0,0): error NU1109: Detected package downgrade: Microsoft.Extensions.Http from 11.0.0 to centrally defined 10.0.14. Update the centrally managed package version to a higher version. \n Microsoft.DotNet.Build.Ta",
+  "src/Microsoft.DotNet.Build.Tasks.Feed.Tests/Microsoft.DotNet.Build.Tasks.Feed.Tests.csproj(0,0): error NU1109: Detected package downgrade: Microsoft.Extensions.Logging.Console from 11.0.0 to centrally defined 10.0.14. Update the centrally managed package version to a higher version. \n Microsoft.DotN",
+  "src/Microsoft.DotNet.Build.Tasks.Feed.Tests/Microsoft.DotNet.Build.Tasks.Feed.Tests.csproj(0,0): error NU1109: Detected package downgrade: System.Security.Cryptography.Pkcs from 11.0.1 to centrally defined 10.0.14. Update the centrally managed package version to a higher version. \n Microsoft.DotNet.",
+  "src/Microsoft.DotNet.Build.Tasks.Feed.Tests/Microsoft.DotNet.Build.Tasks.Feed.Tests.csproj(0,0): error NU1109: Detected package downgrade: System.Security.Cryptography.Xml from 11.0.0 to centrally defined 10.0.14. Update the centrally managed package version to a higher version. \n Microsoft.DotNet.B"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-DN-0038"
+}

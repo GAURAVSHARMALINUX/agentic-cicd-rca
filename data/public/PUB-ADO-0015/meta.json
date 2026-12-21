@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0015",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/staged-recipes",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "staged-recipes",
+ "build_id": 1651260,
+ "job_name": "linux_64",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651260",
+ "commit_sha": "dbeffa8c6decac315e3cb85dfb54248b1a035a1c",
+ "finished_at": "2026-12-19T02:03:40.8998758Z",
+ "agent_os": "linux",
+ "log_sha256": "b840c990e63321cee36869d671912b24b6199451b095c623d4e503e49519b420",
+ "log_line_count": 1025,
+ "issues": [
+  "Bash exited with code '128'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9019"
+}

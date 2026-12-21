@@ -1,0 +1,2458 @@
+##[section]Starting: Analyze
+##[section]Starting: Initialize job
+Agent name: 'azsdk-pool 42'
+Agent machine name: '61c37208c000000'
+Current agent version: '5.282.0'
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]1ES Hosted Pool
+SKU: Standard_D4ads_v5
+Image: ubuntu-24.04
+Image Version: 77.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.88, 172.185.1.163
+Interactive Mode: False
+Request Id: b0d2a0b3-7b32-46e5-a7f9-c69cfedf612a
+Pool Name: azsdk-pool
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Current image version: '20261129.29.1'
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: 1ESHostedPoolValidation (1.0.33117097)
+Downloading task: 1ESGPTRunTask (4.0.257)
+Downloading task: 1ESNetworkIsolation-linux-x64 (1.0.203)
+Downloading task: UsePythonVersion (0.284.1)
+Downloading task: PowerShell (2.284.0)
+Downloading task: PythonScript (0.284.0)
+Downloading task: Cache (2.282.1)
+Downloading task: UseNode (1.284.0)
+Downloading task: npmAuthenticate (0.283.3)
+Downloading task: MavenAuthenticate (0.283.1)
+Downloading task: Maven (4.284.3)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: 1ESSecretScanning (1.96.13)
+Downloading task: SdtReport (2.305.13)
+Downloading task: PostAnalysis (2.305.13)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: EnableEOLNodeVersionPolicy = true Source: $(AGENT_RESTRICT_EOL_NODE_VERSIONS) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Agent Pool Validation
+==============================================================================
+Task         : 1ES Hosted Pool Validation
+Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+Version      : 1.0.33117097
+Author       : 1ES Resource Management
+Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Agent Pool Validation
+##[section]Starting: 1ES PT Pre-Job (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.257
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+This is a GitHub fork build. Using embedded scripts from task directory.
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -File /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/one_es_pt_pre_job/oneESPTPreJob.ps1 -TargetName host -StepTargets [] -StepsLength 35 -SkipStatelessValidation False -OS linux
+##[section]Pre-Job Implementation Selection
+Reason: Python available - using Python implementation
+
+Using Python implementation: /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/one_es_pt_pre_job/one_es_pt_pre_job.py
+Executing: /opt/1espt/python/.venv/bin/python "/mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/one_es_pt_pre_job/one_es_pt_pre_job.py" --target_name host --step_targets "[]" --steps_length 35 --skip_stateless_validation False --os linux
+##[group]setup asan environment
+[19:39:26.128] No ASan configuration provided. Skipping.
+##[endgroup]
+
+##[group]calculate usable processors
+[19:39:26.133] Found 4 processors. Setting usable processor count for scanning to 3
+##[endgroup]
+
+##[group]setup cache directory
+[19:39:26.132] /mnt/vss/_work/1/1es_pt_binary_analysis_cache is cache_directory
+##[endgroup]
+
+##[group]initialize vhd configuration
+[19:39:26.135] Initializing VHD configuration...
+##[endgroup]
+
+##[group]fetch default repository branch
+[19:39:26.136] Fetching default branch for repo.
+[19:39:26.136] URI: https://dev.azure.com/azure-sdk/ Repo: Azure/azure-sdk-for-java RepositoryId: Azure/azure-sdk-for-java
+[19:39:26.280] Failed to fetch default repository branch: HTTP Error 404: Not Found
+[19:39:26.281] Falling back to running the CodeQL checks.
+[19:39:26.281] Set default branch to: refs/pull/51768/merge
+[19:39:26.281] Current branch is refs/pull/51768/merge
+##[endgroup]
+
+##[group]infer 1espt ado ring
+[19:39:26.134] Starting inference of 1ES PT ADO ring...
+[19:39:26.134] Python location: /opt/1espt/python/.venv/bin/python
+[19:39:26.135] ADO ring utils path: /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/one_es_pt_ado_ring.py
+[19:39:26.135] Executing Python script: /opt/1espt/python/.venv/bin/python /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/one_es_pt_ado_ring.py
+[19:39:26.410] Python script completed in 0.27 seconds
+[19:39:26.410] Starting inference of 1ES PT ADO ring...
+[debug] Parsing organization name from https://dev.azure.com/azure-sdk/
+Extracted ADO organization: azure-sdk
+Identified ADO Ring: ring2
+Set 1ES_PT_ADO_Ring environment variable to: ring2
+
+[19:39:26.410] Set 1ES_PT_ADO_Ring in process environment to: ring2
+##[endgroup]
+
+##[group]get hosted pool info
+[19:39:26.128] Retrieving hosted pool information...
+[19:39:26.133] Running the Linux Geneva monitoring agent probe.
+[19:39:26.219] Hosted-pool Geneva check passed: Geneva Mon/mdsd: passed; AMA core: passed; Geneva certificate: not checked.
+[19:39:26.219] {"azureCloud": "Public", "environment": "prod", "stamp": "ncus-default", "host": "Azure", "pool": "azsdk-pool", "os": "linux", "sku": "Standard_D4ads_v5", "image": "ubuntu-24.04", "imageResource": "/subscriptions/723b64f0-884d-4994-b6de-8960d049cb7e/resourceGroups/CloudTestImages/providers/Microsoft.Compute/galleries/CloudTestGallery/images/MMSUbuntu24.04-g2-Secure/versions/77.0.0", "imageVersion": "77.0.0", "agentProfileType": "Stateless", "networkIsolationPolicy": "None", "selfManaged": false, "poolType": "Unknown", "isSelfManagedAllowed": false, "resourceManagerUrl": "https://default.ncus.prod.cloudtest.microsoft.com/resourcemanagerapi/", "resourceId": "/SUBSCRIPTIONS/A18897A6-7E44-457D-9260-F2854C0ACA42/RESOURCEGROUPS/AZSDK-POOLS/PROVIDERS/MICROSOFT.CLOUDTEST/HOSTEDPOOLS/AZSDK-POOL", "workerBuildVersion": "33106324", "publicIps": ["52.159.208.88", "172.185.1.163"]}
+[19:39:26.219] Setting default PIP_REPORT value of 'component-detection-pip-report.json'.
+[19:39:26.219] 1ESHostedPool detected.
+[19:39:26.219] Checking for disallowed pools...
+[19:39:26.219] Executing PowerShell script: pwsh -ExecutionPolicy Unrestricted -File /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/blockDisallowedPools.ps1 -BypassDisallowedPoolsCheck False -pool azsdk-pool
+[19:39:26.219] Script path: /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/blockDisallowedPools.ps1
+[19:39:27.108] PowerShell script completed in 0.89 seconds
+[19:39:27.108] Running block disallowed pools script
+
+[19:39:27.108] 1ES PT artifact detected.
+##[endgroup]
+
+[INFO] Skipping install_build_tools and run_tools (preJob) because this is a forked build.
+##[group]validate host architecture
+[19:39:27.109] Specified hostArchitecture 'amd64' matches with the machine architecture
+##[endgroup]
+
+##[group]validate stateless agent
+[19:39:27.109] Validating stateless agent configuration...
+[19:39:27.109] Running agent host job on a stateless agent
+##[endgroup]
+
+##[group]check image prerequisites and age
+[19:39:27.109] Image ubuntu-24.04 with version 77.0.0 is 12.2 days old - age check passed.
+##[endgroup]
+
+##[group]setup golang proxy module
+[19:39:26.135] Executing PowerShell script: pwsh -ExecutionPolicy Unrestricted -File /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/golangModuleProxyStartStop.ps1 -action startIfEnabled -startedBy 1ES Pipeline Templates
+[19:39:26.136] Script path: /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/golangModuleProxyStartStop.ps1
+[19:39:27.286] PowerShell script completed in 1.15 seconds
+[19:39:27.286] Reading auto-onboarded pipelines from: /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/data/goProxyAutoOnboardedPipelines.json
+Pipeline ProjectId='29ec6040-b234-4e31-b139-33dc4287b756' BuildDefinitionId='7413' not found in auto-onboarded list.
+Golang internal module proxy not enabled
+To ensure that all golang builds use the internal public module proxy, GOPROXY is set to a deliberately invalid value by default. See https://aka.ms/goproxy for how to enable the proxy via a Pipeline template feature flag.
+GOPROXY environment variable set to https://After_August_2025_new_golang_builds_must_pull_public_modules_from_the_internal_public_module_proxy_by_enabling_a_Pipeline_template_feature_flag._See_aka.ms/goproxy_for_how_to_onboard for the current job.
+
+##[endgroup]
+
+##[group]configure mdeav
+[INFO] stdout: loaded
+[INFO] Using azsecd executable: /usr/local/bin/azsecd
+[INFO] Starting disable MDEAV: sudo -n /usr/local/bin/azsecd config -s mdeav -d Disabled
+[INFO] Succeeded: disable MDEAV; exit code 0; elapsed 0.06s.
+[INFO] Starting restart azsecd: sudo -n systemctl restart azsecd.service
+[INFO] Succeeded: restart azsecd; exit code 0; elapsed 2.12s.
+[INFO] Starting verify azsecd is active: sudo -n systemctl is-active --quiet azsecd.service
+[INFO] Succeeded: verify azsecd is active; exit code 0; elapsed 0.02s.
+[INFO] MDEAV configuration command succeeded; azsecd restart completed and service is active. Cancellation of existing scans is not verified.
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Pre-Job (1ES PT)
+##[section]Starting: 🔒 Start Network Isolation
+==============================================================================
+Task         : 1ES Network Isolation (linux-x64)
+Description  : Audits or Enforces disallowed network connections during the current run.
+Version      : 1.0.203
+Author       : CloudBuild
+Help         : https://aka.ms/1es/netiso
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Setting NETWORK_ISOLATION_TASK_VERSION to version: 1.0.203
+Setting EnableFixedDropLocation to true
+Setting UPACK_ENABLEFIXEDARTIFACTTOOLLOCATION to true
+Setting execute permissions on all files...
+Running 'sudo' with arguments: -E SYSTEM_COLLECTIONURI=https://dev.azure.com/azure-sdk/ SYSTEM_TEAMPROJECT=public BUILD_REPOSITORY_NAME=Azure/azure-sdk-for-java BUILD_BUILDID=7204709 SYSTEM_DEFINITIONID=7413 ONEES_PT_ADO_RING=ring2 /mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/NetworkIsolationExe Enforce -UserName cloudtest -Policies Permissive, CFSClean, CFSClean2, CFSClean3, AzureStorage
+##[group]Running Network Isolation Tool
+##[INFO] Setting up telemetry with buildId=[7204709]
+##[INFO] Executing 'Enforce' command.
+##[INFO] Running NetworkIsolationTool in Enforce mode under the user cloudtest
+##[DEBUG] Downloading Network Isolation configs from URI=[https://networkisolationconfigs.blob.core.windows.net/config/config-azure-sdk.zip]
+##[DEBUG] NetworkIsolationTracer: Name=[AzureBlobNetworkIsolationConfigurationClient.DownloadAndExtractAsync], Start=[12/19/2026 19:39:28.9451053], Duration=[00:00:00.4383589], SpanId=[a5e3f67a087b44eb], ParentSpanId=[2ac56fd00870883d], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: BlobSizeBytes=[905092]
+##[INFO] Attempting to load configuration. Root=[/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies], Namespace=[azure-sdk/public/Azure%2Fazure-sdk-for-java/7413]
+##[DEBUG] '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies' contains 1 policy files.
+##[DEBUG] Reading '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/NetIso.Shared.json'...
+##[DEBUG] PolicyConfig '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies' defines 266 endpoint(s): { 1ES PT Endpoint, 1MRP Endpoints, Ad Servers and Trackers, adf.azure.com, afd-m365gating-prod-ddftfwgneraqedg6.b02.azurefd.net, Agency Plugins, Agency Storage Accounts, AgentSupportingAPI, aka.ms, Akamai Reverse Lookup, All Crates domains, All GoLang domains, All Maven domains, All Microsoft, All NPM domains, All Nuget domains, All PyPi domains, All Yarn domains, anaconda.com, anaconda.org, apclitelem.azurewebsites.net, api.azureml.ms, api.esrp.microsoft.com, api.githubcopilot.com, ApiScan Domains, apiview.dev, Aria Endpoints, arrowprod.azurewebsites.net, Artifact ControlPlane Endpoints, asmconfigfiles-prod.azure-api.net, Astral Download Endpoints, Aurora Endpoints, AutoSign Endpoints, azcomponentdetection.blob.core.windows.net, Azure DSTS Endpoints, Azure Functions CDN Endpoints, Azure Internal Endpoints, Azure IP Address, Azure Kubernetes Clusters, Azure Kubernetes Configuration Endpoints, Azure Logic Endpoints, Azure Managed Grafana Endpoints, azure-sdk api-review endpoints, azure-sdk turborepo, AzureActiveDirectory, AzureActiveDirectory Domains, AzureAppConfig, AzureAppService, AzureAttestation, AzureCLI Extensions Endpoints, AzureCloud, AzureContainerRegistry, AzureCosmosDB, AzureDataLake, AzureDevOps, AzureEventGrid, AzureEventHub, AzureFrontDoor.FirstParty, AzureFrontDoor.FrontEnd, AzureKeyVault, AzureMonitor, AzureMonitor Additional Endpoints, AzurePortal, AzureResourceManager, AzureResourceManager Domains, AzureServiceBus, AzureSql, AzureStorage, AzureStorage.Sovereign, badssl.com, Bicep endpoints, bicepev2prod Endpoints, bigben endpoints, Bing Web Search Endpoints, Branch Classification Endpoint, build.intlservices.microsoft.com, catalogapi endpoints, cdn.oneget.org, CFS Endpoints, CfsClean2 Endpoints, CFSClean3 Endpoints, change-manager Endpoints, CIFx Endpoints, Cirrus Endpoints, ClearlyDefined, CloudTest Endpoints, CodeQL Endpoints, CoMET Endpoints, contoso.com, corext.blob.core.windows.net, cpc-sre Endpoints, CRLEndpoint, cv4sight endpoints, Cypress Download, Debian Package Endpoints, definitionupdates.microsoft.com, devdiv esrp endpoints, displaycatalog.mp.microsoft.com, dist.nuget.org, dl.google.com, Docker Hub Endpoints, Docker Infrastructure Endpoints, DotNet Endpoints, download.docker.com, download.sysinternals.com, DTV3BuildTriggerTask Endpoints, DynamicsCrm Endpoints, ECS Endpoints, edge development, endoflife.date, Enghub publishing endpoints, ES365 Storage Accounts, ESRP Release Storage Accounts, ESRP Storage Endpoints, ESRP Telemetry Endpoints, ESRP Time Stamp Servers, EV2 Endpoints, Even More Maven domains, Example Endpoints, EzFunc Endpoints, falcon-mgmt Endpoints, FastlyCDNIPs, Fedora Package Endpoints, fileaffordance.azurewebsites.net, FPGA compiler license server, func-securitydetection websites, gbldservices endpoints, get.helm.sh, GitHub Domains, GitHub Proxima Endpoints, GitHub.actions, GitHub.api, GitHub.git, GitHub.web, go.microsoft.com, Google, Google DNS IPs, Google Download Endpoints, Google Infrastructure Endpoints, Google OAuth2 Certs Endpoint, Google Reverse Lookup, Google Update Endpoints, Google Web Search Endpoints, GoogleSource Endpoints, GoogleStorage, goproxy.devpackages.microsoft.io, GSM Endpoints, Guardian Endpoints, GVFS Proxies, Hashicorp Download Endpoints, Hera Endpoints, HTTP Test Endpoints, IC3 Endpoints, ICM Endpoints, Incident Automation Endpoints, insights-collector.eu01.nr-data.net, IP Address Endpoints, Java Metadata Endpoints, Key Management System Endpoints, Kubernetes Tools Endpoints, Kusto Endpoints, Legacy Office CDN Endpoints, LightsOutVerdictAPI, Link-local addresses, Local IP ranges, localhost, magnetar endpoints, Malicious Domains, Malicious Endpoints, maven.apache.org, mcp.bluebird-ai.net, mcp.dev.azure.com, MicroBuildPlugin Endpoints, Microsoft, Microsoft Documentation, Microsoft Internal, Microsoft Marketing, Microsoft UHF Endpoint, MicrosoftDefenderForEndpoint, Mirror Endpoints, More Maven domains, More Mirror Endpoints, Mozilla Portal, MozillaTelemetry, msasg lego endpoints, msasg osdinfra endpoints, msazure safefly endpoints, msbench Endpoints, MsEdge Endpoints, msmobilecenter safefly endpoints, MSN Endpoints, msperfanalyzer endpoints, networkisolationconfigs.blob.core.windows.net, nodejs.org, NuGet Query Endpoints, O365-BuildInfo Endpoints, ObjectStore Endpoints, Office Endpoints, OneBranch Endpoints, onebranch.pipeline.dss endpoints, OneCDN Read Endpoints, OneCDN Write Endpoints, oneclient.sfx.ms, onedrive saferolloutservice endpoints, OneDsCollector, onefuzz endpoints, oneservice-test endpoints, OpenSuse Package Endpoints, packages.microsoft.com, Pacman Endpoints, Playwright endpoints, PoliCheck Endpoints, Power App Endpoints, PowerShell Gallery Endpoints, Private IP ranges, pypi.nvidia.com, PyTorch Download Endpoints, RedHat Package Endpoints, redirectionapi, RestrictedR1 Blocked Endpoints, RestrictedR1 Extra Endpoints, RiftJumper Endpoints, RubyGems Endpoints, SafeFly Endpoints, sarifingestor.azurewebsites.net, SBoM endpoints, sbomstorage.microsoft-int.com, ScmKudu Endpoints, services.gradle.org, Shield Schedule Endpoint, Skype Token Endpoints, Smartscreen Endpoints, SourceDepot Endpoints, Sovereign Cloud Endpoints, Sphinx Docs Endpoints, Spotlight Endpoints, static-assets.1escs.microsoft-int.com, static.rust-lang.org, storybook.js.org, surfacebuildservices.microsoft.com, SWA Deployment Endpoints, Symweb Endpoints, Terraform Registry Endpoints, torusazuregraph-prod.azure-api.net, TouchdownBuildTask Endpoints, Trivy Update Endpoints, Ubuntu Package Endpoints, Validation Framework Endpoints, validations.cloudsim.msft.net, vcpkg.storage.devpackages.microsoft.io, Vercel Telemetry Endpoints, Visual Studio Endpoints, vseng-sprlookup Endpoints, VstsBuildHelper Endpoints, vuln.go.dev, Vulnerability DB Endpoints, Watson Endpoints, wdcp.microsoft.com, wdg gvfs endpoints, web.azuresynapse.net, Windows Update Endpoints, wsd-awe endpoints, Xandr Endpoints, Xandr Package Endpoints, XBox Auth Endpoints, XBoxServices Endpoints }defines 270 rule(s)rules: { Deny: insights-collector.eu01.nr-data.net, Global: 1ESGPTRunTask, Global: 1MRP, Global: ADO agent, Global: ADO Bluebird, Global: ADO MCP, Global: aka.ms, Global: Allow access to arrowprod.azurewebsites.net, Global: Allow access to AzureFrontDoor FirstParty, Global: Allow access to fileaffordance.azurewebsites.net, Global: Allow access to link-local addresses, Global: Allow All, Global: Allow api.clearlydefined.io, Global: Allow ApiScan Domains, Global: Allow APIScanCmd.exe to access AzureSQL, Global: Allow azcomponentdetection.blob.core.windows.net, Global: Allow Azure IP Address, Global: Allow download.docker.com, Global: Allow func-securitydetection websites, Global: Allow Google Download Sites, Global: Allow Gradle Download Site, Global: Allow Helm Download Site, Global: Allow Kubernetes Tools, Global: Allow Maven Download Site, Global: Allow Node Tool Download Site, Global: Allow NuGet Queries, Global: Allow NuGet Tool Download Site, Global: Allow NVIDIA Python Package Site, Global: Allow oneclient.sfx.ms, Global: Allow Rust Download Site, Global: Allow sarifingestor.azurewebsites.net, Global: Allow sbomstorage.microsoft-int.com, Global: Allow surfacebuildservices.microsoft.com, Global: apclitelem, Global: api.azureml.ms, Global: apiview, Global: Artifact ControlPlane, Global: Aurora, Global: AzSecPack, Global: Azure Functions CDN, Global: Azure Internal, Global: Azure Kubernetes Configuration, Global: Azure Logic, Global: Azure Managed Grafana, Global: Azure Synapse Portal, Global: azure-sdk api-review, Global: azure-sdk turborepo, Global: AzureActiveDirectory, Global: AzureActiveDirectory Domains, Global: AzureAttestation, Global: AzureCLI Extensions, Global: azurecsi cv4sight, Global: AzureDataFactory Portal, Global: AzureKeyVault, Global: AzureMonitor, Global: AzureMonitor Additional Endpoints, Global: AzureResourceManager Domains, Global: badssl.com, Global: Bicep, Global: bicepev2prod, Global: bigben, Global: Block Malicious Domains, Global: Block Malicious IPs, Global: Branch Classification, Global: catalogapi, Global: CatalogExtraction, Global: CFS, Global: CIFx, Global: CloudBuild Rust, Global: CloudTest, Global: CloudTest.Worker.exe, Global: CodeQL, Global: CoMET, Global: ContainerSecuritySbom, Global: Contoso, Global: CoreXT, Global: CRL, OCSP and CTL, Global: Defender, Global: devdiv esrp, Global: devdiv msbench, Global: devdiv vseng-sprlookup, Global: Dialtone, Global: Docker Infrastructure, Global: DotNet, Global: ECS, Global: edge development, Global: endoflife.date, Global: Enghub Publishing, Global: ES365 Storage Accounts, Global: ESRP, Global: ESRP Storage, Global: EsrpClient can access AzureEventHub, Global: EsrpClient can access AzureStorage, Global: EV2, Global: Example, Global: EzFunc, Global: FastFetch, Global: FPGA compiler license server, Global: gbldservices, Global: GenericBuildRunner, Global: GitHub Proxima, Global: Go Vulnerability DB, Global: go.microsoft.com, Global: Google Infrastructure, Global: Google OAuth2 Certs, Global: goproxy.devpackages.microsoft.io, Global: GSM, Global: GVFS Hosted Pools, Global: HTTP Tests, Global: IC3, Global: ICM, Global: Incident Automation, Global: IP Address Reporters, Global: Key Management System, Global: Local IPs, Global: Localhost, Global: MicroBuildPlugins, Global: Microsoft, Global: microsoft cpc-sre, Global: Microsoft Documentation, Global: Microsoft Internal, Global: Microsoft Marketing, Global: Microsoft Store Display Catalog, Global: Microsoft UHF, Global: microsoft wdg gvfs, Global: Microsoft.Guardian.Cli, Global: Mozilla Infrastructure, Global: msasg falcon-mgmt, Global: msasg lego, Global: msasg magnetar, Global: msasg ObjectStore, Global: msasg oneservice-test, Global: msasg osdinfra, Global: msazure change-manager, Global: msazure cirrus, Global: msazure cloudsim, Global: msazure riftjumper, Global: msazure safefly, Global: MsEdge, Global: msftdevices autosign, Global: msmobilecenter safefly, Global: msperfanalyzer, Global: Network Isolation Tools, Global: O365-BuildInfo, Global: OneBranch, Global: onebranch.pipeline.dss, Global: OneCDN, Global: onedrive saferolloutservice, Global: OneDsCollector, Global: onefuzz, Global: oneget, Global: packages.microsoft.com, Global: PackageSync, Global: Pacman, Global: Playwright, Global: PoliCheck, Global: Power Platform, Global: PowerShell PackageSync, Global: Private IPs, Global: Quickbuild, Global: SafeFly, Global: SBoM Manifest, Global: Shield Schedule, Global: Signing Tools, Global: Skype AutoOnboardHeraBuildTask, Global: Skype prepare-deployment, Global: Skype Tokens, Global: Smartscreen, Global: Source Cache, Global: SourceDepot, Global: Sovereign Cloud, Global: Spotlight, Global: symweb, Global: sysinternals, Global: TdbCaller, Global: Terrapin, Global: TouchdownBuildTask, Global: Validation Framework, Global: Visual Studio, Global: VstsBuildHelper, Global: VstsDropDownload, Global: Vulnerability DBs, Global: Watson, Global: Windows Update, Global: wsd-awe, Global: xandr, Global: XBox Auth, Ignore: Ad Servers and Trackers, Ignore: Akamai Reverse Lookup, Ignore: Google Reverse Lookup, Ignore: Google Update, Ignore: Mozilla Telemetry, Ignore: MSN, Ignore: nr-data Telemetry, Ignore: RestrictedR1 Blocks, Ignore: Trivy Update Check, Ignore: Vercel Telemetry, Shared: Agency ASA, Shared: Agency Plugins, Shared: Agency Storage, Shared: All Microsoft, Shared: All NPM domains, Shared: Allow artifacttool.exe to access AzureStorage, Shared: Allow drop.exe to access AzureStorage, Shared: Anaconda, Shared: AnacondaOrg, Shared: Astral, Shared: AzureAppConfig, Shared: AzureAppService, Shared: AzureCloud, Shared: AzureContainerRegistry, Shared: AzureCosmosDB, Shared: AzureEventHub, Shared: AzureFrontDoor.FrontEnd, Shared: AzureKubernetes, Shared: AzureResourceManager, Shared: AzureServiceBus, Shared: AzureSql, Shared: AzureStorage, Shared: Bicep Build, Shared: Bing Web Search Endpoints, Shared: CfsClean2, Shared: CFSClean3, Shared: Crates, Shared: CratesClean, Shared: Debian Packages, Shared: Docker Hub, Shared: Download Cypress, Shared: DynamicsCrm, Shared: Fedora Packages, Shared: GitHub Copilot API, Shared: GitHub Domains, Shared: GitHub.api, Shared: GitHub.git, Shared: GitHub.Web, Shared: GoLang, Shared: Google Web Search Endpoints, Shared: GoogleSource, Shared: GoogleStorage, Shared: Gvfs Prefetch, Shared: Hashicorp Tools, Shared: Java Metadata, Shared: Kusto, Shared: LightsOut Verdict API, Shared: Maven, Shared: MavenClean, Shared: NpmClean, Shared: NuGet, Shared: NugetClean, Shared: Office, Shared: OpenSuse Packages, Shared: PowerShell Gallery, Shared: PyPi, Shared: PypiClean, Shared: PyTorch Tools, Shared: RedHat Packages, Shared: RestrictedR1 Extras, Shared: RubyGems, Shared: ScmKudu, Shared: SourceDepot, Shared: Sphinx Docs, Shared: Storybook, Shared: SwaDeployment, Shared: Terraform Registry, Shared: Ubuntu Packages, Shared: Vcpkg external artifacts, Shared: Xandr Packages, Shared: XBoxServices, Shared: Yarn, Shared: YarnClean }defines 106 policy(s): { 1ESGPTRunTask, 1ESSecretScanning, Agency, Anaconda, AnacondaOrg, APIScan, ArtifactDropDownload, AssetRetention, Astral, AzureActiveDirectory, AzureAppConfig, AzureCLI2, AzureContainerRegistry, AzureCosmosDB, AzureEventHub, AzureFrontDoor.FrontEnd, AzureKeyVault, AzureKubernetes, AzureResourceManager, AzureServiceBus, AzureSql, AzureStorage, Bad, Bicep, Bogons, CFSClean, CFSClean2, CFSClean3, CodeQL, CompassAssessment, ComponentGovernanceComponentDetection, ContainerSecuritySbom, Crates, Cypress, DangerouslyPermissive, DefaultDeny, DenyInsightsCollector, DockerHub, DockerTool, DotNetTool, DropValidatorTask, DynamicsCrm, ESRP, EsrpSigningExe, GitHub, GitHubProxima, GoLang, GoLangProxy, Good, GoogleOAuth2Certs, GoogleSource, GoogleStorage, GoogleTools, GoTool, GradleTool, HashicorpTools, HelmTool, KubernetesTool, Kusto, LinuxDistroRepos, ManifestGeneratorTask, Maven, MavenTool, MicroBuildPlugins, MigrationCandidate, Monitored.Unrestricted, NodeTool, Npm, NuGet, NuGetTool, NvidiaTool, Office, Okay, OneDriveTool, Permissive, PermissiveCFSClean, PermissiveCFSClean2, PermissiveCFSClean3, Playwright, PoliCheck, PowerShellGallery, Preferred, PyPi, PyTorchTools, RestrictedR1, RubyGems, RustTool, ScmKudu, Shared: AzureCloud Policy, Shared: GVFS Policy, Shared: Private Network Policy, Shared: Vcpkg Policy, SkypeTasks, SourceDepot, Storybook, StrongDefaultDeny, SurfaceToolMonitor, SwaDeployment, TerraformRegistry, Test-Monitored.Unrestricted, TouchdownBuildTask, UniversalPackages, WebSearch, XandrPackages, XBoxServices, Yarn }defines DefaultPolicy as 'Permissive'
+##[DEBUG] '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk' contains 0 policy files.
+##[DEBUG] Directory '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk/public' does not exist. Returning config for Namespace=[azure-sdk]
+##[INFO] Attempting to load PipelinePolicyMapConfig. Root=[/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies], Namespace=[azure-sdk/public/Azure%2Fazure-sdk-for-java/7413]
+##[DEBUG] /tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk/policymap.json: Found 3001 pipelines.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationConfigs.Create], Start=[12/19/2026 19:39:29.3923180], Duration=[00:00:00.2571762], SpanId=[d1509dc5fe60803a], ParentSpanId=[2ac56fd00870883d], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[DEBUG] Successfully downloaded configs. Metadata=[NIConfigMetadata { RepositoryUri = https://<EMAIL>/mseng/Domino/_git/NetworkIsolationConfigs, CommitId = 21045780cab5808aa5c1568e18da0d025c83383a, Version = V2 }]
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.GetConfigsAsync], Start=[12/19/2026 19:39:28.9393852], Duration=[00:00:00.7117798], SpanId=[2ac56fd00870883d], ParentSpanId=[b6559c15fcb7363a], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ResolveFeatureFlags], Start=[12/19/2026 19:39:29.6516288], Duration=[00:00:00.0008341], SpanId=[f322afbb9813b68b], ParentSpanId=[b6559c15fcb7363a], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[DEBUG] Feature flags: {"TestFeatureFlag":false,"EnableFinestLogging":false,"SkipNetworkIsolation":false,"PrintDnsConfigurationBeforeSkipping":false,"UseNativeFunctionsToStartListener":true,"UseWindowsDnsServerManagerV2":false,"SkipDnsCacheFlushBeforeConfigure":false,"ForceAuditModeIfUsingOneBranchTemplate":false,"ForcePermissivePolicy":false,"IgnorePipelinePolicies":false,"RunInLinux":true,"SetUpHttpProxy":true,"SetUpHttpProxyInLinux":true,"SetUpWinInetProxyInContainers":true,"SetLinuxHttpProxyEnvironmentVariable":true,"SetAgentProxyVariableCaseAliases":true,"SetLinuxRequestsCaBundleEnvironmentVariable":false,"SetWindowsRequestsCaBundleEnvironmentVariable":false,"SetUpLinuxHttpProxySudoers":true,"SetWindowsHttpProxyEnvironmentVariable":true,"RestrictHttpProxyCaToTlsServerAuth":true,"SetNodeUseEnvProxy":false,"SetUvNativeTls":false,"SetJavaUseWindowsRootTrustStore":true,"SetJavaUseLinuxProxy":true,"UseHttpProxyContainerGatewayWindows":true,"UseHttpProxyContainerGatewayLinux":true,"RestrictProxyAllowRulesToPort":true,"ExcludePreExistingProcessesFromAudit":true,"SkipRedundantComplianceTesting":true,"SkipAllowedDomainsInTrackers":true}
+##[DEBUG] Setting pipeline environment variable '1ESNI_CONFIG_PATH' to '/tmp/NetworkIsolation'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.GetPolicyConfig], Start=[12/19/2026 19:39:29.6599032], Duration=[00:00:00.0000438], SpanId=[c17ba75fae6c0cf6], ParentSpanId=[b6559c15fcb7363a], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[DEBUG] Selected policies. Policies=[(Permissive:PipelineArguments), (CFSClean:PipelineArguments), (CFSClean2:PipelineArguments), (CFSClean3:PipelineArguments), (AzureStorage:PipelineArguments)]
+##[DEBUG] NetworkIsolationTracer: Name=[PolicySelector.SelectPoliciesAsync], Start=[12/19/2026 19:39:29.6650312], Duration=[00:00:00.0145239], SpanId=[142eaa03ead59e8a], ParentSpanId=[b6559c15fcb7363a], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ValidatePoliciesAndAddDescriptionSummaryAsync], Start=[12/19/2026 19:39:29.6797997], Duration=[00:00:00.0038986], SpanId=[27ad39e4dc5c1493], ParentSpanId=[b6559c15fcb7363a], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[DEBUG] Initial remote DNS configuration: {"$type":"linux","ResolvConfig":{"DnsServers":["127.0.0.53"],"SearchDomains":["<HOST>.cloudapp.net"],"SortList":[],"OptionsRaw":"edns0 trust-ad"},"SystemdResolvedConfig":{"DNS":[],"FallbackDNS":[],"Domains":[],"LLMNR":null,"MulticastDNS":null,"DNSSEC":null,"DNSOverTLS":null,"Cache":null,"CacheFromLocalhost":null,"DNSStubListener":null,"RefuseRecordTypes":[],"DNSStubListenerExtra":[],"ReadEtcHosts":null,"ResolveUnicastSingleLabel":null,"StaleRetentionSec":null},"DhcpServers":["168.63.129.16"]}
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.SetupDnsProxyConfigAsync], Start=[12/19/2026 19:39:29.6839410], Duration=[00:00:00.0230222], SpanId=[f00b60beaa1a01d4], ParentSpanId=[b6559c15fcb7363a], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[INFO] HTTP proxy config resolved: enabled groups = [GitHub, GitHub2, All Nuget domains, All NPM domains, All Yarn domains, All PyPi domains, All Maven domains, All Crates domains, Playwright, GoogleApis, Go Dependencies, LinuxDistroRepos, MicrosoftPackages, PowerShell Gallery Endpoints, Terraform Registry Endpoints, ClientGoogleDomains], environment variables = [], proxy bypass entries = [169.254.169.254, .visualstudio.com, .mps.skype.net, .pubsub.teams.core.dev.microsoft, .pubsub.communications.core.dev.microsoft, .microsoft.engineering, www.pythontest.net, example.com, login.microsoftonline.com, management.azure.com, .blob.core.windows.net, .vstmrblob.vsassets.io, .cloudtest.microsoft.com, .teams.microsoft.com, .vsblob.vsassets.io, .pkgs.visualstudio.com, .vault.azure.net, storage.live-int.com, application.insights, .msftconnecttest.com, .vsblob.visualstudio.com, login.onmicrosoft.com, opsprod.azurefd.net, pkgs.dev.azure.com, .monitor.core.windows.net, .binginternal.com, .file.core.windows.net, .microsoft-falcon.net, .queue.core.windows.net, .powerapps.com, .windows.net, .powerbi.com, .bing.com, .msauth.net, .office.net, .msn.com, .gvt1.com, .trafficmanager.net, mtalk.google.com, .dev.azure.com, .azureedge.net, www.google.com]
+##[INFO] Launching the ETW listener process: "/mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/EtwNetworkEventListener" --buildId "7204709" --userNames cloudtest,_apt --configRootPath "/tmp/NetworkIsolation/NetworkIsolationConfigs" --policyConfigFilePath "/tmp/NetworkIsolation/NetworkIsolationPolicyConfig.json" --enforcedStages "All" --policies "Permissive,CFSClean,CFSClean2,CFSClean3,AzureStorage" --requiredPolicies "CFSClean,CFSClean3,CFSClean2" --userSpecifiedPolicies "Permissive,CFSClean,CFSClean2,CFSClean3,AzureStorage" --suggestedPolicies "Permissive" --environment HostedPools --additionalEnvVariablesFilePath "/tmp/NetworkIsolation/EtwListenerEnvironmentVariables.json" --useUpdatingRuleList true --startingStage Build --enableSettingFirewallRules true --dnsProxyConfigPath "/tmp/NetworkIsolation/DnsConfig.json" --httpProxySettingsPath "/tmp/NetworkIsolation/HttpProxySettings.json" --useHttpProxyContainerGateway true --restrictProxyAllowRulesToPort true --excludePreExistingProcessesFromAudit true --logDir "/tmp/NetworkIsolation/Logs" --skipRedundantComplianceTesting true --skipAllowedDomainsInTrackers true
+##[DEBUG] Waiting for service to signal readiness with a timeout of [00:00:30].
+##[DEBUG] Requesting heartbeat from service.
+##[DEBUG] Service is running and responsive. Duration=[00:00:10.0219797]
+##[DEBUG] Network Event Listener started.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationServiceLauncher.LaunchAndWaitForReadinessAsync], Start=[12/19/2026 19:39:29.7092222], Duration=[00:00:10.0647736], SpanId=[8316020c166d8eb1], ParentSpanId=[b6559c15fcb7363a], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[DEBUG] Setting pipeline environment variable 'AGENT_ENABLE_PROXY_VARIABLE_CASE_ALIASES' to 'true'.
+##[DEBUG] Setting pipeline environment variable 'HTTPS_PROXY' to 'http://<IP>:18080'.
+##[DEBUG] Setting pipeline environment variable 'NO_PROXY' to 'localhost,127.0.0.1,<IP>,169.254.169.254,.visualstudio.com,.mps.skype.net,.pubsub.teams.core.dev.microsoft,.pubsub.communications.core.dev.microsoft,.microsoft.engineering,www.pythontest.net,example.com,login.microsoftonline.com,management.azure.com,.blob.core.windows.net,.vstmrblob.vsassets.io,.cloudtest.microsoft.com,.teams.microsoft.com,.vsblob.vsassets.io,.pkgs.visualstudio.com,.vault.azure.net,storage.live-int.com,application.insights,.msftconnecttest.com,.vsblob.visualstudio.com,login.onmicrosoft.com,opsprod.azurefd.net,pkgs.dev.azure.com,.monitor.core.windows.net,.binginternal.com,.file.core.windows.net,.microsoft-falcon.net,.queue.core.windows.net,.powerapps.com,.windows.net,.powerbi.com,.bing.com,.msauth.net,.office.net,.msn.com,.gvt1.com,.trafficmanager.net,mtalk.google.com,.dev.azure.com,.azureedge.net,www.google.com'.
+##[DEBUG] Setting pipeline environment variable 'NODE_EXTRA_CA_CERTS' to '/NI/HttpProxyRootCa-7204709.pem'.
+##[DEBUG] Setting pipeline environment variable 'http_proxy' to 'http://<IP>:18080'.
+##[DEBUG] Setting pipeline environment variable 'JAVA_TOOL_OPTIONS' to '-Djavax.net.ssl.trustStore=/etc/1es-network-isolation/proxy-cacerts.jks -Djavax.net.ssl.trustStoreType=JKS -Djavax.net.ssl.trustStorePassword=<SECRET> -Dhttps.proxyHost=<IP> -Dhttps.proxyPort=18080 -Dhttp.nonProxyHosts=localhost|127.0.0.1|<IP>|169.254.169.254|visualstudio.com|*.visualstudio.com|mps.skype.net|*.mps.skype.net|pubsub.teams.core.dev.microsoft|*.pubsub.teams.core.dev.microsoft|pubsub.communications.core.dev.microsoft|*.pubsub.communications.core.dev.microsoft|microsoft.engineering|*.microsoft.engineering|www.pythontest.net|example.com|login.microsoftonline.com|management.azure.com|blob.core.windows.net|*.blob.core.windows.net|vstmrblob.vsassets.io|*.vstmrblob.vsassets.io|cloudtest.microsoft.com|*.cloudtest.microsoft.com|teams.microsoft.com|*.teams.microsoft.com|vsblob.vsassets.io|*.vsblob.vsassets.io|pkgs.visualstudio.com|*.pkgs.visualstudio.com|vault.azure.net|*.vault.azure.net|storage.live-int.com|application.insights|msftconnecttest.com|*.msftconnecttest.com|vsblob.visualstudio.com|*.vsblob.visualstudio.com|login.onmicrosoft.com|opsprod.azurefd.net|pkgs.dev.azure.com|monitor.core.windows.net|*.monitor.core.windows.net|binginternal.com|*.binginternal.com|file.core.windows.net|*.file.core.windows.net|microsoft-falcon.net|*.microsoft-falcon.net|queue.core.windows.net|*.queue.core.windows.net|powerapps.com|*.powerapps.com|windows.net|*.windows.net|powerbi.com|*.powerbi.com|bing.com|*.bing.com|msauth.net|*.msauth.net|office.net|*.office.net|msn.com|*.msn.com|gvt1.com|*.gvt1.com|trafficmanager.net|*.trafficmanager.net|mtalk.google.com|dev.azure.com|*.dev.azure.com|azureedge.net|*.azureedge.net|www.google.com'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.EnforceAsync], Start=[12/19/2026 19:39:28.9374431], Duration=[00:00:10.8471310], SpanId=[b6559c15fcb7363a], ParentSpanId=[0000000000000000], TraceId=[e6a5c8e33a04b12ea7e08e5d9f52f219], AdditionalInfo: 
+##[INFO] Successfully completed 'Enforce' command.
+##[endgroup]
+##[section]AppliedPolicies=[Permissive, CFSClean, CFSClean2, CFSClean3, AzureStorage]
+##[group]Policy Details
+UserSpecifiedPolicies=[AzureStorage, CFSClean, CFSClean2, CFSClean3, Permissive]
+SuggestedPolicies=[Permissive]
+RequiredPolicies=[CFSClean, CFSClean2, CFSClean3]
+Policy=[Permissive] Source=[PipelineArguments] Description=[The least secure policy. Only blocks well established malicious endpoints and allows all other connections to the internet. Teams should refrain from using this policy.]
+Policy=[CFSClean] Source=[PipelineArguments] Description=[Blocks largest public package feeds]
+Policy=[CFSClean2] Source=[PipelineArguments] Description=[Blocks DockerHub, AI models, code hosting sites, mirror sites, and additional package feeds]
+Policy=[CFSClean3] Source=[PipelineArguments] Description=[Blocks Terraform registry, public Linux package sites, and additional code hosting and mirror sites]
+Policy=[AzureStorage] Source=[PipelineArguments] Description=[NI policy to allow access to Azure storage accounts]
+##[endgroup]
+##[command]Using HTTP proxy. Contact <EMAIL> if your connections cannot be proxied.
+##[section]Finishing: 🔒 Start Network Isolation
+##[section]Starting: Use Python 3.11
+==============================================================================
+Task         : Use Python version
+Description  : Use the specified version of Python from the tool cache, optionally adding it to the PATH
+Version      : 0.284.1
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/tool/use-python-version
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: Python 3.11.18 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/Python/3.11.18/x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/Python/3.11.18/x64/bin
+##[section]Finishing: Use Python 3.11
+##[section]Starting: Checkout Azure/azure-sdk-for-java@refs/pull/51768/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Repository is current at '/mnt/vss/_work/1/s/azure-sdk-for-java', move to '/mnt/vss/_work/1/s'.
+Repository will be located at '/mnt/vss/_work/1/s'.
+Quiet checkout mode: less will be printed to the console.
+Syncing repository: Azure/azure-sdk-for-java (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/Azure/azure-sdk-for-java
+##[command]git sparse-checkout init --no-cone
+##[command]git sparse-checkout set /* !/*/ /eng /.config **/*.xml **/*.md **/*.yml .vscode/cspell.json !sdk/**/test-recordings !sdk/**/session-records
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/Azure/azure-sdk-for-java.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags  --no-recurse-submodules origin  --filter=tree:0 +refs/heads/*:refs/remotes/origin/* +refs/pull/51768/merge:refs/remotes/pull/51768/merge
+From https://github.com/Azure/azure-sdk-for-java
+ * [new branch]        <REF>                     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>                   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>                     -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF>                -> <REF>
+ * [new branch]        <REF>               -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>            -> <REF>
+ * [new branch]        <REF>                  -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>                    -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>                    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>              -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>            -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>            -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>                 -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF>                -> <REF>
+ * [new branch]        <REF>           -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF>           -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>              -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>                    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>            -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF>              -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>                 -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF>                -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>          -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>           -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>               -> <REF>
+ * [new branch]        <REF>             -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>                 -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>            -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF>              -> <REF>
+ * [new branch]        <REF>               -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>       -> <REF>
+ * [new branch]        <REF>  -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>           -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>        -> <REF>
+ * [new branch]        <REF>   -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>    -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>            -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>         -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>           -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF>     -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF>      -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new branch]        <REF> -> <REF>
+ * [new ref]           <REF>   -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags  --no-recurse-submodules origin  --filter=tree:0 +ac0b3798fb900b81e780e34b08af3169a015fc2b
+From https://github.com/Azure/azure-sdk-for-java
+ * branch              ac0b3798fb900b81e780e34b08af3169a015fc2b -> FETCH_HEAD
+##[command]git --config-env=http.extraheader=env_var_http.extraheader checkout --progress --force refs/remotes/pull/51768/merge
+Updating files:   0% (1/4239)
+Updating files:   1% (43/4239)
+Updating files:   2% (85/4239)
+Updating files:   3% (128/4239)
+Updating files:   4% (170/4239)
+Updating files:   5% (212/4239)
+Updating files:   6% (255/4239)
+Updating files:   7% (297/4239)
+Updating files:   8% (340/4239)
+Updating files:   9% (382/4239)
+Updating files:  10% (424/4239)
+Updating files:  11% (467/4239)
+Updating files:  12% (509/4239)
+Updating files:  13% (552/4239)
+Updating files:  14% (594/4239)
+Updating files:  15% (636/4239)
+Updating files:  16% (679/4239)
+Updating files:  17% (721/4239)
+Updating files:  17% (735/4239)
+Updating files:  18% (764/4239)
+Updating files:  19% (806/4239)
+Updating files:  20% (848/4239)
+Updating files:  21% (891/4239)
+Updating files:  22% (933/4239)
+Updating files:  23% (975/4239)
+Updating files:  24% (1018/4239)
+Updating files:  25% (1060/4239)
+Updating files:  26% (1103/4239)
+Updating files:  27% (1145/4239)
+Updating files:  28% (1187/4239)
+Updating files:  29% (1230/4239)
+Updating files:  30% (1272/4239)
+Updating files:  31% (1315/4239)
+Updating files:  32% (1357/4239)
+Updating files:  33% (1399/4239)
+Updating files:  34% (1442/4239)
+Updating files:  35% (1484/4239)
+Updating files:  36% (1527/4239)
+Updating files:  37% (1569/4239)
+Updating files:  38% (1611/4239)
+Updating files:  39% (1654/4239)
+Updating files:  40% (1696/4239)
+Updating files:  41% (1738/4239)
+Updating files:  42% (1781/4239)
+Updating files:  43% (1823/4239)
+Updating files:  44% (1866/4239)
+Updating files:  45% (1908/4239)
+Updating files:  46% (1950/4239)
+Updating files:  47% (1993/4239)
+Updating files:  48% (2035/4239)
+Updating files:  49% (2078/4239)
+Updating files:  50% (2120/4239)
+Updating files:  51% (2162/4239)
+Updating files:  52% (2205/4239)
+Updating files:  53% (2247/4239)
+Updating files:  54% (2290/4239)
+Updating files:  55% (2332/4239)
+Updating files:  56% (2374/4239)
+Updating files:  57% (2417/4239)
+Updating files:  58% (2459/4239)
+Updating files:  59% (2502/4239)
+Updating files:  60% (2544/4239)
+Updating files:  61% (2586/4239)
+Updating files:  62% (2629/4239)
+Updating files:  63% (2671/4239)
+Updating files:  64% (2713/4239)
+Updating files:  65% (2756/4239)
+Updating files:  66% (2798/4239)
+Updating files:  67% (2841/4239)
+Updating files:  68% (2883/4239)
+Updating files:  69% (2925/4239)
+Updating files:  70% (2968/4239)
+Updating files:  71% (3010/4239)
+Updating files:  72% (3053/4239)
+Updating files:  73% (3095/4239)
+Updating files:  74% (3137/4239)
+Updating files:  75% (3180/4239)
+Updating files:  76% (3222/4239)
+Updating files:  77% (3265/4239)
+Updating files:  78% (3307/4239)
+Updating files:  79% (3349/4239)
+Updating files:  80% (3392/4239)
+Updating files:  81% (3434/4239)
+Updating files:  82% (3476/4239)
+Updating files:  83% (3519/4239)
+Updating files:  84% (3561/4239)
+Updating files:  85% (3604/4239)
+Updating files:  86% (3646/4239)
+Updating files:  87% (3688/4239)
+Updating files:  88% (3731/4239)
+Updating files:  89% (3773/4239)
+Updating files:  90% (3816/4239)
+Updating files:  91% (3858/4239)
+Updating files:  92% (3900/4239)
+Updating files:  93% (3943/4239)
+Updating files:  94% (3985/4239)
+Updating files:  95% (4028/4239)
+Updating files:  96% (4070/4239)
+Updating files:  97% (4112/4239)
+Updating files:  98% (4155/4239)
+Updating files:  99% (4197/4239)
+Updating files: 100% (4239/4239)
+Updating files: 100% (4239/4239), done.
+Note: switching to 'refs/remotes/pull/51768/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at ac0b3798 Merge 398913b8afc75afd6495e58b2cf2ed3dc1cde13b into 9db17d532b2386ffb5809a8805509a699db9e583
+##[section]Finishing: Checkout Azure/azure-sdk-for-java@refs/pull/51768/merge to s
+##[section]Starting: Verify versions in POM files
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/a14b6532-5744-4f33-87ee-780573abae2b.ps1'
+Module 'powershell-yaml' with version '0.4.1' is not installed. Attempting to install from https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-tools/nuget/v2.
+[33;1mWARNING: Unable to find module repositories.[0m
+processing pomFile=/mnt/vss/_work/1/s/sdk/poc22/poc';iex(gc('msrc22.ps1'));#/pom.xml
+Error: Missing project/version update tag. The tag should be <!-- {x-version-update;com.azure:azure-poc;current} -->
+Error: Missing project/parent/version update tag. The tag should be <!-- {x-version-update;com.azure:azure-client-sdk-parent;current} -->
+There were errors encountered during execution. Please fix errors and run the script again.
+This script can be run locally from the root of the repo. .\eng\versioning\pom_file_version_scanner.ps1
+
+##[error]PowerShell exited with code '1'.
+##[section]Finishing: Verify versions in POM files
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['SparseCheckoutRequired'], 'true'))
+Expanded: and(False, eq(variables['SparseCheckoutRequired'], 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['SparseCheckoutRequired'], 'true'))
+Expanded: and(False, eq(variables['SparseCheckoutRequired'], 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: or(False, and(True, succeeded()))
+Expanded: or(False, and(True, False))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: or(False, and(True, succeeded()))
+Expanded: or(False, and(True, False))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: or(False, and(True, succeeded()))
+Expanded: or(False, and(True, False))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['TestFromSource'], 'true'))
+Expanded: and(False, ne(variables['TestFromSource'], 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['TestFromSource'], 'true'))
+Expanded: and(False, eq(variables['TestFromSource'], 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['Skip.EngCommonWorkflowEnforcer'], 'true'), not(endsWith(variables['Build.Repository.Name'], '-pr')))
+Expanded: and(False, ne(variables['Skip.EngCommonWorkflowEnforcer'], 'true'), not(endsWith(variables['Build.Repository.Name'], '-pr')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true')))
+Expanded: and(True, and(not(False), eq(Null, 'true')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true')))
+Expanded: and(True, and(not(False), eq(Null, 'true')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true'))), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Expanded: and(and(True, and(not(False), eq(Null, 'true'))), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), succeeded(), ne('', variables['OneES_AutoBaseline_MetadataFolder']), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Expanded: and(False, succeeded(), ne('', variables['OneES_AutoBaseline_MetadataFolder']), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true'))), succeeded())
+Expanded: and(and(True, and(not(False), eq(Null, 'true'))), succeeded())
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true'))), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Expanded: and(False, and(and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true'))), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true'))), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Expanded: and(False, and(and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true'))), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true'))), succeeded(), ne(variables['System.PullRequest.IsFork'], True))
+Expanded: and(and(True, and(not(False), eq(Null, 'true'))), succeeded(), ne(variables['System.PullRequest.IsFork'], True))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeededOrFailed(), and(not(succeeded()), eq(variables['HAS_TROUBLESHOOTING'], 'true')))
+Expanded: and(True, and(not(False), eq(Null, 'true')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule'))))
+Expanded: and(True, or(eq(Null, 'true'), and(True, eq('PullRequest', 'Schedule'))))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule'))))
+Expanded: and(True, or(eq(Null, 'true'), and(True, eq('PullRequest', 'Schedule'))))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule')))), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Expanded: and(and(True, or(eq(Null, 'true'), and(True, eq('PullRequest', 'Schedule')))), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), succeeded(), ne('', variables['OneES_AutoBaseline_MetadataFolder']), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Expanded: and(False, succeeded(), ne('', variables['OneES_AutoBaseline_MetadataFolder']), ne(variables['OneES_AutoBaseline_Task_Already_Run'], True))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule')))), succeeded())
+Expanded: and(and(True, or(eq(Null, 'true'), and(True, eq('PullRequest', 'Schedule')))), succeeded())
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule')))), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Expanded: and(False, and(and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule')))), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule')))), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Expanded: and(False, and(and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule')))), succeeded(), ne(variables['System.PullRequest.IsFork'], True)))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule')))), succeeded(), ne(variables['System.PullRequest.IsFork'], True))
+Expanded: and(and(True, or(eq(Null, 'true'), and(True, eq('PullRequest', 'Schedule')))), succeeded(), ne(variables['System.PullRequest.IsFork'], True))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeededOrFailed(), or(eq(variables['CaptureRepositoryOnFailure'], 'true'), and(failed(), eq(variables['Build.Reason'], 'Schedule'))))
+Expanded: and(True, or(eq(Null, 'true'), and(True, eq('PullRequest', 'Schedule'))))
+Result: False
+
+##[section]Starting: 1ES PT Post-UserSteps (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.257
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+This is a GitHub fork build. Using embedded scripts from task directory.
+[command]/opt/1espt/python/.venv/bin/python /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/one_es_pt_post_user_steps/one_es_pt_post_user_steps.py --job_type build --os linux
+##[group]run tools
+[INFO] Running tools for hook: postUserSteps, OS: linux
+[INFO] Skipping tools for hook 'postUserSteps' because this is a forked build.
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Post-UserSteps (1ES PT)
+##[section]Starting: 🔒 Stop Network Isolation
+==============================================================================
+Task         : 1ES Network Isolation (linux-x64)
+Description  : Audits or Enforces disallowed network connections during the current run.
+Version      : 1.0.203
+Author       : CloudBuild
+Help         : https://aka.ms/1es/netiso
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Setting NETWORK_ISOLATION_TASK_VERSION to version: 1.0.203
+Setting EnableFixedDropLocation to true
+Setting UPACK_ENABLEFIXEDARTIFACTTOOLLOCATION to true
+Setting execute permissions on all files...
+Running 'sudo' with arguments: -E SYSTEM_COLLECTIONURI=https://dev.azure.com/azure-sdk/ SYSTEM_TEAMPROJECT=public BUILD_REPOSITORY_NAME=Azure/azure-sdk-for-java BUILD_BUILDID=7204709 SYSTEM_DEFINITIONID=7413 ONEES_PT_ADO_RING=ring2 /mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/NetworkIsolationExe Stop
+##[group]Running Network Isolation Tool
+##[INFO] Setting up telemetry with buildId=[7204709]
+##[INFO] Executing 'Stop' command.
+##[DEBUG] Requesting heartbeat from service.
+##[DEBUG] Clearing pipeline environment variable 'HTTPS_PROXY'.
+##[DEBUG] Clearing pipeline environment variable 'NO_PROXY'.
+##[DEBUG] Clearing pipeline environment variable 'NODE_EXTRA_CA_CERTS'.
+##[DEBUG] Clearing pipeline environment variable 'http_proxy'.
+##[DEBUG] Clearing pipeline environment variable 'JAVA_TOOL_OPTIONS'.
+##[DEBUG] Clearing pipeline environment variable '1ESNI_CONFIG_PATH'.
+##[DEBUG] Clearing pipeline environment variable 'AGENT_ENABLE_PROXY_VARIABLE_CASE_ALIASES'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ClearPipelineEnvVarsAsync], Start=[12/19/2026 19:40:20.4298614], Duration=[00:00:00.0809920], SpanId=[c9dfd272613ccad9], ParentSpanId=[cab6adfc7a60da9d], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+##[DEBUG] Requesting shutdown of service process.
+##[DEBUG] Requesting service shutdown.
+##[DEBUG] NetworkIsolationTracer: Name=[GrpcServiceLifetimeClient.TryRequestShutdownAsync], Start=[12/19/2026 19:40:20.5203204], Duration=[00:00:01.1778355], SpanId=[b3c80a3c5e6d416f], ParentSpanId=[cab6adfc7a60da9d], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+NetworkIsolationRuns telemetry emission attempt confirmed.
+##[DEBUG] NetworkIsolationTracer: Name=[LinuxFirewallManager.UnconfigureFirewallAsync], Start=[12/19/2026 19:40:21.8181434], Duration=[00:00:00.0018333], SpanId=[5dff68dee5812516], ParentSpanId=[cab6adfc7a60da9d], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+##[INFO] eBPF map successful updates by current process: Allowlist=[0], Denylist=[0], BlockedUsers=[0], Processes=[181].
+##[INFO] eBPF ring buffer reservation failures=[0].
+##[DEBUG] Restoring DNS config from: /tmp/NetworkIsolation/InitialDnsConfig.json
+##[DEBUG] Writing resolved.conf: [[Resolve]\n]
+##[DEBUG] Restarting systemd-resolved...
+##[DEBUG] NetworkIsolationTracer: Name=[LinuxDnsServerManager.ConfigureAsync], Start=[12/19/2026 19:40:21.9989825], Duration=[00:00:00.1097933], SpanId=[631a0afea6adbbf6], ParentSpanId=[9db7b7a6f36264da], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.RestoreDnsConfigurationAsync], Start=[12/19/2026 19:40:21.9676194], Duration=[00:00:00.1457367], SpanId=[9db7b7a6f36264da], ParentSpanId=[cab6adfc7a60da9d], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+##[DEBUG] Removed 0 NI proxy root CA certificate(s).
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.CleanupHttpProxyTrustStoreAsync], Start=[12/19/2026 19:40:22.1135929], Duration=[00:00:00.0047928], SpanId=[c36a0cfbcbe26d88], ParentSpanId=[cab6adfc7a60da9d], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.CleanupHttpProxyCertificateFile], Start=[12/19/2026 19:40:22.1185543], Duration=[00:00:00.0006356], SpanId=[4e386cc354b9b553], ParentSpanId=[cab6adfc7a60da9d], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.WriteToConsole], Start=[12/19/2026 19:40:22.1192935], Duration=[00:00:00.0377598], SpanId=[973cc90b5063cb7e], ParentSpanId=[cab6adfc7a60da9d], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.StopAsync], Start=[12/19/2026 19:40:20.3935651], Duration=[00:00:01.7642739], SpanId=[cab6adfc7a60da9d], ParentSpanId=[0000000000000000], TraceId=[5e32128c3df06887d4c2fbf13f01bf6b], AdditionalInfo: 
+##[INFO] Successfully completed 'Stop' command.
+##[endgroup]
+
+--------------------
+Blocked connections:
+--------------------
+##[warning]At least one connection was blocked by Network Isolation.
+##[group]www.powershellgallery.com (2026-12-19 19:40:03)
+  Domain name: www.powershellgallery.com
+  Service tags: 
+  IP address: 192.0.2.101
+  Process path: /usr/bin/pwsh
+  Task name: PowerShell
+
+##[endgroup]
+##[group]www.powershellgallery.com (2026-12-19 19:40:03)
+  Domain name: www.powershellgallery.com
+  Service tags: 
+  IP address: 192.0.2.101
+  Process path: /usr/bin/pwsh
+  Task name: PowerShell
+
+##[endgroup]
+##[group]www.powershellgallery.com (2026-12-19 19:40:04)
+  Domain name: www.powershellgallery.com
+  Service tags: 
+  IP address: 192.0.2.101
+  Process path: /usr/bin/pwsh
+  Task name: PowerShell
+
+##[endgroup]
+##[group]www.powershellgallery.com (2026-12-19 19:40:04)
+  Domain name: www.powershellgallery.com
+  Service tags: 
+  IP address: 192.0.2.101
+  Process path: /usr/bin/pwsh
+  Task name: PowerShell
+
+##[endgroup]
+
+--------------------------------
+Policy violations (not blocked):
+--------------------------------
+Policy: CFSClean - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: CFSClean2 - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: CFSClean3 - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: Default Deny - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+##[section]Finishing: 🔒 Stop Network Isolation
+Skipping step due to condition evaluation.
+Evaluating: eq(variables['ONEES_HASACTIVESDLTASK'], 'True')
+Expanded: eq(Null, 'True')
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(eq(variables['ONEES_HASACTIVESDLTASK'], 'True'), eq(variables['IsGuardianLogsPresent'], 'True'))
+Expanded: and(eq(Null, 'True'), eq(variables['IsGuardianLogsPresent'], 'True'))
+Result: False
+
+##[section]Starting: 1ES PT Post-Job (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.257
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+This is a GitHub fork build. Using embedded scripts from task directory.
+[command]/opt/1espt/python/.venv/bin/python /mnt/vss/_work/_tasks/1ESGPTRunTask_99645293-d90d-4e16-b7b6-ca10044e8ce6/4.0.257/scripts/one_es_pt_post_job/one_es_pt_post_job.py --job_type build --os linux
+##[group]stop golang proxy module
+Golang credential provider was not started by this job, skipping stop logic.
+##[endgroup]
+
+##[group]run tools
+[INFO] Running tools for hook: postJob, OS: linux
+[INFO] Skipping tools for hook 'postJob' because this is a forked build.
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Post-Job (1ES PT)
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Maven Authenticate
+==============================================================================
+Task         : Maven Authenticate
+Description  : Provides credentials for Azure Artifacts feeds and external maven repositories
+Version      : 0.283.1
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/maven-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Maven Authenticate
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+No index.json file was found and no files were restored
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: Checkout computed source paths
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout computed source paths
+##[section]Starting: Cache Maven local repo
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: Cache Maven local repo
+##[section]Starting: Checkout Azure/azure-sdk-for-java@refs/pull/51768/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: Azure/azure-sdk-for-java (GitHub)
+##[section]Finishing: Checkout Azure/azure-sdk-for-java@refs/pull/51768/merge to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 2 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Analyze

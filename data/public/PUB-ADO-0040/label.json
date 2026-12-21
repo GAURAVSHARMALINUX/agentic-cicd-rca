@@ -1,0 +1,54 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0040",
+ "source": "public_ado",
+ "run": {
+  "project": "Microsoft/vcpkg",
+  "job_name": "arm64_android",
+  "failed_step": "Build a file list for all packages",
+  "log_sha256": "13f82ccae2dd7d0f6934e235b7baae0864e30e263d247cf928ede4741a361c13",
+  "log_line_count": 16399,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/vcpkg/public/_build/results?buildId=142943",
+  "commit_sha": "0531d8442846909ee572ddf1f09a8d2fab59f72b"
+ },
+ "category": "CREDENTIALS",
+ "subcategory": "permission_denied",
+ "root_cause": "npm gets 403 Forbidden from the vcpkg-ownersdb Azure Artifacts feed: the build identity lacks permission and npm reports the auth token as invalid.",
+ "suggested_fix": "Grant the build service identity Reader (or Collaborator for upstream saves) on the feed, or refresh the token in .npmrc.",
+ "evidence": [
+  {
+   "line_start": 16342,
+   "line_end": 16342,
+   "role": "cause",
+   "text": "npm error 403 403 Forbidden - GET https://pkgs.dev.azure.com/vcpkg/public/_packaging/vcpkg-ownersdb/npm/registry/typescript/-/typescript-7.0.2.tgz - User '***' lacks permission to complete this action. You need to have 'ReadPackages'."
+  },
+  {
+   "line_start": 16347,
+   "line_end": 16347,
+   "role": "context",
+   "text": "npm error Unable to authenticate, your authentication token seems to be invalid."
+  },
+  {
+   "line_start": 16352,
+   "line_end": 16352,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

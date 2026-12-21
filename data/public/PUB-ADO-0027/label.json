@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0027",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-net",
+  "job_name": "Test All",
+  "failed_step": "Sparse checkout Azure/azure-sdk-for-net",
+  "log_sha256": "99ef83e5f0338b024fd739ac8ffeb6c03e35f9d9e4e11229b999e2df4b1abcc0",
+  "log_line_count": 783,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7189236",
+  "commit_sha": "d86d6fb440215a7a28a6386d562e85b3ca0b49b7"
+ },
+ "category": "CREDENTIALS",
+ "subcategory": "service_connection",
+ "root_cause": "A sparse checkout of Azure/azure-sdk-for-net is prompted for a GitHub username, so the step ran without usable GitHub credentials.",
+ "suggested_fix": "Provide the GitHub token/service connection to the sparse-checkout script and rerun.",
+ "evidence": [
+  {
+   "line_start": 428,
+   "line_end": 428,
+   "role": "cause",
+   "text": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+  },
+  {
+   "line_start": 443,
+   "line_end": 443,
+   "role": "symptom",
+   "text": "##[error]PowerShell exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

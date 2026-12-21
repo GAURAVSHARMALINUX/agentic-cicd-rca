@@ -1,0 +1,1025 @@
+##[section]Starting: linux_64
+##[section]Starting: Initialize job
+Agent name: 'Azure Pipelines 23'
+Agent machine name: 'runnervmee2he'
+Current agent version: '5.282.0'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {e522107f-bf6f-472f-a875-9fcc2e0895e8}
+Region: eastus
+Cloud: Azure
+##[endgroup]
+##[group]_internal_runner_telemetry
+ProcessLifetimeId: 1f454c05-0c92-46be-a8f2-3dbf6e22d94a
+Azure Region: eastus
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261214.36.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+##[endgroup]
+Current image version: '20261214.36.1'
+Agent running as: 'runner'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout conda-forge/staged-recipes@refs/pull/36231/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: conda-forge/staged-recipes (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/home/runner/work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/1/s/.git/
+##[command]git remote add origin https://github.com/conda-forge/staged-recipes
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/conda-forge/staged-recipes.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/36231/merge:refs/remotes/pull/36231/merge
+remote: Enumerating objects: 776300, done.        
+remote: Counting objects:   0% (1/506)        
+remote: Counting objects:   1% (6/506)        
+remote: Counting objects:   2% (11/506)        
+remote: Counting objects:   3% (16/506)        
+remote: Counting objects:   4% (21/506)        
+remote: Counting objects:   5% (26/506)        
+remote: Counting objects:   6% (31/506)        
+remote: Counting objects:   7% (36/506)        
+remote: Counting objects:   8% (41/506)        
+remote: Counting objects:   9% (46/506)        
+remote: Counting objects:  10% (51/506)        
+remote: Counting objects:  11% (56/506)        
+remote: Counting objects:  12% (61/506)        
+remote: Counting objects:  13% (66/506)        
+remote: Counting objects:  14% (71/506)        
+remote: Counting objects:  15% (76/506)        
+remote: Counting objects:  16% (81/506)        
+remote: Counting objects:  17% (87/506)        
+remote: Counting objects:  18% (92/506)        
+remote: Counting objects:  19% (97/506)        
+remote: Counting objects:  20% (102/506)        
+remote: Counting objects:  21% (107/506)        
+remote: Counting objects:  22% (112/506)        
+remote: Counting objects:  23% (117/506)        
+remote: Counting objects:  24% (122/506)        
+remote: Counting objects:  25% (127/506)        
+remote: Counting objects:  26% (132/506)        
+remote: Counting objects:  27% (137/506)        
+remote: Counting objects:  28% (142/506)        
+remote: Counting objects:  29% (147/506)        
+remote: Counting objects:  30% (152/506)        
+remote: Counting objects:  31% (157/506)        
+remote: Counting objects:  32% (162/506)        
+remote: Counting objects:  33% (167/506)        
+remote: Counting objects:  34% (173/506)        
+remote: Counting objects:  35% (178/506)        
+remote: Counting objects:  36% (183/506)        
+remote: Counting objects:  37% (188/506)        
+remote: Counting objects:  38% (193/506)        
+remote: Counting objects:  39% (198/506)        
+remote: Counting objects:  40% (203/506)        
+remote: Counting objects:  41% (208/506)        
+remote: Counting objects:  42% (213/506)        
+remote: Counting objects:  43% (218/506)        
+remote: Counting objects:  44% (223/506)        
+remote: Counting objects:  45% (228/506)        
+remote: Counting objects:  46% (233/506)        
+remote: Counting objects:  47% (238/506)        
+remote: Counting objects:  48% (243/506)        
+remote: Counting objects:  49% (248/506)        
+remote: Counting objects:  50% (253/506)        
+remote: Counting objects:  51% (259/506)        
+remote: Counting objects:  52% (264/506)        
+remote: Counting objects:  53% (269/506)        
+remote: Counting objects:  54% (274/506)        
+remote: Counting objects:  55% (279/506)        
+remote: Counting objects:  56% (284/506)        
+remote: Counting objects:  57% (289/506)        
+remote: Counting objects:  58% (294/506)        
+remote: Counting objects:  59% (299/506)        
+remote: Counting objects:  60% (304/506)        
+remote: Counting objects:  61% (309/506)        
+remote: Counting objects:  62% (314/506)        
+remote: Counting objects:  63% (319/506)        
+remote: Counting objects:  64% (324/506)        
+remote: Counting objects:  65% (329/506)        
+remote: Counting objects:  66% (334/506)        
+remote: Counting objects:  67% (340/506)        
+remote: Counting objects:  68% (345/506)        
+remote: Counting objects:  69% (350/506)        
+remote: Counting objects:  70% (355/506)        
+remote: Counting objects:  71% (360/506)        
+remote: Counting objects:  72% (365/506)        
+remote: Counting objects:  73% (370/506)        
+remote: Counting objects:  74% (375/506)        
+remote: Counting objects:  75% (380/506)        
+remote: Counting objects:  76% (385/506)        
+remote: Counting objects:  77% (390/506)        
+remote: Counting objects:  78% (395/506)        
+remote: Counting objects:  79% (400/506)        
+remote: Counting objects:  80% (405/506)        
+remote: Counting objects:  81% (410/506)        
+remote: Counting objects:  82% (415/506)        
+remote: Counting objects:  83% (420/506)        
+remote: Counting objects:  84% (426/506)        
+remote: Counting objects:  85% (431/506)        
+remote: Counting objects:  86% (436/506)        
+remote: Counting objects:  87% (441/506)        
+remote: Counting objects:  88% (446/506)        
+remote: Counting objects:  89% (451/506)        
+remote: Counting objects:  90% (456/506)        
+remote: Counting objects:  91% (461/506)        
+remote: Counting objects:  92% (466/506)        
+remote: Counting objects:  93% (471/506)        
+remote: Counting objects:  94% (476/506)        
+remote: Counting objects:  95% (481/506)        
+remote: Counting objects:  96% (486/506)        
+remote: Counting objects:  97% (491/506)        
+remote: Counting objects:  98% (496/506)        
+remote: Counting objects:  99% (501/506)        
+remote: Counting objects: 100% (506/506)        
+remote: Counting objects: 100% (506/506), done.        
+remote: Compressing objects:   0% (1/144)        
+remote: Compressing objects:   1% (2/144)        
+remote: Compressing objects:   2% (3/144)        
+remote: Compressing objects:   3% (5/144)        
+remote: Compressing objects:   4% (6/144)        
+remote: Compressing objects:   5% (8/144)        
+remote: Compressing objects:   6% (9/144)        
+remote: Compressing objects:   7% (11/144)        
+remote: Compressing objects:   8% (12/144)        
+remote: Compressing objects:   9% (13/144)        
+remote: Compressing objects:  10% (15/144)        
+remote: Compressing objects:  11% (16/144)        
+remote: Compressing objects:  12% (18/144)        
+remote: Compressing objects:  13% (19/144)        
+remote: Compressing objects:  14% (21/144)        
+remote: Compressing objects:  15% (22/144)        
+remote: Compressing objects:  16% (24/144)        
+remote: Compressing objects:  17% (25/144)        
+remote: Compressing objects:  18% (26/144)        
+remote: Compressing objects:  19% (28/144)        
+remote: Compressing objects:  20% (29/144)        
+remote: Compressing objects:  21% (31/144)        
+remote: Compressing objects:  22% (32/144)        
+remote: Compressing objects:  23% (34/144)        
+remote: Compressing objects:  24% (35/144)        
+remote: Compressing objects:  25% (36/144)        
+remote: Compressing objects:  26% (38/144)        
+remote: Compressing objects:  27% (39/144)        
+remote: Compressing objects:  28% (41/144)        
+remote: Compressing objects:  29% (42/144)        
+remote: Compressing objects:  30% (44/144)        
+remote: Compressing objects:  31% (45/144)        
+remote: Compressing objects:  32% (47/144)        
+remote: Compressing objects:  33% (48/144)        
+remote: Compressing objects:  34% (49/144)        
+remote: Compressing objects:  35% (51/144)        
+remote: Compressing objects:  36% (52/144)        
+remote: Compressing objects:  37% (54/144)        
+remote: Compressing objects:  38% (55/144)        
+remote: Compressing objects:  39% (57/144)        
+remote: Compressing objects:  40% (58/144)        
+remote: Compressing objects:  41% (60/144)        
+remote: Compressing objects:  42% (61/144)        
+remote: Compressing objects:  43% (62/144)        
+remote: Compressing objects:  44% (64/144)        
+remote: Compressing objects:  45% (65/144)        
+remote: Compressing objects:  46% (67/144)        
+remote: Compressing objects:  47% (68/144)        
+remote: Compressing objects:  48% (70/144)        
+remote: Compressing objects:  49% (71/144)        
+remote: Compressing objects:  50% (72/144)        
+remote: Compressing objects:  51% (74/144)        
+remote: Compressing objects:  52% (75/144)        
+remote: Compressing objects:  53% (77/144)        
+remote: Compressing objects:  54% (78/144)        
+remote: Compressing objects:  55% (80/144)        
+remote: Compressing objects:  56% (81/144)        
+remote: Compressing objects:  57% (83/144)        
+remote: Compressing objects:  58% (84/144)        
+remote: Compressing objects:  59% (85/144)        
+remote: Compressing objects:  60% (87/144)        
+remote: Compressing objects:  61% (88/144)        
+remote: Compressing objects:  62% (90/144)        
+remote: Compressing objects:  63% (91/144)        
+remote: Compressing objects:  64% (93/144)        
+remote: Compressing objects:  65% (94/144)        
+remote: Compressing objects:  66% (96/144)        
+remote: Compressing objects:  67% (97/144)        
+remote: Compressing objects:  68% (98/144)        
+remote: Compressing objects:  69% (100/144)        
+remote: Compressing objects:  70% (101/144)        
+remote: Compressing objects:  71% (103/144)        
+remote: Compressing objects:  72% (104/144)        
+remote: Compressing objects:  73% (106/144)        
+remote: Compressing objects:  74% (107/144)        
+remote: Compressing objects:  75% (108/144)        
+remote: Compressing objects:  76% (110/144)        
+remote: Compressing objects:  77% (111/144)        
+remote: Compressing objects:  78% (113/144)        
+remote: Compressing objects:  79% (114/144)        
+remote: Compressing objects:  80% (116/144)        
+remote: Compressing objects:  81% (117/144)        
+remote: Compressing objects:  82% (119/144)        
+remote: Compressing objects:  83% (120/144)        
+remote: Compressing objects:  84% (121/144)        
+remote: Compressing objects:  85% (123/144)        
+remote: Compressing objects:  86% (124/144)        
+remote: Compressing objects:  87% (126/144)        
+remote: Compressing objects:  88% (127/144)        
+remote: Compressing objects:  89% (129/144)        
+remote: Compressing objects:  90% (130/144)        
+remote: Compressing objects:  91% (132/144)        
+remote: Compressing objects:  92% (133/144)        
+remote: Compressing objects:  93% (134/144)        
+remote: Compressing objects:  94% (136/144)        
+remote: Compressing objects:  95% (137/144)        
+remote: Compressing objects:  96% (139/144)        
+remote: Compressing objects:  97% (140/144)        
+remote: Compressing objects:  98% (142/144)        
+remote: Compressing objects:  99% (143/144)        
+remote: Compressing objects: 100% (144/144)        
+remote: Compressing objects: 100% (144/144), done.        
+Receiving objects:   0% (1/776300)
+Receiving objects:   1% (7763/776300)
+Receiving objects:   2% (15526/776300)
+Receiving objects:   3% (23289/776300)
+Receiving objects:   4% (31052/776300)
+Receiving objects:   5% (38815/776300), 16.80 MiB | 33.42 MiB/s
+Receiving objects:   6% (46578/776300), 16.80 MiB | 33.42 MiB/s
+Receiving objects:   7% (54341/776300), 16.80 MiB | 33.42 MiB/s
+Receiving objects:   8% (62104/776300), 16.80 MiB | 33.42 MiB/s
+Receiving objects:   9% (69867/776300), 16.80 MiB | 33.42 MiB/s
+Receiving objects:  10% (77630/776300), 16.80 MiB | 33.42 MiB/s
+Receiving objects:  10% (82111/776300), 16.80 MiB | 33.42 MiB/s
+Receiving objects:  11% (85393/776300), 34.47 MiB | 34.37 MiB/s
+Receiving objects:  12% (93156/776300), 34.47 MiB | 34.37 MiB/s
+Receiving objects:  13% (100919/776300), 34.47 MiB | 34.37 MiB/s
+Receiving objects:  14% (108682/776300), 34.47 MiB | 34.37 MiB/s
+Receiving objects:  15% (116445/776300), 45.03 MiB | 29.88 MiB/s
+Receiving objects:  16% (124208/776300), 45.03 MiB | 29.88 MiB/s
+Receiving objects:  17% (131971/776300), 45.03 MiB | 29.88 MiB/s
+Receiving objects:  18% (139734/776300), 45.03 MiB | 29.88 MiB/s
+Receiving objects:  18% (144025/776300), 45.03 MiB | 29.88 MiB/s
+Receiving objects:  19% (147497/776300), 54.41 MiB | 27.08 MiB/s
+Receiving objects:  20% (155260/776300), 54.41 MiB | 27.08 MiB/s
+Receiving objects:  21% (163023/776300), 54.41 MiB | 27.08 MiB/s
+Receiving objects:  22% (170786/776300), 54.41 MiB | 27.08 MiB/s
+Receiving objects:  23% (178549/776300), 54.41 MiB | 27.08 MiB/s
+Receiving objects:  24% (186312/776300), 54.41 MiB | 27.08 MiB/s
+Receiving objects:  25% (194075/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  26% (201838/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  27% (209601/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  28% (217364/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  29% (225127/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  30% (232890/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  31% (240653/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  32% (248416/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  33% (256179/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  34% (263942/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  34% (271168/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  35% (271705/776300), 65.11 MiB | 25.91 MiB/s
+Receiving objects:  36% (279468/776300), 77.98 MiB | 25.87 MiB/s
+Receiving objects:  37% (287231/776300), 77.98 MiB | 25.87 MiB/s
+Receiving objects:  38% (294994/776300), 77.98 MiB | 25.87 MiB/s
+Receiving objects:  39% (302757/776300), 77.98 MiB | 25.87 MiB/s
+Receiving objects:  40% (310520/776300), 77.98 MiB | 25.87 MiB/s
+Receiving objects:  41% (318283/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  42% (326046/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  43% (333809/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  44% (341572/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  45% (349335/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  46% (357098/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  47% (364861/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  48% (372624/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  49% (380387/776300), 89.56 MiB | 25.49 MiB/s
+Receiving objects:  49% (387068/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  50% (388150/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  51% (395913/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  52% (403676/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  53% (411439/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  54% (419202/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  55% (426965/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  56% (434728/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  57% (442491/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  58% (450254/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  59% (458017/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  60% (465780/776300), 112.34 MiB | 27.99 MiB/s
+Receiving objects:  61% (473543/776300), 136.41 MiB | 30.09 MiB/s
+Receiving objects:  62% (481306/776300), 136.41 MiB | 30.09 MiB/s
+Receiving objects:  63% (489069/776300), 136.41 MiB | 30.09 MiB/s
+Receiving objects:  64% (496832/776300), 136.41 MiB | 30.09 MiB/s
+Receiving objects:  65% (504595/776300), 136.41 MiB | 30.09 MiB/s
+Receiving objects:  65% (511283/776300), 136.41 MiB | 30.09 MiB/s
+Receiving objects:  66% (512358/776300), 136.41 MiB | 30.09 MiB/s
+Receiving objects:  67% (520121/776300), 136.41 MiB | 30.09 MiB/s
+Receiving objects:  68% (527884/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  69% (535647/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  70% (543410/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  71% (551173/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  72% (558936/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  73% (566699/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  74% (574462/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  75% (582225/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  76% (589988/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  77% (597751/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  78% (605514/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  79% (613277/776300), 146.04 MiB | 28.53 MiB/s
+Receiving objects:  80% (621040/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  81% (628803/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  82% (636566/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  83% (644329/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  84% (652092/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  85% (659855/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  86% (667618/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  87% (675381/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  88% (683144/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  89% (690907/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  90% (698670/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  91% (706433/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  92% (714196/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  93% (721959/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  93% (728331/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  94% (729722/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  95% (737485/776300), 159.60 MiB | 27.62 MiB/s
+Receiving objects:  96% (745248/776300), 176.59 MiB | 29.06 MiB/s
+Receiving objects:  97% (753011/776300), 176.59 MiB | 29.06 MiB/s
+Receiving objects:  98% (760774/776300), 176.59 MiB | 29.06 MiB/s
+Receiving objects:  99% (768537/776300), 176.59 MiB | 29.06 MiB/s
+remote: Total 776300 (delta 454), reused 362 (delta 362), pack-reused 775794 (from 3)        
+Receiving objects: 100% (776300/776300), 176.59 MiB | 29.06 MiB/s
+Receiving objects: 100% (776300/776300), 182.51 MiB | 29.57 MiB/s, done.
+Resolving deltas:   0% (0/364276)
+Resolving deltas:   1% (3643/364276)
+Resolving deltas:   2% (7286/364276)
+Resolving deltas:   3% (10929/364276)
+Resolving deltas:   4% (14572/364276)
+Resolving deltas:   5% (18214/364276)
+Resolving deltas:   6% (21857/364276)
+Resolving deltas:   7% (25500/364276)
+Resolving deltas:   8% (29143/364276)
+Resolving deltas:   9% (32785/364276)
+Resolving deltas:  10% (36428/364276)
+Resolving deltas:  11% (40071/364276)
+Resolving deltas:  12% (43714/364276)
+Resolving deltas:  13% (47356/364276)
+Resolving deltas:  14% (50999/364276)
+Resolving deltas:  15% (54642/364276)
+Resolving deltas:  16% (58285/364276)
+Resolving deltas:  17% (61927/364276)
+Resolving deltas:  18% (65570/364276)
+Resolving deltas:  19% (69213/364276)
+Resolving deltas:  20% (72856/364276)
+Resolving deltas:  21% (76498/364276)
+Resolving deltas:  22% (80141/364276)
+Resolving deltas:  23% (83784/364276)
+Resolving deltas:  24% (87427/364276)
+Resolving deltas:  25% (91069/364276)
+Resolving deltas:  26% (94712/364276)
+Resolving deltas:  27% (98355/364276)
+Resolving deltas:  28% (101998/364276)
+Resolving deltas:  29% (105641/364276)
+Resolving deltas:  30% (109283/364276)
+Resolving deltas:  31% (112926/364276)
+Resolving deltas:  32% (116569/364276)
+Resolving deltas:  33% (120212/364276)
+Resolving deltas:  34% (123854/364276)
+Resolving deltas:  35% (127497/364276)
+Resolving deltas:  36% (131140/364276)
+Resolving deltas:  37% (134783/364276)
+Resolving deltas:  38% (138425/364276)
+Resolving deltas:  39% (142068/364276)
+Resolving deltas:  40% (145711/364276)
+Resolving deltas:  41% (149354/364276)
+Resolving deltas:  42% (152996/364276)
+Resolving deltas:  43% (156639/364276)
+Resolving deltas:  44% (160282/364276)
+Resolving deltas:  45% (163925/364276)
+Resolving deltas:  46% (167567/364276)
+Resolving deltas:  47% (171210/364276)
+Resolving deltas:  48% (174853/364276)
+Resolving deltas:  49% (178496/364276)
+Resolving deltas:  49% (179408/364276)
+Resolving deltas:  50% (182138/364276)
+Resolving deltas:  51% (185781/364276)
+Resolving deltas:  52% (189424/364276)
+Resolving deltas:  53% (193067/364276)
+Resolving deltas:  54% (196710/364276)
+Resolving deltas:  55% (200352/364276)
+Resolving deltas:  56% (203995/364276)
+Resolving deltas:  57% (207638/364276)
+Resolving deltas:  58% (211281/364276)
+Resolving deltas:  59% (214923/364276)
+Resolving deltas:  60% (218566/364276)
+Resolving deltas:  61% (222209/364276)
+Resolving deltas:  62% (225852/364276)
+Resolving deltas:  63% (229494/364276)
+Resolving deltas:  64% (233137/364276)
+Resolving deltas:  65% (236780/364276)
+Resolving deltas:  66% (240423/364276)
+Resolving deltas:  67% (244065/364276)
+Resolving deltas:  68% (247708/364276)
+Resolving deltas:  69% (251351/364276)
+Resolving deltas:  70% (254994/364276)
+Resolving deltas:  71% (258636/364276)
+Resolving deltas:  72% (262279/364276)
+Resolving deltas:  73% (265922/364276)
+Resolving deltas:  74% (269565/364276)
+Resolving deltas:  75% (273207/364276)
+Resolving deltas:  76% (276850/364276)
+Resolving deltas:  77% (280493/364276)
+Resolving deltas:  78% (284136/364276)
+Resolving deltas:  79% (287779/364276)
+Resolving deltas:  80% (291421/364276)
+Resolving deltas:  81% (295064/364276)
+Resolving deltas:  82% (298707/364276)
+Resolving deltas:  83% (302350/364276)
+Resolving deltas:  84% (305992/364276)
+Resolving deltas:  85% (309635/364276)
+Resolving deltas:  86% (313278/364276)
+Resolving deltas:  87% (316921/364276)
+Resolving deltas:  88% (320563/364276)
+Resolving deltas:  89% (324206/364276)
+Resolving deltas:  90% (327849/364276)
+Resolving deltas:  91% (331492/364276)
+Resolving deltas:  92% (335134/364276)
+Resolving deltas:  93% (338777/364276)
+Resolving deltas:  94% (342420/364276)
+Resolving deltas:  95% (346063/364276)
+Resolving deltas:  96% (349705/364276)
+Resolving deltas:  97% (353348/364276)
+Resolving deltas:  98% (356991/364276)
+Resolving deltas:  99% (360634/364276)
+Resolving deltas: 100% (364276/364276)
+Resolving deltas: 100% (364276/364276), done.
+From https://github.com/conda-forge/staged-recipes
+ * [new branch]            <REF> -> <REF>
+ * [new branch]            <REF>      -> <REF>
+ * [new branch]            <REF>      -> <REF>
+ * [new branch]            <REF>      -> <REF>
+ * [new branch]            <REF>      -> <REF>
+ * [new branch]            <REF>      -> <REF>
+ * [new branch]            <REF>                  -> <REF>
+ * [new branch]            <REF>   -> <REF>
+ * [new branch]            <REF>     -> <REF>
+ * [new branch]            <REF> -> <REF>
+ * [new ref]               <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +dbeffa8c6decac315e3cb85dfb54248b1a035a1c
+From https://github.com/conda-forge/staged-recipes
+ * branch                  dbeffa8c6decac315e3cb85dfb54248b1a035a1c -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/pull/36231/merge
+Note: switching to 'refs/remotes/pull/36231/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at dbeffa8c6d Merge c3cf04b630f62239a860088e257de349e61d8fda into 5386bb4418398fb2583a6695ae4901f998cfa910
+##[section]Finishing: Checkout conda-forge/staged-recipes@refs/pull/36231/merge to s
+##[section]Starting: Manage disk space
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/bc13a1d7-8c24-49c8-a265-93b62918d789.sh
+
+Number of files: 1 (dir: 1)
+Number of created files: 1 (dir: 1)
+Number of deleted files: 0
+Number of regular files transferred: 0
+Total file size: 0 bytes
+Total transferred file size: 0 bytes
+Literal data: 0 bytes
+Number of 4 KiB logical blocks touched: 0
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 58
+Total bytes received: 26
+
+sent 58 bytes  received 26 bytes  56.00 bytes/sec
+total size is 0  speedup is 0.00
+
+Number of files: 1 (dir: 1)
+Number of created files: 0
+Number of deleted files: 188,166 (reg: 167,902, dir: 20,172, link: 92)
+Number of regular files transferred: 0
+Total file size: 0 bytes
+Total transferred file size: 0 bytes
+Literal data: 0 bytes
+Number of 4 KiB logical blocks touched: 0
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 58
+Total bytes received: 30
+
+sent 58 bytes  received 30 bytes  2.55 bytes/sec
+total size is 0  speedup is 0.00
+
+Number of files: 1 (dir: 1)
+Number of created files: 0
+Number of deleted files: 2,159 (reg: 965, dir: 356, link: 838)
+Number of regular files transferred: 0
+Total file size: 0 bytes
+Total transferred file size: 0 bytes
+Literal data: 0 bytes
+Number of 4 KiB logical blocks touched: 0
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 58
+Total bytes received: 29
+
+sent 58 bytes  received 29 bytes  174.00 bytes/sec
+total size is 0  speedup is 0.00
+
+Number of files: 1 (dir: 1)
+Number of created files: 0
+Number of deleted files: 16,551 (reg: 15,698, dir: 801, link: 52)
+Number of regular files transferred: 0
+Total file size: 0 bytes
+Total transferred file size: 0 bytes
+Literal data: 0 bytes
+Number of 4 KiB logical blocks touched: 0
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 58
+Total bytes received: 28
+
+sent 58 bytes  received 28 bytes  24.57 bytes/sec
+total size is 0  speedup is 0.00
+
+Number of files: 1 (dir: 1)
+Number of created files: 1 (dir: 1)
+Number of deleted files: 0
+Number of regular files transferred: 0
+Total file size: 0 bytes
+Total transferred file size: 0 bytes
+Literal data: 0 bytes
+Number of 4 KiB logical blocks touched: 0
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 54
+Total bytes received: 26
+
+sent 54 bytes  received 26 bytes  160.00 bytes/sec
+total size is 0  speedup is 0.00
+
+Number of files: 1 (dir: 1)
+Number of created files: 1 (dir: 1)
+Number of deleted files: 0
+Number of regular files transferred: 0
+Total file size: 0 bytes
+Total transferred file size: 0 bytes
+Literal data: 0 bytes
+Number of 4 KiB logical blocks touched: 0
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 54
+Total bytes received: 26
+
+sent 54 bytes  received 26 bytes  160.00 bytes/sec
+total size is 0  speedup is 0.00
+
+Number of files: 1 (dir: 1)
+Number of created files: 0
+Number of deleted files: 62,602 (reg: 53,298, dir: 8,878, link: 426)
+Number of regular files transferred: 0
+Total file size: 0 bytes
+Total transferred file size: 0 bytes
+Literal data: 0 bytes
+Number of 4 KiB logical blocks touched: 0
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 58
+Total bytes received: 30
+
+sent 58 bytes  received 30 bytes  6.52 bytes/sec
+total size is 0  speedup is 0.00
+
+Number of files: 1 (dir: 1)
+Number of created files: 0
+Number of deleted files: 2,516 (reg: 2,265, dir: 212, link: 39)
+Number of regular files transferred: 0
+Total file size: 0 bytes
+Total transferred file size: 0 bytes
+Literal data: 0 bytes
+Number of 4 KiB logical blocks touched: 0
+Matched data: 0 bytes
+File list size: 0
+File list generation time: 0.001 seconds
+File list transfer time: 0.000 seconds
+Total bytes sent: 58
+Total bytes received: 28
+
+sent 58 bytes  received 28 bytes  172.00 bytes/sec
+total size is 0  speedup is 0.00
+
+##[section]Finishing: Manage disk space
+##[section]Starting: Create swap file
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/8878ff8c-b204-4866-b243-4cce1e36540f.sh
++ SWAPFILE=/swapfile
++ swapon --show
++ grep -q '^/swapfile'
++ sudo swapoff /swapfile
++ [[ -f /swapfile ]]
++ sudo rm -f /swapfile
++ sudo fallocate -l 10GiB /swapfile
++ sudo chmod 600 /swapfile
++ sudo mkswap /swapfile
+Setting up swapspace version 1, size = 10 GiB (10737414144 bytes)
+no label, UUID=42292517-9ed6-4ea7-80b8-e1be801d6d04
++ sudo swapon /swapfile
+
+##[section]Finishing: Create swap file
+##[section]Starting: Install dependencies
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/44f205fd-cacd-403b-9211-0996e47d56d9.sh
+Requirement already satisfied: setuptools in /usr/lib/python3/dist-packages (78.1.1)
+Collecting shyaml
+  Downloading shyaml-0.6.2-py2.py3-none-any.whl.metadata (32 kB)
+Requirement already satisfied: pyyaml in /usr/lib/python3/dist-packages (from shyaml) (6.0.3)
+Downloading shyaml-0.6.2-py2.py3-none-any.whl (19 kB)
+Installing collected packages: shyaml
+Successfully installed shyaml-0.6.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+##[section]Finishing: Install dependencies
+##[section]Starting: Run docker build
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/b6cd3a89-8d03-4e45-b12b-f64d1c64b9e0.sh
+##[group]Configure Docker
++++ dirname .scripts/run_docker_build.sh
+++ cd .scripts/..
+++ pwd
++ REPO_ROOT=/home/runner/work/1/s
++ ARTIFACTS=/home/runner/work/1/s/build_artifacts
++++ dirname .scripts/run_docker_build.sh
+++ cd .scripts
+++ pwd
++ THISDIR=/home/runner/work/1/s/.scripts
+++ basename /home/runner/work/1/s/.scripts
++ PROVIDER_DIR=.scripts
++ AZURE=True
++ docker info
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 6
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 4c315d1b6e22360ebab31214e9e4302f503988df
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1024-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 2
+ Total Memory: 7.746GiB
+ Name: runnervmee2he
+ ID: 3d8763d9-c6e9-43a7-a15e-f93fc45e1dc5
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+++ id -u
++ HOST_USER_ID=1001
++ hash docker-machine
++ '[' -z quay.io/condaforge/linux-anvil-x86_64:alma9 ']'
++ mkdir -p /home/runner/work/1/s/build_artifacts
++ DONE_CANARY=/home/runner/work/1/s/build_artifacts/conda-forge-build-done
++ rm -f /home/runner/work/1/s/build_artifacts/conda-forge-build-done
++ DOCKER_RUN_ARGS='-it '
++ '[' True == True ']'
++ DOCKER_RUN_ARGS=
+##[endgroup]
+##[group]Start Docker
++ docker pull quay.io/condaforge/linux-anvil-x86_64:alma9
+alma9: Pulling from condaforge/linux-anvil-x86_64
+791238111031: Pulling fs layer
+212c72ba2394: Pulling fs layer
+ef535f2a6c41: Pulling fs layer
+b04fcc6ad8e6: Pulling fs layer
+d3fdb1e8a4bf: Pulling fs layer
+d00c4dd5ef97: Pulling fs layer
+128d81fa8e52: Pulling fs layer
+8712deeb63c6: Pulling fs layer
+90c25eea9ed1: Pulling fs layer
+99f45402afac: Pulling fs layer
+f642cf945f07: Pulling fs layer
+08bc82b33114: Pulling fs layer
+1b1421cd056d: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+81485c2c171f: Pulling fs layer
+45486b8598a8: Pulling fs layer
+f15667aa0c6f: Pulling fs layer
+80e6c9ed74cf: Pulling fs layer
+250f85e2c0f5: Pulling fs layer
+df5d10c58cda: Pulling fs layer
+24d5448e77a9: Pulling fs layer
+4f4fb700ef54: Already exists
+45486b8598a8: Download complete
+24d5448e77a9: Download complete
+d847626acd92: Download complete
+80e6c9ed74cf: Download complete
+1b1421cd056d: Download complete
+b04fcc6ad8e6: Download complete
+81485c2c171f: Download complete
+f15667aa0c6f: Download complete
+791238111031: Download complete
+212c72ba2394: Download complete
+d00c4dd5ef97: Download complete
+f642cf945f07: Download complete
+90c25eea9ed1: Download complete
+128d81fa8e52: Download complete
+d3fdb1e8a4bf: Download complete
+99f45402afac: Download complete
+8712deeb63c6: Download complete
+08bc82b33114: Download complete
+250f85e2c0f5: Download complete
+ef535f2a6c41: Download complete
+b04fcc6ad8e6: Pull complete
+ef535f2a6c41: Pull complete
+d00c4dd5ef97: Pull complete
+d3fdb1e8a4bf: Pull complete
+128d81fa8e52: Pull complete
+8712deeb63c6: Pull complete
+90c25eea9ed1: Pull complete
+99f45402afac: Pull complete
+4f4fb700ef54: Pull complete
+1b1421cd056d: Pull complete
+81485c2c171f: Pull complete
+212c72ba2394: Pull complete
+f642cf945f07: Pull complete
+45486b8598a8: Pull complete
+80e6c9ed74cf: Pull complete
+08bc82b33114: Pull complete
+f15667aa0c6f: Pull complete
+250f85e2c0f5: Pull complete
+df5d10c58cda: Download complete
+24d5448e77a9: Pull complete
+df5d10c58cda: Pull complete
+791238111031: Pull complete
+Digest: sha256:ecfdc6e25a8e3894e1844db6a926462a513b19a7c7866111d5b774845678b09a
+Status: Downloaded newer image for quay.io/condaforge/linux-anvil-x86_64:alma9
+quay.io/condaforge/linux-anvil-x86_64:alma9
++ docker run -v /home/runner/work/1/s:/home/conda/staged-recipes -e HOST_USER_ID=1001 -e AZURE=True -e CONFIG -e CI -e CPU_COUNT -e DEFAULT_LINUX_VERSION quay.io/condaforge/linux-anvil-x86_64:alma9 bash /home/conda/staged-recipes/.scripts/build_steps.sh
+bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+bash: no job control in this shell
+useradd: warning: the home directory /home/conda already exists.
+useradd: Not copying any file from skel directory into it.
++ export RECIPE_ROOT=/home/conda/staged-recipes
++ RECIPE_ROOT=/home/conda/staged-recipes
++ export FEEDSTOCK_ROOT=/home/conda/staged-recipes
++ FEEDSTOCK_ROOT=/home/conda/staged-recipes
++ source /home/conda/staged-recipes/.scripts/logging_utils.sh
+##[endgroup]
+##[group]Configuring conda
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ export CI_SUPPORT=/home/conda/staged-recipes-copy/.ci_support
++ CI_SUPPORT=/home/conda/staged-recipes-copy/.ci_support
++ export RATTLER_CACHE_DIR=/home/conda/staged-recipes/build_artifacts/pkg_cache
++ RATTLER_CACHE_DIR=/home/conda/staged-recipes/build_artifacts/pkg_cache
++ export TMPDIR=/home/conda/staged-recipes/build_artifacts/tmp
++ TMPDIR=/home/conda/staged-recipes/build_artifacts/tmp
++ mkdir -p /home/conda/staged-recipes/build_artifacts/tmp
++ cat
++ git config --global --add safe.directory /home/conda/staged-recipes
++ mkdir -p /home/conda/staged-recipes-copy
++ shopt -s extglob dotglob
++ cp -r /home/conda/staged-recipes/.azure-pipelines /home/conda/staged-recipes/azure-pipelines.yml /home/conda/staged-recipes/broken-recipes /home/conda/staged-recipes/build-locally.py /home/conda/staged-recipes/.ci_support /home/conda/staged-recipes/conda-forge.yml /home/conda/staged-recipes/environment.yaml /home/conda/staged-recipes/.git /home/conda/staged-recipes/.gitattributes /home/conda/staged-recipes/.github /home/conda/staged-recipes/.gitignore /home/conda/staged-recipes/LICENSE.txt /home/conda/staged-recipes/pixi.toml /home/conda/staged-recipes/.pre-commit-config.yaml /home/conda/staged-recipes/README.md /home/conda/staged-recipes/recipes /home/conda/staged-recipes/.scripts /home/conda/staged-recipes/SECURITY.md /home/conda/staged-recipes-copy
++ shopt -u extglob dotglob
++ find /home/conda/staged-recipes-copy/recipes -maxdepth 1 -name .DS_Store -delete
++ echo 'Pending recipes.'
++ ls -la /home/conda/staged-recipes-copy/recipes
+Pending recipes.
+total 24
+drwxr-xr-x 6 conda conda 4096 Dec 19 01:56 .
+drwxr-xr-x 9 conda conda 4096 Dec 19 01:56 ..
+drwxr-xr-x 2 conda conda 4096 Dec 19 01:56 example-v0-deprecated
+drwxr-xr-x 2 conda conda 4096 Dec 19 01:56 example-v1
+drwxr-xr-x 2 conda conda 4096 Dec 19 01:56 humming-kernels
+drwxr-xr-x 2 conda conda 4096 Dec 19 01:56 pypanelauto
+Finding recipes merged in main and removing them from the build.
++ echo 'Finding recipes merged in main and removing them from the build.'
++ pushd /home/conda/staged-recipes/recipes
++ '[' azure '!=' '' ']'
++ git fetch --force origin main:main
+fatal: unable to access '***/': Connection timed out after 300031 milliseconds
+
+##[error]Bash exited with code '128'.
+##[section]Finishing: Run docker build
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[section]Starting: Checkout conda-forge/staged-recipes@refs/pull/36231/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: conda-forge/staged-recipes (GitHub)
+##[section]Finishing: Checkout conda-forge/staged-recipes@refs/pull/36231/merge to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 2 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: linux_64

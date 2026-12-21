@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0033",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/pytest-regressions-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "pytest-regressions-feedstock",
+ "build_id": 1648470,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1648470",
+ "commit_sha": "568303bff0958fc84afcc22418f4fad65b564fd3",
+ "finished_at": "2026-12-15T11:44:07.3726605Z",
+ "agent_os": "linux",
+ "log_sha256": "a13c228af820270c43f4ff59b0b381870753463d559eae1bbac4151603f14740",
+ "log_line_count": 1863,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0020"
+}

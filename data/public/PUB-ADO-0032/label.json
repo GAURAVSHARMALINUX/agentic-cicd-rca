@@ -1,0 +1,49 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0032",
+ "source": "public_ado",
+ "run": {
+  "project": "microsoft/mcp",
+  "job_name": "Build linux_x64",
+  "failed_step": "Run tests",
+  "log_sha256": "bd7b5b69ee206e315364aeef49a8292a430804483f0804d7585f9cadf307ae40",
+  "log_line_count": 2905,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7158970",
+  "commit_sha": "20998b125ebf0a2104a28281450753c83e9d3b21"
+ },
+ "category": "FLAKY",
+ "subcategory": "external_service",
+ "root_cause": "One MCP test fails after a git operation hits HTTP 502 from the remote ('expected flush after ref listing'); the rerun passed.",
+ "suggested_fix": "Mock the remote in the test or retry the git call.",
+ "evidence": [
+  {
+   "line_start": 506,
+   "line_end": 506,
+   "role": "cause",
+   "text": "error: RPC failed; HTTP 502 curl 22 The requested URL returned error: 502"
+  },
+  {
+   "line_start": 2426,
+   "line_end": 2426,
+   "role": "symptom",
+   "text": "\u001b[31mTest run summary: Failed!"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7158970 (job 'Build linux_x64' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0090",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "Monitor Helix Jobs",
+  "failed_step": "Monitor Helix Jobs",
+  "log_sha256": "c419e022c74d7d86e7eeeb742f96396169d70733a64c8b6e90ffda60d5cd5adf",
+  "log_line_count": 935,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1736927",
+  "commit_sha": "8b3e63f28cfcf16b1b6b0931f2cf6579f9ec7d8e"
+ },
+ "category": "FLAKY",
+ "subcategory": "external_service",
+ "root_cause": "System.Net.Mail.Functional.Tests fails on one Helix machine (network-dependent tests); the same commit passed on rerun.",
+ "suggested_fix": "Quarantine or isolate the network-dependent mail tests.",
+ "evidence": [
+  {
+   "line_start": 905,
+   "line_end": 905,
+   "role": "cause",
+   "text": "└─ System.Net.Mail.Functional.Tests (Job: osx-arm64 checked Libraries_CheckedCoreCLR - osx.26.arm64.open (6f43877c-7a0f-4fd7-b9ed-1d89b9499397)) (Failed (AzDO tests))"
+  },
+  {
+   "line_start": 911,
+   "line_end": 911,
+   "role": "symptom",
+   "text": "##[error](NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1')."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1736927 (job 'Monitor Helix Jobs' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

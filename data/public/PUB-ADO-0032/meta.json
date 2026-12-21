@@ -1,0 +1,24 @@
+{
+ "run_id": "PUB-ADO-0032",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "microsoft/mcp",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "mcp - pullrequest",
+ "build_id": 7158970,
+ "job_name": "Build linux_x64",
+ "failed_step": "Run tests",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7158970",
+ "commit_sha": "20998b125ebf0a2104a28281450753c83e9d3b21",
+ "finished_at": "2026-12-16T20:57:50.1574198Z",
+ "agent_os": "linux",
+ "log_sha256": "bd7b5b69ee206e315364aeef49a8292a430804483f0804d7585f9cadf307ae40",
+ "log_line_count": 2905,
+ "issues": [
+  "Command failed to execute (00:09:45.1686524): dotnet test --verbosity quiet --coverlet --coverlet-output-format cobertura --coverlet-exclude '[*.Tests]*' --results-directory '/mnt/vss/_work/1/a/testResults' --report-xunit-trx --output 'Normal' --no-progress --show-stdout 'Failed' --show-stderr 'Fail",
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9107"
+}

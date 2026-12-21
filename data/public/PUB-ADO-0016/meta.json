@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0016",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/dotnet",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "dotnet-unified-build",
+ "build_id": 1739117,
+ "job_name": "Ubuntu2404_Ubuntu_BuildTests_x64",
+ "failed_step": "Build",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739117",
+ "commit_sha": "e0c811552cf07d6615de2314a53c3c5ed61a58d6",
+ "finished_at": "2026-12-18T22:19:54.3519288Z",
+ "agent_os": "linux",
+ "log_sha256": "32f680acc0b928d9cff00d42bddaad6c2855a145c7345e8e1476dc1c6dc16551",
+ "log_line_count": 9771,
+ "issues": [
+  "src/arcade/src/Microsoft.DotNet.SwaggerGenerator/Microsoft.DotNet.SwaggerGenerator.CmdLine/Microsoft.DotNet.SwaggerGenerator.CmdLine.csproj(0,0): warning NU1903: Package 'Microsoft.OpenApi.YamlReader' 3.9.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-7pxr-59rr-hqj2 [/",
+  "src/arcade/src/Microsoft.DotNet.SwaggerGenerator/Microsoft.DotNet.SwaggerGenerator.MSBuild/Microsoft.DotNet.SwaggerGenerator.MSBuild.csproj(0,0): warning NU1903: Package 'Microsoft.OpenApi.YamlReader' 3.9.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-7pxr-59rr-hqj2 [/",
+  "src/arcade/src/Microsoft.DotNet.SwaggerGenerator/Microsoft.DotNet.SwaggerGenerator.CodeGenerator/Microsoft.DotNet.SwaggerGenerator.CodeGenerator.csproj(0,0): warning NU1903: Package 'Microsoft.OpenApi.YamlReader' 3.9.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-7pxr-",
+  "src/arcade/src/Microsoft.DotNet.RemoteExecutor/src/Microsoft.DotNet.RemoteExecutor.csproj(0,0): warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/__w/1/s/src/arcade/Arcade.slnx]",
+  "src/arcade/src/Microsoft.DotNet.RemoteExecutor/src/Microsoft.DotNet.RemoteExecutor.csproj(0,0): warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-mr7c-36pq-2g89 [/__w/1/s/src/arcade/Arcade.slnx]"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9014"
+}

@@ -1,0 +1,24 @@
+{
+ "run_id": "PUB-ADO-0065",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/modflow-setup-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "modflow-setup-feedstock",
+ "build_id": 1650776,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1650776",
+ "commit_sha": "00082cd83c121bf765e7185929cd4eabae5044fb",
+ "finished_at": "2026-12-18T13:02:29.2253193Z",
+ "agent_os": "linux",
+ "log_sha256": "9f85cbdf00e3d32ac6d68b46f29e1cd9aed31756053d33ded62f0eff3c876f31",
+ "log_line_count": 1811,
+ "issues": [
+  "Free memory is lower than 5%; Currently used: 98.11%",
+  "Bash exited with code '137'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0013"
+}

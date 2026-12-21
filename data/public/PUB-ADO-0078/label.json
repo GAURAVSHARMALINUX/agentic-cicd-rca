@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0078",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/maui",
+  "job_name": "Controls (API 30) Border,BoxView,Brush,Button",
+  "failed_step": "Install Android emulator dependencies",
+  "log_sha256": "3f4ed095f16f8a2630c25a95cf96dd9300e5ba39f0be8b15af34bbc84791ed47",
+  "log_line_count": 1164,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1741126",
+  "commit_sha": "71804e8ebad06ab15a3eb87b7658001f36f1cbb8"
+ },
+ "category": "AGENT",
+ "subcategory": "image_or_toolchain",
+ "root_cause": "apt-get cannot get the dpkg lock because unattended-upgrades is running on the freshly booted agent image, so installing emulator dependencies fails.",
+ "suggested_fix": "Disable unattended-upgrades in the agent image or wait for the dpkg lock before apt-get.",
+ "evidence": [
+  {
+   "line_start": 840,
+   "line_end": 840,
+   "role": "cause",
+   "text": "E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 15128 (unattended-upgr)"
+  },
+  {
+   "line_start": 843,
+   "line_end": 843,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '100'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

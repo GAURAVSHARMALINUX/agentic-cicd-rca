@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0081",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "Monitor Helix Jobs",
+  "failed_step": "Monitor Helix Jobs",
+  "log_sha256": "e652277f698a13775859be63b96621f3bb3d5eb0aa2aa71c85953f0bb07bc0fc",
+  "log_line_count": 1038,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742126",
+  "commit_sha": "d3a3e45fab56783ab5c44c461637cd606d2e09ae"
+ },
+ "category": "OTHER",
+ "subcategory": "out_of_taxonomy",
+ "root_cause": "The Helix job monitor crashes because the Azure DevOps REST API returns 503 (TF10216, service unavailable); the CI platform itself was down.",
+ "suggested_fix": "Rerun after the service recovers; add retries for 503 in the monitor.",
+ "evidence": [
+  {
+   "line_start": 1005,
+   "line_end": 1005,
+   "role": "cause",
+   "text": "Microsoft.DotNet.Helix.JobMonitor.AzureDevOpsService+TransientAzureDevOpsRequestException: Request to https://dev.azure.com/dnceng-public/public/_apis/build/builds/1742126/timeline?api-version=7.1-preview.2 failed with 503 Service Unavailable. {\"$id\":\"1\",\"innerException\":null,\"message\":\"TF10216: Azure DevOps services are currently unavailable. Try again later. Activity Id: 7f09a272-24de-46e3-a44d-79b0ef40f76f\",\"typeName\":\"Microsoft.VisualStudio.Services.CircuitBreaker.CircuitBreakerExceededConcurrencyException, Microsoft.VisualStudio.Services.Common\",\"typeKey\":\"CircuitBreakerExceededConcurrencyException\",\"errorCode\":0,\"eventId\":3000}"
+  },
+  {
+   "line_start": 1004,
+   "line_end": 1004,
+   "role": "symptom",
+   "text": "##[error]Helix Job Monitor terminated with an unhandled exception."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "AGENT"
+ ]
+}

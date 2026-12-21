@@ -1,0 +1,54 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0076",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/gdal-feedstock",
+  "job_name": "linux linux_ppc64le_",
+  "failed_step": "Run docker build",
+  "log_sha256": "6383f67f37a02a0f03132d7d9e30b845ebb56feb55c3e9a3665935460594aa52",
+  "log_line_count": 18895,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1641742",
+  "commit_sha": "1ca4310ffad0ec4cdeab287cfe428b5338584159"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "version_conflict",
+ "root_cause": "After a long gdal build, the test/run requirements cannot be resolved because the pcre2 10.47 pin conflicts with other packages.",
+ "suggested_fix": "Align the pcre2 pin with the current conda-forge pinning (rerender) and rebuild.",
+ "evidence": [
+  {
+   "line_start": 18848,
+   "line_end": 18848,
+   "role": "cause",
+   "text": "Error:   × Failed to resolve dependencies"
+  },
+  {
+   "line_start": 18867,
+   "line_end": 18867,
+   "role": "context",
+   "text": "├─ pcre2 10.47, which conflicts with the versions"
+  },
+  {
+   "line_start": 18874,
+   "line_end": 18874,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

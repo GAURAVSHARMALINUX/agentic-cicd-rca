@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "LC-0001",
+ "source": "logchunks",
+ "run": {
+  "project": "technomancy/leiningen",
+  "job_name": "travis-ci job",
+  "failed_step": "(unknown)",
+  "log_sha256": "17b8e97354a56a2e754383b5512af6c61ca824bb1260b22bfdce30c6ca216cc4",
+  "log_line_count": 937,
+  "agent_os": "linux",
+  "run_url": "https://zenodo.org/records/3632351"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "The artifact clojure-complete 0.2.4 cannot be found in Maven Central or Clojars, so dependency resolution for 'lein test' fails.",
+ "suggested_fix": "Use a published clojure-complete version or add the repository that hosts 0.2.4.",
+ "evidence": [
+  {
+   "line_start": 922,
+   "line_end": 922,
+   "role": "cause",
+   "text": "Could not find artifact clojure-complete:clojure-complete:jar:0.2.4 in central (https://repo1.maven.org/maven2/)"
+  },
+  {
+   "line_start": 935,
+   "line_end": 935,
+   "role": "symptom",
+   "text": "\u001b[31;1mThe command \"bin/lein test\" exited with 1.\u001b[0m"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement",
+  "reference": "LogChunks chunk for build 239201655"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

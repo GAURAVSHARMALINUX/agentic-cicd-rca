@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0007",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-rest-api-specs",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "SDK Validation - JS",
+ "build_id": 7200579,
+ "job_name": "Job",
+ "failed_step": "Generate SDK",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7200579",
+ "commit_sha": "033f5f78bdc9c7c70f7c9d968c9534668c7bd879",
+ "finished_at": "2026-12-18T12:01:26.5767842Z",
+ "agent_os": "linux",
+ "log_sha256": "012d1617cfbb4ff99a2e07a5214ba5f4e0f591ccdae8e4e1c98aeb557f6df942",
+ "log_line_count": 18163,
+ "issues": [
+  "Warnings occurred while generating SDK from specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/tspconfig.yaml. Follow the steps at https://aka.ms/azsdk/sdk-automation-faq#how-to-view-the-detailed-sdk-generation-errors to view detailed warnings.\r\n[",
+  "Warnings occurred while generating SDK from specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WorkbookTemplatesApi/tspconfig.yaml. Follow the steps at https://aka.ms/azsdk/sdk-automation-faq#how-to-view-the-detailed-sdk-generation-errors to view detailed warni",
+  "Warnings occurred while generating SDK from specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/WorkbooksApi/tspconfig.yaml. Follow the steps at https://aka.ms/azsdk/sdk-automation-faq#how-to-view-the-detailed-sdk-generation-errors to view detailed warnings.\r\n[S",
+  "Warnings occurred while generating SDK from specification/authorization/resource-manager/Microsoft.Authorization/Authorization/AccessReview/tspconfig.yaml. Follow the steps at https://aka.ms/azsdk/sdk-automation-faq#how-to-view-the-detailed-sdk-generation-errors to view detailed warnings.\r\n[SGS-WARN",
+  "Warnings occurred while generating SDK from specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleManagementAlerts/tspconfig.yaml. Follow the steps at https://aka.ms/azsdk/sdk-automation-faq#how-to-view-the-detailed-sdk-generation-errors to view detailed warnings.\r\n["
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9003"
+}

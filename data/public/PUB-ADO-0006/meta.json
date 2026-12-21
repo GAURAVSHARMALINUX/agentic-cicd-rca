@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0006",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/roslyn",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "roslyn-CI",
+ "build_id": 1737120,
+ "job_name": "Test_Linux_Debug",
+ "failed_step": "Test",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1737120",
+ "commit_sha": "636c5a4a98f58067fd0c40f6e62fca2b15a88080",
+ "finished_at": "2026-12-19T00:49:52.0563087Z",
+ "agent_os": "linux",
+ "log_sha256": "e44defa6347e0c0246636b54cc05a91f7979e30734f3ff2e576fe84b60b170be",
+ "log_line_count": 903,
+ "issues": [
+  "Global test timeout exceeded; collecting owned work-item dumps before termination.",
+  "Global deadline exceeded while running Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests_16.",
+  "Global deadline exceeded while running Microsoft.CodeAnalysis.CSharp.Features.UnitTests_23.",
+  "Test host timeout detected for Microsoft.CodeAnalysis.CSharp.CodeStyle.UnitTests_16",
+  "Test host timeout detected for Microsoft.CodeAnalysis.CSharp.Features.UnitTests_23"
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9100"
+}

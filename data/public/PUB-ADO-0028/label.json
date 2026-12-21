@@ -1,0 +1,52 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0028",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-java",
+  "job_name": "Test ubuntu2404_121_NotFromSource_TestsOnly",
+  "failed_step": "Build for non-From Source run",
+  "log_sha256": "945976a9d6e7d6f18b9b3676be25048a26e35f0b1ac39da4c93b1b5089ba2121",
+  "log_line_count": 3246,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7193708",
+  "commit_sha": "d6cf32a9e7aa44934fb9f6a7713241a78efba6f3"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "mirror_unavailable",
+ "root_cause": "Maven could not transfer the surefire plugin from the azure-sdk-for-java feed (HTTP error), so the build failed; the same commit passed on rerun.",
+ "suggested_fix": "Rerun; if repeated, check the feed's Maven Central upstream.",
+ "evidence": [
+  {
+   "line_start": 2630,
+   "line_end": 2630,
+   "role": "cause",
+   "text": "[ERROR] \tCould not transfer artifact org.apache.maven.plugins:maven-surefire-plugin:jar:3.5.6 from/to azure-sdk-for-java (https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-java/maven/v1): HTTP Status: 500"
+  },
+  {
+   "line_start": 2641,
+   "line_end": 2641,
+   "role": "symptom",
+   "text": "##[error]Build failed."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7193708 (job 'Test ubuntu2404_121_NotFromSource_TestsOnly' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "FLAKY"
+ ]
+}

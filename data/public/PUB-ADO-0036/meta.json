@@ -1,0 +1,24 @@
+{
+ "run_id": "PUB-ADO-0036",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-net",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "net - pullrequest",
+ "build_id": 7202558,
+ "job_name": "Test Ubuntu2404_NET90_ProjectRef_Release_ib3",
+ "failed_step": "Build & Test (net9.0)",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202558",
+ "commit_sha": "eedcee6a5737cc51ec94aa84a2ee22302ea60143",
+ "finished_at": "2026-12-18T20:22:31.9082633Z",
+ "agent_os": "linux",
+ "log_sha256": "00b3b464d5d3f24e615296ad4fcc79ce9a9b920efcab150ead82b94811cb1e28",
+ "log_line_count": 7419,
+ "issues": [
+  "Command failed to execute (00:06:35.3555325): dotnet test eng/service.proj --filter \"(TestCategory!=Manually) & (TestCategory!=Live) & (Placeholder!=DefaultIgnoreMe)\" --framework net9.0 --logger \"trx;LogFileName=net9.0.trx\" --logger:\"console;verbosity=normal\" --blame-crash-dump-type full --blame-han",
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9106"
+}
