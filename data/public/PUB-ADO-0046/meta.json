@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0046",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/filelock-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "filelock-feedstock",
+ "build_id": 1651178,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651178",
+ "commit_sha": "1c57e5ca26e12c6002b5c555a49e0fd78ba917ad",
+ "finished_at": "2026-12-18T23:39:30.7309535Z",
+ "agent_os": "linux",
+ "log_sha256": "efce4f7a494ca7d277ca3c5a0ebc4123c72088170d4688ea3f5dc9f54f33dc05",
+ "log_line_count": 2236,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0009"
+}

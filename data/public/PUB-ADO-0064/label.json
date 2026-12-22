@@ -1,0 +1,52 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0064",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/arcade",
+  "job_name": "Monitor Helix Jobs",
+  "failed_step": "Monitor Helix Jobs",
+  "log_sha256": "01355a8ec5ade59a444f36539dc48430cbd7b94cc01a2596640cfb40cedae7ed",
+  "log_line_count": 655,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1734528",
+  "commit_sha": "00f72ecd99e26c7fb400571d7eb0d22652396246"
+ },
+ "category": "FLAKY",
+ "subcategory": "timing_or_race",
+ "root_cause": "The Helix job monitor times out after 85 minutes waiting for one unfinished Helix job; the rerun passed.",
+ "suggested_fix": "Investigate the slow/hung work item; raise the timeout only if it is expected.",
+ "evidence": [
+  {
+   "line_start": 619,
+   "line_end": 619,
+   "role": "cause",
+   "text": "##[error]Helix Job Monitor timed out after 85 minute(s) (01:25:00). 1 Helix job(s) were unfinished or unprocessed:"
+  },
+  {
+   "line_start": 632,
+   "line_end": 632,
+   "role": "symptom",
+   "text": "##[error](NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1')."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1734528 (job 'Monitor Helix Jobs' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "AGENT"
+ ]
+}

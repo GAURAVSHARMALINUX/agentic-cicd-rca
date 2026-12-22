@@ -1,0 +1,25 @@
+{
+ "run_id": "PUB-ADO-0087",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-java",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "java - pullrequest",
+ "build_id": 7197027,
+ "job_name": "Build",
+ "failed_step": "1ES PT Pre-Job (1ES PT)",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7197027",
+ "commit_sha": "c82f3dc42e3cadaf0dafaf962cf6f75ba3e17cfd",
+ "finished_at": "2026-12-17T16:10:41.1970072Z",
+ "agent_os": "linux",
+ "log_sha256": "0d28b3e3634936ab22262141c5627400d33dcbecfdbde15c981bdcceef1260c8",
+ "log_line_count": 874,
+ "issues": [
+  "1ES PT Internal Error: Error downloading scripts from feed: Failed to download index.json. Falling back to embedded scripts.",
+  "downloadBuildToolsInstaller.ps1 exited with code 1 after 12.73s: ",
+  "The process '/usr/bin/pwsh' failed with exit code 1"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9004"
+}

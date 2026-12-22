@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0056",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/autorest",
+  "job_name": "Node 24.x",
+  "failed_step": "Regression Test - @autorest/typescript",
+  "log_sha256": "09edf9fba24dfe6a137880d115eb72446f4cb27d4caceed72c3df168153ffdd2",
+  "log_line_count": 1966,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7184782",
+  "commit_sha": "1aa49b2e67e01adf7d7cd1acc7f265a63d7c5f64"
+ },
+ "category": "CREDENTIALS",
+ "subcategory": "token_expired",
+ "root_cause": "Installing an AutoRest extension fails because the npm feed answers 401 Unauthorized for form-data-3.0.6.tgz.",
+ "suggested_fix": "Refresh the npm feed credentials used by the job (npmAuthenticate) and rerun.",
+ "evidence": [
+  {
+   "line_start": 1784,
+   "line_end": 1784,
+   "role": "cause",
+   "text": "{\"type\":\"error\",\"data\":\"An unexpected error occurred: \\\"https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/form-data/-/form-data-3.0.6.tgz: Request failed \\\\\\\"401 Unauthorized\\\\\\\"\\\".\"}"
+  },
+  {
+   "line_start": 1812,
+   "line_end": 1812,
+   "role": "symptom",
+   "text": "fatal   | Failed to install extension '@autorest/typescript' (6.0.0-rc.1)"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

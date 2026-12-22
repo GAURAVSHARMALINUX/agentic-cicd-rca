@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0014",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/azure-storage-files-shares-cpp-feedstock",
+  "job_name": "linux linux_aarch64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "62e5798436f1be398b122c062cac4e1963979794a81aab328b22ac4fd55ea85b",
+  "log_line_count": 725,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1643560",
+  "commit_sha": "60f550120a6bf6c83fcafdd778bc53d241b9b5af"
+ },
+ "category": "CONFIG",
+ "subcategory": "pool_or_demand",
+ "root_cause": "The aarch64 job pulls an image without a linux/amd64 manifest, so docker cannot start the build container on this agent.",
+ "suggested_fix": "Fix the docker image/platform setting for the aarch64 job (rerender).",
+ "evidence": [
+  {
+   "line_start": 702,
+   "line_end": 702,
+   "role": "cause",
+   "text": "Error response from daemon: no matching manifest for linux/amd64 in the manifest list entries: no match for platform in manifest: not found"
+  },
+  {
+   "line_start": 704,
+   "line_end": 704,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "AGENT"
+ ]
+}

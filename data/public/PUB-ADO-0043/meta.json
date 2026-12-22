@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0043",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/boring-semantic-layer-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "boring-semantic-layer-feedstock",
+ "build_id": 1653143,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1653143",
+ "commit_sha": "3becc069a5a65430e578cb2d79053e4d1fb46675",
+ "finished_at": "2026-12-21T11:08:56.1795374Z",
+ "agent_os": "linux",
+ "log_sha256": "eacf19a15944e61a7d587efd225f87e44a412f0a6481383e42de014d6482ad1b",
+ "log_line_count": 1495,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0002"
+}

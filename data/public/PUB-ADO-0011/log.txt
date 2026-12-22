@@ -1,0 +1,1118 @@
+##[section]Starting: Monitor Helix Jobs
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Svc-Public 30'
+Agent machine name: '6f60c85fc000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 20.59.87.202
+Interactive Mode: True
+Request Id: 5d73b209-e4a2-4485-86d2-99a8fc6bc4da
+Pool Name: NetCore-Svc-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: Bash (3.285.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout dotnet/runtime@release/11.0 to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/runtime (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/runtime
+##[command]git sparse-checkout init --cone
+##[command]git sparse-checkout set eng .config
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/runtime.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1 --filter=blob:none +c3264fc697b83ca874bec7cb97b321e99ca612ae:refs/remotes/origin/c3264fc697b83ca874bec7cb97b321e99ca612ae
+remote: Enumerating objects: 9288, done.        
+remote: Counting objects:   0% (1/9288)        
+remote: Counting objects:   1% (93/9288)        
+remote: Counting objects:   2% (186/9288)        
+remote: Counting objects:   3% (279/9288)        
+remote: Counting objects:   4% (372/9288)        
+remote: Counting objects:   5% (465/9288)        
+remote: Counting objects:   6% (558/9288)        
+remote: Counting objects:   7% (651/9288)        
+remote: Counting objects:   8% (744/9288)        
+remote: Counting objects:   9% (836/9288)        
+remote: Counting objects:  10% (929/9288)        
+remote: Counting objects:  11% (1022/9288)        
+remote: Counting objects:  12% (1115/9288)        
+remote: Counting objects:  13% (1208/9288)        
+remote: Counting objects:  14% (1301/9288)        
+remote: Counting objects:  15% (1394/9288)        
+remote: Counting objects:  16% (1487/9288)        
+remote: Counting objects:  17% (1579/9288)        
+remote: Counting objects:  18% (1672/9288)        
+remote: Counting objects:  19% (1765/9288)        
+remote: Counting objects:  20% (1858/9288)        
+remote: Counting objects:  21% (1951/9288)        
+remote: Counting objects:  22% (2044/9288)        
+remote: Counting objects:  23% (2137/9288)        
+remote: Counting objects:  24% (2230/9288)        
+remote: Counting objects:  25% (2322/9288)        
+remote: Counting objects:  26% (2415/9288)        
+remote: Counting objects:  27% (2508/9288)        
+remote: Counting objects:  28% (2601/9288)        
+remote: Counting objects:  29% (2694/9288)        
+remote: Counting objects:  30% (2787/9288)        
+remote: Counting objects:  31% (2880/9288)        
+remote: Counting objects:  32% (2973/9288)        
+remote: Counting objects:  33% (3066/9288)        
+remote: Counting objects:  34% (3158/9288)        
+remote: Counting objects:  35% (3251/9288)        
+remote: Counting objects:  36% (3344/9288)        
+remote: Counting objects:  37% (3437/9288)        
+remote: Counting objects:  38% (3530/9288)        
+remote: Counting objects:  39% (3623/9288)        
+remote: Counting objects:  40% (3716/9288)        
+remote: Counting objects:  41% (3809/9288)        
+remote: Counting objects:  42% (3901/9288)        
+remote: Counting objects:  43% (3994/9288)        
+remote: Counting objects:  44% (4087/9288)        
+remote: Counting objects:  45% (4180/9288)        
+remote: Counting objects:  46% (4273/9288)        
+remote: Counting objects:  47% (4366/9288)        
+remote: Counting objects:  48% (4459/9288)        
+remote: Counting objects:  49% (4552/9288)        
+remote: Counting objects:  50% (4644/9288)        
+remote: Counting objects:  51% (4737/9288)        
+remote: Counting objects:  52% (4830/9288)        
+remote: Counting objects:  53% (4923/9288)        
+remote: Counting objects:  54% (5016/9288)        
+remote: Counting objects:  55% (5109/9288)        
+remote: Counting objects:  56% (5202/9288)        
+remote: Counting objects:  57% (5295/9288)        
+remote: Counting objects:  58% (5388/9288)        
+remote: Counting objects:  59% (5480/9288)        
+remote: Counting objects:  60% (5573/9288)        
+remote: Counting objects:  61% (5666/9288)        
+remote: Counting objects:  62% (5759/9288)        
+remote: Counting objects:  63% (5852/9288)        
+remote: Counting objects:  64% (5945/9288)        
+remote: Counting objects:  65% (6038/9288)        
+remote: Counting objects:  66% (6131/9288)        
+remote: Counting objects:  67% (6223/9288)        
+remote: Counting objects:  68% (6316/9288)        
+remote: Counting objects:  69% (6409/9288)        
+remote: Counting objects:  70% (6502/9288)        
+remote: Counting objects:  71% (6595/9288)        
+remote: Counting objects:  72% (6688/9288)        
+remote: Counting objects:  73% (6781/9288)        
+remote: Counting objects:  74% (6874/9288)        
+remote: Counting objects:  75% (6966/9288)        
+remote: Counting objects:  76% (7059/9288)        
+remote: Counting objects:  77% (7152/9288)        
+remote: Counting objects:  78% (7245/9288)        
+remote: Counting objects:  79% (7338/9288)        
+remote: Counting objects:  80% (7431/9288)        
+remote: Counting objects:  81% (7524/9288)        
+remote: Counting objects:  82% (7617/9288)        
+remote: Counting objects:  83% (7710/9288)        
+remote: Counting objects:  84% (7802/9288)        
+remote: Counting objects:  85% (7895/9288)        
+remote: Counting objects:  86% (7988/9288)        
+remote: Counting objects:  87% (8081/9288)        
+remote: Counting objects:  88% (8174/9288)        
+remote: Counting objects:  89% (8267/9288)        
+remote: Counting objects:  90% (8360/9288)        
+remote: Counting objects:  91% (8453/9288)        
+remote: Counting objects:  92% (8545/9288)        
+remote: Counting objects:  93% (8638/9288)        
+remote: Counting objects:  94% (8731/9288)        
+remote: Counting objects:  95% (8824/9288)        
+remote: Counting objects:  96% (8917/9288)        
+remote: Counting objects:  97% (9010/9288)        
+remote: Counting objects:  98% (9103/9288)        
+remote: Counting objects:  99% (9196/9288)        
+remote: Counting objects: 100% (9288/9288)        
+remote: Counting objects: 100% (9288/9288), done.        
+remote: Compressing objects:   0% (1/6731)        
+remote: Compressing objects:   1% (68/6731)        
+remote: Compressing objects:   2% (135/6731)        
+remote: Compressing objects:   3% (202/6731)        
+remote: Compressing objects:   4% (270/6731)        
+remote: Compressing objects:   5% (337/6731)        
+remote: Compressing objects:   6% (404/6731)        
+remote: Compressing objects:   7% (472/6731)        
+remote: Compressing objects:   8% (539/6731)        
+remote: Compressing objects:   9% (606/6731)        
+remote: Compressing objects:  10% (674/6731)        
+remote: Compressing objects:  11% (741/6731)        
+remote: Compressing objects:  12% (808/6731)        
+remote: Compressing objects:  13% (876/6731)        
+remote: Compressing objects:  14% (943/6731)        
+remote: Compressing objects:  15% (1010/6731)        
+remote: Compressing objects:  16% (1077/6731)        
+remote: Compressing objects:  17% (1145/6731)        
+remote: Compressing objects:  18% (1212/6731)        
+remote: Compressing objects:  19% (1279/6731)        
+remote: Compressing objects:  20% (1347/6731)        
+remote: Compressing objects:  21% (1414/6731)        
+remote: Compressing objects:  22% (1481/6731)        
+remote: Compressing objects:  23% (1549/6731)        
+remote: Compressing objects:  24% (1616/6731)        
+remote: Compressing objects:  25% (1683/6731)        
+remote: Compressing objects:  26% (1751/6731)        
+remote: Compressing objects:  27% (1818/6731)        
+remote: Compressing objects:  28% (1885/6731)        
+remote: Compressing objects:  29% (1952/6731)        
+remote: Compressing objects:  30% (2020/6731)        
+remote: Compressing objects:  31% (2087/6731)        
+remote: Compressing objects:  32% (2154/6731)        
+remote: Compressing objects:  33% (2222/6731)        
+remote: Compressing objects:  34% (2289/6731)        
+remote: Compressing objects:  35% (2356/6731)        
+remote: Compressing objects:  36% (2424/6731)        
+remote: Compressing objects:  37% (2491/6731)        
+remote: Compressing objects:  38% (2558/6731)        
+remote: Compressing objects:  39% (2626/6731)        
+remote: Compressing objects:  40% (2693/6731)        
+remote: Compressing objects:  41% (2760/6731)        
+remote: Compressing objects:  42% (2828/6731)        
+remote: Compressing objects:  43% (2895/6731)        
+remote: Compressing objects:  44% (2962/6731)        
+remote: Compressing objects:  45% (3029/6731)        
+remote: Compressing objects:  46% (3097/6731)        
+remote: Compressing objects:  47% (3164/6731)        
+remote: Compressing objects:  48% (3231/6731)        
+remote: Compressing objects:  49% (3299/6731)        
+remote: Compressing objects:  50% (3366/6731)        
+remote: Compressing objects:  51% (3433/6731)        
+remote: Compressing objects:  52% (3501/6731)        
+remote: Compressing objects:  53% (3568/6731)        
+remote: Compressing objects:  54% (3635/6731)        
+remote: Compressing objects:  55% (3703/6731)        
+remote: Compressing objects:  56% (3770/6731)        
+remote: Compressing objects:  57% (3837/6731)        
+remote: Compressing objects:  58% (3904/6731)        
+remote: Compressing objects:  59% (3972/6731)        
+remote: Compressing objects:  60% (4039/6731)        
+remote: Compressing objects:  61% (4106/6731)        
+remote: Compressing objects:  62% (4174/6731)        
+remote: Compressing objects:  63% (4241/6731)        
+remote: Compressing objects:  64% (4308/6731)        
+remote: Compressing objects:  65% (4376/6731)        
+remote: Compressing objects:  66% (4443/6731)        
+remote: Compressing objects:  67% (4510/6731)        
+remote: Compressing objects:  68% (4578/6731)        
+remote: Compressing objects:  69% (4645/6731)        
+remote: Compressing objects:  70% (4712/6731)        
+remote: Compressing objects:  71% (4780/6731)        
+remote: Compressing objects:  72% (4847/6731)        
+remote: Compressing objects:  73% (4914/6731)        
+remote: Compressing objects:  74% (4981/6731)        
+remote: Compressing objects:  75% (5049/6731)        
+remote: Compressing objects:  76% (5116/6731)        
+remote: Compressing objects:  77% (5183/6731)        
+remote: Compressing objects:  78% (5251/6731)        
+remote: Compressing objects:  79% (5318/6731)        
+remote: Compressing objects:  80% (5385/6731)        
+remote: Compressing objects:  81% (5453/6731)        
+remote: Compressing objects:  82% (5520/6731)        
+remote: Compressing objects:  83% (5587/6731)        
+remote: Compressing objects:  84% (5655/6731)        
+remote: Compressing objects:  85% (5722/6731)        
+remote: Compressing objects:  86% (5789/6731)        
+remote: Compressing objects:  87% (5856/6731)        
+remote: Compressing objects:  88% (5924/6731)        
+remote: Compressing objects:  89% (5991/6731)        
+remote: Compressing objects:  90% (6058/6731)        
+remote: Compressing objects:  91% (6126/6731)        
+remote: Compressing objects:  92% (6193/6731)        
+remote: Compressing objects:  93% (6260/6731)        
+remote: Compressing objects:  94% (6328/6731)        
+remote: Compressing objects:  95% (6395/6731)        
+remote: Compressing objects:  96% (6462/6731)        
+remote: Compressing objects:  97% (6530/6731)        
+remote: Compressing objects:  98% (6597/6731)        
+remote: Compressing objects:  99% (6664/6731)        
+remote: Compressing objects: 100% (6731/6731)        
+remote: Compressing objects: 100% (6731/6731), done.        
+Receiving objects:   0% (1/9288)
+Receiving objects:   1% (93/9288)
+Receiving objects:   2% (186/9288)
+Receiving objects:   3% (279/9288)
+Receiving objects:   4% (372/9288)
+Receiving objects:   5% (465/9288)
+Receiving objects:   6% (558/9288)
+Receiving objects:   7% (651/9288)
+Receiving objects:   8% (744/9288)
+Receiving objects:   9% (836/9288)
+Receiving objects:  10% (929/9288)
+Receiving objects:  11% (1022/9288)
+Receiving objects:  12% (1115/9288)
+Receiving objects:  13% (1208/9288)
+Receiving objects:  14% (1301/9288)
+Receiving objects:  15% (1394/9288)
+Receiving objects:  16% (1487/9288)
+Receiving objects:  17% (1579/9288)
+Receiving objects:  18% (1672/9288)
+Receiving objects:  19% (1765/9288)
+Receiving objects:  20% (1858/9288)
+Receiving objects:  21% (1951/9288)
+Receiving objects:  22% (2044/9288)
+Receiving objects:  23% (2137/9288)
+Receiving objects:  24% (2230/9288)
+Receiving objects:  25% (2322/9288)
+Receiving objects:  26% (2415/9288)
+Receiving objects:  27% (2508/9288)
+Receiving objects:  28% (2601/9288)
+Receiving objects:  29% (2694/9288)
+Receiving objects:  30% (2787/9288)
+Receiving objects:  31% (2880/9288)
+Receiving objects:  32% (2973/9288)
+Receiving objects:  33% (3066/9288)
+Receiving objects:  34% (3158/9288)
+Receiving objects:  35% (3251/9288)
+Receiving objects:  36% (3344/9288)
+Receiving objects:  37% (3437/9288)
+Receiving objects:  38% (3530/9288)
+Receiving objects:  39% (3623/9288)
+Receiving objects:  40% (3716/9288)
+Receiving objects:  41% (3809/9288)
+Receiving objects:  42% (3901/9288)
+Receiving objects:  43% (3994/9288)
+Receiving objects:  44% (4087/9288)
+Receiving objects:  45% (4180/9288)
+Receiving objects:  46% (4273/9288)
+Receiving objects:  47% (4366/9288)
+Receiving objects:  48% (4459/9288)
+Receiving objects:  49% (4552/9288)
+Receiving objects:  50% (4644/9288)
+Receiving objects:  51% (4737/9288)
+Receiving objects:  52% (4830/9288)
+Receiving objects:  53% (4923/9288)
+Receiving objects:  54% (5016/9288)
+Receiving objects:  55% (5109/9288)
+Receiving objects:  56% (5202/9288)
+Receiving objects:  57% (5295/9288)
+Receiving objects:  58% (5388/9288)
+Receiving objects:  59% (5480/9288)
+Receiving objects:  60% (5573/9288)
+Receiving objects:  61% (5666/9288)
+Receiving objects:  62% (5759/9288)
+Receiving objects:  63% (5852/9288)
+Receiving objects:  64% (5945/9288)
+Receiving objects:  65% (6038/9288)
+Receiving objects:  66% (6131/9288)
+Receiving objects:  67% (6223/9288)
+Receiving objects:  68% (6316/9288)
+Receiving objects:  69% (6409/9288)
+Receiving objects:  70% (6502/9288)
+Receiving objects:  71% (6595/9288)
+Receiving objects:  72% (6688/9288)
+Receiving objects:  73% (6781/9288)
+Receiving objects:  74% (6874/9288)
+Receiving objects:  75% (6966/9288)
+Receiving objects:  76% (7059/9288)
+Receiving objects:  77% (7152/9288)
+Receiving objects:  78% (7245/9288)
+Receiving objects:  79% (7338/9288)
+Receiving objects:  80% (7431/9288)
+Receiving objects:  81% (7524/9288)
+Receiving objects:  82% (7617/9288)
+Receiving objects:  83% (7710/9288)
+Receiving objects:  84% (7802/9288)
+Receiving objects:  85% (7895/9288)
+Receiving objects:  86% (7988/9288)
+Receiving objects:  87% (8081/9288)
+Receiving objects:  88% (8174/9288)
+Receiving objects:  89% (8267/9288)
+Receiving objects:  90% (8360/9288)
+Receiving objects:  91% (8453/9288)
+Receiving objects:  92% (8545/9288)
+Receiving objects:  93% (8638/9288)
+Receiving objects:  94% (8731/9288)
+Receiving objects:  95% (8824/9288)
+Receiving objects:  96% (8917/9288)
+Receiving objects:  97% (9010/9288)
+Receiving objects:  98% (9103/9288)
+remote: Total 9288 (delta 26), reused 7319 (delta 24), pack-reused 0 (from 0)        
+Receiving objects:  99% (9196/9288)
+Receiving objects: 100% (9288/9288)
+Receiving objects: 100% (9288/9288), 2.20 MiB | 15.19 MiB/s, done.
+Resolving deltas:   0% (0/26)
+Resolving deltas:   3% (1/26)
+Resolving deltas:  11% (3/26)
+Resolving deltas:  15% (4/26)
+Resolving deltas:  19% (5/26)
+Resolving deltas:  23% (6/26)
+Resolving deltas:  26% (7/26)
+Resolving deltas:  30% (8/26)
+Resolving deltas:  34% (9/26)
+Resolving deltas:  38% (10/26)
+Resolving deltas:  42% (11/26)
+Resolving deltas:  46% (12/26)
+Resolving deltas:  50% (13/26)
+Resolving deltas:  53% (14/26)
+Resolving deltas:  57% (15/26)
+Resolving deltas:  61% (16/26)
+Resolving deltas:  65% (17/26)
+Resolving deltas:  69% (18/26)
+Resolving deltas:  73% (19/26)
+Resolving deltas:  76% (20/26)
+Resolving deltas:  80% (21/26)
+Resolving deltas:  84% (22/26)
+Resolving deltas:  88% (23/26)
+Resolving deltas:  92% (24/26)
+Resolving deltas:  96% (25/26)
+Resolving deltas: 100% (26/26)
+Resolving deltas: 100% (26/26), done.
+From https://github.com/dotnet/runtime
+ * [new ref]         <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1 --filter=blob:none +c3264fc697b83ca874bec7cb97b321e99ca612ae
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/dotnet/runtime
+ * branch            c3264fc697b83ca874bec7cb97b321e99ca612ae -> FETCH_HEAD
+##[command]git --config-env=http.extraheader=env_var_http.extraheader checkout --progress --force refs/remotes/origin/c3264fc697b83ca874bec7cb97b321e99ca612ae
+Note: switching to 'refs/remotes/origin/c3264fc697b83ca874bec7cb97b321e99ca612ae'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at c3264fc [release/11.0] Fix missing library Helix queues on non-PR builds (#139567)
+##[section]Finishing: Checkout dotnet/runtime@release/11.0 to s
+##[section]Starting: Restore Helix Job Monitor
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+./eng/common/dotnet.sh tool restore
+========================== Starting Command Output ===========================
+[command]/bin/bash /mnt/vss/_work/_temp/605cd18e-fa21-429e-ab1e-2a7279ba9d98.sh
+Downloading 'https://builds.dotnet.microsoft.com/dotnet/scripts/v1/dotnet-install.sh'
+  Attempting to install 'sdk v11.0.101' from public_location.
+dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz
+dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz size is 211478232 bytes.
+dotnet-install: Extracting archive from https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 211478232 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 11.0.101
+dotnet-install: Adding to current process PATH: `/mnt/vss/_work/1/s/.dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+Tool 'coverlet.console' (version '6.0.4') was restored. Available commands: coverlet
+Tool 'dotnet-reportgenerator-globaltool' (version '5.4.3') was restored. Available commands: reportgenerator
+Tool 'microsoft.dotnet.xharness.cli' (version '11.0.0-prerelease.26611.4') was restored. Available commands: xharness
+Tool 'microsoft.visualstudio.slngen.tool' (version '12.0.15') was restored. Available commands: slngen
+Tool 'microsoft.dotnet.helix.jobmonitor' (version '11.0.0-beta.26616.125') was restored. Available commands: dotnet-helix-job-monitor
+
+A newer version of tool 'coverlet.console' is available (version '10.1.1'). Consider updating your manifest file.
+A newer version of tool 'dotnet-reportgenerator-globaltool' is available (version '5.6.3'). Consider updating your manifest file.
+A newer version of tool 'microsoft.visualstudio.slngen.tool' is available (version '13.0.4'). Consider updating your manifest file.
+
+Restore was successful.
+
+##[section]Finishing: Restore Helix Job Monitor
+##[section]Starting: Monitor Helix Jobs
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+bash "$BUILD_SOURCESDIRECTORY/eng/common/run-helix-job-monitor.sh"
+========================== Starting Command Output ===========================
+[command]/bin/bash /mnt/vss/_work/_temp/c96cf245-cd3a-482b-a562-994f421089bd.sh
+[40m[32minfo[39m[22m[49m: Monitoring Helix jobs for stage Build of build 1742387:
+      https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742387
+[40m[32minfo[39m[22m[49m: 📖 Read more about what this monitor job does: https://github.com/dotnet/arcade/blob/main/src/Microsoft.DotNet.Helix/Sdk/Readme.md#helix-job-monitor-for-azure-devops
+[40m[32minfo[39m[22m[49m: 🔁 Checking for failed Helix jobs to resubmit the failed work items...
+[40m[32minfo[39m[22m[49m: No failed jobs found to resubmit
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 8 running / 4 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 12 Azure DevOps job(s) before the monitor can finish:
+      - browser-wasm linux Release LibraryTestsCoreCLR  [state=inProgress, result=none]
+      - linux-arm Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux_musl-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux_musl-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - osx-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - osx-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - windows-x64 Release CoreCLR_Release  [state=pending, result=none]
+      - windows-x64 Release NET481  [state=pending, result=none]
+      - ... and 2 more
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 8 running / 4 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 12 Azure DevOps job(s) before the monitor can finish:
+      - browser-wasm linux Release LibraryTestsCoreCLR  [state=inProgress, result=none]
+      - linux-arm Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux_musl-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux_musl-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - osx-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - osx-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - windows-x64 Release CoreCLR_Release  [state=pending, result=none]
+      - windows-x64 Release NET481  [state=pending, result=none]
+      - ... and 2 more
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 12 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 12 Azure DevOps job(s) before the monitor can finish:
+      - browser-wasm linux Release LibraryTestsCoreCLR  [state=inProgress, result=none]
+      - linux-arm Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux_musl-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - linux_musl-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - osx-arm64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - osx-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - windows-x64 Release CoreCLR_Release  [state=inProgress, result=none]
+      - windows-x64 Release NET481  [state=inProgress, result=none]
+      - ... and 2 more
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 1 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 1 running / 104 waiting
+                 Azure DevOps jobs: 0 completed / 12 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 2 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 1 running / 209 waiting
+                 Azure DevOps jobs: 2 completed / 10 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 2 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 5 running / 205 waiting
+                 Azure DevOps jobs: 2 completed / 10 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 2 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 210 running / 0 waiting
+                 Azure DevOps jobs: 2 completed / 10 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 2 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 210 running / 0 waiting
+                 Azure DevOps jobs: 2 completed / 10 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 3 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 210 running / 260 waiting
+                 Azure DevOps jobs: 2 completed / 10 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 5 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 990 running / 0 waiting
+                 Azure DevOps jobs: 4 completed / 8 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job windows-x64 Release NET481 - windows.11.amd64.client.open.svc (08dbc0fe-f374-4530-b8fa-7d865c6ce819) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/08dbc0fe-f374-4530-b8fa-7d865c6ce819/details
+##[warning]Work item 'System.Text.Json.Tests' in job 'windows-x64 Release NET481 - windows.11.amd64.client.open.svc (08dbc0fe-f374-4530-b8fa-7d865c6ce819)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-08dbc0fef3744530b8/System.Text.Json.Tests/1/console.4107b149.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'windows-x64 Release NET481 - windows.11.amd64.client.open.svc (08dbc0fe-f374-4530-b8fa-7d865c6ce819)' failed (104 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/08dbc0fe-f374-4530-b8fa-7d865c6ce819/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Release NET481 - windows.11.amd64.client.open.svc (08dbc0fe-f374-4530-b8fa-7d865c6ce819)': 105 work item(s), 104 recognized result file(s), and 447 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-x86 Release NET481 - windows.10.amd64.client.open.svc (3c103810-8b3e-40c6-ae3b-ce262934c253) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/3c103810-8b3e-40c6-ae3b-ce262934c253/details
+##[warning]Work item 'System.Text.Json.Tests' in job 'windows-x86 Release NET481 - windows.10.amd64.client.open.svc (3c103810-8b3e-40c6-ae3b-ce262934c253)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-3c1038108b3e40c6ae/System.Text.Json.Tests/1/console.47bfc9aa.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'windows-x86 Release NET481 - windows.10.amd64.client.open.svc (3c103810-8b3e-40c6-ae3b-ce262934c253)' failed (104 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/3c103810-8b3e-40c6-ae3b-ce262934c253/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x86 Release NET481 - windows.10.amd64.client.open.svc (3c103810-8b3e-40c6-ae3b-ce262934c253)': 105 work item(s), 104 recognized result file(s), and 447 test result(s) uploaded.
+##[warning]Work item 'System.Text.Json.Tests' in job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)' failed (Finished, exit code 137).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-2f5caccbd10c4f1a91/System.Text.Json.Tests/1/console.d20de1a0.log?helixlogtype=result
+##[warning]Work item 'System.Runtime.Tests' in job 'linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)' failed (Finished, exit code 137).
+      Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-ac2c9f1c14f54b50ba/System.Runtime.Tests/1/console.30c36082.log?helixlogtype=result
+##[warning]Work item 'System.Text.Json.Tests' in job 'linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)' failed (Finished, exit code 137).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-f620a5858f6f425480/System.Text.Json.Tests/1/console.9743fbbe.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 2 processed / 2 completed / 8 running / 0 waiting
+                 Helix work items: 210 processed / 210 completed / 2038 running / 42 waiting
+                 Azure DevOps jobs: 7 completed / 5 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 2 processed / 2 completed / 10 running / 0 waiting
+                 Helix work items: 210 processed / 210 completed / 2139 running / 505 waiting
+                 Azure DevOps jobs: 8 completed / 4 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/ac2c9f1c-14f5-4b50-ba2e-571cbde974d6/details
+[40m[32minfo[39m[22m[49m: ❌ Job 'linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)' failed (259 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/ac2c9f1c-14f5-4b50-ba2e-571cbde974d6/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)': 260 work item(s), 259 recognized result file(s), and 6766 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 3 processed / 3 completed / 15 running / 0 waiting
+                 Helix work items: 470 processed / 470 completed / 2237 running / 1817 waiting
+                 Azure DevOps jobs: 9 completed / 3 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job linux-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (e589fc2c-dc0a-4ff4-8f94-5adafeb61b84) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/e589fc2c-dc0a-4ff4-8f94-5adafeb61b84/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'linux-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (e589fc2c-dc0a-4ff4-8f94-5adafeb61b84)' succeeded (260 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/e589fc2c-dc0a-4ff4-8f94-5adafeb61b84/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (e589fc2c-dc0a-4ff4-8f94-5adafeb61b84)': 260 work item(s), 260 recognized result file(s), and 6795 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/f620a585-8f6f-4254-802b-dde6edf34f32/details
+##[warning]Work item 'System.Runtime.Tests' in job 'linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-f620a5858f6f425480/System.Runtime.Tests/1/console.b3efd4a5.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)' failed (258 passed, 2 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/f620a585-8f6f-4254-802b-dde6edf34f32/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)': 260 work item(s), 258 recognized result file(s), and 6729 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 5 processed / 5 completed / 13 running / 0 waiting
+                 Helix work items: 990 processed / 990 completed / 2443 running / 1090 waiting
+                 Azure DevOps jobs: 10 completed / 2 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/2f5caccb-d10c-4f1a-9179-a5beab5526ee/details
+##[warning]Work item 'System.Runtime.Tests' in job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-2f5caccbd10c4f1a91/System.Runtime.Tests/1/console.b0a4ae07.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)' failed (258 passed, 2 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/2f5caccb-d10c-4f1a-9179-a5beab5526ee/details
+[40m[32minfo[39m[22m[49m: Job linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/a937a2c6-b16d-461a-b0fc-193e83b65d13/details
+##[warning]Work item 'System.Runtime.Tests' in job 'linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-a937a2c6b16d461ab0/System.Runtime.Tests/1/console.cd5d97b1.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13)' failed (259 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/a937a2c6-b16d-461a-b0fc-193e83b65d13/details
+[40m[32minfo[39m[22m[49m: Job linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/b5a11980-8b10-4b37-97f5-db142817bdef/details
+##[warning]Work item 'System.Runtime.Tests' in job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-b5a119808b104b3797/System.Runtime.Tests/1/console.aa9600de.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef)' failed (259 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/b5a11980-8b10-4b37-97f5-db142817bdef/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef)': 260 work item(s), 259 recognized result file(s), and 6766 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13)': 260 work item(s), 259 recognized result file(s), and 6766 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)': 260 work item(s), 258 recognized result file(s), and 6729 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/bd4ac9e6-6d79-44b6-b190-851d807fd9f5/details
+##[warning]Work item 'System.Runtime.Tests' in job 'linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xdcypoyl9e7f.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bd4ac9e66d7944b6b1/System.Runtime.Tests/1/console.618ae6da.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5)' failed (259 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/bd4ac9e6-6d79-44b6-b190-851d807fd9f5/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5)': 260 work item(s), 259 recognized result file(s), and 6766 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 9 processed / 9 completed / 10 running / 0 waiting
+                 Helix work items: 2030 processed / 2030 completed / 1906 running / 846 waiting
+                 Azure DevOps jobs: 11 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 9 processed / 9 completed / 10 running / 0 waiting
+                 Helix work items: 2030 processed / 2030 completed / 1987 running / 765 waiting
+                 Azure DevOps jobs: 11 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/56da661a-263b-434d-b991-aa5c4c45eaa1/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)' succeeded (282 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/56da661a-263b-434d-b991-aa5c4c45eaa1/details
+[40m[32minfo[39m[22m[49m: Job osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/656e2acf-1402-40a8-9bce-eebb7ce22757/details
+##[warning]Work item 'System.Runtime.Tests' in job 'osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-656e2acf140240a89b/System.Runtime.Tests/1/console.e4d40f92.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)' failed (258 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/656e2acf-1402-40a8-9bce-eebb7ce22757/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)': 259 work item(s), 258 recognized result file(s), and 6698 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)': 282 work item(s), 282 recognized result file(s), and 7136 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 11 processed / 11 completed / 8 running / 0 waiting
+                 Helix work items: 2571 processed / 2571 completed / 1693 running / 518 waiting
+                 Azure DevOps jobs: 11 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/bda9fdfa-d1d7-412a-b1e5-226160d48d77/details
+##[warning]Work item 'System.Runtime.Tests' in job 'windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Runtime.Tests/1/console.4eef1a14.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)' failed (281 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/bda9fdfa-d1d7-412a-b1e5-226160d48d77/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)': 282 work item(s), 281 recognized result file(s), and 7107 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 12 processed / 12 completed / 7 running / 0 waiting
+                 Helix work items: 2853 processed / 2853 completed / 1929 running / 0 waiting
+                 Azure DevOps jobs: 11 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981/details
+##[warning]Work item 'System.Runtime.Tests' in job 'windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Runtime.Tests/1/console.ca755cf5.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)' failed (281 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)': 282 work item(s), 281 recognized result file(s), and 7107 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/5c9b10b1-6010-4905-9345-fc8e17c28d2e/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)' succeeded (259 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/5c9b10b1-6010-4905-9345-fc8e17c28d2e/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)': 259 work item(s), 259 recognized result file(s), and 6727 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/1faca222-8e85-4f8a-a815-28509035e598/details
+##[warning]Work item 'System.Runtime.Tests' in job 'windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-1faca2228e854f8aa8/System.Runtime.Tests/1/console.e457ecde.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)' failed (281 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/1faca222-8e85-4f8a-a815-28509035e598/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)': 282 work item(s), 281 recognized result file(s), and 7108 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/16688d70-a3e8-4ad7-8efa-dcf3002884c1/details
+##[warning]Work item 'System.Runtime.Tests' in job 'linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1)' failed (Finished, exit code -3).
+      Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-16688d70a3e84ad78e/System.Runtime.Tests/1/console.85853b1b.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1)' failed (259 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/16688d70-a3e8-4ad7-8efa-dcf3002884c1/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1)': 260 work item(s), 259 recognized result file(s), and 6766 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 16 processed / 16 completed / 3 running / 0 waiting
+                 Helix work items: 3936 processed / 3936 completed / 846 running / 0 waiting
+                 Azure DevOps jobs: 11 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 16 processed / 16 completed / 3 running / 0 waiting
+                 Helix work items: 3936 processed / 3936 completed / 846 running / 0 waiting
+                 Azure DevOps jobs: 11 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/6dfe1d91-6cfa-4f35-ac28-902a598ef28c/details
+##[warning]Work item 'System.Runtime.Tests' in job 'windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.Runtime.Tests/1/console.1956cb82.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)' failed (281 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/6dfe1d91-6cfa-4f35-ac28-902a598ef28c/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)': 282 work item(s), 281 recognized result file(s), and 7107 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 17 processed / 17 completed / 3 running / 0 waiting
+                 Helix work items: 4218 processed / 4218 completed / 564 running / 30 waiting
+                 Azure DevOps jobs: 11 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (09b38ace-7bee-4b74-b48e-438caf7f8c52) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/09b38ace-7bee-4b74-b48e-438caf7f8c52/details
+##[warning]Work item 'System.Runtime.Tests' in job 'windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (09b38ace-7bee-4b74-b48e-438caf7f8c52)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-09b38ace7bee4b74b4/System.Runtime.Tests/1/console.f0a897c0.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (09b38ace-7bee-4b74-b48e-438caf7f8c52)' failed (281 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/09b38ace-7bee-4b74-b48e-438caf7f8c52/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (09b38ace-7bee-4b74-b48e-438caf7f8c52)': 282 work item(s), 0 recognized result file(s), and 1 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/bab3fd54-3a2d-49f9-a794-f13921736e54/details
+##[warning]Work item 'System.Runtime.Tests' in job 'windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)' failed (Finished, exit code -3).
+      Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bab3fd543a2d49f9a7/System.Runtime.Tests/1/console.772443ce.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ❌ Job 'windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)' failed (281 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/bab3fd54-3a2d-49f9-a794-f13921736e54/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)': 282 work item(s), 281 recognized result file(s), and 7020 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 19 processed / 19 completed / 1 running / 0 waiting
+                 Helix work items: 4782 processed / 4782 completed / 30 running / 0 waiting
+                 Azure DevOps jobs: 12 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job browser-wasm linux Release LibraryTestsCoreCLR - azurelinux.4.amd64.open (856083a1-da72-4d33-9268-04b87d59412f) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/856083a1-da72-4d33-9268-04b87d59412f/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'browser-wasm linux Release LibraryTestsCoreCLR - azurelinux.4.amd64.open (856083a1-da72-4d33-9268-04b87d59412f)' succeeded (30 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/856083a1-da72-4d33-9268-04b87d59412f/details
+[40m[32minfo[39m[22m[49m: Starting final test result drain: 1 work item(s) were first observed terminal and 1 work item upload(s) became eligible in the final poll; 1 work item upload(s) remain (1 from the final poll, 0 from earlier polls), plus 1 job finalization(s).
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'browser-wasm linux Release LibraryTestsCoreCLR - azurelinux.4.amd64.open (856083a1-da72-4d33-9268-04b87d59412f)': 30 work item(s), 205 recognized result file(s), and 106185 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result pipeline drained in 00:00:10.5238099. 20 job(s), 4812 work item(s), and 217173 result(s) were processed; 0 job upload(s) remain untagged.
+[40m[32minfo[39m[22m[49m: ⏱️ Performance metrics (04:27:13.9829030 monitor elapsed, 04:02:25.1824848 observed upload pipeline activity):
+         Upload throughput: 217173 test result(s), 14.93 result(s)/s; 4812 work item(s), 0.33 work item(s)/s
+         Azure DevOps HTTP: 2144 request attempt(s) (584 control, 1560 result batch, 0 attachment), 0 retry attempt(s), 0 failed attempt(s), 1946.22 MiB request payload; aggregate request time 00:17:30.9927382, max 00:00:20.4313283
+         Helix/storage: 11548 retry-wrapped remote request attempt(s), 0 retry attempt(s), 0 failed attempt(s); 4688 result blob download attempt(s), 0 failed
+         Rate limiting: 0 server-directed deferral(s), 00:00:00 cumulative guidance, max 00:00:00; 0 shared-gate worker wait(s), aggregate 00:00:00, max 00:00:00
+         Pipeline aggregate worker time (max single operation): download 00:11:46.8821805 (00:00:01.2506980), parse/aggregate 00:00:33.5907166 (00:00:02.6376969), publish 00:16:00.9086712 (00:00:32.4315434), create run 00:00:02.5996498 (00:00:00.1998233), complete run 00:00:12.0442290 (00:00:00.7633689).
+##[error]Failed work item information:
+      Test results: https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742387&view=ms.vss-test-web.build-test-results-tab
+      ├─ System.Collections.Immutable.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Collections.Immutable.Tests/1/console.2eeed163.log?helixlogtype=result
+      ├─ System.Collections.Immutable.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Collections.Immutable.Tests/1/console.4d42c79c.log?helixlogtype=result
+      ├─ System.Diagnostics.Process.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Diagnostics.Process.Tests/1/console.b723edb7.log?helixlogtype=result
+      ├─ System.Diagnostics.Process.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Diagnostics.Process.Tests/1/console.e2676d89.log?helixlogtype=result
+      ├─ System.IO.FileSystem.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.IO.FileSystem.Tests/1/console.963a49a9.log?helixlogtype=result
+      ├─ System.IO.FileSystem.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.IO.FileSystem.Tests/1/console.a7b73dab.log?helixlogtype=result
+      ├─ System.IO.FileSystem.Tests (Job: windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-56da661a263b434db9/System.IO.FileSystem.Tests/1/console.59aa1cc5.log?helixlogtype=result
+      ├─ System.IO.FileSystem.Tests (Job: windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-1faca2228e854f8aa8/System.IO.FileSystem.Tests/1/console.1854e51d.log?helixlogtype=result
+      ├─ System.IO.FileSystem.Tests (Job: windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.IO.FileSystem.Tests/1/console.91c49f1e.log?helixlogtype=result
+      ├─ System.IO.FileSystem.Watcher.Tests (Job: osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-656e2acf140240a89b/System.IO.FileSystem.Watcher.Tests/1/console.74f8cf80.log?helixlogtype=result
+      ├─ System.IO.FileSystem.Watcher.Tests (Job: osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-5c9b10b16010490593/System.IO.FileSystem.Watcher.Tests/1/console.2a778d6e.log?helixlogtype=result
+      ├─ System.Management.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Management.Tests/1/console.84853fec.log?helixlogtype=result
+      ├─ System.Management.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Management.Tests/1/console.dcfa670d.log?helixlogtype=result
+      ├─ System.Management.Tests (Job: windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-56da661a263b434db9/System.Management.Tests/1/console.bdacfdba.log?helixlogtype=result
+      ├─ System.Management.Tests (Job: windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-1faca2228e854f8aa8/System.Management.Tests/1/console.2017d062.log?helixlogtype=result
+      ├─ System.Management.Tests (Job: windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.Management.Tests/1/console.2101017a.log?helixlogtype=result
+      ├─ System.Management.Tests (Job: windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bab3fd543a2d49f9a7/System.Management.Tests/1/console.d07e9d67.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-16688d70a3e84ad78e/System.Net.Http.Functional.Tests/1/console.1c47b2b7.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-f620a5858f6f425480/System.Net.Http.Functional.Tests/1/console.b0dd33b8.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-ac2c9f1c14f54b50ba/System.Net.Http.Functional.Tests/1/console.93683dc7.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-2f5caccbd10c4f1a91/System.Net.Http.Functional.Tests/1/console.66546bf1.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-b5a119808b104b3797/System.Net.Http.Functional.Tests/1/console.d5a720bf.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-a937a2c6b16d461ab0/System.Net.Http.Functional.Tests/1/console.8c19e262.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: linux-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (e589fc2c-dc0a-4ff4-8f94-5adafeb61b84)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-e589fc2cdc0a4ff48f/System.Net.Http.Functional.Tests/1/console.ca8953a2.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdcypoyl9e7f.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bd4ac9e66d7944b6b1/System.Net.Http.Functional.Tests/1/console.81a56888.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Net.Http.Functional.Tests/1/console.6a94564a.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Net.Http.Functional.Tests/1/console.faefec17.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-56da661a263b434db9/System.Net.Http.Functional.Tests/1/console.0582a912.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-1faca2228e854f8aa8/System.Net.Http.Functional.Tests/1/console.c788aeed.log?helixlogtype=result
+      ├─ System.Net.Http.Functional.Tests (Job: windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.Net.Http.Functional.Tests/1/console.9e3e54f9.log?helixlogtype=result
+      ├─ System.Net.Http.WinHttpHandler.Functional.Tests (Job: windows-x64 Release NET481 - windows.11.amd64.client.open.svc (08dbc0fe-f374-4530-b8fa-7d865c6ce819)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-08dbc0fef3744530b8/System.Net.Http.WinHttpHandler.Functional.Tests/1/console.4bb62390.log?helixlogtype=result
+      ├─ System.Net.Http.WinHttpHandler.Functional.Tests (Job: windows-x86 Release NET481 - windows.10.amd64.client.open.svc (3c103810-8b3e-40c6-ae3b-ce262934c253)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-3c1038108b3e40c6ae/System.Net.Http.WinHttpHandler.Functional.Tests/1/console.bce077c5.log?helixlogtype=result
+      ├─ System.Net.Http.WinHttpHandler.Functional.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Net.Http.WinHttpHandler.Functional.Tests/1/console.01e95bf8.log?helixlogtype=result
+      ├─ System.Net.Http.WinHttpHandler.Functional.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Net.Http.WinHttpHandler.Functional.Tests/1/console.381eed73.log?helixlogtype=result
+      ├─ System.Net.Http.WinHttpHandler.Functional.Tests (Job: windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-56da661a263b434db9/System.Net.Http.WinHttpHandler.Functional.Tests/1/console.b175dc77.log?helixlogtype=result
+      ├─ System.Net.Http.WinHttpHandler.Functional.Tests (Job: windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-1faca2228e854f8aa8/System.Net.Http.WinHttpHandler.Functional.Tests/1/console.d0155567.log?helixlogtype=result
+      ├─ System.Net.Http.WinHttpHandler.Functional.Tests (Job: windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.Net.Http.WinHttpHandler.Functional.Tests/1/console.fa2649eb.log?helixlogtype=result
+      ├─ System.Net.Http.WinHttpHandler.Functional.Tests (Job: windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bab3fd543a2d49f9a7/System.Net.Http.WinHttpHandler.Functional.Tests/1/console.ed1b120c.log?helixlogtype=result
+      ├─ System.Net.Security.Tests (Job: linux-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (e589fc2c-dc0a-4ff4-8f94-5adafeb61b84)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-e589fc2cdc0a4ff48f/System.Net.Security.Tests/1/console.b34cca47.log?helixlogtype=result
+      ├─ System.Runtime.Caching.Tests (Job: osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-5c9b10b16010490593/System.Runtime.Caching.Tests/1/console.ed6d2a03.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-16688d70a3e84ad78e/System.Runtime.Numerics.Tests/1/console.0219334c.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-f620a5858f6f425480/System.Runtime.Numerics.Tests/1/console.84f7a0ed.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-ac2c9f1c14f54b50ba/System.Runtime.Numerics.Tests/1/console.836719f2.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-2f5caccbd10c4f1a91/System.Runtime.Numerics.Tests/1/console.a2cb0a01.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-b5a119808b104b3797/System.Runtime.Numerics.Tests/1/console.3596cdd3.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-a937a2c6b16d461ab0/System.Runtime.Numerics.Tests/1/console.a0072318.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: linux-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (e589fc2c-dc0a-4ff4-8f94-5adafeb61b84)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-e589fc2cdc0a4ff48f/System.Runtime.Numerics.Tests/1/console.cccb28e6.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdcypoyl9e7f.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bd4ac9e66d7944b6b1/System.Runtime.Numerics.Tests/1/console.8f616c32.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-656e2acf140240a89b/System.Runtime.Numerics.Tests/1/console.61ffae23.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Runtime.Numerics.Tests/1/console.13e3edaf.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Runtime.Numerics.Tests/1/console.ef7c8684.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-56da661a263b434db9/System.Runtime.Numerics.Tests/1/console.2886f0f2.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-1faca2228e854f8aa8/System.Runtime.Numerics.Tests/1/console.620a523e.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-5c9b10b16010490593/System.Runtime.Numerics.Tests/1/console.d1786d1b.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.Runtime.Numerics.Tests/1/console.b7c9be5c.log?helixlogtype=result
+      ├─ System.Runtime.Numerics.Tests (Job: windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bab3fd543a2d49f9a7/System.Runtime.Numerics.Tests/1/console.b74d2183.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)) (Finished, exit code 137)
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-ac2c9f1c14f54b50ba/System.Runtime.Tests/1/console.30c36082.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-f620a5858f6f425480/System.Runtime.Tests/1/console.b3efd4a5.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-2f5caccbd10c4f1a91/System.Runtime.Tests/1/console.b0a4ae07.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-a937a2c6b16d461ab0/System.Runtime.Tests/1/console.cd5d97b1.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-b5a119808b104b3797/System.Runtime.Tests/1/console.aa9600de.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xdcypoyl9e7f.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bd4ac9e66d7944b6b1/System.Runtime.Tests/1/console.618ae6da.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-656e2acf140240a89b/System.Runtime.Tests/1/console.e4d40f92.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Runtime.Tests/1/console.4eef1a14.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Runtime.Tests/1/console.ca755cf5.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-1faca2228e854f8aa8/System.Runtime.Tests/1/console.e457ecde.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1)) (Finished, exit code -3)
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-16688d70a3e84ad78e/System.Runtime.Tests/1/console.85853b1b.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.Runtime.Tests/1/console.1956cb82.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (09b38ace-7bee-4b74-b48e-438caf7f8c52)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-09b38ace7bee4b74b4/System.Runtime.Tests/1/console.f0a897c0.log?helixlogtype=result
+      ├─ System.Runtime.Tests (Job: windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bab3fd543a2d49f9a7/System.Runtime.Tests/1/console.772443ce.log?helixlogtype=result
+      ├─ System.Security.Cryptography.Tests (Job: osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-656e2acf140240a89b/System.Security.Cryptography.Tests/1/console.0df1dc75.log?helixlogtype=result
+      ├─ System.Security.Cryptography.Tests (Job: osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-5c9b10b16010490593/System.Security.Cryptography.Tests/1/console.89ef2963.log?helixlogtype=result
+      ├─ System.Text.Json.Tests (Job: linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)) (Finished, exit code 137)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-f620a5858f6f425480/System.Text.Json.Tests/1/console.9743fbbe.log?helixlogtype=result
+      ├─ System.Text.Json.Tests (Job: windows-x64 Release NET481 - windows.11.amd64.client.open.svc (08dbc0fe-f374-4530-b8fa-7d865c6ce819)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-08dbc0fef3744530b8/System.Text.Json.Tests/1/console.4107b149.log?helixlogtype=result
+      ├─ System.Text.Json.Tests (Job: windows-x86 Release NET481 - windows.10.amd64.client.open.svc (3c103810-8b3e-40c6-ae3b-ce262934c253)) (Finished, exit code -3)
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-3c1038108b3e40c6ae/System.Text.Json.Tests/1/console.47bfc9aa.log?helixlogtype=result
+      ├─ System.Text.Json.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)) (Finished, exit code 137)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-2f5caccbd10c4f1a91/System.Text.Json.Tests/1/console.d20de1a0.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: windows-x64 Release NET481 - windows.11.amd64.client.open.svc (08dbc0fe-f374-4530-b8fa-7d865c6ce819)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-08dbc0fef3744530b8/System.Threading.Channels.Tests/1/console.68545d46.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: windows-x86 Release NET481 - windows.10.amd64.client.open.svc (3c103810-8b3e-40c6-ae3b-ce262934c253)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-3c1038108b3e40c6ae/System.Threading.Channels.Tests/1/console.42135e3e.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-16688d70a3e84ad78e/System.Threading.Channels.Tests/1/console.3664b34c.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-f620a5858f6f425480/System.Threading.Channels.Tests/1/console.6bb3170e.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-ac2c9f1c14f54b50ba/System.Threading.Channels.Tests/1/console.ead1b1c3.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-2f5caccbd10c4f1a91/System.Threading.Channels.Tests/1/console.30c07a28.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-b5a119808b104b3797/System.Threading.Channels.Tests/1/console.d0587ef2.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-a937a2c6b16d461ab0/System.Threading.Channels.Tests/1/console.670e1c62.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: linux-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (e589fc2c-dc0a-4ff4-8f94-5adafeb61b84)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-e589fc2cdc0a4ff48f/System.Threading.Channels.Tests/1/console.406122c8.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdcypoyl9e7f.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bd4ac9e66d7944b6b1/System.Threading.Channels.Tests/1/console.7be5aaa5.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-656e2acf140240a89b/System.Threading.Channels.Tests/1/console.e81ff75f.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Threading.Channels.Tests/1/console.217b1e68.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-56da661a263b434db9/System.Threading.Channels.Tests/1/console.b69d13df.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-5c9b10b16010490593/System.Threading.Channels.Tests/1/console.3d45b44b.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Threading.Channels.Tests/1/console.e9565818.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.Threading.Channels.Tests/1/console.41279a8a.log?helixlogtype=result
+      ├─ System.Threading.Channels.Tests (Job: windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bab3fd543a2d49f9a7/System.Threading.Channels.Tests/1/console.9ebbf269.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Dataflow.Tests (Job: osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-5c9b10b16010490593/System.Threading.Tasks.Dataflow.Tests/1/console.6a53e12d.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: linux-arm Release CoreCLR_Release - azurelinux.4.arm64.open (16688d70-a3e8-4ad7-8efa-dcf3002884c1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-16688d70a3e84ad78e/System.Threading.Tasks.Tests/1/console.33b6670a.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-f620a5858f6f425480/System.Threading.Tasks.Tests/1/console.35b29980.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-ac2c9f1c14f54b50ba/System.Threading.Tasks.Tests/1/console.c959e737.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-2f5caccbd10c4f1a91/System.Threading.Tasks.Tests/1/console.456ca322.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (b5a11980-8b10-4b37-97f5-db142817bdef)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-b5a119808b104b3797/System.Threading.Tasks.Tests/1/console.f3394741.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: linux-x64 Release CoreCLR_Release - azurelinux.3.amd64.open.svc (a937a2c6-b16d-461a-b0fc-193e83b65d13)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-a937a2c6b16d461ab0/System.Threading.Tasks.Tests/1/console.d5aba819.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: linux-x64 Release CoreCLR_Release - ubuntu.2604.amd64.open.rt (bd4ac9e6-6d79-44b6-b190-851d807fd9f5)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdcypoyl9e7f.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bd4ac9e66d7944b6b1/System.Threading.Tasks.Tests/1/console.c8952852.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: linux-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (e589fc2c-dc0a-4ff4-8f94-5adafeb61b84)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr18s23ayyeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-e589fc2cdc0a4ff48f/System.Threading.Tasks.Tests/1/console.8865f4ca.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: osx-x64 Release CoreCLR_Release - osx.15.amd64.open (656e2acf-1402-40a8-9bce-eebb7ce22757)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-656e2acf140240a89b/System.Threading.Tasks.Tests/1/console.c608ea81.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: windows-x86 Release CoreCLR_Release - windows.server2025.amd64.open.svc (bda9fdfa-d1d7-412a-b1e5-226160d48d77)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bda9fdfad1d7412ab1/System.Threading.Tasks.Tests/1/console.84fbc501.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: windows-x64 Release CoreCLR_Release - windows.server2025.amd64.open.svc (56da661a-263b-434d-b991-aa5c4c45eaa1)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-56da661a263b434db9/System.Threading.Tasks.Tests/1/console.ac1e45d5.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: windows-x64 Release CoreCLR_Release - windows.amd64.server2022.open.svc (1faca222-8e85-4f8a-a815-28509035e598)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-1faca2228e854f8aa8/System.Threading.Tasks.Tests/1/console.78030b45.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: osx-arm64 Release CoreCLR_Release - osx.26.arm64.open (5c9b10b1-6010-4905-9345-fc8e17c28d2e)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-5c9b10b16010490593/System.Threading.Tasks.Tests/1/console.121590b8.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: windows-x86 Release CoreCLR_Release - windows.11.amd64.client.open.svc (46d6f5cb-f91c-4ef3-8f60-cbcfa3ac7981)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-46d6f5cbf91c4ef38f/System.Threading.Tasks.Tests/1/console.eb0c1156.log?helixlogtype=result
+      ├─ System.Threading.Tasks.Tests (Job: windows-x64 Release CoreCLR_Release - windows.11.amd64.client.open.svc (6dfe1d91-6cfa-4f35-ac28-902a598ef28c)) (Failed (AzDO tests))
+      │  └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-6dfe1d916cfa4f35ac/System.Threading.Tasks.Tests/1/console.3827ddc8.log?helixlogtype=result
+      └─ System.Threading.Tasks.Tests (Job: windows-x64 Release CoreCLR_Release - windows.10.amd64.serverrs5.open.svc (bab3fd54-3a2d-49f9-a794-f13921736e54)) (Failed (AzDO tests))
+         └─ Console: https://helixr1107v0xd1eu3ibi6ka.blob.core.windows.net/dotnet-runtime-refs-heads-release-110-bab3fd543a2d49f9a7/System.Threading.Tasks.Tests/1/console.33068958.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: 📊 Final summary:
+         Jobs:       20 submitted / 0 resubmitted / 20 processed
+         Work items: 4812 submitted / 0 resubmitted / 110 failed
+[40m[32minfo[39m[22m[49m: 📖 Read more about what this monitor job does: https://github.com/dotnet/arcade/blob/main/src/Microsoft.DotNet.Helix/Sdk/Readme.md#helix-job-monitor-for-azure-devops
+##[error](NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1').
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Monitor Helix Jobs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/runtime@release/11.0 to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/runtime (GitHub)
+##[section]Finishing: Checkout dotnet/runtime@release/11.0 to s
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Monitor Helix Jobs

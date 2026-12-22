@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0018",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-tools",
+  "job_name": "Test_Linux",
+  "failed_step": "Test",
+  "log_sha256": "90c78a7f8339a2af805a1264b70d51feeee1b012aca60eccd620e8e3db63ebce",
+  "log_line_count": 4071,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202059",
+  "commit_sha": "5620efb71398afdfe6f1d3cc4fff310bfbf5d272"
+ },
+ "category": "CODE",
+ "subcategory": "lint_or_static_check",
+ "root_cause": "Test code calls File.SetUnixFileMode without a platform guard; analyzer CA1416 is treated as an error, so the test build fails although all tests pass.",
+ "suggested_fix": "Guard the call with OperatingSystem.IsWindows() checks or add [UnsupportedOSPlatform] to the test.",
+ "evidence": [
+  {
+   "line_start": 3336,
+   "line_end": 3336,
+   "role": "cause",
+   "text": "/mnt/vss/_work/1/s/tools/azsdk-cli/Azure.Sdk.Tools.Cli.Tests/Services/UpgradeServiceTests.cs(471,9): error CA1416: This call site is reachable on all platforms. 'File.SetUnixFileMode(string, UnixFileMode)' is unsupported on: 'windows'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [/mnt/vss/_work/1/s/tools/azsdk-cli/Azure.Sdk.Tools.Cli.Tests/Azure.Sdk.Tools.Cli.Tests.csproj]"
+  },
+  {
+   "line_start": 3375,
+   "line_end": 3375,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

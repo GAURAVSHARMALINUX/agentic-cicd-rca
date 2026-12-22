@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0022",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "runtime-diagnostics",
+ "build_id": 1732348,
+ "job_name": "linux-x64 release CdacStressTest ",
+ "failed_step": "Fail on test errors",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1732348",
+ "commit_sha": "c4ed3f7edf8f511a4abcb1f5e997fd620cd9f3d4",
+ "finished_at": "2026-12-16T18:50:50.5653118Z",
+ "agent_os": "linux",
+ "log_sha256": "fcd8e61a5699d62427b42dc14b7f6df4d611aeddd518301d7436b29c03367ee6",
+ "log_line_count": 9956,
+ "issues": [
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9108"
+}

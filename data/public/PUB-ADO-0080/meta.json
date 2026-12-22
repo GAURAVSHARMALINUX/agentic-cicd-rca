@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0080",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/labmaze-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "labmaze-feedstock",
+ "build_id": 1648279,
+ "job_name": "linux linux_ppc64le_python3.12.____cpython",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1648279",
+ "commit_sha": "480e0fda91d9f843dc38986a004dc25aabd7141f",
+ "finished_at": "2026-12-15T06:33:47.6335715Z",
+ "agent_os": "linux",
+ "log_sha256": "4352b5fa2a0165df1c3473c433ed7e0db5e48b96414f7f48cc7865de2e98589f",
+ "log_line_count": 1783,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0021"
+}

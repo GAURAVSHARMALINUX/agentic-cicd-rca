@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0044",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/cppcheck-feedstock",
+  "job_name": "linux linux_ppc64le_python3.11.____cpython",
+  "failed_step": "Run docker build",
+  "log_sha256": "4fc7a58163e25344b4fae7d6f8d880e9ec6d547ccb0093a669cf0dc6ce2b22ff",
+  "log_line_count": 1705,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1645349",
+  "commit_sha": "455513e6389faf6063405c77418d91ef93453ab8"
+ },
+ "category": "CODE",
+ "subcategory": "packaging_script",
+ "root_cause": "CMake configuration of cppcheck fails in findDependencies.cmake on ppc64le, so the build script exits before compiling.",
+ "suggested_fix": "Check the dependency the CMake message names and add it to the recipe for ppc64le, or disable that optional feature.",
+ "evidence": [
+  {
+   "line_start": 1661,
+   "line_end": 1661,
+   "role": "cause",
+   "text": "CMake Error at cmake/findDependencies.cmake:32 (message):"
+  },
+  {
+   "line_start": 1681,
+   "line_end": 1681,
+   "role": "symptom",
+   "text": "Error:   × Script failed to execute"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "DEPENDENCY"
+ ]
+}

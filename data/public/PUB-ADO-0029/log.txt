@@ -1,0 +1,1347 @@
+##[section]Starting: Monitor Helix Jobs
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 52'
+Agent machine name: '221e410fc000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.3
+Interactive Mode: True
+Request Id: c807be17-d968-4a30-b4d2-53e3f5e295d1
+Pool Name: NetCore-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: Bash (3.285.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout dotnet/sdk@refs/pull/55415/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/sdk (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/sdk
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/sdk.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +e6b0a2895bd2f39c47db1ef96147762abb5106e5:refs/remotes/origin/e6b0a2895bd2f39c47db1ef96147762abb5106e5
+remote: Enumerating objects: 89191, done.        
+remote: Counting objects:   0% (1/89191)        
+remote: Counting objects:   1% (892/89191)        
+remote: Counting objects:   2% (1784/89191)        
+remote: Counting objects:   3% (2676/89191)        
+remote: Counting objects:   4% (3568/89191)        
+remote: Counting objects:   5% (4460/89191)        
+remote: Counting objects:   6% (5352/89191)        
+remote: Counting objects:   7% (6244/89191)        
+remote: Counting objects:   8% (7136/89191)        
+remote: Counting objects:   9% (8028/89191)        
+remote: Counting objects:  10% (8920/89191)        
+remote: Counting objects:  11% (9812/89191)        
+remote: Counting objects:  12% (10703/89191)        
+remote: Counting objects:  13% (11595/89191)        
+remote: Counting objects:  14% (12487/89191)        
+remote: Counting objects:  15% (13379/89191)        
+remote: Counting objects:  16% (14271/89191)        
+remote: Counting objects:  17% (15163/89191)        
+remote: Counting objects:  18% (16055/89191)        
+remote: Counting objects:  19% (16947/89191)        
+remote: Counting objects:  20% (17839/89191)        
+remote: Counting objects:  21% (18731/89191)        
+remote: Counting objects:  22% (19623/89191)        
+remote: Counting objects:  23% (20514/89191)        
+remote: Counting objects:  24% (21406/89191)        
+remote: Counting objects:  25% (22298/89191)        
+remote: Counting objects:  26% (23190/89191)        
+remote: Counting objects:  27% (24082/89191)        
+remote: Counting objects:  28% (24974/89191)        
+remote: Counting objects:  29% (25866/89191)        
+remote: Counting objects:  30% (26758/89191)        
+remote: Counting objects:  31% (27650/89191)        
+remote: Counting objects:  32% (28542/89191)        
+remote: Counting objects:  33% (29434/89191)        
+remote: Counting objects:  34% (30325/89191)        
+remote: Counting objects:  35% (31217/89191)        
+remote: Counting objects:  36% (32109/89191)        
+remote: Counting objects:  37% (33001/89191)        
+remote: Counting objects:  38% (33893/89191)        
+remote: Counting objects:  39% (34785/89191)        
+remote: Counting objects:  40% (35677/89191)        
+remote: Counting objects:  41% (36569/89191)        
+remote: Counting objects:  42% (37461/89191)        
+remote: Counting objects:  43% (38353/89191)        
+remote: Counting objects:  44% (39245/89191)        
+remote: Counting objects:  45% (40136/89191)        
+remote: Counting objects:  46% (41028/89191)        
+remote: Counting objects:  47% (41920/89191)        
+remote: Counting objects:  48% (42812/89191)        
+remote: Counting objects:  49% (43704/89191)        
+remote: Counting objects:  50% (44596/89191)        
+remote: Counting objects:  51% (45488/89191)        
+remote: Counting objects:  52% (46380/89191)        
+remote: Counting objects:  53% (47272/89191)        
+remote: Counting objects:  54% (48164/89191)        
+remote: Counting objects:  55% (49056/89191)        
+remote: Counting objects:  56% (49947/89191)        
+remote: Counting objects:  57% (50839/89191)        
+remote: Counting objects:  58% (51731/89191)        
+remote: Counting objects:  59% (52623/89191)        
+remote: Counting objects:  60% (53515/89191)        
+remote: Counting objects:  61% (54407/89191)        
+remote: Counting objects:  62% (55299/89191)        
+remote: Counting objects:  63% (56191/89191)        
+remote: Counting objects:  64% (57083/89191)        
+remote: Counting objects:  65% (57975/89191)        
+remote: Counting objects:  66% (58867/89191)        
+remote: Counting objects:  67% (59758/89191)        
+remote: Counting objects:  68% (60650/89191)        
+remote: Counting objects:  69% (61542/89191)        
+remote: Counting objects:  70% (62434/89191)        
+remote: Counting objects:  71% (63326/89191)        
+remote: Counting objects:  72% (64218/89191)        
+remote: Counting objects:  73% (65110/89191)        
+remote: Counting objects:  74% (66002/89191)        
+remote: Counting objects:  75% (66894/89191)        
+remote: Counting objects:  76% (67786/89191)        
+remote: Counting objects:  77% (68678/89191)        
+remote: Counting objects:  78% (69569/89191)        
+remote: Counting objects:  79% (70461/89191)        
+remote: Counting objects:  80% (71353/89191)        
+remote: Counting objects:  81% (72245/89191)        
+remote: Counting objects:  82% (73137/89191)        
+remote: Counting objects:  83% (74029/89191)        
+remote: Counting objects:  84% (74921/89191)        
+remote: Counting objects:  85% (75813/89191)        
+remote: Counting objects:  86% (76705/89191)        
+remote: Counting objects:  87% (77597/89191)        
+remote: Counting objects:  88% (78489/89191)        
+remote: Counting objects:  89% (79380/89191)        
+remote: Counting objects:  90% (80272/89191)        
+remote: Counting objects:  91% (81164/89191)        
+remote: Counting objects:  92% (82056/89191)        
+remote: Counting objects:  93% (82948/89191)        
+remote: Counting objects:  94% (83840/89191)        
+remote: Counting objects:  95% (84732/89191)        
+remote: Counting objects:  96% (85624/89191)        
+remote: Counting objects:  97% (86516/89191)        
+remote: Counting objects:  98% (87408/89191)        
+remote: Counting objects:  99% (88300/89191)        
+remote: Counting objects: 100% (89191/89191)        
+remote: Counting objects: 100% (89191/89191), done.        
+remote: Compressing objects:   0% (1/47610)        
+remote: Compressing objects:   1% (477/47610)        
+remote: Compressing objects:   2% (953/47610)        
+remote: Compressing objects:   3% (1429/47610)        
+remote: Compressing objects:   4% (1905/47610)        
+remote: Compressing objects:   5% (2381/47610)        
+remote: Compressing objects:   6% (2857/47610)        
+remote: Compressing objects:   6% (3236/47610)        
+remote: Compressing objects:   6% (3260/47610)        
+remote: Compressing objects:   7% (3333/47610)        
+remote: Compressing objects:   8% (3809/47610)        
+remote: Compressing objects:   9% (4285/47610)        
+remote: Compressing objects:  10% (4761/47610)        
+remote: Compressing objects:  11% (5238/47610)        
+remote: Compressing objects:  11% (5592/47610)        
+remote: Compressing objects:  12% (5714/47610)        
+remote: Compressing objects:  13% (6190/47610)        
+remote: Compressing objects:  14% (6666/47610)        
+remote: Compressing objects:  15% (7142/47610)        
+remote: Compressing objects:  16% (7618/47610)        
+remote: Compressing objects:  17% (8094/47610)        
+remote: Compressing objects:  18% (8570/47610)        
+remote: Compressing objects:  18% (8960/47610)        
+remote: Compressing objects:  19% (9046/47610)        
+remote: Compressing objects:  20% (9522/47610)        
+remote: Compressing objects:  21% (9999/47610)        
+remote: Compressing objects:  22% (10475/47610)        
+remote: Compressing objects:  23% (10951/47610)        
+remote: Compressing objects:  24% (11427/47610)        
+remote: Compressing objects:  25% (11903/47610)        
+remote: Compressing objects:  26% (12379/47610)        
+remote: Compressing objects:  27% (12855/47610)        
+remote: Compressing objects:  28% (13331/47610)        
+remote: Compressing objects:  29% (13807/47610)        
+remote: Compressing objects:  29% (14005/47610)        
+remote: Compressing objects:  30% (14283/47610)        
+remote: Compressing objects:  31% (14760/47610)        
+remote: Compressing objects:  32% (15236/47610)        
+remote: Compressing objects:  33% (15712/47610)        
+remote: Compressing objects:  34% (16188/47610)        
+remote: Compressing objects:  35% (16664/47610)        
+remote: Compressing objects:  36% (17140/47610)        
+remote: Compressing objects:  37% (17616/47610)        
+remote: Compressing objects:  38% (18092/47610)        
+remote: Compressing objects:  39% (18568/47610)        
+remote: Compressing objects:  40% (19044/47610)        
+remote: Compressing objects:  41% (19521/47610)        
+remote: Compressing objects:  42% (19997/47610)        
+remote: Compressing objects:  43% (20473/47610)        
+remote: Compressing objects:  43% (20532/47610)        
+remote: Compressing objects:  44% (20949/47610)        
+remote: Compressing objects:  45% (21425/47610)        
+remote: Compressing objects:  46% (21901/47610)        
+remote: Compressing objects:  47% (22377/47610)        
+remote: Compressing objects:  48% (22853/47610)        
+remote: Compressing objects:  49% (23329/47610)        
+remote: Compressing objects:  50% (23805/47610)        
+remote: Compressing objects:  51% (24282/47610)        
+remote: Compressing objects:  52% (24758/47610)        
+remote: Compressing objects:  53% (25234/47610)        
+remote: Compressing objects:  54% (25710/47610)        
+remote: Compressing objects:  54% (25790/47610)        
+remote: Compressing objects:  55% (26186/47610)        
+remote: Compressing objects:  56% (26662/47610)        
+remote: Compressing objects:  56% (26967/47610)        
+remote: Compressing objects:  57% (27138/47610)        
+remote: Compressing objects:  58% (27614/47610)        
+remote: Compressing objects:  59% (28090/47610)        
+remote: Compressing objects:  60% (28566/47610)        
+remote: Compressing objects:  61% (29043/47610)        
+remote: Compressing objects:  62% (29519/47610)        
+remote: Compressing objects:  62% (29748/47610)        
+remote: Compressing objects:  63% (29995/47610)        
+remote: Compressing objects:  64% (30471/47610)        
+remote: Compressing objects:  65% (30947/47610)        
+remote: Compressing objects:  66% (31423/47610)        
+remote: Compressing objects:  67% (31899/47610)        
+remote: Compressing objects:  68% (32375/47610)        
+remote: Compressing objects:  69% (32851/47610)        
+remote: Compressing objects:  70% (33327/47610)        
+remote: Compressing objects:  71% (33804/47610)        
+remote: Compressing objects:  72% (34280/47610)        
+remote: Compressing objects:  73% (34756/47610)        
+remote: Compressing objects:  74% (35232/47610)        
+remote: Compressing objects:  75% (35708/47610)        
+remote: Compressing objects:  76% (36184/47610)        
+remote: Compressing objects:  77% (36660/47610)        
+remote: Compressing objects:  78% (37136/47610)        
+remote: Compressing objects:  79% (37612/47610)        
+remote: Compressing objects:  80% (38088/47610)        
+remote: Compressing objects:  81% (38565/47610)        
+remote: Compressing objects:  82% (39041/47610)        
+remote: Compressing objects:  83% (39517/47610)        
+remote: Compressing objects:  84% (39993/47610)        
+remote: Compressing objects:  85% (40469/47610)        
+remote: Compressing objects:  86% (40945/47610)        
+remote: Compressing objects:  87% (41421/47610)        
+remote: Compressing objects:  88% (41897/47610)        
+remote: Compressing objects:  89% (42373/47610)        
+remote: Compressing objects:  90% (42849/47610)        
+remote: Compressing objects:  91% (43326/47610)        
+remote: Compressing objects:  92% (43802/47610)        
+remote: Compressing objects:  93% (44278/47610)        
+remote: Compressing objects:  94% (44754/47610)        
+remote: Compressing objects:  95% (45230/47610)        
+remote: Compressing objects:  96% (45706/47610)        
+remote: Compressing objects:  97% (46182/47610)        
+remote: Compressing objects:  98% (46658/47610)        
+remote: Compressing objects:  99% (47134/47610)        
+remote: Compressing objects: 100% (47610/47610)        
+remote: Compressing objects: 100% (47610/47610), done.        
+Receiving objects:   0% (1/89191)
+Receiving objects:   1% (892/89191)
+Receiving objects:   2% (1784/89191)
+Receiving objects:   3% (2676/89191)
+Receiving objects:   4% (3568/89191)
+Receiving objects:   5% (4460/89191)
+Receiving objects:   6% (5352/89191)
+Receiving objects:   7% (6244/89191)
+Receiving objects:   8% (7136/89191)
+Receiving objects:   9% (8028/89191)
+Receiving objects:  10% (8920/89191)
+Receiving objects:  11% (9812/89191)
+Receiving objects:  12% (10703/89191)
+Receiving objects:  13% (11595/89191)
+Receiving objects:  14% (12487/89191)
+Receiving objects:  15% (13379/89191)
+Receiving objects:  16% (14271/89191)
+Receiving objects:  17% (15163/89191)
+Receiving objects:  18% (16055/89191)
+Receiving objects:  19% (16947/89191)
+Receiving objects:  20% (17839/89191)
+Receiving objects:  21% (18731/89191)
+Receiving objects:  22% (19623/89191)
+Receiving objects:  23% (20514/89191)
+Receiving objects:  24% (21406/89191)
+Receiving objects:  25% (22298/89191)
+Receiving objects:  26% (23190/89191), 5.80 MiB | 11.59 MiB/s
+Receiving objects:  27% (24082/89191), 5.80 MiB | 11.59 MiB/s
+Receiving objects:  28% (24974/89191), 5.80 MiB | 11.59 MiB/s
+Receiving objects:  29% (25866/89191), 5.80 MiB | 11.59 MiB/s
+Receiving objects:  30% (26758/89191), 5.80 MiB | 11.59 MiB/s
+Receiving objects:  31% (27650/89191), 5.80 MiB | 11.59 MiB/s
+Receiving objects:  32% (28542/89191), 5.80 MiB | 11.59 MiB/s
+Receiving objects:  32% (29221/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  33% (29434/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  34% (30325/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  35% (31217/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  36% (32109/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  37% (33001/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  38% (33893/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  39% (34785/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  40% (35677/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  41% (36569/89191), 16.28 MiB | 16.23 MiB/s
+Receiving objects:  42% (37461/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  43% (38353/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  44% (39245/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  45% (40136/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  46% (41028/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  47% (41920/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  48% (42812/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  49% (43704/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  50% (44596/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  51% (45488/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  52% (46380/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  53% (47272/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  54% (48164/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  55% (49056/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  56% (49947/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  56% (50200/89191), 25.93 MiB | 17.19 MiB/s
+Receiving objects:  57% (50839/89191), 34.11 MiB | 16.72 MiB/s
+Receiving objects:  58% (51731/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  59% (52623/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  60% (53515/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  61% (54407/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  62% (55299/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  63% (56191/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  64% (57083/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  65% (57975/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  66% (58867/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  67% (59758/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  68% (60650/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  69% (61542/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  69% (61807/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  70% (62434/89191), 36.14 MiB | 14.23 MiB/s
+Receiving objects:  71% (63326/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  72% (64218/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  73% (65110/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  74% (66002/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  75% (66894/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  76% (67786/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  77% (68678/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  78% (69569/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  79% (70461/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  80% (71353/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  81% (72245/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  82% (73137/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  83% (74029/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  84% (74921/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  85% (75813/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  86% (76705/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  87% (77597/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  88% (78489/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  89% (79380/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  90% (80272/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  91% (81164/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  92% (82056/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  93% (82948/89191), 54.32 MiB | 17.87 MiB/s
+Receiving objects:  94% (83840/89191), 72.75 MiB | 20.55 MiB/s
+Receiving objects:  95% (84732/89191), 72.75 MiB | 20.55 MiB/s
+Receiving objects:  96% (85624/89191), 72.75 MiB | 20.55 MiB/s
+Receiving objects:  97% (86516/89191), 72.75 MiB | 20.55 MiB/s
+Receiving objects:  98% (87408/89191), 72.75 MiB | 20.55 MiB/s
+Receiving objects:  99% (88300/89191), 72.75 MiB | 20.55 MiB/s
+remote: Total 89191 (delta 66498), reused 55817 (delta 39879), pack-reused 0 (from 0)        
+Receiving objects: 100% (89191/89191), 72.75 MiB | 20.55 MiB/s
+Receiving objects: 100% (89191/89191), 76.39 MiB | 20.40 MiB/s, done.
+Resolving deltas:   0% (0/66498)
+Resolving deltas:   1% (665/66498)
+Resolving deltas:   2% (1330/66498)
+Resolving deltas:   3% (1995/66498)
+Resolving deltas:   4% (2660/66498)
+Resolving deltas:   5% (3325/66498)
+Resolving deltas:   6% (3990/66498)
+Resolving deltas:   7% (4655/66498)
+Resolving deltas:   8% (5320/66498)
+Resolving deltas:   9% (5985/66498)
+Resolving deltas:  10% (6650/66498)
+Resolving deltas:  11% (7315/66498)
+Resolving deltas:  12% (7981/66498)
+Resolving deltas:  13% (8645/66498)
+Resolving deltas:  14% (9310/66498)
+Resolving deltas:  15% (9975/66498)
+Resolving deltas:  16% (10641/66498)
+Resolving deltas:  17% (11305/66498)
+Resolving deltas:  18% (11970/66498)
+Resolving deltas:  19% (12635/66498)
+Resolving deltas:  20% (13300/66498)
+Resolving deltas:  21% (13965/66498)
+Resolving deltas:  22% (14630/66498)
+Resolving deltas:  23% (15295/66498)
+Resolving deltas:  24% (15960/66498)
+Resolving deltas:  25% (16625/66498)
+Resolving deltas:  26% (17290/66498)
+Resolving deltas:  27% (17955/66498)
+Resolving deltas:  28% (18620/66498)
+Resolving deltas:  29% (19285/66498)
+Resolving deltas:  30% (19950/66498)
+Resolving deltas:  31% (20615/66498)
+Resolving deltas:  32% (21280/66498)
+Resolving deltas:  33% (21945/66498)
+Resolving deltas:  34% (22610/66498)
+Resolving deltas:  35% (23275/66498)
+Resolving deltas:  36% (23941/66498)
+Resolving deltas:  37% (24605/66498)
+Resolving deltas:  38% (25270/66498)
+Resolving deltas:  39% (25935/66498)
+Resolving deltas:  40% (26600/66498)
+Resolving deltas:  41% (27265/66498)
+Resolving deltas:  42% (27930/66498)
+Resolving deltas:  43% (28595/66498)
+Resolving deltas:  44% (29260/66498)
+Resolving deltas:  45% (29925/66498)
+Resolving deltas:  46% (30590/66498)
+Resolving deltas:  47% (31255/66498)
+Resolving deltas:  48% (31920/66498)
+Resolving deltas:  49% (32585/66498)
+Resolving deltas:  50% (33249/66498)
+Resolving deltas:  51% (33915/66498)
+Resolving deltas:  52% (34579/66498)
+Resolving deltas:  53% (35244/66498)
+Resolving deltas:  54% (35909/66498)
+Resolving deltas:  55% (36575/66498)
+Resolving deltas:  56% (37239/66498)
+Resolving deltas:  57% (37904/66498)
+Resolving deltas:  57% (38315/66498)
+Resolving deltas:  58% (38569/66498)
+Resolving deltas:  59% (39234/66498)
+Resolving deltas:  60% (39899/66498)
+Resolving deltas:  61% (40564/66498)
+Resolving deltas:  62% (41229/66498)
+Resolving deltas:  63% (41894/66498)
+Resolving deltas:  64% (42559/66498)
+Resolving deltas:  65% (43224/66498)
+Resolving deltas:  66% (43889/66498)
+Resolving deltas:  67% (44554/66498)
+Resolving deltas:  68% (45219/66498)
+Resolving deltas:  69% (45884/66498)
+Resolving deltas:  70% (46549/66498)
+Resolving deltas:  71% (47214/66498)
+Resolving deltas:  72% (47880/66498)
+Resolving deltas:  73% (48544/66498)
+Resolving deltas:  74% (49209/66498)
+Resolving deltas:  75% (49874/66498)
+Resolving deltas:  76% (50539/66498)
+Resolving deltas:  77% (51204/66498)
+Resolving deltas:  78% (51869/66498)
+Resolving deltas:  79% (52534/66498)
+Resolving deltas:  80% (53199/66498)
+Resolving deltas:  81% (53864/66498)
+Resolving deltas:  82% (54529/66498)
+Resolving deltas:  83% (55194/66498)
+Resolving deltas:  84% (55859/66498)
+Resolving deltas:  85% (56524/66498)
+Resolving deltas:  86% (57190/66498)
+Resolving deltas:  87% (57854/66498)
+Resolving deltas:  88% (58519/66498)
+Resolving deltas:  88% (58548/66498)
+Resolving deltas:  89% (59185/66498)
+Resolving deltas:  90% (59849/66498)
+Resolving deltas:  91% (60514/66498)
+Resolving deltas:  92% (61179/66498)
+Resolving deltas:  93% (61844/66498)
+Resolving deltas:  94% (62509/66498)
+Resolving deltas:  95% (63175/66498)
+Resolving deltas:  96% (63839/66498)
+Resolving deltas:  97% (64504/66498)
+Resolving deltas:  98% (65169/66498)
+Resolving deltas:  99% (65834/66498)
+Resolving deltas: 100% (66498/66498)
+Resolving deltas: 100% (66498/66498), done.
+From https://github.com/dotnet/sdk
+ * [new ref]             <REF> -> <REF>
+ * [new tag]             <REF>                     -> <REF>
+ * [new tag]             <REF>                 -> <REF>
+ * [new tag]             <REF>                 -> <REF>
+ * [new tag]             <REF>                 -> <REF>
+ * [new tag]             <REF>                 -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>               -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>                           -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>    -> <REF>
+ * [new tag]             <REF>    -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                     -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                     -> <REF>
+ * [new tag]             <REF>                     -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>    -> <REF>
+ * [new tag]             <REF>    -> <REF>
+ * [new tag]             <REF>    -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                      -> <REF>
+ * [new tag]             <REF>                      -> <REF>
+ * [new tag]             <REF>                      -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                      -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>                      -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                      -> <REF>
+ * [new tag]             <REF>                      -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>       -> <REF>
+ * [new tag]             <REF>       -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>            -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>       -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>       -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+ * [new tag]             <REF>                    -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +e6b0a2895bd2f39c47db1ef96147762abb5106e5
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/dotnet/sdk
+ * branch                e6b0a2895bd2f39c47db1ef96147762abb5106e5 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/origin/e6b0a2895bd2f39c47db1ef96147762abb5106e5
+Updating files:  93% (11367/12182)
+Updating files:  94% (11452/12182)
+Updating files:  95% (11573/12182)
+Updating files:  96% (11695/12182)
+Updating files:  97% (11817/12182)
+Updating files:  98% (11939/12182)
+Updating files:  99% (12061/12182)
+Updating files: 100% (12182/12182)
+Updating files: 100% (12182/12182), done.
+Note: switching to 'refs/remotes/origin/e6b0a2895bd2f39c47db1ef96147762abb5106e5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at e6b0a2895 Merge c48d60d9ab3acd858be2cec36f1fef1ffe789462 into 8cb73f9103d817fba5ef6473dd199226310ea9c9
+##[section]Finishing: Checkout dotnet/sdk@refs/pull/55415/merge to s
+##[section]Starting: Restore Helix Job Monitor
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+./eng/common/dotnet.sh tool restore
+========================== Starting Command Output ===========================
+[command]/bin/bash /mnt/vss/_work/_temp/6bbf8f3f-06f4-4e7a-bc3e-b5d6c49ce7a2.sh
+Installing SDK(s) '12.0.100-alpha.1.26557.102' to '/mnt/vss/_work/1/s/.dotnet' via dotnetup...
+Detected runtime: linux-x64
+Resolved 'preview' to concrete build: https://ci.dot.net/public/dotnetup/0.3.0-preview.1.26554.3/dotnetup-linux-x64
+Downloading https://ci.dot.net/public/dotnetup/0.3.0-preview.1.26554.3/dotnetup-linux-x64
+Verifying SHA-512 checksum...
+Checksum verified.
+Installing to /mnt/vss/_work/1/s/eng/dotnetup...
+
+dotnetup installed successfully to /mnt/vss/_work/1/s/eng/dotnetup
+
+To add dotnetup to your PATH:
+
+  # Current session:
+  export PATH="/mnt/vss/_work/1/s/eng/dotnetup:$PATH"
+
+  # Permanently (add to your shell profile):
+  echo 'export PATH="/mnt/vss/_work/1/s/eng/dotnetup:$PATH"' >> ~/.bashrc
+
+
+dotnetup collects usage data to help improve your experience. You can opt out by setting the DOTNET_CLI_TELEMETRY_OPTOUT environment variable to '1'. Learn more: https://aka.ms/dotnetup-telemetry
+
+Installing .NET SDK [38;5;13m12.0.100-alpha.1.26557.102[0m to [38;5;13m/mnt/vss/_work/1/s/.dotnet[0m...
+[38;5;11m⚠  Daily builds are not code-signed. Only the SHA-512 hash is verified.[0m
+[38;5;12mDownloading .NET SDK                 12.0.100-alpha.1.26557.102 ( 58.8 MB / 208.0 MB)[0m: 28%
+[38;5;12mDownloading .NET SDK                 12.0.100-alpha.1.26557.102 (175.0 MB / 208.0 MB)[0m: 84%
+[38;5;8mInstalli[0m[38;5;253mn[0m[1;38;5;15mg[0m[38;5;12m  .NET SDK                 12.0.100-alpha.1.26557.102[0m: 0%
+[38;5;8mI[0m[38;5;253mn[0m[1;38;5;15ms[0m[38;5;253mt[0m[38;5;8malling[0m[38;5;12m  .NET SDK                 12.0.100-alpha.1.26557.102[0m: 87%
+Installed at [38;5;2m/mnt/vss/_work/1/s/.dotnet[0m:
+  .NET SDK [38;5;2m12.0.100-alpha.1.26557.102[0m
+Tool 'microsoft.dotnet.helix.jobmonitor' (version '12.0.0-beta.26564.101') was restored. Available commands: dotnet-helix-job-monitor
+
+Restore was successful.
+
+##[section]Finishing: Restore Helix Job Monitor
+##[section]Starting: Monitor Helix Jobs
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+bash "$BUILD_SOURCESDIRECTORY/eng/common/run-helix-job-monitor.sh"
+========================== Starting Command Output ===========================
+[command]/bin/bash /mnt/vss/_work/_temp/0be1d256-5188-4340-8a57-2a067b715e76.sh
+Installing SDK(s) '12.0.100-alpha.1.26557.102' to '/mnt/vss/_work/1/s/.dotnet' via dotnetup...
+dotnetup binary is less than 24 hours old; skipping re-download.
+Installing .NET SDK [38;5;13m12.0.100-alpha.1.26557.102[0m to [38;5;13m/mnt/vss/_work/1/s/.dotnet[0m...
+[38;5;11m⚠  Daily builds are not code-signed. Only the SHA-512 hash is verified.[0m
+Already installed at [38;5;2m/mnt/vss/_work/1/s/.dotnet[0m:
+  .NET SDK [38;5;2m12.0.100-alpha.1.26557.102[0m
+[40m[32minfo[39m[22m[49m: Monitoring Helix jobs for stage build of build 1739792:
+      https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739792
+[40m[32minfo[39m[22m[49m: 📖 Read more about what this monitor job does: https://github.com/dotnet/arcade/blob/main/src/Microsoft.DotNet.Helix/Sdk/Readme.md#helix-job-monitor-for-azure-devops
+[40m[32minfo[39m[22m[49m: 🔁 Checking for failed Helix jobs to resubmit the failed work items...
+[40m[32minfo[39m[22m[49m: No failed jobs found to resubmit
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 4 running / 6 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 10 Azure DevOps job(s) before the monitor can finish:
+      - Linux arm64 [state=inProgress, result=none]
+      - Linux arm64 AOT [state=inProgress, result=none]
+      - Linux x64 [state=inProgress, result=none]
+      - Linux x64 AOT [state=inProgress, result=none]
+      - Mac arm64 [state=pending, result=none]
+      - Mac arm64 AOT [state=pending, result=none]
+      - Windows arm64 AOT [state=pending, result=none]
+      - Windows x64 [state=pending, result=none]
+      - Windows x64 AOT [state=pending, result=none]
+      - Windows x64 FullFramework [state=pending, result=none]
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 4 running / 6 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 10 Azure DevOps job(s) before the monitor can finish:
+      - Linux arm64 [state=inProgress, result=none]
+      - Linux arm64 AOT [state=inProgress, result=none]
+      - Linux x64 [state=inProgress, result=none]
+      - Linux x64 AOT [state=inProgress, result=none]
+      - Mac arm64 [state=pending, result=none]
+      - Mac arm64 AOT [state=pending, result=none]
+      - Windows arm64 AOT [state=pending, result=none]
+      - Windows x64 [state=pending, result=none]
+      - Windows x64 AOT [state=pending, result=none]
+      - Windows x64 FullFramework [state=pending, result=none]
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 0 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 0 running / 0 waiting
+                 Azure DevOps jobs: 0 completed / 8 running / 2 waiting
+[40m[32minfo[39m[22m[49m: Helix work is complete. Waiting for 10 Azure DevOps job(s) before the monitor can finish:
+      - Linux arm64 [state=inProgress, result=none]
+      - Linux arm64 AOT [state=inProgress, result=none]
+      - Linux x64 [state=inProgress, result=none]
+      - Linux x64 AOT [state=inProgress, result=none]
+      - Mac arm64 [state=pending, result=none]
+      - Mac arm64 AOT [state=pending, result=none]
+      - Windows arm64 AOT [state=inProgress, result=none]
+      - Windows x64 [state=inProgress, result=none]
+      - Windows x64 AOT [state=inProgress, result=none]
+      - Windows x64 FullFramework [state=inProgress, result=none]
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 0 processed / 0 completed / 1 running / 0 waiting
+                 Helix work items: 0 processed / 0 completed / 4 running / 0 waiting
+                 Azure DevOps jobs: 2 completed / 8 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job Linux x64 AOT - azurelinux.4.amd64.open (49422591-f75f-42c3-97a0-3ef63832f9e9) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/49422591-f75f-42c3-97a0-3ef63832f9e9/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Linux x64 AOT - azurelinux.4.amd64.open (49422591-f75f-42c3-97a0-3ef63832f9e9)' succeeded (4 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/49422591-f75f-42c3-97a0-3ef63832f9e9/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Linux x64 AOT - azurelinux.4.amd64.open (49422591-f75f-42c3-97a0-3ef63832f9e9)': 4 work item(s), 4 recognized result file(s), and 1 test result(s) uploaded.
+##[warning]Work item 'Microsoft.DotNet.Cli.Utils.Tests.dll.3' in job 'Linux x64 - azurelinux.4.amd64.open (b3e5bf5a-b458-42fc-9b6e-f5711a1a421f)' failed (Finished, exit code 2).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-b3e5bf5ab45842fc9b/Microsoft.DotNet.Cli.Utils.Tests.dll.3/1/console.a3267c2d.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 1 processed / 1 completed / 1 running / 0 waiting
+                 Helix work items: 4 processed / 4 completed / 138 running / 0 waiting
+                 Azure DevOps jobs: 3 completed / 7 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 1 processed / 1 completed / 2 running / 0 waiting
+                 Helix work items: 4 processed / 4 completed / 138 running / 4 waiting
+                 Azure DevOps jobs: 5 completed / 5 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 1 processed / 1 completed / 3 running / 0 waiting
+                 Helix work items: 4 processed / 4 completed / 138 running / 142 waiting
+                 Azure DevOps jobs: 6 completed / 4 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 1 processed / 1 completed / 5 running / 0 waiting
+                 Helix work items: 4 processed / 4 completed / 140 running / 237 waiting
+                 Azure DevOps jobs: 7 completed / 3 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job Mac arm64 AOT - osx.15.arm64.open (b98daf47-845d-49e6-a5d2-c0e1b968d23c) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/b98daf47-845d-49e6-a5d2-c0e1b968d23c/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Mac arm64 AOT - osx.15.arm64.open (b98daf47-845d-49e6-a5d2-c0e1b968d23c)' succeeded (2 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/b98daf47-845d-49e6-a5d2-c0e1b968d23c/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Mac arm64 AOT - osx.15.arm64.open (b98daf47-845d-49e6-a5d2-c0e1b968d23c)': 2 work item(s), 2 recognized result file(s), and 1 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 2 processed / 2 completed / 5 running / 0 waiting
+                 Helix work items: 6 processed / 6 completed / 196 running / 237 waiting
+                 Azure DevOps jobs: 9 completed / 1 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job Linux x64 - azurelinux.4.amd64.open (b3e5bf5a-b458-42fc-9b6e-f5711a1a421f) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/b3e5bf5a-b458-42fc-9b6e-f5711a1a421f/details
+[40m[32minfo[39m[22m[49m: ❌ Job 'Linux x64 - azurelinux.4.amd64.open (b3e5bf5a-b458-42fc-9b6e-f5711a1a421f)' failed (137 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/b3e5bf5a-b458-42fc-9b6e-f5711a1a421f/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Linux x64 - azurelinux.4.amd64.open (b3e5bf5a-b458-42fc-9b6e-f5711a1a421f)': 138 work item(s), 138 recognized result file(s), and 7518 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job Mac arm64 - osx.15.arm64.open (060c92d6-9acf-4aa9-9f18-6a9c16303e35) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/060c92d6-9acf-4aa9-9f18-6a9c16303e35/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Mac arm64 - osx.15.arm64.open (060c92d6-9acf-4aa9-9f18-6a9c16303e35)' succeeded (58 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/060c92d6-9acf-4aa9-9f18-6a9c16303e35/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Mac arm64 - osx.15.arm64.open (060c92d6-9acf-4aa9-9f18-6a9c16303e35)': 58 work item(s), 58 recognized result file(s), and 7241 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 4 processed / 4 completed / 3 running / 0 waiting
+                 Helix work items: 202 processed / 202 completed / 237 running / 0 waiting
+                 Azure DevOps jobs: 10 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job Windows x64 AOT - windows.amd64.vs2026.pre.scout.open (af3e8979-45fa-4f15-a686-0dcbdc9bbac0) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/af3e8979-45fa-4f15-a686-0dcbdc9bbac0/details
+[40m[32minfo[39m[22m[49m: ✅ Job 'Windows x64 AOT - windows.amd64.vs2026.pre.scout.open (af3e8979-45fa-4f15-a686-0dcbdc9bbac0)' succeeded (4 passed, 0 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/af3e8979-45fa-4f15-a686-0dcbdc9bbac0/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Windows x64 AOT - windows.amd64.vs2026.pre.scout.open (af3e8979-45fa-4f15-a686-0dcbdc9bbac0)': 4 work item(s), 4 recognized result file(s), and 1 test result(s) uploaded.
+##[warning]Work item 'dotnet.Tests.dll.12' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/dotnet.Tests.dll.12/1/console.5c26591a.log?helixlogtype=result
+##[warning]Work item 'Microsoft.DotNet.PackageInstall.Tests.dll.2' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/Microsoft.DotNet.PackageInstall.Tests.dll.2/1/console.43b83a7c.log?helixlogtype=result
+##[warning]Work item 'sdk-tasks.Tests.dll.2' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/sdk-tasks.Tests.dll.2/1/console.8a295409.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 5 processed / 5 completed / 2 running / 0 waiting
+                 Helix work items: 206 processed / 206 completed / 233 running / 0 waiting
+                 Azure DevOps jobs: 10 completed / 0 running / 0 waiting
+##[warning]Work item 'Microsoft.NET.Pack.Tests.dll' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/Microsoft.NET.Pack.Tests.dll/1/console.7d2226bd.log?helixlogtype=result
+##[warning]Work item 'Microsoft.NET.Restore.Tests.dll' in job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (Finished, exit code 2).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/Microsoft.NET.Restore.Tests.dll/1/console.ab5cb096.log?helixlogtype=result
+##[warning]Work item 'dotnet.Tests.dll.6' in job 'Windows x64 - windows.amd64.vs2026.pre.scout.open (c10e1f95-36d1-4785-aea7-2eaade2a6611)' failed (Finished, exit code 2).
+      Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-c10e1f9536d14785ae/dotnet.Tests.dll.6/1/console.7bda54b4.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 5 processed / 5 completed / 2 running / 0 waiting
+                 Helix work items: 206 processed / 206 completed / 233 running / 0 waiting
+                 Azure DevOps jobs: 10 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: ℹ️ Status: Helix jobs: 5 processed / 5 completed / 2 running / 0 waiting
+                 Helix work items: 206 processed / 206 completed / 233 running / 0 waiting
+                 Azure DevOps jobs: 10 completed / 0 running / 0 waiting
+[40m[32minfo[39m[22m[49m: Job Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/16b7029a-3f93-4c00-82f1-8552612a236d/details
+[40m[32minfo[39m[22m[49m: ❌ Job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)' failed (90 passed, 5 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/16b7029a-3f93-4c00-82f1-8552612a236d/details
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)': 95 work item(s), 95 recognized result file(s), and 7807 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Job Windows x64 - windows.amd64.vs2026.pre.scout.open (c10e1f95-36d1-4785-aea7-2eaade2a6611) completed. Processing test results...
+      https://helix.dot.net/api/2019-06-17/jobs/c10e1f95-36d1-4785-aea7-2eaade2a6611/details
+[40m[32minfo[39m[22m[49m: ❌ Job 'Windows x64 - windows.amd64.vs2026.pre.scout.open (c10e1f95-36d1-4785-aea7-2eaade2a6611)' failed (137 passed, 1 failed)
+      https://helix.dot.net/api/2019-06-17/jobs/c10e1f95-36d1-4785-aea7-2eaade2a6611/details
+[40m[32minfo[39m[22m[49m: Starting final test result drain: 1 work item(s) were first observed terminal and 1 work item upload(s) became eligible in the final poll; 1 work item upload(s) remain (1 from the final poll, 0 from earlier polls), plus 1 job finalization(s).
+[40m[32minfo[39m[22m[49m: Test result processing completed for job 'Windows x64 - windows.amd64.vs2026.pre.scout.open (c10e1f95-36d1-4785-aea7-2eaade2a6611)': 138 work item(s), 138 recognized result file(s), and 7591 test result(s) uploaded.
+[40m[32minfo[39m[22m[49m: Test result pipeline drained in 00:00:00.7943729. 7 job(s), 439 work item(s), and 30160 result(s) were processed; 0 job upload(s) remain untagged.
+[40m[32minfo[39m[22m[49m: ⏱️ Performance metrics (01:04:19.9518425 monitor elapsed, 00:49:13.1347897 observed upload pipeline activity):
+         Upload throughput: 30160 test result(s), 10.21 result(s)/s; 439 work item(s), 0.15 work item(s)/s
+         Azure DevOps HTTP: 573 request attempt(s) (146 control, 422 result batch, 5 attachment), 0 retry attempt(s), 0 failed attempt(s), 36.43 MiB request payload; aggregate request time 00:02:10.3057180, max 00:00:01.2382451
+         Helix/storage: 1265 retry-wrapped remote request attempt(s), 0 retry attempt(s), 0 failed attempt(s); 439 result blob download attempt(s), 0 failed
+         Rate limiting: 0 server-directed deferral(s), 00:00:00 cumulative guidance, max 00:00:00; 0 shared-gate worker wait(s), aggregate 00:00:00, max 00:00:00
+         Pipeline aggregate worker time (max single operation): download 00:01:18.1314734 (00:00:01.4799815), parse/aggregate 00:00:02.3420062 (00:00:00.0695830), publish 00:01:49.8874407 (00:00:01.2416804), create run 00:00:00.7620653 (00:00:00.1380475), complete run 00:00:02.1896554 (00:00:00.5768370).
+##[error]Failed work item information:
+      Test results: https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739792&view=ms.vss-test-web.build-test-results-tab
+      ├─ dotnet.Tests.dll.12 (Job: Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)) (Finished, exit code 2)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/dotnet.Tests.dll.12/1/console.5c26591a.log?helixlogtype=result
+      ├─ dotnet.Tests.dll.6 (Job: Windows x64 - windows.amd64.vs2026.pre.scout.open (c10e1f95-36d1-4785-aea7-2eaade2a6611)) (Finished, exit code 2)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-c10e1f9536d14785ae/dotnet.Tests.dll.6/1/console.7bda54b4.log?helixlogtype=result
+      ├─ Microsoft.DotNet.Cli.Utils.Tests.dll.3 (Job: Linux x64 - azurelinux.4.amd64.open (b3e5bf5a-b458-42fc-9b6e-f5711a1a421f)) (Finished, exit code 2)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-b3e5bf5ab45842fc9b/Microsoft.DotNet.Cli.Utils.Tests.dll.3/1/console.a3267c2d.log?helixlogtype=result
+      ├─ Microsoft.DotNet.PackageInstall.Tests.dll.2 (Job: Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)) (Finished, exit code 2)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/Microsoft.DotNet.PackageInstall.Tests.dll.2/1/console.43b83a7c.log?helixlogtype=result
+      ├─ Microsoft.NET.Pack.Tests.dll (Job: Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)) (Finished, exit code 2)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/Microsoft.NET.Pack.Tests.dll/1/console.7d2226bd.log?helixlogtype=result
+      ├─ Microsoft.NET.Restore.Tests.dll (Job: Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)) (Finished, exit code 2)
+      │  └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/Microsoft.NET.Restore.Tests.dll/1/console.ab5cb096.log?helixlogtype=result
+      └─ sdk-tasks.Tests.dll.2 (Job: Windows x64 FullFramework - windows.amd64.vs2026.pre.scout.open (16b7029a-3f93-4c00-82f1-8552612a236d)) (Finished, exit code 2)
+         └─ Console: https://helixr1107v0xdeko0k025g8.blob.core.windows.net/dotnet-sdk-refs-pull-55415-merge-16b7029a3f934c0082/sdk-tasks.Tests.dll.2/1/console.8a295409.log?helixlogtype=result
+[40m[32minfo[39m[22m[49m: 📊 Final summary:
+         Jobs:       7 submitted / 0 resubmitted / 7 processed
+         Work items: 439 submitted / 0 resubmitted / 7 failed
+[40m[32minfo[39m[22m[49m: 📖 Read more about what this monitor job does: https://github.com/dotnet/arcade/blob/main/src/Microsoft.DotNet.Helix/Sdk/Readme.md#helix-job-monitor-for-azure-devops
+##[error](NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1').
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Monitor Helix Jobs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/sdk@refs/pull/55415/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/sdk (GitHub)
+##[section]Finishing: Checkout dotnet/sdk@refs/pull/55415/merge to s
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Monitor Helix Jobs

@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0010",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/fcgi2-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "fcgi2-feedstock",
+ "build_id": 1650178,
+ "job_name": "linux linux_ppc64le_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1650178",
+ "commit_sha": "df04ffaa15a30799ca962e5fc5a4bc2335957ead",
+ "finished_at": "2026-12-17T18:20:11.2389965Z",
+ "agent_os": "linux",
+ "log_sha256": "57c8cd25c04466e9c2718c6483409db19ce45660ad24b29ef8e29503247452a6",
+ "log_line_count": 2050,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0016"
+}

@@ -1,0 +1,14 @@
+{
+ "run_id": "LC-0005",
+ "source": "logchunks",
+ "synthetic": false,
+ "project": "square/retrofit",
+ "job_name": "travis-ci job",
+ "failed_step": "",
+ "run_url": "https://zenodo.org/records/3632351",
+ "logchunks_path": "LogChunks/logs/Java/square@retrofit/failed/403602199.log",
+ "travis_build_id": "403602199",
+ "agent_os": "linux",
+ "label_status": "draft_needs_review",
+ "note": "LogChunks (Brandt et al., MSR 2020), CC BY 4.0. Travis CI log, no tool state."
+}

@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0071",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/r-reticulate-feedstock",
+  "job_name": "linux linux_ppc64le_r_base4.5",
+  "failed_step": "Run docker build",
+  "log_sha256": "403f59698b51451a321fe15ad046bbee1d3cd4f21284272ef56c59bf7d3e4b84",
+  "log_line_count": 1629,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1648107",
+  "commit_sha": "a54b3cb1ab4a8d02ce39a77e1842ad659d745029"
+ },
+ "category": "CODE",
+ "subcategory": "packaging_script",
+ "root_cause": "A recipe patch no longer applies to the new upstream source (hunk failed), so source preparation fails before the build starts.",
+ "suggested_fix": "Rebase or drop the failing patch for the new upstream version.",
+ "evidence": [
+  {
+   "line_start": 1569,
+   "line_end": 1569,
+   "role": "cause",
+   "text": "1 out of 1 hunk FAILED"
+  },
+  {
+   "line_start": 1606,
+   "line_end": 1606,
+   "role": "symptom",
+   "text": "RuntimeError: Failed to download or patch source. Please see build log for info."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

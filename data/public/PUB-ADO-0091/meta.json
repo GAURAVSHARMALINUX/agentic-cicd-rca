@@ -1,0 +1,24 @@
+{
+ "run_id": "PUB-ADO-0091",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "dotnet-linker-tests",
+ "build_id": 1742289,
+ "job_name": "linux-x64 release Runtime_Release ",
+ "failed_step": "Build product",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742289",
+ "commit_sha": "2b8ba337c1c03fc0ba2d33e3f2784618ca521861",
+ "finished_at": "2026-12-21T10:51:57.2031855Z",
+ "agent_os": "linux",
+ "log_sha256": "a28f0f84c844d48a5b318de2995be0eb226cce57e2396a1d289adc44ee2d91e8",
+ "log_line_count": 6099,
+ "issues": [
+  "src/libraries/System.Net.Quic/src/System/Net/Quic/Internal/MsQuicConfiguration.cs(243,49): error CS0128: A local variable or function named 'certificateCopy' is already defined in this scope",
+  "src/libraries/System.Net.Quic/src/System/Net/Quic/Internal/MsQuicConfiguration.cs(247,58): error CS8604: Possible null reference argument for parameter 'target' in 'SslStreamCertificateContext MsQuicConfiguration.CreateCertificateContext(SslStreamCertificateContext? context, X509Certificate2 target,"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-DN-0026"
+}

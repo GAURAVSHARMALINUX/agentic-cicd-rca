@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0075",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-python",
+  "job_name": "Run",
+  "failed_step": "Lint CODEOWNERS and filter using baseline",
+  "log_sha256": "ae6722bcc0df2f3caac4f79ab163c1f4e2c85a53a463e40be6973cf689e2aa9e",
+  "log_line_count": 9288,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7207232",
+  "commit_sha": "e89daffef46805b93087e8b0ebf5d8406da83304"
+ },
+ "category": "CODE",
+ "subcategory": "lint_or_static_check",
+ "root_cause": "The CODEOWNERS file has lines the linter rejects (owners or paths not valid against the baseline), so the CODEOWNERS lint job fails.",
+ "suggested_fix": "Fix the reported CODEOWNERS lines or update the baseline.",
+ "evidence": [
+  {
+   "line_start": 9131,
+   "line_end": 9131,
+   "role": "cause",
+   "text": "##[error]There are linter errors. Please visit https://aka.ms/azsdk/codeownersLinterErrors for guidance on how to handle them."
+  },
+  {
+   "line_start": 9262,
+   "line_end": 9262,
+   "role": "symptom",
+   "text": "##[error]PowerShell exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

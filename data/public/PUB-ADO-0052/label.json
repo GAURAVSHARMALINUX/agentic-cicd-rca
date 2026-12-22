@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0052",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-ios",
+  "job_name": "Run",
+  "failed_step": "Lint CODEOWNERS and filter using baseline",
+  "log_sha256": "c36b1ba03b9fe5cd79a875ed33418d07b74bb17e2e9af56216661f86de287137",
+  "log_line_count": 718,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7207238",
+  "commit_sha": "8d5ff0cbb527b4332026263e0035d2ecda1b4ac5"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "The CODEOWNERS linter pipeline runs for Azure/azure-sdk-for-ios, but no repository label data exists for that repo, so the tool throws; the pipeline is configured for a repo it does not support.",
+ "suggested_fix": "Add label data for the repository or disable this pipeline for it.",
+ "evidence": [
+  {
+   "line_start": 668,
+   "line_end": 668,
+   "role": "cause",
+   "text": "Unhandled exception: System.ArgumentException: The repository label data for Azure/azure-sdk-for-ios does not exist. Should this be running in this repository?"
+  },
+  {
+   "line_start": 692,
+   "line_end": 692,
+   "role": "symptom",
+   "text": "##[error]PowerShell exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

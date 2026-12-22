@@ -1,0 +1,855 @@
+##[section]Starting: Verify package availability AzureSdkForJs
+##[section]Starting: Initialize job
+Agent name: 'azsdk-pool 218'
+Agent machine name: 'a16ef2acc000006'
+Current agent version: '5.282.0'
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]1ES Hosted Pool
+SKU: Standard_D4ads_v5
+Image: ubuntu-24.04
+Image Version: 77.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.88, 172.185.1.163
+Interactive Mode: False
+Request Id: 5d03c6bf-b690-4db8-8705-5b2a4db8dc81
+Pool Name: azsdk-pool
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Current image version: '20261129.29.1'
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: 1ESHostedPoolValidation (1.0.33117097)
+Downloading task: PowerShell (2.284.0)
+Downloading task: npmAuthenticate (0.283.3)
+Downloading task: UseNode (1.284.0)
+Downloading task: CmdLine (2.283.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: EnableEOLNodeVersionPolicy = true Source: $(AGENT_RESTRICT_EOL_NODE_VERSIONS) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Agent Pool Validation
+==============================================================================
+Task         : 1ES Hosted Pool Validation
+Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+Version      : 1.0.33117097
+Author       : 1ES Resource Management
+Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Agent Pool Validation
+##[section]Starting: Checkout Azure/azure-rest-api-specs@refs/pull/48985/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: Azure/azure-rest-api-specs (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/Azure/azure-rest-api-specs
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/Azure/azure-rest-api-specs.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +73c2608a42928144f6fada7d15c8ad39ad40a50a:refs/remotes/origin/73c2608a42928144f6fada7d15c8ad39ad40a50a
+remote: Enumerating objects: 235500        
+remote: Enumerating objects: 330525, done.        
+remote: Counting objects:   0% (1/330525)        
+remote: Counting objects:   1% (3306/330525)        
+remote: Counting objects:   2% (6611/330525)        
+remote: Counting objects:   3% (9916/330525)        
+remote: Counting objects:   4% (13221/330525)        
+remote: Counting objects:   5% (16527/330525)        
+remote: Counting objects:   6% (19832/330525)        
+remote: Counting objects:   7% (23137/330525)        
+remote: Counting objects:   8% (26442/330525)        
+remote: Counting objects:   9% (29748/330525)        
+remote: Counting objects:  10% (33053/330525)        
+remote: Counting objects:  11% (36358/330525)        
+remote: Counting objects:  12% (39663/330525)        
+remote: Counting objects:  13% (42969/330525)        
+remote: Counting objects:  14% (46274/330525)        
+remote: Counting objects:  15% (49579/330525)        
+remote: Counting objects:  16% (52884/330525)        
+remote: Counting objects:  17% (56190/330525)        
+remote: Counting objects:  18% (59495/330525)        
+remote: Counting objects:  19% (62800/330525)        
+remote: Counting objects:  20% (66105/330525)        
+remote: Counting objects:  21% (69411/330525)        
+remote: Counting objects:  22% (72716/330525)        
+remote: Counting objects:  23% (76021/330525)        
+remote: Counting objects:  24% (79326/330525)        
+remote: Counting objects:  25% (82632/330525)        
+remote: Counting objects:  26% (85937/330525)        
+remote: Counting objects:  27% (89242/330525)        
+remote: Counting objects:  28% (92547/330525)        
+remote: Counting objects:  29% (95853/330525)        
+remote: Counting objects:  30% (99158/330525)        
+remote: Counting objects:  31% (102463/330525)        
+remote: Counting objects:  32% (105768/330525)        
+remote: Counting objects:  33% (109074/330525)        
+remote: Counting objects:  34% (112379/330525)        
+remote: Counting objects:  35% (115684/330525)        
+remote: Counting objects:  36% (118989/330525)        
+remote: Counting objects:  37% (122295/330525)        
+remote: Counting objects:  38% (125600/330525)        
+remote: Counting objects:  39% (128905/330525)        
+remote: Counting objects:  40% (132210/330525)        
+remote: Counting objects:  41% (135516/330525)        
+remote: Counting objects:  42% (138821/330525)        
+remote: Counting objects:  43% (142126/330525)        
+remote: Counting objects:  44% (145431/330525)        
+remote: Counting objects:  45% (148737/330525)        
+remote: Counting objects:  46% (152042/330525)        
+remote: Counting objects:  47% (155347/330525)        
+remote: Counting objects:  48% (158652/330525)        
+remote: Counting objects:  49% (161958/330525)        
+remote: Counting objects:  50% (165263/330525)        
+remote: Counting objects:  51% (168568/330525)        
+remote: Counting objects:  52% (171873/330525)        
+remote: Counting objects:  53% (175179/330525)        
+remote: Counting objects:  54% (178484/330525)        
+remote: Counting objects:  55% (181789/330525)        
+remote: Counting objects:  56% (185094/330525)        
+remote: Counting objects:  57% (188400/330525)        
+remote: Counting objects:  58% (191705/330525)        
+remote: Counting objects:  59% (195010/330525)        
+remote: Counting objects:  60% (198315/330525)        
+remote: Counting objects:  61% (201621/330525)        
+remote: Counting objects:  62% (204926/330525)        
+remote: Counting objects:  63% (208231/330525)        
+remote: Counting objects:  64% (211536/330525)        
+remote: Counting objects:  65% (214842/330525)        
+remote: Counting objects:  66% (218147/330525)        
+remote: Counting objects:  67% (221452/330525)        
+remote: Counting objects:  68% (224757/330525)        
+remote: Counting objects:  69% (228063/330525)        
+remote: Counting objects:  70% (231368/330525)        
+remote: Counting objects:  71% (234673/330525)        
+remote: Counting objects:  72% (237978/330525)        
+remote: Counting objects:  73% (241284/330525)        
+remote: Counting objects:  74% (244589/330525)        
+remote: Counting objects:  75% (247894/330525)        
+remote: Counting objects:  76% (251199/330525)        
+remote: Counting objects:  77% (254505/330525)        
+remote: Counting objects:  78% (257810/330525)        
+remote: Counting objects:  79% (261115/330525)        
+remote: Counting objects:  80% (264420/330525)        
+remote: Counting objects:  81% (267726/330525)        
+remote: Counting objects:  82% (271031/330525)        
+remote: Counting objects:  83% (274336/330525)        
+remote: Counting objects:  84% (277641/330525)        
+remote: Counting objects:  85% (280947/330525)        
+remote: Counting objects:  86% (284252/330525)        
+remote: Counting objects:  87% (287557/330525)        
+remote: Counting objects:  88% (290862/330525)        
+remote: Counting objects:  89% (294168/330525)        
+remote: Counting objects:  90% (297473/330525)        
+remote: Counting objects:  91% (300778/330525)        
+remote: Counting objects:  92% (304083/330525)        
+remote: Counting objects:  93% (307389/330525)        
+remote: Counting objects:  94% (310694/330525)        
+remote: Counting objects:  95% (313999/330525)        
+remote: Counting objects:  96% (317304/330525)        
+remote: Counting objects:  97% (320610/330525)        
+remote: Counting objects:  98% (323915/330525)        
+remote: Counting objects:  99% (327220/330525)        
+remote: Counting objects: 100% (330525/330525)        
+remote: Counting objects: 100% (330525/330525), done.        
+remote: Compressing objects:   0% (1/74367)        
+remote: Compressing objects:   1% (744/74367)        
+remote: Compressing objects:   2% (1488/74367)        
+remote: Compressing objects:   3% (2232/74367)        
+remote: Compressing objects:   3% (2475/74367)        
+remote: Compressing objects:   4% (2975/74367)        
+remote: Compressing objects:   5% (3719/74367)        
+remote: Compressing objects:   6% (4463/74367)        
+remote: Compressing objects:   7% (5206/74367)        
+remote: Compressing objects:   8% (5950/74367)        
+remote: Compressing objects:   9% (6694/74367)        
+remote: Compressing objects:  10% (7437/74367)        
+remote: Compressing objects:  10% (7748/74367)        
+remote: Compressing objects:  11% (8181/74367)        
+remote: Compressing objects:  12% (8925/74367)        
+remote: Compressing objects:  13% (9668/74367)        
+remote: Compressing objects:  14% (10412/74367)        
+remote: Compressing objects:  15% (11156/74367)        
+remote: Compressing objects:  16% (11899/74367)        
+remote: Compressing objects:  17% (12643/74367)        
+remote: Compressing objects:  18% (13387/74367)        
+remote: Compressing objects:  19% (14130/74367)        
+remote: Compressing objects:  20% (14874/74367)        
+remote: Compressing objects:  21% (15618/74367)        
+remote: Compressing objects:  21% (15711/74367)        
+remote: Compressing objects:  22% (16361/74367)        
+remote: Compressing objects:  23% (17105/74367)        
+remote: Compressing objects:  24% (17849/74367)        
+remote: Compressing objects:  25% (18592/74367)        
+remote: Compressing objects:  26% (19336/74367)        
+remote: Compressing objects:  27% (20080/74367)        
+remote: Compressing objects:  27% (20664/74367)        
+remote: Compressing objects:  28% (20823/74367)        
+remote: Compressing objects:  29% (21567/74367)        
+remote: Compressing objects:  30% (22311/74367)        
+remote: Compressing objects:  31% (23054/74367)        
+remote: Compressing objects:  32% (23798/74367)        
+remote: Compressing objects:  33% (24542/74367)        
+remote: Compressing objects:  34% (25285/74367)        
+remote: Compressing objects:  35% (26029/74367)        
+remote: Compressing objects:  36% (26773/74367)        
+remote: Compressing objects:  36% (26869/74367)        
+remote: Compressing objects:  37% (27516/74367)        
+remote: Compressing objects:  38% (28260/74367)        
+remote: Compressing objects:  39% (29004/74367)        
+remote: Compressing objects:  40% (29747/74367)        
+remote: Compressing objects:  41% (30491/74367)        
+remote: Compressing objects:  42% (31235/74367)        
+remote: Compressing objects:  43% (31978/74367)        
+remote: Compressing objects:  44% (32722/74367)        
+remote: Compressing objects:  45% (33466/74367)        
+remote: Compressing objects:  45% (33567/74367)        
+remote: Compressing objects:  46% (34209/74367)        
+remote: Compressing objects:  47% (34953/74367)        
+remote: Compressing objects:  47% (35689/74367)        
+remote: Compressing objects:  48% (35697/74367)        
+remote: Compressing objects:  49% (36440/74367)        
+remote: Compressing objects:  50% (37184/74367)        
+remote: Compressing objects:  50% (37432/74367)        
+remote: Compressing objects:  51% (37928/74367)        
+remote: Compressing objects:  52% (38671/74367)        
+remote: Compressing objects:  53% (39415/74367)        
+remote: Compressing objects:  54% (40159/74367)        
+remote: Compressing objects:  55% (40902/74367)        
+remote: Compressing objects:  56% (41646/74367)        
+remote: Compressing objects:  57% (42390/74367)        
+remote: Compressing objects:  58% (43133/74367)        
+remote: Compressing objects:  59% (43877/74367)        
+remote: Compressing objects:  60% (44621/74367)        
+remote: Compressing objects:  61% (45364/74367)        
+remote: Compressing objects:  62% (46108/74367)        
+remote: Compressing objects:  62% (46351/74367)        
+remote: Compressing objects:  63% (46852/74367)        
+remote: Compressing objects:  64% (47595/74367)        
+remote: Compressing objects:  64% (47850/74367)        
+remote: Compressing objects:  65% (48339/74367)        
+remote: Compressing objects:  66% (49083/74367)        
+remote: Compressing objects:  67% (49826/74367)        
+remote: Compressing objects:  68% (50570/74367)        
+remote: Compressing objects:  69% (51314/74367)        
+remote: Compressing objects:  70% (52057/74367)        
+remote: Compressing objects:  71% (52801/74367)        
+remote: Compressing objects:  72% (53545/74367)        
+remote: Compressing objects:  72% (53908/74367)        
+remote: Compressing objects:  73% (54288/74367)        
+remote: Compressing objects:  74% (55032/74367)        
+remote: Compressing objects:  75% (55776/74367)        
+remote: Compressing objects:  76% (56519/74367)        
+remote: Compressing objects:  77% (57263/74367)        
+remote: Compressing objects:  78% (58007/74367)        
+remote: Compressing objects:  79% (58750/74367)        
+remote: Compressing objects:  80% (59494/74367)        
+remote: Compressing objects:  81% (60238/74367)        
+remote: Compressing objects:  82% (60981/74367)        
+remote: Compressing objects:  83% (61725/74367)        
+remote: Compressing objects:  84% (62469/74367)        
+remote: Compressing objects:  85% (63212/74367)        
+remote: Compressing objects:  86% (63956/74367)        
+remote: Compressing objects:  87% (64700/74367)        
+remote: Compressing objects:  88% (65443/74367)        
+remote: Compressing objects:  89% (66187/74367)        
+remote: Compressing objects:  90% (66931/74367)        
+remote: Compressing objects:  91% (67674/74367)        
+remote: Compressing objects:  92% (68418/74367)        
+remote: Compressing objects:  93% (69162/74367)        
+remote: Compressing objects:  94% (69905/74367)        
+remote: Compressing objects:  95% (70649/74367)        
+remote: Compressing objects:  96% (71393/74367)        
+remote: Compressing objects:  97% (72136/74367)        
+remote: Compressing objects:  98% (72880/74367)        
+remote: Compressing objects:  99% (73624/74367)        
+remote: Compressing objects: 100% (74367/74367)        
+remote: Compressing objects: 100% (74367/74367), done.        
+Receiving objects:   0% (1/330525)
+Receiving objects:   1% (3306/330525)
+Receiving objects:   2% (6611/330525)
+Receiving objects:   3% (9916/330525)
+Receiving objects:   4% (13221/330525)
+Receiving objects:   5% (16527/330525)
+Receiving objects:   6% (19832/330525)
+Receiving objects:   7% (23137/330525)
+Receiving objects:   8% (26442/330525)
+Receiving objects:   9% (29748/330525), 13.99 MiB | 25.84 MiB/s
+Receiving objects:  10% (33053/330525), 13.99 MiB | 25.84 MiB/s
+Receiving objects:  10% (33335/330525), 13.99 MiB | 25.84 MiB/s
+Receiving objects:  11% (36358/330525), 20.08 MiB | 19.05 MiB/s
+Receiving objects:  12% (39663/330525), 20.08 MiB | 19.05 MiB/s
+Receiving objects:  13% (42969/330525), 20.08 MiB | 19.05 MiB/s
+Receiving objects:  14% (46274/330525), 20.08 MiB | 19.05 MiB/s
+Receiving objects:  15% (49579/330525), 24.63 MiB | 15.84 MiB/s
+Receiving objects:  16% (52884/330525), 24.63 MiB | 15.84 MiB/s
+Receiving objects:  17% (56190/330525), 24.63 MiB | 15.84 MiB/s
+Receiving objects:  17% (57400/330525), 24.63 MiB | 15.84 MiB/s
+Receiving objects:  18% (59495/330525), 28.07 MiB | 13.62 MiB/s
+Receiving objects:  19% (62800/330525), 28.07 MiB | 13.62 MiB/s
+Receiving objects:  20% (66105/330525), 28.07 MiB | 13.62 MiB/s
+Receiving objects:  21% (69411/330525), 28.07 MiB | 13.62 MiB/s
+Receiving objects:  22% (72716/330525), 33.69 MiB | 13.14 MiB/s
+Receiving objects:  23% (76021/330525), 33.69 MiB | 13.14 MiB/s
+Receiving objects:  24% (79326/330525), 33.69 MiB | 13.14 MiB/s
+Receiving objects:  25% (82632/330525), 33.69 MiB | 13.14 MiB/s
+Receiving objects:  26% (85937/330525), 33.69 MiB | 13.14 MiB/s
+Receiving objects:  26% (86273/330525), 33.69 MiB | 13.14 MiB/s
+Receiving objects:  27% (89242/330525), 40.59 MiB | 13.23 MiB/s
+Receiving objects:  28% (92547/330525), 40.59 MiB | 13.23 MiB/s
+Receiving objects:  29% (95853/330525), 40.59 MiB | 13.23 MiB/s
+Receiving objects:  30% (99158/330525), 40.59 MiB | 13.23 MiB/s
+Receiving objects:  31% (102463/330525), 40.59 MiB | 13.23 MiB/s
+Receiving objects:  32% (105768/330525), 40.59 MiB | 13.23 MiB/s
+Receiving objects:  33% (109074/330525), 40.59 MiB | 13.23 MiB/s
+Receiving objects:  34% (112379/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  35% (115684/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  36% (118989/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  37% (122295/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  38% (125600/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  39% (128905/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  40% (132210/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  41% (135516/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  41% (137564/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  42% (138821/330525), 47.75 MiB | 13.37 MiB/s
+Receiving objects:  43% (142126/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  44% (145431/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  45% (148737/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  46% (152042/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  47% (155347/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  48% (158652/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  49% (161958/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  50% (165263/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  51% (168568/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  52% (171873/330525), 55.10 MiB | 13.54 MiB/s
+Receiving objects:  53% (175179/330525), 62.58 MiB | 13.68 MiB/s
+Receiving objects:  54% (178484/330525), 62.58 MiB | 13.68 MiB/s
+Receiving objects:  55% (181789/330525), 62.58 MiB | 13.68 MiB/s
+Receiving objects:  56% (185094/330525), 62.58 MiB | 13.68 MiB/s
+Receiving objects:  57% (188400/330525), 62.58 MiB | 13.68 MiB/s
+Receiving objects:  58% (191705/330525), 62.58 MiB | 13.68 MiB/s
+Receiving objects:  58% (193217/330525), 62.58 MiB | 13.68 MiB/s
+Receiving objects:  59% (195010/330525), 62.58 MiB | 13.68 MiB/s
+Receiving objects:  60% (198315/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  61% (201621/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  62% (204926/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  63% (208231/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  64% (211536/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  65% (214842/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  66% (218147/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  67% (221452/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  68% (224757/330525), 70.17 MiB | 12.38 MiB/s
+Receiving objects:  69% (228063/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  70% (231368/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  71% (234673/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  72% (237978/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  73% (241284/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  74% (244589/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  75% (247894/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  76% (251199/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  76% (252781/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  77% (254505/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  78% (257810/330525), 77.81 MiB | 12.75 MiB/s
+Receiving objects:  78% (259598/330525), 100.73 MiB | 14.78 MiB/s
+Receiving objects:  79% (261115/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  80% (264420/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  81% (267726/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  82% (271031/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  83% (274336/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  84% (277641/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  85% (280947/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  85% (282850/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  86% (284252/330525), 108.41 MiB | 14.95 MiB/s
+Receiving objects:  87% (287557/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  88% (290862/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  89% (294168/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  90% (297473/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  91% (300778/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  92% (304083/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  93% (307389/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  94% (310694/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  95% (313999/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  96% (317304/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  97% (320610/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  98% (323915/330525), 116.20 MiB | 15.07 MiB/s
+Receiving objects:  99% (327220/330525), 124.07 MiB | 15.17 MiB/s
+Receiving objects:  99% (329471/330525), 124.07 MiB | 15.17 MiB/s
+remote: Total 330525 (delta 283204), reused 285076 (delta 251368), pack-reused 0 (from 0)        
+Receiving objects: 100% (330525/330525), 126.08 MiB | 13.97 MiB/s
+Receiving objects: 100% (330525/330525), 126.76 MiB | 13.78 MiB/s, done.
+Resolving deltas:   0% (0/283204)
+Resolving deltas:   1% (2833/283204)
+Resolving deltas:   2% (5665/283204)
+Resolving deltas:   3% (8497/283204)
+Resolving deltas:   4% (11329/283204)
+Resolving deltas:   5% (14161/283204)
+Resolving deltas:   6% (16993/283204)
+Resolving deltas:   7% (19825/283204)
+Resolving deltas:   8% (22657/283204)
+Resolving deltas:   9% (25489/283204)
+Resolving deltas:  10% (28321/283204)
+Resolving deltas:  11% (31153/283204)
+Resolving deltas:  12% (33985/283204)
+Resolving deltas:  13% (36817/283204)
+Resolving deltas:  14% (39649/283204)
+Resolving deltas:  15% (42481/283204)
+Resolving deltas:  16% (45313/283204)
+Resolving deltas:  17% (48145/283204)
+Resolving deltas:  18% (50977/283204)
+Resolving deltas:  19% (53809/283204)
+Resolving deltas:  20% (56641/283204)
+Resolving deltas:  21% (59473/283204)
+Resolving deltas:  22% (62305/283204)
+Resolving deltas:  23% (65137/283204)
+Resolving deltas:  24% (67969/283204)
+Resolving deltas:  24% (68394/283204)
+Resolving deltas:  25% (70801/283204)
+Resolving deltas:  26% (73634/283204)
+Resolving deltas:  27% (76466/283204)
+Resolving deltas:  28% (79298/283204)
+Resolving deltas:  29% (82130/283204)
+Resolving deltas:  30% (84962/283204)
+Resolving deltas:  31% (87794/283204)
+Resolving deltas:  32% (90626/283204)
+Resolving deltas:  33% (93458/283204)
+Resolving deltas:  34% (96290/283204)
+Resolving deltas:  35% (99122/283204)
+Resolving deltas:  36% (101954/283204)
+Resolving deltas:  37% (104786/283204)
+Resolving deltas:  38% (107618/283204)
+Resolving deltas:  39% (110450/283204)
+Resolving deltas:  40% (113282/283204)
+Resolving deltas:  41% (116114/283204)
+Resolving deltas:  42% (118946/283204)
+Resolving deltas:  43% (121778/283204)
+Resolving deltas:  44% (124610/283204)
+Resolving deltas:  45% (127442/283204)
+Resolving deltas:  46% (130274/283204)
+Resolving deltas:  47% (133106/283204)
+Resolving deltas:  48% (135938/283204)
+Resolving deltas:  49% (138770/283204)
+Resolving deltas:  50% (141602/283204)
+Resolving deltas:  51% (144435/283204)
+Resolving deltas:  52% (147267/283204)
+Resolving deltas:  53% (150099/283204)
+Resolving deltas:  54% (152931/283204)
+Resolving deltas:  55% (155763/283204)
+Resolving deltas:  56% (158595/283204)
+Resolving deltas:  57% (161427/283204)
+Resolving deltas:  57% (162219/283204)
+Resolving deltas:  58% (164259/283204)
+Resolving deltas:  59% (167091/283204)
+Resolving deltas:  60% (169923/283204)
+Resolving deltas:  61% (172755/283204)
+Resolving deltas:  62% (175587/283204)
+Resolving deltas:  63% (178419/283204)
+Resolving deltas:  64% (181251/283204)
+Resolving deltas:  65% (184083/283204)
+Resolving deltas:  66% (186915/283204)
+Resolving deltas:  67% (189747/283204)
+Resolving deltas:  68% (192579/283204)
+Resolving deltas:  69% (195411/283204)
+Resolving deltas:  70% (198243/283204)
+Resolving deltas:  71% (201075/283204)
+Resolving deltas:  72% (203907/283204)
+Resolving deltas:  73% (206739/283204)
+Resolving deltas:  74% (209571/283204)
+Resolving deltas:  75% (212403/283204)
+Resolving deltas:  76% (215236/283204)
+Resolving deltas:  77% (218068/283204)
+Resolving deltas:  78% (220900/283204)
+Resolving deltas:  79% (223732/283204)
+Resolving deltas:  80% (226565/283204)
+Resolving deltas:  81% (229396/283204)
+Resolving deltas:  82% (232228/283204)
+Resolving deltas:  83% (235060/283204)
+Resolving deltas:  84% (237892/283204)
+Resolving deltas:  85% (240724/283204)
+Resolving deltas:  86% (243556/283204)
+Resolving deltas:  87% (246388/283204)
+Resolving deltas:  88% (249220/283204)
+Resolving deltas:  89% (252052/283204)
+Resolving deltas:  90% (254884/283204)
+Resolving deltas:  91% (257716/283204)
+Resolving deltas:  92% (260548/283204)
+Resolving deltas:  93% (263380/283204)
+Resolving deltas:  94% (266212/283204)
+Resolving deltas:  95% (269044/283204)
+Resolving deltas:  96% (271876/283204)
+Resolving deltas:  97% (274708/283204)
+Resolving deltas:  98% (277540/283204)
+Resolving deltas:  99% (280372/283204)
+Resolving deltas: 100% (283204/283204)
+Resolving deltas: 100% (283204/283204), done.
+From https://github.com/Azure/azure-rest-api-specs
+ * [new ref]               <REF> -> <REF>
+ * [new tag]               <REF> -> <REF>
+ * [new tag]               <REF>     -> <REF>
+ * [new tag]               <REF>   -> <REF>
+ * [new tag]               <REF>                       -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +73c2608a42928144f6fada7d15c8ad39ad40a50a
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/Azure/azure-rest-api-specs
+ * branch                  73c2608a42928144f6fada7d15c8ad39ad40a50a -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/origin/73c2608a42928144f6fada7d15c8ad39ad40a50a
+Updating files:   2% (11003/387919)
+Updating files:   3% (11638/387919)
+Updating files:   4% (15517/387919)
+Updating files:   5% (19396/387919)
+Updating files:   6% (23276/387919)
+Updating files:   7% (27155/387919)
+Updating files:   7% (27617/387919)
+Updating files:   8% (31034/387919)
+Updating files:   9% (34913/387919)
+Updating files:  10% (38792/387919)
+Updating files:  10% (42095/387919)
+Updating files:  11% (42672/387919)
+Updating files:  12% (46551/387919)
+Updating files:  13% (50430/387919)
+Updating files:  14% (54309/387919)
+Updating files:  14% (58127/387919)
+Updating files:  15% (58188/387919)
+Updating files:  16% (62068/387919)
+Updating files:  17% (65947/387919)
+Updating files:  18% (69826/387919)
+Updating files:  18% (73510/387919)
+Updating files:  19% (73705/387919)
+Updating files:  20% (77584/387919)
+Updating files:  21% (81463/387919)
+Updating files:  22% (85343/387919)
+Updating files:  22% (88848/387919)
+Updating files:  23% (89222/387919)
+Updating files:  24% (93101/387919)
+Updating files:  25% (96980/387919)
+Updating files:  26% (100859/387919)
+Updating files:  26% (104181/387919)
+Updating files:  27% (104739/387919)
+Updating files:  28% (108618/387919)
+Updating files:  29% (112497/387919)
+Updating files:  30% (116376/387919)
+Updating files:  31% (120255/387919)
+Updating files:  31% (120392/387919)
+Updating files:  32% (124135/387919)
+Updating files:  33% (128014/387919)
+Updating files:  34% (131893/387919)
+Updating files:  35% (135772/387919)
+Updating files:  35% (135822/387919)
+Updating files:  36% (139651/387919)
+Updating files:  37% (143531/387919)
+Updating files:  38% (147410/387919)
+Updating files:  39% (151289/387919)
+Updating files:  39% (151580/387919)
+Updating files:  40% (155168/387919)
+Updating files:  41% (159047/387919)
+Updating files:  42% (162926/387919)
+Updating files:  43% (166806/387919)
+Updating files:  43% (167036/387919)
+Updating files:  44% (170685/387919)
+Updating files:  45% (174564/387919)
+Updating files:  46% (178443/387919)
+Updating files:  47% (182322/387919)
+Updating files:  47% (182407/387919)
+Updating files:  48% (186202/387919)
+Updating files:  49% (190081/387919)
+Updating files:  50% (193960/387919)
+Updating files:  50% (194543/387919)
+Updating files:  51% (197839/387919)
+Updating files:  52% (201718/387919)
+Updating files:  53% (205598/387919)
+Updating files:  53% (205638/387919)
+Updating files:  54% (209477/387919)
+Updating files:  55% (213356/387919)
+Updating files:  56% (217235/387919)
+Updating files:  56% (219516/387919)
+Updating files:  57% (221114/387919)
+Updating files:  58% (224994/387919)
+Updating files:  59% (228873/387919)
+Updating files:  60% (232752/387919)
+Updating files:  60% (235363/387919)
+Updating files:  61% (236631/387919)
+Updating files:  62% (240510/387919)
+Updating files:  63% (244389/387919)
+Updating files:  64% (248269/387919)
+Updating files:  64% (250652/387919)
+Updating files:  65% (252148/387919)
+Updating files:  66% (256027/387919)
+Updating files:  67% (259906/387919)
+Updating files:  68% (263785/387919)
+Updating files:  68% (266482/387919)
+Updating files:  69% (267665/387919)
+Updating files:  70% (271544/387919)
+Updating files:  71% (275423/387919)
+Updating files:  72% (279302/387919)
+Updating files:  72% (280541/387919)
+Updating files:  73% (283181/387919)
+Updating files:  74% (287061/387919)
+Updating files:  75% (290940/387919)
+Updating files:  75% (292571/387919)
+Updating files:  76% (294819/387919)
+Updating files:  77% (298698/387919)
+Updating files:  78% (302577/387919)
+Updating files:  79% (306457/387919)
+Updating files:  79% (307274/387919)
+Updating files:  80% (310336/387919)
+Updating files:  81% (314215/387919)
+Updating files:  82% (318094/387919)
+Updating files:  83% (321973/387919)
+Updating files:  83% (322072/387919)
+Updating files:  84% (325852/387919)
+Updating files:  85% (329732/387919)
+Updating files:  86% (333611/387919)
+Updating files:  86% (335789/387919)
+Updating files:  87% (337490/387919)
+Updating files:  88% (341369/387919)
+Updating files:  89% (345248/387919)
+Updating files:  90% (349128/387919)
+Updating files:  90% (349555/387919)
+Updating files:  91% (353007/387919)
+Updating files:  92% (356886/387919)
+Updating files:  93% (360765/387919)
+Updating files:  94% (364644/387919)
+Updating files:  94% (365035/387919)
+Updating files:  95% (368524/387919)
+Updating files:  96% (372403/387919)
+Updating files:  97% (376282/387919)
+Updating files:  97% (378473/387919)
+Updating files:  98% (380161/387919)
+Updating files:  99% (384040/387919)
+Updating files: 100% (387919/387919)
+Updating files: 100% (387919/387919), done.
+Note: switching to 'refs/remotes/origin/73c2608a42928144f6fada7d15c8ad39ad40a50a'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 73c2608a42 Merge 4f248c5fbeb60f5288d0265cae306c48356aae8b into da3bbe59ba9d7c03f07679671bbdf2112a86abf0
+##[section]Finishing: Checkout Azure/azure-rest-api-specs@refs/pull/48985/merge to s
+##[section]Starting: Create .npmrc
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/8b43f13d-4d04-4883-bd74-d6eb8a2b33d9.ps1'
+Creating .npmrc file /home/cloudtest/.npmrc for registry https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
+
+##[section]Finishing: Create .npmrc
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Adding authentication to the .npmrc file at /home/cloudtest/.npmrc
+Adding credentials for a local registry
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: Use Node 24.x
+==============================================================================
+Task         : Use Node.js ecosystem
+Description  : Set up a Node.js environment and add it to the PATH, additionally providing proxy support
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: node 24.22.3 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/node/24.22.3/x64/bin
+##[section]Finishing: Use Node 24.x
+##[section]Starting: Install pnpm
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+npm run install-pnpm
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/9e49d7da-dec8-467c-b4da-08a466e017d9.sh
+
+> install-pnpm
+> node ./eng/scripts/install-pnpm.mts
+
+Running: npm install -g pnpm@12.26.0
+
+added 2 packages in 11s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   pnpm@12.26.0 (preinstall: node install.js; postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+Installed pnpm@12.26.0. Next: run `pnpm install` from the repo root.
+
+##[section]Finishing: Install pnpm
+##[section]Starting: Fetch locked packages from https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+pnpm fetch --registry "https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/" --store-dir "/mnt/vss/_work/_temp/pnpm-feed-check/e9a98b31-035a-5d98-6b88-67ab49c2e287" --config.ignore-scripts=true --reporter append-only
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/8ad5a688-7b02-40dc-bb62-aa422d6c7f02.sh
+Importing packages to virtual store
+Error: ERR_PNPM_TARBALL_HTTP_STATUS
+
+  × fetching dependencies
+  ╰─▶ Tarball server returned HTTP 404 for https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/@azure-tools/typespec-client-generator-cli/-/typespec-client-generator-cli-0.34.0.tgz
+
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Fetch locked packages from https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Reverted changes made to /home/cloudtest/.npmrc.
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: Checkout Azure/azure-rest-api-specs@refs/pull/48985/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: Azure/azure-rest-api-specs (GitHub)
+##[section]Finishing: Checkout Azure/azure-rest-api-specs@refs/pull/48985/merge to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 2 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Verify package availability AzureSdkForJs

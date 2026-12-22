@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0084",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/r-pryr-feedstock",
+  "job_name": "linux linux_ppc64le_r_base4.6",
+  "failed_step": "Run docker build",
+  "log_sha256": "7e61abe1d6abb37101446bed19bdcc6c1b560857f23ba8b5a376daa33315dfbf",
+  "log_line_count": 1963,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1647207",
+  "commit_sha": "337b440a16af62fcab0d9efeda9e9c3c0dd96d71"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "The source tarball pryr_0.1.6.tar.gz is no longer at the CRAN URL (HTTP 404, archived), so the source download fails.",
+ "suggested_fix": "Point the recipe url at the CRAN Archive path or bump to the current version.",
+ "evidence": [
+  {
+   "line_start": 1590,
+   "line_end": 1590,
+   "role": "cause",
+   "text": "WARNING: Error: HTTP 404 Not Found for url <https://cloud.r-project.org/src/contrib/pryr_0.1.6.tar.gz>"
+  },
+  {
+   "line_start": 1941,
+   "line_end": 1941,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

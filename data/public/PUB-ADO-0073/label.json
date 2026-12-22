@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0073",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/maui",
+  "job_name": "Android API 33 blazorwebview coreclr",
+  "failed_step": "Install Android emulator dependencies",
+  "log_sha256": "966a5203e416ef8e7060f73b32f6387c4c56d367f8f8522a4dbc85efc57aa1f4",
+  "log_line_count": 1590,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1740264",
+  "commit_sha": "b302ce5b33aa8a86deed31947f763dd546181793"
+ },
+ "category": "AGENT",
+ "subcategory": "image_or_toolchain",
+ "root_cause": "unattended-upgrades holds the dpkg frontend lock on the agent, so apt-get in the dependency step fails with exit code 100.",
+ "suggested_fix": "Disable unattended-upgrades on the image, or add a wait-for-lock loop.",
+ "evidence": [
+  {
+   "line_start": 1274,
+   "line_end": 1274,
+   "role": "cause",
+   "text": "E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 14640 (unattended-upgr)"
+  },
+  {
+   "line_start": 1277,
+   "line_end": 1277,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '100'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

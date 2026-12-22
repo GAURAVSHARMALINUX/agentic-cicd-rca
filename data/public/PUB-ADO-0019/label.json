@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0019",
+ "source": "public_ado",
+ "run": {
+  "project": "microsoft/typespec",
+  "job_name": "Test_linux_24",
+  "failed_step": "Run test script",
+  "log_sha256": "8bc5d3fabf9779f862737e22c3a7cfadef4425199487bd60a025be6657abd36e",
+  "log_line_count": 5862,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7204215",
+  "commit_sha": "35baab5ca7a81681ef29070c0ed95da639a575e6"
+ },
+ "category": "CODE",
+ "subcategory": "test_assertion",
+ "root_cause": "Two tests in Microsoft.TypeSpec.Generator.Tests fail, so the test script exits with code 1.",
+ "suggested_fix": "Fix the failing generator tests shown in the test output.",
+ "evidence": [
+  {
+   "line_start": 4124,
+   "line_end": 4124,
+   "role": "cause",
+   "text": "Failed!  - Failed:     2, Passed:  3525, Skipped:     1, Total:  3528, Duration: 2 m 48 s - Microsoft.TypeSpec.Generator.Tests.dll (net10.0)"
+  },
+  {
+   "line_start": 4137,
+   "line_end": 4137,
+   "role": "symptom",
+   "text": "##[error]PowerShell exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

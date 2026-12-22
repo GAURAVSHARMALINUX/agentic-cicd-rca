@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/rca-labels/label_schema-0.1.0.json",
+  "title": "RCA label for one failed CI/CD run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "run_id", "source", "run", "category", "root_cause",
+    "evidence", "confidence", "confirmation", "annotation", "masking"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "run_id": {
+      "type": "string",
+      "description": "Stable dataset id, e.g. PUB-ADO-0001, PUB-GHA-0001, LC-0001, INT-0001",
+      "pattern": "^(PUB-ADO|PUB-GHA|LC|INT)-[0-9]{4}$"
+    },
+    "source": {"enum": ["public_ado", "public_gha", "logchunks", "internal_ado"]},
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "job_name", "failed_step", "log_sha256", "log_line_count"],
+      "properties": {
+        "project": {"type": "string", "minLength": 1, "description": "Public repo slug (owner/name) or a pseudonym for internal runs"},
+        "run_url": {"type": "string", "format": "uri", "description": "Public runs only; must be empty for internal_ado"},
+        "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "job_name": {"type": "string", "minLength": 1},
+        "failed_step": {"type": "string", "minLength": 1},
+        "agent_os": {"type": "string"},
+        "log_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the masked log file"},
+        "log_line_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "category": {"enum": ["CODE", "DEPENDENCY", "CONFIG", "CREDENTIALS", "AGENT", "FLAKY", "OTHER"]},
+    "subcategory": {"type": "string"},
+    "secondary_categories": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["CODE", "DEPENDENCY", "CONFIG", "CREDENTIALS", "AGENT", "FLAKY", "OTHER"]}
+    },
+    "root_cause": {"type": "string", "minLength": 20, "maxLength": 600},
+    "suggested_fix": {"type": "string", "maxLength": 600},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["line_start", "line_end", "role", "text"],
+        "properties": {
+          "line_start": {"type": "integer", "minimum": 1},
+          "line_end": {"type": "integer", "minimum": 1},
+          "role": {"enum": ["cause", "symptom", "context"]},
+          "text": {"type": "string", "minLength": 1, "maxLength": 2000}
+        }
+      }
+    },
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": {"enum": ["fix_commit", "issue_or_ticket", "rerun_passed", "known_flaky_history", "engineer_confirmed", "annotator_judgement"]},
+        "reference": {"type": "string", "description": "Fix commit SHA, issue URL or rerun id"}
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["annotator_id", "annotated_at", "minutes_spent"],
+      "properties": {
+        "annotator_id": {"type": "string", "pattern": "^A[0-9]{2}$"},
+        "annotated_at": {"type": "string", "format": "date-time"},
+        "minutes_spent": {"type": "number", "minimum": 0, "description": "Manual diagnosis time; reused as the human time baseline"},
+        "round": {"enum": ["pilot", "main", "adjudicated"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "masking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["secrets_masked", "hostnames_masked"],
+      "properties": {
+        "secrets_masked": {"const": true},
+        "hostnames_masked": {"type": "boolean"}
+      }
+    }
+  }
+}

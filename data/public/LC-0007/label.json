@@ -1,0 +1,57 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "LC-0007",
+ "source": "logchunks",
+ "run": {
+  "project": "google/web-starter-kit",
+  "job_name": "travis-ci job",
+  "failed_step": "(unknown)",
+  "log_sha256": "60bffe99b3fefab0a012fbb27a9ba9b4f0b2d27719abc9a6b47cc7cf7618cb52",
+  "log_line_count": 2191,
+  "agent_os": "linux",
+  "run_url": "https://zenodo.org/records/3632351"
+ },
+ "category": "AGENT",
+ "subcategory": "image_or_toolchain",
+ "root_cause": "gulp-tasks use async functions, but the CI image runs an old Node.js that does not support them, so the build fails with SyntaxError.",
+ "suggested_fix": "Set a newer Node.js (>= 7.6) in .travis.yml.",
+ "evidence": [
+  {
+   "line_start": 2175,
+   "line_end": 2175,
+   "role": "cause",
+   "text": "SyntaxError: Unexpected token ("
+  },
+  {
+   "line_start": 2172,
+   "line_end": 2172,
+   "role": "context",
+   "text": "const serviceWorker = async () => {"
+  },
+  {
+   "line_start": 2189,
+   "line_end": 2189,
+   "role": "symptom",
+   "text": "\u001b[31;1mThe command \"gulp build\" exited with 1.\u001b[0m"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement",
+  "reference": "LogChunks chunk for build 348092162"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "CONFIG"
+ ]
+}

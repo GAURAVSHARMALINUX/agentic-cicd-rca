@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0067",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/simpleitk-feedstock",
+  "job_name": "linux linux_aarch64_python3.13.____cp313",
+  "failed_step": "Run docker build",
+  "log_sha256": "47e8e009c69538552adb1968c4183c460f27ef924394c322af8cd1d0816650e7",
+  "log_line_count": 1787,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1650167",
+  "commit_sha": "83ad89d25ecdfe28d15b57655b780c42f2dad136"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "version_conflict",
+ "root_cause": "libsimpleitk=2.6.0 has no installable build for linux-aarch64, so the solver reports unsatisfiable dependencies.",
+ "suggested_fix": "Wait for/build libsimpleitk 2.6.0 for aarch64 or skip the aarch64 variant.",
+ "evidence": [
+  {
+   "line_start": 1440,
+   "line_end": 1440,
+   "role": "cause",
+   "text": "WARNING: failed to get package records, retrying.  exception was: Unsatisfiable dependencies for platform linux-aarch64: {MatchSpec(\"libsimpleitk=2.6.0\")}"
+  },
+  {
+   "line_start": 1765,
+   "line_end": 1765,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

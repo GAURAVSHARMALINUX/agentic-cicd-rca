@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0052",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-ios",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "ios - codeowners-linter - ci",
+ "build_id": 7207238,
+ "job_name": "Run",
+ "failed_step": "Lint CODEOWNERS and filter using baseline",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7207238",
+ "commit_sha": "8d5ff0cbb527b4332026263e0035d2ecda1b4ac5",
+ "finished_at": "2026-12-21T15:05:48.9649855Z",
+ "agent_os": "linux",
+ "log_sha256": "c36b1ba03b9fe5cd79a875ed33418d07b74bb17e2e9af56216661f86de287137",
+ "log_line_count": 718,
+ "issues": [
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0005"
+}

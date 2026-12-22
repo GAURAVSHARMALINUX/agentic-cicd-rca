@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0049",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "EnterpriseLinuxTests",
+  "failed_step": "Build product sources",
+  "log_sha256": "dbf6ccae86f698ce1d11b632e5830b2a325d63b84ae64b306165821f3ec23b9b",
+  "log_line_count": 8366,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742287",
+  "commit_sha": "2b8ba337c1c03fc0ba2d33e3f2784618ca521861"
+ },
+ "category": "CONFIG",
+ "subcategory": "variable_or_parameter",
+ "root_cause": "The library build consumes the local targeting pack before the shared framework was built, i.e. the build subset/order configured for this job is wrong.",
+ "suggested_fix": "Include the shared framework (clr+libs) in the subset or build it first.",
+ "evidence": [
+  {
+   "line_start": 8281,
+   "line_end": 8281,
+   "role": "cause",
+   "text": "/repo/eng/targetingpacks.targets(113,5): error : The shared framework must be built before the local targeting pack can be consumed. [/repo/src/libraries/System.Net.Http/tests/EnterpriseTests/System.Net.Http.Enterprise.Tests.csproj::TargetFramework=net12.0-unix]"
+  },
+  {
+   "line_start": 8333,
+   "line_end": 8333,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

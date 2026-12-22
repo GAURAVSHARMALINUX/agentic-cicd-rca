@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0039",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/lib-detect-testenv-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "2da24c8239b8d5232c95df49fdcbd815dcca99fc5314f3ba47dea3540c605db0",
+  "log_line_count": 1680,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1639368",
+  "commit_sha": "0486c11816abee16bdb201e623f70cc237c58338"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "mirror_unavailable",
+ "root_cause": "Downloads from conda.anaconda.org repeatedly time out (ReadTimeoutError), so the pip/conda install inside the build fails.",
+ "suggested_fix": "Rerun; if it repeats, use a closer mirror or raise the download timeout.",
+ "evidence": [
+  {
+   "line_start": 1439,
+   "line_end": 1439,
+   "role": "cause",
+   "text": "WARNING:urllib3.connectionpool:Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError(\"HTTPSConnectionPool(host='conda.anaconda.org', port=443): Read timed out. (read timeout=9.15)\")': /conda-forge/noarch/setuptools-84.0.0-pyh332efcf_0.conda"
+  },
+  {
+   "line_start": 1658,
+   "line_end": 1658,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "AGENT"
+ ]
+}

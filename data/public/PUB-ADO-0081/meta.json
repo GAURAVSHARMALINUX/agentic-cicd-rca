@@ -1,0 +1,26 @@
+{
+ "run_id": "PUB-ADO-0081",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "runtime",
+ "build_id": 1742126,
+ "job_name": "Monitor Helix Jobs",
+ "failed_step": "Monitor Helix Jobs",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742126",
+ "commit_sha": "d3a3e45fab56783ab5c44c461637cd606d2e09ae",
+ "finished_at": "2026-12-21T10:34:56.3236398Z",
+ "agent_os": "linux",
+ "log_sha256": "e652277f698a13775859be63b96621f3bb3d5eb0aa2aa71c85953f0bb07bc0fc",
+ "log_line_count": 1038,
+ "issues": [
+  "Work item 'iOS.CoreCLR.Interpreter.Test' in job 'ios-arm64 Release AllSubsets_CoreCLR_Smoke - osx.15.amd64.iphone.open (6fce97a1-b9cb-4099-8b35-284c485f2c80)' failed (Finished, exit code 21).",
+  "Helix Job Monitor terminated with an unhandled exception.",
+  "(NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1').",
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9022"
+}

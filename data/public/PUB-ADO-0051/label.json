@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0051",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/schist-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Checkout conda-forge/schist-feedstock@refs/pull/43/merge to s",
+  "log_sha256": "983900bc4464bc0c0f27b0086f22a5484e02fc6393bb83bd1b66405e726172da",
+  "log_line_count": 159,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1645150",
+  "commit_sha": "cae311f44d37c3b26f3be4019069fa87336a20e2"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "The pipeline tries to fetch refs/pull/43/merge, which no longer exists (PR closed or merged), so checkout fails.",
+ "suggested_fix": "Cancel queued builds for closed PRs; nothing to fix in code.",
+ "evidence": [
+  {
+   "line_start": 123,
+   "line_end": 123,
+   "role": "cause",
+   "text": "fatal: couldn't find remote ref refs/pull/43/merge"
+  },
+  {
+   "line_start": 130,
+   "line_end": 130,
+   "role": "symptom",
+   "text": "##[error]Git fetch failed with exit code: 128"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "OTHER"
+ ]
+}

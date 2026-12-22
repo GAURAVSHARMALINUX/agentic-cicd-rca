@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0053",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/hdf5plugin-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "hdf5plugin-feedstock",
+ "build_id": 1651609,
+ "job_name": "linux linux_ppc64le_hdf52python3.13.____cp313",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651609",
+ "commit_sha": "c4509072cd2d02c5e5d8b41fe9497657e066b271",
+ "finished_at": "2026-12-19T16:43:30.6622244Z",
+ "agent_os": "linux",
+ "log_sha256": "1708a85e5056aeb495cd56948f7455149adf5e2c48a3aca2e65dc105f5a04b7d",
+ "log_line_count": 860,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0005"
+}

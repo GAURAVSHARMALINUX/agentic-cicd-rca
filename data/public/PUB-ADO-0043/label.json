@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0043",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/boring-semantic-layer-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "eacf19a15944e61a7d587efd225f87e44a412f0a6481383e42de014d6482ad1b",
+  "log_line_count": 1495,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1653143",
+  "commit_sha": "3becc069a5a65430e578cb2d79053e4d1fb46675"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "The feedstock's CI scripts are stale: build_steps.sh passes --suppress-variables and --clobber-file to conda-build, which are invalid for a rattler (recipe v1) build.",
+ "suggested_fix": "Rerender the feedstock so the CI scripts use rattler-build arguments.",
+ "evidence": [
+  {
+   "line_start": 1472,
+   "line_end": 1472,
+   "role": "cause",
+   "text": "ValueError: Invalid arguments for conda-build: clobber_sections_file, suppress_variables"
+  },
+  {
+   "line_start": 1474,
+   "line_end": 1474,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0048",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "linux-x64 release CoreLib_Libraries_AnalyzersLinker ",
+  "failed_step": "Checkout dotnet/runtime@main to s",
+  "log_sha256": "70ab9093ee79dcdfb08acfbffe599b2912991848bcc8ef15f995daac3efcd8e5",
+  "log_line_count": 664,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739135",
+  "commit_sha": "a268ae1458a33159602499e9490254383df152b8"
+ },
+ "category": "AGENT",
+ "subcategory": "network_or_dns",
+ "root_cause": "Checkout of dotnet/runtime fails with interrupted transfers and then 'could not connect to github.com', so the job fails; the rerun passed.",
+ "suggested_fix": "Rerun; check agent connectivity to github.com.",
+ "evidence": [
+  {
+   "line_start": 354,
+   "line_end": 354,
+   "role": "cause",
+   "text": "error: RPC failed; curl 18 transfer closed with outstanding read data remaining"
+  },
+  {
+   "line_start": 505,
+   "line_end": 505,
+   "role": "cause",
+   "text": "fatal: unable to access 'https://github.com/dotnet/runtime/': Failed to connect to github.com port 443 after 31 ms: Could not connect to server"
+  },
+  {
+   "line_start": 506,
+   "line_end": 506,
+   "role": "symptom",
+   "text": "##[error]Git fetch failed with exit code: 128"
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739135 (job 'linux-x64 release CoreLib_Libraries_AnalyzersLinker ' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "FLAKY"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0062",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/libcst-feedstock",
+  "job_name": "linux linux_ppc64le_python3.15.____cp315",
+  "failed_step": "Run docker build",
+  "log_sha256": "ed838988c5eb40ad166b5d6ed23757f2006683b9eb147c21d771ee99e42c9448",
+  "log_line_count": 1904,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651554",
+  "commit_sha": "ad4c7669d8ff594bae33538746ef497883ce5710"
+ },
+ "category": "CONFIG",
+ "subcategory": "variable_or_parameter",
+ "root_cause": "The recipe's selector match(python, \">=3.15.*\") is not a valid version spec, so rendering the variants fails for the python 3.15 build.",
+ "suggested_fix": "Change the condition to match(python, \">=3.15\").",
+ "evidence": [
+  {
+   "line_start": 1872,
+   "line_end": 1872,
+   "role": "cause",
+   "text": "\">=3.15.*\")': syntax error: Bad syntax for `spec`: '*' is incompatible"
+  },
+  {
+   "line_start": 1870,
+   "line_end": 1870,
+   "role": "symptom",
+   "text": "Error:   × Failed to render recipe with variants"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0037",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-java",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "java - pullrequest",
+ "build_id": 7196731,
+ "job_name": "Analyze",
+ "failed_step": "Build and Run SpotBugs, Checkstyle, and RevApi",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7196731",
+ "commit_sha": "d33ad5ddbdb0a1528802b057d46e6ea133f2eb2b",
+ "finished_at": "2026-12-17T16:06:51.1365636Z",
+ "agent_os": "linux",
+ "log_sha256": "8614769b12cd8d0daa81cd7d855d34a7b150a3c22ecc828c45cbf21809eaf35c",
+ "log_line_count": 2832,
+ "issues": [
+  "Build failed."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9119"
+}

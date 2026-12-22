@@ -1,0 +1,46 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0086",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/aspnetcore",
+  "job_name": "Test: Blazor E2E tests on Linux (client and WebAssembly)",
+  "failed_step": "Run E2E tests (client and WebAssembly)",
+  "log_sha256": "f3f277d0b49bdb85b8b25cb4dc7bceb15c3b6fae470ec59387ef325100030a22",
+  "log_line_count": 2212,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1731675",
+  "commit_sha": "4c7e83f8f13eea627ce0b2148877adbf3b5892df"
+ },
+ "category": "AGENT",
+ "subcategory": "memory",
+ "root_cause": "The agent worker exits with code 137 because the container host ran out of memory during the Blazor E2E tests; the rerun passed.",
+ "suggested_fix": "Give the container more memory or reduce test parallelism.",
+ "evidence": [
+  {
+   "line_start": 2071,
+   "line_end": 2071,
+   "role": "cause",
+   "text": "##[error]The agent worker exited with code 137, which means it ran out of memory. Make sure the agent (container) host has sufficient memory configured."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1731675 (job 'Test: Blazor E2E tests on Linux (client and WebAssembly)' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "FLAKY"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "run_id": "PUB-ADO-0012",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/fsharp",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "fsharp-ci",
+ "build_id": 1742517,
+ "job_name": "Source-Build (Managed_MonoRuntime)",
+ "failed_step": "Checkout dotnet/fsharp@refs/pull/20941/merge to s",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742517",
+ "commit_sha": "b00de6ab9192c6f547354dd2ee532ffea843f127",
+ "finished_at": "2026-12-21T15:03:09.8555303Z",
+ "agent_os": "linux",
+ "log_sha256": "0ca3703ac554a9e91ca35eb5c24689165a800897b3c92b12f2a816ea4426e7cf",
+ "log_line_count": 231,
+ "issues": [
+  "Git fetch failed with exit code 128, back off 1.854 seconds before retry.",
+  "Git fetch failed with exit code 128, back off 4.707 seconds before retry.",
+  "Git fetch failed with exit code: 128"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9000"
+}

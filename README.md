@@ -32,6 +32,9 @@ cicd-rca --provider offline-mock eval   # no model needed (plumbing check only)
 ./scripts/demo.sh                  # 5-step viva walkthrough (offline mock by default)
 ```
 
+On Windows PowerShell activate with `.venv\Scripts\Activate.ps1` and run the demo with
+`.\scripts\demo.ps1` (same 5 steps; `demo.sh` needs bash, e.g. Git Bash or WSL).
+
 ## LLM providers (one interface, `src/rca_agent/llm/`)
 
 | provider | what | use for |
@@ -68,8 +71,19 @@ masked** before it reaches the LLM (tested in `tests/test_agent.py::test_no_secr
   vs code regression (SYN-0011), earliest cause hidden by a louder compile error (SYN-0012).
 * `data/kb/`: 8 runbooks + 3 past incidents (synthetic). `INC-031` is derived from SYN-0001 and is
   excluded when diagnosing that run (leakage guard).
-* `scripts/fetch_public_gha_logs.py`: downloads failed jobs from public GitHub Actions repos,
-  masked on write (first version, not yet run).
+* `data/public/`: the **evaluation set**, 100 real failed CI runs from public sources (91 public
+  Azure DevOps runs from conda-forge, dotnet, Azure SDK and vcpkg, plus 9 from the LogChunks
+  dataset). Labels are **drafts that still need annotator review**. Where every run comes from
+  (per-run URL, build id, job), how runs were found and selected, the masking, licences and how to
+  rebuild the set are documented in [docs/DATASET.md](docs/DATASET.md); the list of runs is
+  [data/public/manifest.csv](data/public/manifest.csv).
+* `labelling/`: labelling schema v0.1 (JSON Schema, taxonomy, labelling guide), the label
+  validator `rca-validate` and the agreement tool `rca-agreement` (Cohen's kappa), with tests.
+* `scripts/fetch_public_ado_logs.py`, `scripts/find_candidates.py`,
+  `scripts/build_public_dataset.py`: the scripts that found, downloaded, masked and labelled the
+  public runs (see docs/DATASET.md, "How to reproduce").
+* `scripts/fetch_public_gha_logs.py`: downloader for public GitHub Actions logs. Not used for the
+  evaluation set, because the GitHub log API needs an authenticated token.
 * No company logs, hostnames or credentials anywhere. Hostnames use fake `*.internal` names on purpose
   to exercise masking.
 
@@ -86,8 +100,10 @@ src/rca_agent/
   baselines/   keyword.py, single_prompt.py
   eval/        metrics.py, runner.py
   report.py    Markdown report + Teams card payload (dry run, nothing is posted)
-scripts/   make_synthetic_runs.py, fetch_public_gha_logs.py, demo.sh
-docs/      DESIGN.md (decisions, limitations, next steps)
+scripts/   make_synthetic_runs.py, demo.sh, demo.ps1,
+           fetch_public_ado_logs.py, find_candidates.py, build_public_dataset.py, fetch_public_gha_logs.py
+docs/      DESIGN.md (decisions, limitations, next steps), DATASET.md (evaluation set provenance)
+labelling/ label schema v0.1, validator, agreement (kappa), labelling guide
 ```
 
 Out of scope by design: automatic fixes, re-running pipelines, code changes, fine-tuning.

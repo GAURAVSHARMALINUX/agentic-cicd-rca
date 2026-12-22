@@ -158,7 +158,7 @@ def scenarios() -> list[dict[str, Any]]:
         run_id="SYN-0003", job="build_linux", category="AGENT", subcategory="network_or_dns", minutes=25,
         root_cause="DNS resolution of the mirror hostname failed on this build agent only; the mirror was "
                    "reachable from other agents, so apt-get update could not fetch any index.",
-        fix="Fix the resolver configuration on agent-linux-07 (or take it out of the pool) and rerun.",
+        fix="Fix the resolver configuration on agent-linux-12 (or take it out of the pool) and rerun.",
         lines=preamble("build_linux", "agent-linux-12") + [
             "##[section]Starting: Install build deps", "sudo apt-get update",
             ("cause", "Err:1 http://pkg-mirror.build.internal/ubuntu jammy InRelease"),

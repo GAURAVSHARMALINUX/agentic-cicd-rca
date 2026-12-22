@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0063",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-python",
+  "job_name": "Analyze",
+  "failed_step": "Run Pylint",
+  "log_sha256": "af8b5cbe4d9d70e5341b6765e393ab9f2025b57f46968e03b37d6eba54ae270b",
+  "log_line_count": 13175,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7205677",
+  "commit_sha": "3c38cfcf9b1a222db05a87ac7bb3e80936dad371"
+ },
+ "category": "CODE",
+ "subcategory": "lint_or_static_check",
+ "root_cause": "pylint reports errors for the azure-cosmos package (exit code 30), so the Analyze job's lint gate fails.",
+ "suggested_fix": "Fix the pylint findings in azure-cosmos.",
+ "evidence": [
+  {
+   "line_start": 11880,
+   "line_end": 11880,
+   "role": "cause",
+   "text": "[azure-cosmos :: pylint] 2026-12-21 05:36:47,275 [ERROR] azure-sdk-tools: azure-cosmos main package exited with linting error 30. Please see this link for more information https://aka.ms/azsdk/python/pylint-guide"
+  },
+  {
+   "line_start": 11892,
+   "line_end": 11892,
+   "role": "symptom",
+   "text": "##[error]The process '/mnt/vss/_work/1/s/venv/bin/python' failed with exit code 30"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

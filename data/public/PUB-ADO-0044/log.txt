@@ -1,0 +1,1705 @@
+##[section]Starting: linux linux_ppc64le_python3.11.____cpython
+##[section]Starting: Initialize job
+Agent name: 'Azure Pipelines 39'
+Agent machine name: 'runnervm5g69j'
+Current agent version: '5.282.0'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {a070c19d-6a00-4406-bb1e-8328a04038b3}
+Region: eastus
+Cloud: Azure
+##[endgroup]
+##[group]_internal_runner_telemetry
+ProcessLifetimeId: a17056be-4a06-46c0-8ca3-df108378e102
+Azure Region: eastus
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+Current image version: '20261129.15.1'
+Agent running as: 'runner'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.281.0)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout conda-forge/cppcheck-feedstock@refs/pull/117/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: conda-forge/cppcheck-feedstock (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/home/runner/work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/1/s/.git/
+##[command]git remote add origin https://github.com/conda-forge/cppcheck-feedstock
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/conda-forge/cppcheck-feedstock.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/117/merge:refs/remotes/pull/117/merge
+remote: Enumerating objects: 1816, done.        
+remote: Counting objects:   0% (1/578)        
+remote: Counting objects:   1% (6/578)        
+remote: Counting objects:   2% (12/578)        
+remote: Counting objects:   3% (18/578)        
+remote: Counting objects:   4% (24/578)        
+remote: Counting objects:   5% (29/578)        
+remote: Counting objects:   6% (35/578)        
+remote: Counting objects:   7% (41/578)        
+remote: Counting objects:   8% (47/578)        
+remote: Counting objects:   9% (53/578)        
+remote: Counting objects:  10% (58/578)        
+remote: Counting objects:  11% (64/578)        
+remote: Counting objects:  12% (70/578)        
+remote: Counting objects:  13% (76/578)        
+remote: Counting objects:  14% (81/578)        
+remote: Counting objects:  15% (87/578)        
+remote: Counting objects:  16% (93/578)        
+remote: Counting objects:  17% (99/578)        
+remote: Counting objects:  18% (105/578)        
+remote: Counting objects:  19% (110/578)        
+remote: Counting objects:  20% (116/578)        
+remote: Counting objects:  21% (122/578)        
+remote: Counting objects:  22% (128/578)        
+remote: Counting objects:  23% (133/578)        
+remote: Counting objects:  24% (139/578)        
+remote: Counting objects:  25% (145/578)        
+remote: Counting objects:  26% (151/578)        
+remote: Counting objects:  27% (157/578)        
+remote: Counting objects:  28% (162/578)        
+remote: Counting objects:  29% (168/578)        
+remote: Counting objects:  30% (174/578)        
+remote: Counting objects:  31% (180/578)        
+remote: Counting objects:  32% (185/578)        
+remote: Counting objects:  33% (191/578)        
+remote: Counting objects:  34% (197/578)        
+remote: Counting objects:  35% (203/578)        
+remote: Counting objects:  36% (209/578)        
+remote: Counting objects:  37% (214/578)        
+remote: Counting objects:  38% (220/578)        
+remote: Counting objects:  39% (226/578)        
+remote: Counting objects:  40% (232/578)        
+remote: Counting objects:  41% (237/578)        
+remote: Counting objects:  42% (243/578)        
+remote: Counting objects:  43% (249/578)        
+remote: Counting objects:  44% (255/578)        
+remote: Counting objects:  45% (261/578)        
+remote: Counting objects:  46% (266/578)        
+remote: Counting objects:  47% (272/578)        
+remote: Counting objects:  48% (278/578)        
+remote: Counting objects:  49% (284/578)        
+remote: Counting objects:  50% (289/578)        
+remote: Counting objects:  51% (295/578)        
+remote: Counting objects:  52% (301/578)        
+remote: Counting objects:  53% (307/578)        
+remote: Counting objects:  54% (313/578)        
+remote: Counting objects:  55% (318/578)        
+remote: Counting objects:  56% (324/578)        
+remote: Counting objects:  57% (330/578)        
+remote: Counting objects:  58% (336/578)        
+remote: Counting objects:  59% (342/578)        
+remote: Counting objects:  60% (347/578)        
+remote: Counting objects:  61% (353/578)        
+remote: Counting objects:  62% (359/578)        
+remote: Counting objects:  63% (365/578)        
+remote: Counting objects:  64% (370/578)        
+remote: Counting objects:  65% (376/578)        
+remote: Counting objects:  66% (382/578)        
+remote: Counting objects:  67% (388/578)        
+remote: Counting objects:  68% (394/578)        
+remote: Counting objects:  69% (399/578)        
+remote: Counting objects:  70% (405/578)        
+remote: Counting objects:  71% (411/578)        
+remote: Counting objects:  72% (417/578)        
+remote: Counting objects:  73% (422/578)        
+remote: Counting objects:  74% (428/578)        
+remote: Counting objects:  75% (434/578)        
+remote: Counting objects:  76% (440/578)        
+remote: Counting objects:  77% (446/578)        
+remote: Counting objects:  78% (451/578)        
+remote: Counting objects:  79% (457/578)        
+remote: Counting objects:  80% (463/578)        
+remote: Counting objects:  81% (469/578)        
+remote: Counting objects:  82% (474/578)        
+remote: Counting objects:  83% (480/578)        
+remote: Counting objects:  84% (486/578)        
+remote: Counting objects:  85% (492/578)        
+remote: Counting objects:  86% (498/578)        
+remote: Counting objects:  87% (503/578)        
+remote: Counting objects:  88% (509/578)        
+remote: Counting objects:  89% (515/578)        
+remote: Counting objects:  90% (521/578)        
+remote: Counting objects:  91% (526/578)        
+remote: Counting objects:  92% (532/578)        
+remote: Counting objects:  93% (538/578)        
+remote: Counting objects:  94% (544/578)        
+remote: Counting objects:  95% (550/578)        
+remote: Counting objects:  96% (555/578)        
+remote: Counting objects:  97% (561/578)        
+remote: Counting objects:  98% (567/578)        
+remote: Counting objects:  99% (573/578)        
+remote: Counting objects: 100% (578/578)        
+remote: Counting objects: 100% (578/578), done.        
+remote: Compressing objects:   0% (1/123)        
+remote: Compressing objects:   1% (2/123)        
+remote: Compressing objects:   2% (3/123)        
+remote: Compressing objects:   3% (4/123)        
+remote: Compressing objects:   4% (5/123)        
+remote: Compressing objects:   5% (7/123)        
+remote: Compressing objects:   6% (8/123)        
+remote: Compressing objects:   7% (9/123)        
+remote: Compressing objects:   8% (10/123)        
+remote: Compressing objects:   9% (12/123)        
+remote: Compressing objects:  10% (13/123)        
+remote: Compressing objects:  11% (14/123)        
+remote: Compressing objects:  12% (15/123)        
+remote: Compressing objects:  13% (16/123)        
+remote: Compressing objects:  14% (18/123)        
+remote: Compressing objects:  15% (19/123)        
+remote: Compressing objects:  16% (20/123)        
+remote: Compressing objects:  17% (21/123)        
+remote: Compressing objects:  18% (23/123)        
+remote: Compressing objects:  19% (24/123)        
+remote: Compressing objects:  20% (25/123)        
+remote: Compressing objects:  21% (26/123)        
+remote: Compressing objects:  22% (28/123)        
+remote: Compressing objects:  23% (29/123)        
+remote: Compressing objects:  24% (30/123)        
+remote: Compressing objects:  25% (31/123)        
+remote: Compressing objects:  26% (32/123)        
+remote: Compressing objects:  27% (34/123)        
+remote: Compressing objects:  28% (35/123)        
+remote: Compressing objects:  29% (36/123)        
+remote: Compressing objects:  30% (37/123)        
+remote: Compressing objects:  31% (39/123)        
+remote: Compressing objects:  32% (40/123)        
+remote: Compressing objects:  33% (41/123)        
+remote: Compressing objects:  34% (42/123)        
+remote: Compressing objects:  35% (44/123)        
+remote: Compressing objects:  36% (45/123)        
+remote: Compressing objects:  37% (46/123)        
+remote: Compressing objects:  38% (47/123)        
+remote: Compressing objects:  39% (48/123)        
+remote: Compressing objects:  40% (50/123)        
+remote: Compressing objects:  41% (51/123)        
+remote: Compressing objects:  42% (52/123)        
+remote: Compressing objects:  43% (53/123)        
+remote: Compressing objects:  44% (55/123)        
+remote: Compressing objects:  45% (56/123)        
+remote: Compressing objects:  46% (57/123)        
+remote: Compressing objects:  47% (58/123)        
+remote: Compressing objects:  48% (60/123)        
+remote: Compressing objects:  49% (61/123)        
+remote: Compressing objects:  50% (62/123)        
+remote: Compressing objects:  51% (63/123)        
+remote: Compressing objects:  52% (64/123)        
+remote: Compressing objects:  53% (66/123)        
+remote: Compressing objects:  54% (67/123)        
+remote: Compressing objects:  55% (68/123)        
+remote: Compressing objects:  56% (69/123)        
+remote: Compressing objects:  57% (71/123)        
+remote: Compressing objects:  58% (72/123)        
+remote: Compressing objects:  59% (73/123)        
+remote: Compressing objects:  60% (74/123)        
+remote: Compressing objects:  61% (76/123)        
+remote: Compressing objects:  62% (77/123)        
+remote: Compressing objects:  63% (78/123)        
+remote: Compressing objects:  64% (79/123)        
+remote: Compressing objects:  65% (80/123)        
+remote: Compressing objects:  66% (82/123)        
+remote: Compressing objects:  67% (83/123)        
+remote: Compressing objects:  68% (84/123)        
+remote: Compressing objects:  69% (85/123)        
+remote: Compressing objects:  70% (87/123)        
+remote: Compressing objects:  71% (88/123)        
+remote: Compressing objects:  72% (89/123)        
+remote: Compressing objects:  73% (90/123)        
+remote: Compressing objects:  74% (92/123)        
+remote: Compressing objects:  75% (93/123)        
+remote: Compressing objects:  76% (94/123)        
+remote: Compressing objects:  77% (95/123)        
+remote: Compressing objects:  78% (96/123)        
+remote: Compressing objects:  79% (98/123)        
+remote: Compressing objects:  80% (99/123)        
+remote: Compressing objects:  81% (100/123)        
+remote: Compressing objects:  82% (101/123)        
+remote: Compressing objects:  83% (103/123)        
+remote: Compressing objects:  84% (104/123)        
+remote: Compressing objects:  85% (105/123)        
+remote: Compressing objects:  86% (106/123)        
+remote: Compressing objects:  87% (108/123)        
+remote: Compressing objects:  88% (109/123)        
+remote: Compressing objects:  89% (110/123)        
+remote: Compressing objects:  90% (111/123)        
+remote: Compressing objects:  91% (112/123)        
+remote: Compressing objects:  92% (114/123)        
+remote: Compressing objects:  93% (115/123)        
+remote: Compressing objects:  94% (116/123)        
+remote: Compressing objects:  95% (117/123)        
+remote: Compressing objects:  96% (119/123)        
+remote: Compressing objects:  97% (120/123)        
+remote: Compressing objects:  98% (121/123)        
+remote: Compressing objects:  99% (122/123)        
+remote: Compressing objects: 100% (123/123)        
+remote: Compressing objects: 100% (123/123), done.        
+Receiving objects:   0% (1/1816)
+Receiving objects:   1% (19/1816)
+Receiving objects:   2% (37/1816)
+Receiving objects:   3% (55/1816)
+Receiving objects:   4% (73/1816)
+Receiving objects:   5% (91/1816)
+Receiving objects:   6% (109/1816)
+Receiving objects:   7% (128/1816)
+Receiving objects:   8% (146/1816)
+Receiving objects:   9% (164/1816)
+Receiving objects:  10% (182/1816)
+Receiving objects:  11% (200/1816)
+Receiving objects:  12% (218/1816)
+Receiving objects:  13% (237/1816)
+Receiving objects:  14% (255/1816)
+Receiving objects:  15% (273/1816)
+Receiving objects:  16% (291/1816)
+Receiving objects:  17% (309/1816)
+Receiving objects:  18% (327/1816)
+Receiving objects:  19% (346/1816)
+Receiving objects:  20% (364/1816)
+Receiving objects:  21% (382/1816)
+Receiving objects:  22% (400/1816)
+Receiving objects:  23% (418/1816)
+Receiving objects:  24% (436/1816)
+Receiving objects:  25% (454/1816)
+Receiving objects:  26% (473/1816)
+Receiving objects:  27% (491/1816)
+Receiving objects:  28% (509/1816)
+Receiving objects:  29% (527/1816)
+Receiving objects:  30% (545/1816)
+Receiving objects:  31% (563/1816)
+Receiving objects:  32% (582/1816)
+Receiving objects:  33% (600/1816)
+Receiving objects:  34% (618/1816)
+Receiving objects:  35% (636/1816)
+Receiving objects:  36% (654/1816)
+Receiving objects:  37% (672/1816)
+Receiving objects:  38% (691/1816)
+Receiving objects:  39% (709/1816)
+Receiving objects:  40% (727/1816)
+Receiving objects:  41% (745/1816)
+Receiving objects:  42% (763/1816)
+Receiving objects:  43% (781/1816)
+Receiving objects:  44% (800/1816)
+Receiving objects:  45% (818/1816)
+Receiving objects:  46% (836/1816)
+Receiving objects:  47% (854/1816)
+Receiving objects:  48% (872/1816)
+Receiving objects:  49% (890/1816)
+Receiving objects:  50% (908/1816)
+Receiving objects:  51% (927/1816)
+Receiving objects:  52% (945/1816)
+Receiving objects:  53% (963/1816)
+Receiving objects:  54% (981/1816)
+Receiving objects:  55% (999/1816)
+Receiving objects:  56% (1017/1816)
+Receiving objects:  57% (1036/1816)
+Receiving objects:  58% (1054/1816)
+Receiving objects:  59% (1072/1816)
+Receiving objects:  60% (1090/1816)
+Receiving objects:  61% (1108/1816)
+Receiving objects:  62% (1126/1816)
+Receiving objects:  63% (1145/1816)
+Receiving objects:  64% (1163/1816)
+Receiving objects:  65% (1181/1816)
+Receiving objects:  66% (1199/1816)
+Receiving objects:  67% (1217/1816)
+Receiving objects:  68% (1235/1816)
+Receiving objects:  69% (1254/1816)
+Receiving objects:  70% (1272/1816)
+Receiving objects:  71% (1290/1816)
+Receiving objects:  72% (1308/1816)
+Receiving objects:  73% (1326/1816)
+Receiving objects:  74% (1344/1816)
+remote: Total 1816 (delta 501), reused 478 (delta 450), pack-reused 1238 (from 2)        
+Receiving objects:  75% (1362/1816)
+Receiving objects:  76% (1381/1816)
+Receiving objects:  77% (1399/1816)
+Receiving objects:  78% (1417/1816)
+Receiving objects:  79% (1435/1816)
+Receiving objects:  80% (1453/1816)
+Receiving objects:  81% (1471/1816)
+Receiving objects:  82% (1490/1816)
+Receiving objects:  83% (1508/1816)
+Receiving objects:  84% (1526/1816)
+Receiving objects:  85% (1544/1816)
+Receiving objects:  86% (1562/1816)
+Receiving objects:  87% (1580/1816)
+Receiving objects:  88% (1599/1816)
+Receiving objects:  89% (1617/1816)
+Receiving objects:  90% (1635/1816)
+Receiving objects:  91% (1653/1816)
+Receiving objects:  92% (1671/1816)
+Receiving objects:  93% (1689/1816)
+Receiving objects:  94% (1708/1816)
+Receiving objects:  95% (1726/1816)
+Receiving objects:  96% (1744/1816)
+Receiving objects:  97% (1762/1816)
+Receiving objects:  98% (1780/1816)
+Receiving objects:  99% (1798/1816)
+Receiving objects: 100% (1816/1816)
+Receiving objects: 100% (1816/1816), 287.85 KiB | 28.79 MiB/s, done.
+Resolving deltas:   0% (0/1381)
+Resolving deltas:   1% (14/1381)
+Resolving deltas:   2% (28/1381)
+Resolving deltas:   3% (42/1381)
+Resolving deltas:   4% (56/1381)
+Resolving deltas:   5% (70/1381)
+Resolving deltas:   6% (83/1381)
+Resolving deltas:   7% (97/1381)
+Resolving deltas:   8% (111/1381)
+Resolving deltas:   9% (125/1381)
+Resolving deltas:  10% (139/1381)
+Resolving deltas:  11% (152/1381)
+Resolving deltas:  12% (166/1381)
+Resolving deltas:  13% (180/1381)
+Resolving deltas:  14% (194/1381)
+Resolving deltas:  15% (208/1381)
+Resolving deltas:  16% (221/1381)
+Resolving deltas:  17% (235/1381)
+Resolving deltas:  18% (249/1381)
+Resolving deltas:  19% (263/1381)
+Resolving deltas:  20% (277/1381)
+Resolving deltas:  21% (291/1381)
+Resolving deltas:  22% (304/1381)
+Resolving deltas:  23% (318/1381)
+Resolving deltas:  24% (332/1381)
+Resolving deltas:  25% (346/1381)
+Resolving deltas:  26% (360/1381)
+Resolving deltas:  27% (373/1381)
+Resolving deltas:  28% (387/1381)
+Resolving deltas:  29% (401/1381)
+Resolving deltas:  30% (415/1381)
+Resolving deltas:  31% (429/1381)
+Resolving deltas:  32% (442/1381)
+Resolving deltas:  33% (456/1381)
+Resolving deltas:  34% (470/1381)
+Resolving deltas:  35% (484/1381)
+Resolving deltas:  36% (498/1381)
+Resolving deltas:  37% (511/1381)
+Resolving deltas:  38% (525/1381)
+Resolving deltas:  39% (539/1381)
+Resolving deltas:  40% (553/1381)
+Resolving deltas:  41% (567/1381)
+Resolving deltas:  42% (581/1381)
+Resolving deltas:  43% (594/1381)
+Resolving deltas:  44% (608/1381)
+Resolving deltas:  45% (622/1381)
+Resolving deltas:  46% (636/1381)
+Resolving deltas:  47% (650/1381)
+Resolving deltas:  48% (663/1381)
+Resolving deltas:  49% (677/1381)
+Resolving deltas:  50% (691/1381)
+Resolving deltas:  51% (705/1381)
+Resolving deltas:  52% (719/1381)
+Resolving deltas:  53% (732/1381)
+Resolving deltas:  54% (746/1381)
+Resolving deltas:  55% (760/1381)
+Resolving deltas:  56% (774/1381)
+Resolving deltas:  57% (788/1381)
+Resolving deltas:  58% (801/1381)
+Resolving deltas:  59% (815/1381)
+Resolving deltas:  60% (829/1381)
+Resolving deltas:  61% (843/1381)
+Resolving deltas:  62% (857/1381)
+Resolving deltas:  63% (871/1381)
+Resolving deltas:  64% (884/1381)
+Resolving deltas:  65% (898/1381)
+Resolving deltas:  66% (912/1381)
+Resolving deltas:  67% (926/1381)
+Resolving deltas:  68% (940/1381)
+Resolving deltas:  69% (953/1381)
+Resolving deltas:  70% (967/1381)
+Resolving deltas:  71% (981/1381)
+Resolving deltas:  72% (995/1381)
+Resolving deltas:  73% (1009/1381)
+Resolving deltas:  74% (1022/1381)
+Resolving deltas:  75% (1036/1381)
+Resolving deltas:  76% (1050/1381)
+Resolving deltas:  77% (1064/1381)
+Resolving deltas:  78% (1078/1381)
+Resolving deltas:  79% (1091/1381)
+Resolving deltas:  80% (1105/1381)
+Resolving deltas:  81% (1119/1381)
+Resolving deltas:  82% (1133/1381)
+Resolving deltas:  83% (1147/1381)
+Resolving deltas:  84% (1161/1381)
+Resolving deltas:  85% (1174/1381)
+Resolving deltas:  86% (1188/1381)
+Resolving deltas:  87% (1202/1381)
+Resolving deltas:  88% (1216/1381)
+Resolving deltas:  89% (1230/1381)
+Resolving deltas:  90% (1243/1381)
+Resolving deltas:  91% (1257/1381)
+Resolving deltas:  92% (1271/1381)
+Resolving deltas:  93% (1285/1381)
+Resolving deltas:  94% (1299/1381)
+Resolving deltas:  95% (1312/1381)
+Resolving deltas:  96% (1326/1381)
+Resolving deltas:  97% (1340/1381)
+Resolving deltas:  98% (1354/1381)
+Resolving deltas:  99% (1368/1381)
+Resolving deltas: 100% (1381/1381)
+Resolving deltas: 100% (1381/1381), done.
+From https://github.com/conda-forge/cppcheck-feedstock
+ * [new branch]      <REF>                -> <REF>
+ * [new ref]         <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +455513e6389faf6063405c77418d91ef93453ab8
+From https://github.com/conda-forge/cppcheck-feedstock
+ * branch            455513e6389faf6063405c77418d91ef93453ab8 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/pull/117/merge
+Note: switching to 'refs/remotes/pull/117/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 455513e Merge 5bcafd8a48e5cde23c690a5ffe865ca6c33cf477 into 17c7d41e24fbaa87bbbb974d9f6b89a808a7e787
+##[section]Finishing: Checkout conda-forge/cppcheck-feedstock@refs/pull/117/merge to s
+##[section]Starting: Configure binfmt_misc
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.281.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/123f4003-d09d-49c0-bcd7-a9a91e8c898e.sh
+Unable to find image 'multiarch/qemu-user-static:register' locally
+register: Pulling from multiarch/qemu-user-static
+0657daef200b: Pulling fs layer
+816739e52091: Pulling fs layer
+205dae5015e7: Pulling fs layer
+30abb83a18eb: Pulling fs layer
+0657daef200b: Download complete
+816739e52091: Download complete
+205dae5015e7: Download complete
+30abb83a18eb: Download complete
+205dae5015e7: Pull complete
+0657daef200b: Pull complete
+816739e52091: Pull complete
+30abb83a18eb: Pull complete
+Digest: sha256:f654e8c1dda9d99f6ec95db08c5019d8bed9a9f4170c21350ea86692712304ef
+Status: Downloaded newer image for multiarch/qemu-user-static:register
+Setting /usr/bin/qemu-alpha-static as binfmt interpreter for alpha
+Setting /usr/bin/qemu-arm-static as binfmt interpreter for arm
+Setting /usr/bin/qemu-armeb-static as binfmt interpreter for armeb
+Setting /usr/bin/qemu-sparc-static as binfmt interpreter for sparc
+Setting /usr/bin/qemu-sparc32plus-static as binfmt interpreter for sparc32plus
+Setting /usr/bin/qemu-sparc64-static as binfmt interpreter for sparc64
+Setting /usr/bin/qemu-ppc-static as binfmt interpreter for ppc
+Setting /usr/bin/qemu-ppc64-static as binfmt interpreter for ppc64
+Setting /usr/bin/qemu-ppc64le-static as binfmt interpreter for ppc64le
+Setting /usr/bin/qemu-m68k-static as binfmt interpreter for m68k
+Setting /usr/bin/qemu-mips-static as binfmt interpreter for mips
+Setting /usr/bin/qemu-mipsel-static as binfmt interpreter for mipsel
+Setting /usr/bin/qemu-mipsn32-static as binfmt interpreter for mipsn32
+Setting /usr/bin/qemu-mipsn32el-static as binfmt interpreter for mipsn32el
+Setting /usr/bin/qemu-mips64-static as binfmt interpreter for mips64
+Setting /usr/bin/qemu-mips64el-static as binfmt interpreter for mips64el
+Setting /usr/bin/qemu-sh4-static as binfmt interpreter for sh4
+Setting /usr/bin/qemu-sh4eb-static as binfmt interpreter for sh4eb
+Setting /usr/bin/qemu-s390x-static as binfmt interpreter for s390x
+Setting /usr/bin/qemu-aarch64-static as binfmt interpreter for aarch64
+Setting /usr/bin/qemu-aarch64_be-static as binfmt interpreter for aarch64_be
+Setting /usr/bin/qemu-hppa-static as binfmt interpreter for hppa
+Setting /usr/bin/qemu-riscv32-static as binfmt interpreter for riscv32
+Setting /usr/bin/qemu-riscv64-static as binfmt interpreter for riscv64
+Setting /usr/bin/qemu-xtensa-static as binfmt interpreter for xtensa
+Setting /usr/bin/qemu-xtensaeb-static as binfmt interpreter for xtensaeb
+Setting /usr/bin/qemu-microblaze-static as binfmt interpreter for microblaze
+Setting /usr/bin/qemu-microblazeel-static as binfmt interpreter for microblazeel
+Setting /usr/bin/qemu-or1k-static as binfmt interpreter for or1k
+Setting /usr/bin/qemu-hexagon-static as binfmt interpreter for hexagon
+llvm-20-runtime.binfmt
+llvm-21-runtime.binfmt
+llvm-22-runtime.binfmt
+python3.14
+qemu-aarch64
+qemu-aarch64_be
+qemu-alpha
+qemu-arm
+qemu-armeb
+qemu-hexagon
+qemu-hppa
+qemu-m68k
+qemu-microblaze
+qemu-microblazeel
+qemu-mips
+qemu-mips64
+qemu-mips64el
+qemu-mipsel
+qemu-mipsn32
+qemu-mipsn32el
+qemu-or1k
+qemu-ppc
+qemu-ppc64
+qemu-ppc64le
+qemu-riscv32
+qemu-riscv64
+qemu-s390x
+qemu-sh4
+qemu-sh4eb
+qemu-sparc
+qemu-sparc32plus
+qemu-sparc64
+qemu-xtensa
+qemu-xtensaeb
+register
+status
+
+##[section]Finishing: Configure binfmt_misc
+##[section]Starting: Run docker build
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.281.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/ae61333a-bd57-4663-a9b6-692270320dab.sh
+##[group]Configure Docker
++ DOCKER_EXECUTABLE=docker
++++ dirname .scripts/run_docker_build.sh
+++ cd .scripts
+++ pwd
++ THISDIR=/home/runner/work/1/s/.scripts
+++ basename /home/runner/work/1/s/.scripts
++ PROVIDER_DIR=.scripts
++++ dirname .scripts/run_docker_build.sh
+++ cd .scripts/..
+++ pwd
++ FEEDSTOCK_ROOT=/home/runner/work/1/s
++ RECIPE_ROOT=/home/runner/work/1/s/recipe
++ '[' -z cppcheck-feedstock ']'
++ [[ 455513e6389faf6063405c77418d91ef93453ab8 == '' ]]
++ docker info
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 7
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: runc io.containerd.runc.v2
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1020-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 2
+ Total Memory: 7.746GiB
+ Name: runnervm5g69j
+ ID: 5e6d5f43-d65b-4607-ab1a-5e3524e9d4fe
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+++ id -u
++ export HOST_USER_ID=1001
++ HOST_USER_ID=1001
++ hash docker-machine
++ ARTIFACTS=/home/runner/work/1/s/build_artifacts
++ '[' -z linux_ppc64le_python3.11.____cpython ']'
++ '[' -z quay.io/condaforge/linux-anvil-ppc64le:alma10 ']'
++ '[' -z '' ']'
+++ cat .ci_support/linux_ppc64le_python3.11.____cpython.yaml
+++ cut -b 3-
+++ grep '^DOCKER_PLATFORM:$' -A 1
+++ tail -n 1
++ DOCKER_PLATFORM=linux/ppc64le
++ mkdir -p /home/runner/work/1/s/build_artifacts
++ DONE_CANARY=/home/runner/work/1/s/build_artifacts/conda-forge-build-done-linux_ppc64le_python3.11.____cpython
++ rm -f /home/runner/work/1/s/build_artifacts/conda-forge-build-done-linux_ppc64le_python3.11.____cpython
++ DOCKER_RUN_ARGS=
++ '[' -z azure ']'
++ VOLUME_SUFFIX=,z
++ '[' docker = podman ']'
++ [[ -n '' ]]
+##[endgroup]
+##[group]Start Docker
++ export UPLOAD_PACKAGES=True
++ UPLOAD_PACKAGES=True
++ export IS_PR_BUILD=True
++ IS_PR_BUILD=True
++ docker pull --platform linux/ppc64le quay.io/condaforge/linux-anvil-ppc64le:alma10
+alma10: Pulling from condaforge/linux-anvil-ppc64le
+94ed63a3fd22: Pulling fs layer
+6fdc5a41ca98: Pulling fs layer
+e49a26323308: Pulling fs layer
+0b68e53aeca8: Pulling fs layer
+bd42b189ff52: Pulling fs layer
+47a945bb60bc: Pulling fs layer
+d7c787ce1b1b: Pulling fs layer
+40c9b2b35af7: Pulling fs layer
+7ef0d95a6314: Pulling fs layer
+d0efc20b19b9: Pulling fs layer
+6606ffe35b2a: Pulling fs layer
+440c3f487c3c: Pulling fs layer
+95121f1638ec: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b70b9355ff18: Pulling fs layer
+ad56c48d8cf2: Pulling fs layer
+53cab960972f: Pulling fs layer
+b37388e71ca4: Pulling fs layer
+236837fb38c9: Pulling fs layer
+0f25d4f13ed9: Pulling fs layer
+fc2b09b74b3e: Pulling fs layer
+4f4fb700ef54: Already exists
+45f1fe26611f: Download complete
+e49a26323308: Download complete
+40c9b2b35af7: Download complete
+95121f1638ec: Download complete
+440c3f487c3c: Download complete
+b37388e71ca4: Download complete
+0f25d4f13ed9: Download complete
+fc2b09b74b3e: Download complete
+7ef0d95a6314: Download complete
+6606ffe35b2a: Download complete
+0b68e53aeca8: Download complete
+b70b9355ff18: Download complete
+47a945bb60bc: Download complete
+d7c787ce1b1b: Download complete
+d0efc20b19b9: Download complete
+53cab960972f: Download complete
+bd42b189ff52: Download complete
+94ed63a3fd22: Download complete
+6fdc5a41ca98: Download complete
+ad56c48d8cf2: Download complete
+6fdc5a41ca98: Pull complete
+e49a26323308: Pull complete
+0b68e53aeca8: Pull complete
+bd42b189ff52: Pull complete
+47a945bb60bc: Pull complete
+d7c787ce1b1b: Pull complete
+d0efc20b19b9: Pull complete
+94ed63a3fd22: Pull complete
+95121f1638ec: Pull complete
+440c3f487c3c: Pull complete
+6606ffe35b2a: Pull complete
+4f4fb700ef54: Pull complete
+b37388e71ca4: Pull complete
+7ef0d95a6314: Pull complete
+b70b9355ff18: Pull complete
+53cab960972f: Pull complete
+0f25d4f13ed9: Pull complete
+ad56c48d8cf2: Pull complete
+236837fb38c9: Download complete
+40c9b2b35af7: Pull complete
+fc2b09b74b3e: Pull complete
+236837fb38c9: Pull complete
+Digest: sha256:284000252dc5f1ae9de6dc27a4cc26f1c49082f24b7a52a96fc8d2cb9a75e517
+Status: Downloaded newer image for quay.io/condaforge/linux-anvil-ppc64le:alma10
+quay.io/condaforge/linux-anvil-ppc64le:alma10
++ docker run -v /home/runner/work/1/s/recipe:/home/conda/recipe_root:rw,z,delegated -v /home/runner/work/1/s:/home/conda/feedstock_root:rw,z,delegated -e BUILD_OUTPUT_ID -e BUILD_WITH_CONDA_DEBUG -e CI -e CONFIG -e CPU_COUNT -e FEEDSTOCK_NAME -e GIT_BRANCH -e GITHUB_ACTIONS -e HOST_USER_ID -e IS_PR_BUILD -e RATTLER_BUILD_COLOR -e RATTLER_BUILD_ENABLE_GITHUB_INTEGRATION -e UPLOAD_ON_BRANCH -e UPLOAD_PACKAGES -e flow_run_id -e remote_url -e sha -e BINSTAR_TOKEN -e FEEDSTOCK_TOKEN -e STAGING_BINSTAR_TOKEN quay.io/condaforge/linux-anvil-ppc64le:alma10 bash /home/conda/feedstock_root/.scripts/build_steps.sh
+WARNING: The requested image's platform (linux/ppc64le) does not match the detected host platform (linux/amd64/v3) and no specific platform was requested
+bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+bash: no job control in this shell
+useradd: warning: the home directory /home/conda already exists.
+useradd: Not copying any file from skel directory into it.
++ export FEEDSTOCK_ROOT=/home/conda/feedstock_root
++ FEEDSTOCK_ROOT=/home/conda/feedstock_root
+++ cd /home/conda/feedstock_root
+++ pwd
++ FEEDSTOCK_ROOT=/home/conda/feedstock_root
++ source /home/conda/feedstock_root/.scripts/logging_utils.sh
+##[endgroup]
+##[group]Configuring build environment
++ MINIFORGE_HOME=/opt/conda
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ export RECIPE_ROOT=/home/conda/recipe_root
++ RECIPE_ROOT=/home/conda/recipe_root
+++ cd /home/conda/recipe_root
+++ pwd
++ RECIPE_ROOT=/home/conda/recipe_root
++ export CI_SUPPORT=/home/conda/feedstock_root/.ci_support
++ CI_SUPPORT=/home/conda/feedstock_root/.ci_support
++ export CONFIG_FILE=/home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
++ CONFIG_FILE=/home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
++ export PIXI_CACHE_DIR=/opt/conda
++ PIXI_CACHE_DIR=/opt/conda
++ export RATTLER_CACHE_DIR=/home/conda/feedstock_root/build_artifacts/pkg_cache
++ RATTLER_CACHE_DIR=/home/conda/feedstock_root/build_artifacts/pkg_cache
++ cat
+##[endgroup]
+##[group]Provisioning base env with micromamba
++ MAMBA_ROOT_PREFIX=/home/conda/.conda
++ MICROMAMBA_EXE=micromamba
++ echo Creating environment
+Creating environment
+++ date +%Y-%m-%d-%H-%M-%S
++ mv /opt/conda/conda-meta/history /opt/conda/conda-meta/history.2026-12-11-13-46-09
++ echo
++ micromamba install --yes --root-prefix /home/conda/.conda --prefix /opt/conda --override-channels --channel conda-forge --strict-channel-priority pip python=3.14 rattler-build conda-forge-ci-setup=4 'conda-build>=26.3'
+Fetch Shard Index for conda-forge/linux-ppc64le                                                 ⧖ Starting
+Fetch Shard Index for conda-forge/linux-ppc64le                                           ✔ Done (0.2 sec)
+Fetch Shard Index for conda-forge/noarch                                                        ⧖ Starting
+Fetch Shard Index for conda-forge/noarch                                                  ✔ Done (0.3 sec)
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+Fetching and Parsing Packages' Shards                                                    ✔ Done (25.4 sec)
+
+Pinned packages:
+
+  - su-exec==0.2
+
+Pinned packages:
+
+  - tini==0.19.0
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (2.1 sec)
+
+Transaction
+
+  Prefix: /opt/conda
+
+  Updating specs:
+
+   - pip
+   - python=3.14
+   - rattler-build
+   - conda-forge-ci-setup=4
+   - conda-build>=26.3
+
+
+  Package                         Version  Build            Channel          Size
+───────────────────────────────────────────────────────────────────────────────────
+  Install:
+───────────────────────────────────────────────────────────────────────────────────
+
+  + cloudpickle                     3.1.3  pyh5ded981_0     conda-forge      28kB
+  + conda-env                       2.6.0  1                conda-forge       2kB
+  + conda-forge-ci-setup           4.35.0  py314h6c945c7_0  conda-forge      88kB
+  + conda-forge-metadata        2026.12.4  pyh5ded981_0     conda-forge      23kB
+  + conda-oci-mirror                0.1.0  pyhd8ed1ab_0     conda-forge      32kB
+  + curl                           8.24.0  h1ad937a_0       conda-forge     215kB
+  + joblib                          1.6.0  pyhcf101f3_0     conda-forge     229kB
+  + jq                              1.7.1  ha17a0cc_0       conda-forge     406kB
+  + libsodium                      1.0.22  h3324e94_3       conda-forge     302kB
+  + nvidia-virtual-packages         0.3.0  pyh5ded981_0     conda-forge      22kB
+  + oniguruma                      6.9.10  he76f63b_1       conda-forge     340kB
+  + oras-py                        0.1.14  pyhd8ed1ab_0     conda-forge      34kB
+  + pygithub                       2.11.0  pyhd8ed1ab_0     conda-forge     197kB
+  + pynacl                          1.6.2  py311hc4bb793_6  conda-forge       2MB
+  + rattler-build-conda-compat     1.4.24  pyh5ded981_0     conda-forge      63kB
+  + shyaml                          0.6.2  pyhd3deb0d_0     conda-forge      22kB
+  + six                            1.17.0  pyhe01879c_1     conda-forge      18kB
+
+  Summary:
+
+  Install: 17 packages
+
+  Total download: 4MB
+
+───────────────────────────────────────────────────────────────────────────────────
+
+
+warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+
+Transaction starting
+Linking conda-env-2.6.0-1
+Linking oras-py-0.1.14-pyhd8ed1ab_0
+Linking shyaml-0.6.2-pyhd3deb0d_0
+Linking nvidia-virtual-packages-0.3.0-pyh5ded981_0
+Linking cloudpickle-3.1.3-pyh5ded981_0
+Linking six-1.17.0-pyhe01879c_1
+Linking conda-oci-mirror-0.1.0-pyhd8ed1ab_0
+Linking joblib-1.6.0-pyhcf101f3_0
+Linking conda-forge-metadata-2026.12.4-pyh5ded981_0
+Linking curl-8.24.0-h1ad937a_0
+Linking libsodium-1.0.22-h3324e94_3
+Linking oniguruma-6.9.10-he76f63b_1
+Linking pynacl-1.6.2-py311hc4bb793_6
+Linking jq-1.7.1-ha17a0cc_0
+Linking pygithub-2.11.0-pyhd8ed1ab_0
+Linking rattler-build-conda-compat-1.4.24-pyh5ded981_0
+Linking conda-forge-ci-setup-4.35.0-py314h6c945c7_0
+
+Transaction finished
+
+##[endgroup]
+##[group]Configuring conda
++ export CONDA_LIBMAMBA_SOLVER_NO_CHANNELS_FROM_INSTALLED=1
++ CONDA_LIBMAMBA_SOLVER_NO_CHANNELS_FROM_INSTALLED=1
++ echo Setting up configuration
++ setup_conda_rc /home/conda/feedstock_root /home/conda/recipe_root /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
+Setting up configuration
+Running build setup
++ echo Running build setup
++ source run_conda_forge_build_setup
+++ export PYTHONUNBUFFERED=1
+++ PYTHONUNBUFFERED=1
+++ conda config --env --set show_channel_urls true
+++ conda config --env --set auto_update_conda false
+++ conda config --env --set add_pip_as_python_dependency false
+++ conda config --env --append aggressive_update_packages ca-certificates
+++ conda config --env --remove-key aggressive_update_packages
+++ conda config --env --append aggressive_update_packages ca-certificates
+++ conda config --env --append aggressive_update_packages certifi
+++ export CONDA_BLD_PATH=/home/conda/feedstock_root/build_artifacts
+++ CONDA_BLD_PATH=/home/conda/feedstock_root/build_artifacts
+++ set +u
+++ case "$CI" in
+++ export CPU_COUNT=2
+++ CPU_COUNT=2
++++ cat /home/conda/feedstock_root/conda-forge.yml
++++ shyaml get-value channel_priority strict
+++ conda config --env --set channel_priority strict
+++ '[' '!' -z linux_ppc64le_python3.11.____cpython ']'
+++ '[' '!' -z azure ']'
+++ echo ''
+++ echo CI:
+++ echo '- azure'
+++ echo ''
+++ set -u
+++ mkdir -p /opt/conda/etc/conda/activate.d
+++ echo 'export CONDA_BLD_PATH='\''/home/conda/feedstock_root/build_artifacts'\'''
+++ '[' -n 2 ']'
+++ echo 'export CPU_COUNT='\''2'\'''
+++ echo 'export PYTHONUNBUFFERED='\''1'\'''
++++ cat /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
++++ shyaml get-value cuda_compiler_version.0 None
+++ CUDA_VERSION=None
+++ [[ None != \N\o\n\e ]]
+++++ dirname /opt/conda/bin/run_conda_forge_build_setup
++++ cd /opt/conda/bin
++++ pwd
+++ SCRIPT_DIR=/opt/conda/bin
+++ source /opt/conda/bin/cross_compile_support.sh
++++++ dirname /opt/conda/bin/cross_compile_support.sh
+++++ cd /opt/conda/bin
+++++ pwd
++++ SCRIPT_DIR=/opt/conda/bin
+++++ conda info --json
+++++ jq -r .platform
++++ BUILD_PLATFORM=linux-ppc64le
++++ '[' -f /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml ']'
+++++ cat /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
+++++ shyaml get-value host_platform.0 None
++++ HOST_PLATFORM=None
+++++ cat /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
+++++ shyaml get-value target_platform.0 None
++++ TARGET_PLATFORM=linux-ppc64le
+++++ cat /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
+++++ shyaml get-value cuda_compiler_version.0 None
++++ CUDA_COMPILER_VERSION=None
+++++ cat /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
+++++ shyaml get-value microarch_level.0 1
++++ MICROARCH_LEVEL_NEEDED=1
++++ '[' None = None ']'
++++ '[' linux-ppc64le = None ']'
++++ HOST_PLATFORM=linux-ppc64le
+++++ conda info --json
+++++ jq -r '.virtual_pkgs[] | select(.[0] == "__glibc")[1]'
++++ DOCKER_GLIBC_VERSION=2.39
++++ GLIBC_VERSION=2.39
++++ CUDA_COMPILER_VERSION=None
++++ [[ linux-ppc64le != \l\i\n\u\x\-\p\p\c\6\4\l\e ]]
++++ [[ linux-ppc64le == \l\i\n\u\x\-\6\4 ]]
+++ '[' -f /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml ']'
++++ cat /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
++++ shyaml get-value target_platform.0 unset
+++ tgt=linux-ppc64le
++++ cat /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
++++ shyaml get-value cross_target_platform.0 unset
+++ cross_tgt=unset
+++ [[ linux-ppc64le == osx-* ]]
+++ [[ unset == osx-* ]]
+++ '[' '!' -z linux_ppc64le_python3.11.____cpython ']'
+++ cat /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
+DOCKER_PLATFORM:
+- linux/ppc64le
+c_compiler:
+- gcc
+c_compiler_version:
+- '15'
+c_stdlib:
+- sysroot
+c_stdlib_version:
+- '2.17'
+channel_sources:
+- conda-forge
+channel_targets:
+- conda-forge main
+cxx_compiler:
+- gxx
+cxx_compiler_version:
+- '15'
+docker_image:
+- quay.io/condaforge/linux-anvil-ppc64le:alma10
+pcre:
+- '8'
+pin_run_as_build:
+  python:
+    min_pin: x.x
+    max_pin: x.x
+python:
+- 3.11.* *_cpython
+target_platform:
+- linux-ppc64le
+tinyxml2:
+- '11.0'
+zip_keys:
+- - c_compiler_version
+  - cxx_compiler_version
+
+CI:
+- azure
+
+++ conda info
+
+     active environment : base
+    active env location : /opt/conda
+            shell level : 1
+       user config file : /home/conda/.condarc
+ populated config files : /opt/conda/.condarc
+                          /opt/conda/condarc.d/anaconda-auth.yml
+                          /home/conda/.condarc
+          conda version : 26.10.0
+    conda-build version : 26.3.0
+         python version : 3.14.11.final.0
+                 solver : libmamba
+       virtual packages : __archspec=1=ppc64le
+                          __conda=26.10.0=0
+                          __glibc=2.39=0
+                          __linux=7.0.0=0
+                          __unix=0=0
+       base environment : /opt/conda  (writable)
+      conda av data dir : /opt/conda/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-ppc64le
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /home/conda/feedstock_root/build_artifacts/pkg_cache
+                          /opt/conda/pkgs
+          notices cache : /home/conda/.cache/conda/notices
+       envs directories : /opt/conda/envs
+                          /home/conda/.conda/envs
+    temporary directory : /tmp
+               platform : linux-ppc64le
+             user-agent : conda/26.10.0 requests/2.34.2 CPython/3.14.11 Linux/7.0.0-1020-azure almalinux/10.3 glibc/2.39 solver/libmamba conda-libmamba-solver/26.10.1 libmambapy/2.10.0
+                UID:GID : 1001:1001
+             netrc file : None
+           offline mode : False
+
+++ conda config --env --show-sources
+==> /opt/conda/.condarc <==
+add_pip_as_python_dependency: False
+auto_update_conda: False
+aggressive_update_packages:
+  - ca-certificates
+  - certifi
+channel_priority: strict
+channels:
+  - conda-forge
+show_channel_urls: True
+conda_build:
+  pkg_format: 2
+  zstd_compression_level: 19
+
+==> /opt/conda/condarc.d/anaconda-auth.yml <==
+channel_settings:
+  - channel: https://repo.anaconda.cloud/*
+    auth: anaconda-auth
+
+==> /home/conda/.condarc <==
+pkgs_dirs:
+  - /home/conda/feedstock_root/build_artifacts/pkg_cache
+  - /opt/conda/pkgs
+solver: libmamba
+conda-build:
+  root-dir: /home/conda/feedstock_root/build_artifacts
+
+==> envvars <==
+allow_softlinks: False
+bld_path: /home/conda/feedstock_root/build_artifacts
+
+++ conda list --show-channel-urls
+# packages in environment at /opt/conda:
+#
+# Name                                      Version          Build                 Channel
+_openmp_mutex                               4.5              20_gnu                conda-forge
+_python_abi3_support                        1.0              hd8ed1ab_3            conda-forge
+anaconda-auth                               0.15.3           pyhd8ed1ab_0          conda-forge
+anaconda-cli-base                           0.9.1            pyhc364b38_0          conda-forge
+anaconda-client                             1.16.0           pyh5ded981_1          conda-forge
+anaconda-opentelemetry                      1.3.0            pyh5ded981_0          conda-forge
+annotated-doc                               0.0.7            pyh5ded981_0          conda-forge
+annotated-types                             0.8.0            pyhd8ed1ab_0          conda-forge
+anyio                                       4.16.0           pyh5ded981_1          conda-forge
+archspec                                    0.2.6            pyhd8ed1ab_0          conda-forge
+attrs                                       26.1.0           pyhcf101f3_0          conda-forge
+backoff                                     2.2.1            pyhd8ed1ab_1          conda-forge
+backports                                   1.0              pyhd8ed1ab_5          conda-forge
+backports.tarfile                           1.2.0            pyhcf101f3_2          conda-forge
+backports.zstd                              1.8.1            py314h723298c_1       conda-forge
+beautifulsoup4                              4.15.0           pyha770c72_0          conda-forge
+boltons                                     26.2.0           pyhd8ed1ab_0          conda-forge
+bzip2                                       1.0.8            heb0841c_10           conda-forge
+c-ares                                      1.34.9           h3324e94_0            conda-forge
+ca-certificates                             2026.11.20       hbd8a1cb_0            conda-forge
+cached-property                             2.0.1            pyhcf101f3_0          conda-forge
+cached_property                             2.0.1            pyhcf101f3_0          conda-forge
+certifi                                     2026.11.20       pyhd8ed1ab_0          conda-forge
+cffi                                        2.1.1            py314h53fef5e_4       conda-forge
+chardet                                     7.7.0            py314hf2edc92_2       conda-forge
+charset-normalizer                          3.5.1            pyhd8ed1ab_0          conda-forge
+click                                       8.4.1            pyhc90fa1f_0          conda-forge
+cloudpickle                                 3.1.3            pyh5ded981_0          conda-forge
+colorama                                    0.4.6            pyhd8ed1ab_1          conda-forge
+conda                                       26.10.0          py314ha373d97_1       conda-forge
+conda-build                                 26.3.0           pyh31ec981_1          conda-forge
+conda-env                                   2.6.0            1                     conda-forge
+conda-forge-ci-setup                        4.35.0           py314h6c945c7_0       conda-forge
+conda-forge-metadata                        2026.12.4        pyh5ded981_0          conda-forge
+conda-index                                 0.13.0           pyh5ded981_0          conda-forge
+conda-libmamba-solver                       26.10.1          pyh5ded981_0          conda-forge
+conda-lockfiles                             0.2.2            pyhd8ed1ab_0          conda-forge
+conda-oci-mirror                            0.1.0            pyhd8ed1ab_0          conda-forge
+conda-package-handling                      2.6.0            pyh5ded981_0          conda-forge
+conda-package-streaming                     0.13.0           pyhd8ed1ab_0          conda-forge
+conda-pycosat-solver                        26.10.0          pyh5ded981_0          conda-forge
+conda-pypi                                  0.13.0           pyh5ded981_1          conda-forge
+conda-rattler-solver                        26.11.0          pyh5ded981_0          conda-forge
+conda-self                                  0.3.0            pyhd8ed1ab_0          conda-forge
+cpp-expected                                1.3.1            h7cb76f5_1            conda-forge
+cpython                                     3.14.11          py314hd8ed1ab_100     conda-forge
+cryptography                                46.0.3           py314h7599d19_1       conda-forge
+curl                                        8.24.0           h1ad937a_0            conda-forge
+dbus                                        1.16.2           h8a4294c_2            conda-forge
+defusedxml                                  0.7.1            pyhd8ed1ab_0          conda-forge
+deprecated                                  3.0.1            pyhc364b38_0          conda-forge
+distro                                      1.9.0            pyhd8ed1ab_1          conda-forge
+evalidate                                   2.1.9            pyh5ded981_0          conda-forge
+filelock                                    4.5.0            pyh5ded981_0          conda-forge
+fmt                                         12.1.0           hb789a28_1            conda-forge
+frozendict                                  2.5.0            pyhb5810a6_0          conda-forge
+git                                         2.56.1           pl5440h7274cb0_1      conda-forge
+googleapis-common-protos                    1.76.0           pyh5ded981_0          conda-forge
+grpcio                                      1.85.4           py314ha948e9a_1       conda-forge
+h11                                         0.16.0           pyhcf101f3_1          conda-forge
+h2                                          4.4.1            pyhcf101f3_0          conda-forge
+hpack                                       4.2.0            pyhd8ed1ab_0          conda-forge
+httpcore                                    1.0.9            pyh29332c3_0          conda-forge
+httpcore2                                   2.12.0           pyhcf101f3_1          conda-forge
+httpx                                       0.29.0           pyhd8ed1ab_0          conda-forge
+httpx2                                      2.12.0           pyhe5d96d1_1          conda-forge
+hyperframe                                  6.1.0            pyhd8ed1ab_0          conda-forge
+icu                                         79.1             py313h9979539_0       conda-forge
+idna                                        3.21             pyh5ded981_0          conda-forge
+importlib-metadata                          8.7.1            pyhcf101f3_0          conda-forge
+importlib_resources                         7.1.0            pyhd8ed1ab_0          conda-forge
+jaraco.classes                              3.4.0            pyhcf101f3_3          conda-forge
+jaraco.context                              6.1.2            pyhcf101f3_0          conda-forge
+jaraco.functools                            4.6.0            pyhcf101f3_0          conda-forge
+jeepney                                     0.9.0            pyhd8ed1ab_0          conda-forge
+jinja2                                      3.1.6            pyhcf101f3_1          conda-forge
+joblib                                      1.6.0            pyhcf101f3_0          conda-forge
+jq                                          1.7.1            ha17a0cc_0            conda-forge
+jsonschema                                  4.26.0           pyhcf101f3_1          conda-forge
+jsonschema-specifications                   2025.9.1         pyhcf101f3_0          conda-forge
+jupyter_core                                5.9.1            pyhc90fa1f_0          conda-forge
+keyring                                     25.7.0           pyha804496_0          conda-forge
+keyutils                                    1.6.3            h35fc81f_1            conda-forge
+krb5                                        1.22.3           h3413833_1            conda-forge
+lcms2                                       2.20             heeb47df_0            conda-forge
+ld_impl_linux-ppc64le                       2.46.1           bootstrap_hd7408f3_3  conda-forge
+lerc                                        4.3.0            ha001b56_0            conda-forge
+libabseil                                   20260817.0       cxx17_h3cc7348_2      conda-forge
+libarchive                                  3.8.11           gpl_h6583cdc_102      conda-forge
+libcap                                      2.78             hdcdfaee_1            conda-forge
+libcurl                                     8.24.0           h1ad937a_0            conda-forge
+libdeflate                                  1.27             hecc70fb_0            conda-forge
+libedit                                     3.1.20260512     pl5321h89cf83c_0      conda-forge
+libev                                       4.33             h0558730_3            conda-forge
+libexpat                                    2.11.0           h4240cd9_0            conda-forge
+libffi                                      3.7.0            h60bc699_1            conda-forge
+libfreetype                                 2.15.0           ha3edaa6_0            conda-forge
+libfreetype6                                2.15.0           he981d33_0            conda-forge
+libgcc                                      16.2.0           hf62d488_7            conda-forge
+libgcc-ng                                   16.2.0           hfdc3801_7            conda-forge
+libglib                                     2.90.2           h2112a49_0            conda-forge
+libgomp                                     16.2.0           h80f490b_7            conda-forge
+libgrpc                                     1.85.4           hae906d9_1            conda-forge
+libiconv                                    1.18             he797bc7_3            conda-forge
+libjpeg-turbo                               3.2.1            h35fc81f_0            conda-forge
+liblief                                     1.0.0            hbf667a2_7            conda-forge
+liblzma                                     5.8.5            h35fc81f_0            conda-forge
+libmamba                                    2.10.0           py314hce7fece_5       conda-forge
+libmamba-spdlog                             2.10.0           h10e29b4_5            conda-forge
+libmambapy                                  2.10.0           py314hc085800_5       conda-forge
+libmpdec                                    4.0.0            hfc7e52b_2            conda-forge
+libmsgpack-c                                6.1.0            hc0fcfcc_7            conda-forge
+libnghttp2                                  1.71.0           h44c69a5_1            conda-forge
+libpng                                      1.6.59           hf667b15_0            conda-forge
+libprotobuf                                 7.35.1           h1d08046_4            conda-forge
+libpsl                                      0.23.1           h3a4079f_2            conda-forge
+libpython                                   3.14.11          h28d7dc4_100_cp314    conda-forge
+libre2-11                                   2026.12.08       h042ec22_0            conda-forge
+libsodium                                   1.0.22           h3324e94_3            conda-forge
+libsolv                                     0.7.41           ha12b1bf_0            conda-forge
+libsqlite                                   3.55.0           hd0adee6_0            conda-forge
+libssh2                                     1.11.1           h6180ef1_3            conda-forge
+libstdcxx                                   16.2.0           h31c573d_7            conda-forge
+libstdcxx-ng                                16.2.0           h6e3988f_7            conda-forge
+libsystemd                                  262.2            h2388334_2            conda-forge
+libsystemd0                                 262.2            h2388334_2            conda-forge
+libtiff                                     4.7.2            hdaabe2e_4            conda-forge
+libuuid                                     2.42.4           h6953f62_1            conda-forge
+libwebp-base                                1.6.0            h122cfaf_1            conda-forge
+libxcb                                      1.17.0           h09f6f71_3            conda-forge
+libxcrypt                                   4.4.38           h0558730_0            conda-forge
+libxml2                                     2.15.4           hd7520db_2            conda-forge
+libxml2-16                                  2.15.4           h0c9ab9a_2            conda-forge
+libzlib                                     1.3.2            h20c2a5d_4            conda-forge
+lz4-c                                       1.11.1           h3d4e7e4_0            conda-forge
+lzo                                         2.10             he76f63b_1003         conda-forge
+mamba                                       2.10.0           h2973fc7_5            conda-forge
+markdown-it-py                              4.3.0            pyhd8ed1ab_0          conda-forge
+markupsafe                                  3.0.4            py314hf2edc92_5       conda-forge
+mbedtls                                     4.0.0            hf512061_0            conda-forge
+mdurl                                       0.1.2            pyhd8ed1ab_1          conda-forge
+menuinst                                    2.5.2            pyhba3e0a1_4          conda-forge
+more-itertools                              11.2.1           pyh5ded981_0          conda-forge
+msgpack-python                              1.2.4            py314h0b80da0_1       conda-forge
+nbformat                                    5.11.1           pyhcf101f3_0          conda-forge
+ncurses                                     6.6              h04d3579_1            conda-forge
+nlohmann_json-abi                           3.12.0           h0f90c79_2            conda-forge
+nvidia-virtual-packages                     0.3.0            pyh5ded981_0          conda-forge
+oniguruma                                   6.9.10           he76f63b_1            conda-forge
+openjpeg                                    2.5.4            hf76bdf5_2            conda-forge
+openssl                                     3.6.5            h07617cc_0            conda-forge
+opentelemetry-api                           1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-exporter-otlp-proto-common    1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-exporter-otlp-proto-grpc      1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-exporter-otlp-proto-http      1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-proto                         1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-sdk                           1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-semantic-conventions          0.64b0           pyhd8ed1ab_0          conda-forge
+oras-py                                     0.1.14           pyhd8ed1ab_0          conda-forge
+packaging                                   26.4             pyhc364b38_0          conda-forge
+patch                                       2.8              h0558730_1003         conda-forge
+patchelf                                    0.17.2           hea85c5d_0            conda-forge
+pcre2                                       10.49            h186fb42_0            conda-forge
+perl                                        5.44.0           1_h7ab244a_perl5      conda-forge
+pillow                                      13.0.0           py314h95146a6_1       conda-forge
+pip                                         26.3.1           pyh145f28c_0          conda-forge
+pixi                                        0.86.0           hf3f351d_0            conda-forge
+pkce                                        1.0.3            pyhd8ed1ab_1          conda-forge
+pkginfo                                     2.0              pyh5ded981_0          conda-forge
+platformdirs                                4.14.10          pyh5ded981_0          conda-forge
+pluggy                                      1.7.0            pyh5ded981_0          conda-forge
+protobuf                                    7.35.1           py314h9f95714_7       conda-forge
+psutil                                      7.2.2            py314h68a75f4_4       conda-forge
+pthread-stubs                               0.4              h35fc81f_1004         conda-forge
+py-lief                                     1.0.0            py314h2a8b153_7       conda-forge
+py-rattler                                  0.28.1           py311hfbb43c7_0       conda-forge
+pybind11-abi                                11               hc364b38_1            conda-forge
+pycosat                                     0.6.6            py314hef57931_6       conda-forge
+pycparser                                   3.12             pyh5ded981_1          conda-forge
+pydantic                                    2.14.4           pyh5ded981_0          conda-forge
+pydantic-core                               2.50.5           py314h2b4eca1_0       conda-forge
+pydantic-settings                           2.16.4           pyh5ded981_0          conda-forge
+pygithub                                    2.11.0           pyhd8ed1ab_0          conda-forge
+pygments                                    2.21.0           pyhcf101f3_0          conda-forge
+pyjwt                                       2.15.1           pyh5ded981_0          conda-forge
+pynacl                                      1.6.2            py311hc4bb793_6       conda-forge
+pyproject_hooks                             1.3.3            pyhd8ed1ab_0          conda-forge
+python                                      3.14.11          h3ac16aa_100_cp314    conda-forge
+python-build                                1.6.1            pyhc364b38_0          conda-forge
+python-dateutil                             4.0.0            pyh5ded981_0          conda-forge
+python-dotenv                               1.2.4            pyh5ded981_0          conda-forge
+python-fastjsonschema                       2.22.3           pyh5ded981_0          conda-forge
+python-gil                                  3.14.11          h4df99d1_100          conda-forge
+python-installer                            1.1.0            pyhe730653_0          conda-forge
+python-libarchive-c                         5.3              pyhe01879c_1          conda-forge
+python-tzdata                               2026.6           pyh5ded981_0          conda-forge
+python_abi                                  3.14             9_cp314               conda-forge
+pytz                                        2026.6           pyh5ded981_0          conda-forge
+pyyaml                                      6.0.3            py314hf2edc92_4       conda-forge
+rattler-build                               0.81.0           hc219816_1            conda-forge
+rattler-build-conda-compat                  1.4.24           pyh5ded981_0          conda-forge
+re2                                         2026.12.08       h4f930f4_0            conda-forge
+readchar                                    4.2.2            pyhcf101f3_0          conda-forge
+readline                                    8.3              h8a67246_1            conda-forge
+referencing                                 0.37.0           pyhcf101f3_0          conda-forge
+reproc                                      14.2.8.post0     hb11c719_0            conda-forge
+reproc-cpp                                  14.2.8.post0     hc84744b_0            conda-forge
+requests                                    2.34.2           pyhcf101f3_0          conda-forge
+requests-toolbelt                           1.0.0            pyhd8ed1ab_1          conda-forge
+rich                                        15.0.0           pyhcf101f3_0          conda-forge
+ripgrep                                     16.0.0           ha34755f_0            conda-forge
+rpds-py                                     2026.9.1         py314h2b4eca1_1       conda-forge
+ruamel.yaml                                 0.19.1           pyhcf101f3_0          conda-forge
+ruamel.yaml.clib                            0.2.15           py314h68a75f4_6       conda-forge
+secretstorage                               3.5.0            pyhc9edb4d_3          conda-forge
+semver                                      3.2.1            pyh5ded981_0          conda-forge
+setuptools                                  84.2.1           pyhe730653_0          conda-forge
+shellingham                                 1.5.4            pyhd8ed1ab_2          conda-forge
+shyaml                                      0.6.2            pyhd3deb0d_0          conda-forge
+simdjson                                    5.3.0            hf4a8189_0            conda-forge
+six                                         1.17.0           pyhe01879c_1          conda-forge
+sniffio                                     1.3.1            pyhd8ed1ab_2          conda-forge
+soupsieve                                   4.1.4            pyhd8ed1ab_0          conda-forge
+spdlog                                      1.17.0           h93f0e17_2            conda-forge
+su-exec                                     0.2              h35fc81f_1004         conda-forge
+tini                                        0.19.0           h0558730_2            conda-forge
+tomli                                       2.5.0            pyh5ded981_0          conda-forge
+tomli-w                                     1.2.0            pyhd8ed1ab_0          conda-forge
+tomlkit                                     0.15.3           pyh5ded981_0          conda-forge
+tqdm                                        4.70.1           pyhfa0c392_0          conda-forge
+traitlets                                   5.16.1           pyhcf101f3_0          conda-forge
+truststore                                  0.10.5           pyh5ded981_0          conda-forge
+typer                                       0.29.3           pyh5ded981_0          conda-forge
+typing-extensions                           4.16.0           h69aa097_0            conda-forge
+typing-inspection                           0.4.5            pyh5ded981_0          conda-forge
+typing_extensions                           4.16.0           pyhcf101f3_0          conda-forge
+tzdata                                      2026e            h5d301ff_0            conda-forge
+unearth                                     0.19.0           pyhd8ed1ab_0          conda-forge
+urllib3                                     2.8.0            pyh5ded981_1          conda-forge
+wrapt                                       2.5.2            py314h8a813ea_0       conda-forge
+xorg-libxau                                 1.0.12           h35fc81f_2            conda-forge
+xorg-libxdmcp                               1.1.5            h35fc81f_2            conda-forge
+yaml                                        0.2.7            h3324e94_0            conda-forge
+yaml-cpp                                    0.8.0            hc0fcfcc_1            conda-forge
+zipp                                        4.1.2            pyh5ded981_0          conda-forge
+zlib-ng                                     2.3.3            hf3a008b_1            conda-forge
+zstd                                        1.6.0            h483cb07_0            conda-forge
++ [[ linux-ppc64le != \l\i\n\u\x\-\p\p\c\6\4\l\e ]]
+##[endgroup]
++ [[ -f /home/conda/feedstock_root/LICENSE.txt ]]
++ echo Copying feedstock license
+Copying feedstock license
++ cp /home/conda/feedstock_root/LICENSE.txt /home/conda/recipe_root/recipe-scripts-license.txt
++ [[ 0 == 1 ]]
++ echo Building recipe
+Building recipe
++ rattler-build build --recipe /home/conda/recipe_root -m /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml --build-platform linux-ppc64le --target-platform linux-ppc64le --extra-meta flow_run_id=azure_20261211.1.1 --extra-meta remote_url=*** --extra-meta sha=455513e6389faf6063405c77418d91ef93453ab8
+ rattler-build 0.81.0
+ No configuration file loaded
+ Processing recipe at path: /home/conda/recipe_root/recipe.yaml
+
+ ╭─ Finding outputs from recipe
+ │ Loading variant config from: /home/conda/feedstock_root/.ci_support/linux_ppc64le_python3.11.____cpython.yaml
+ │ ⚠ warning Found 'pin_run_as_build' in variant config - this is not supported and will be ignored
+ │ Found 1 variants
+ │ 
+ │ Build variant: cppcheck-2.23.0-py311h24b5f70_0
+ │ 
+ │ ╭──────────────────────┬────────────────────╮
+ │ │ Variant              ┆ Version            │
+ │ ╞══════════════════════╪════════════════════╡
+ │ │ build_platform       ┆ "linux-ppc64le"    │
+ │ │ c_compiler           ┆ "gcc"              │
+ │ │ c_compiler_version   ┆ "15"               │
+ │ │ c_stdlib             ┆ "sysroot"          │
+ │ │ c_stdlib_version     ┆ "2.17"             │
+ │ │ channel_sources      ┆ "conda-forge"      │
+ │ │ channel_targets      ┆ "conda-forge main" │
+ │ │ cxx_compiler         ┆ "gxx"              │
+ │ │ cxx_compiler_version ┆ "15"               │
+ │ │ pcre                 ┆ "8"                │
+ │ │ python               ┆ "3.11.* *_cpython" │
+ │ │ target_platform      ┆ "linux-ppc64le"    │
+ │ │ tinyxml2             ┆ "11.0"             │
+ │ ╰──────────────────────┴────────────────────╯
+ │
+ ╰─────────────────── (took 0 seconds)
+ Starting build of 1 outputs (1 at a time)
+ Fetching source from url: https://github.com/danmar/cppcheck/archive/2.23.0.tar.gz
+ Downloading from: https://github.com/danmar/cppcheck/archive/2.23.0.tar.gz
+ Copying source from cache: /home/conda/feedstock_root/build_artifacts/src_cache/8597279fe963a9_extracted to /home/conda/feedstock_root/build_artifacts/bld/rattler-build_cppcheck_h24b5f70_1796996974/work
+
+ ╭─ Resolving build environment
+ │   Platform: linux-ppc64le [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=ppc64le]
+ │   Channels: 
+ │    - file:///home/conda/feedstock_root/build_artifacts/
+ │    - conda-forge
+ │   Specs:
+ │    - gcc_linux-ppc64le 15.*
+ │    - gxx_linux-ppc64le 15.*
+ │    - sysroot_linux-ppc64le 2.17.*
+ │    - ninja
+ │    - cmake >=3.22
+ │
+ ╰─────────────────── (took 0 seconds)
+ 
+ ╭───────────────────────────────┬──────────────┬──────────────────────┬─────────────┬────────────╮
+ │ Package                       ┆ Version      ┆ Build                ┆ Channel     ┆       Size │
+ ╞═══════════════════════════════╪══════════════╪══════════════════════╪═════════════╪════════════╡
+ │ _openmp_mutex                 ┆ 4.5          ┆ 20_gnu               ┆ conda-forge ┆  28.33 KiB │
+ │ binutils_impl_linux-ppc64le   ┆ 2.46.1       ┆ bootstrap_hdd5a1e4_3 ┆ conda-forge ┆   4.24 MiB │
+ │ binutils_linux-ppc64le        ┆ 2.46.1       ┆ bootstrap_hf27a640_3 ┆ conda-forge ┆  35.66 KiB │
+ │ bzip2                         ┆ 1.0.8        ┆ heb0841c_10          ┆ conda-forge ┆ 201.29 KiB │
+ │ c-ares                        ┆ 1.34.9       ┆ h3324e94_0           ┆ conda-forge ┆ 252.64 KiB │
+ │ ca-certificates               ┆ 2026.11.20   ┆ hbd8a1cb_0           ┆ conda-forge ┆ 120.72 KiB │
+ │ cmake                         ┆ 4.5.1        ┆ h341beba_1           ┆ conda-forge ┆  26.17 MiB │
+ │ gcc_impl_linux-ppc64le        ┆ 15.3.0       ┆ h178c169_7           ┆ conda-forge ┆  70.63 MiB │
+ │ gcc_linux-ppc64le             ┆ 15.3.0       ┆ hfcd9ef0_4           ┆ conda-forge ┆  29.06 KiB │
+ │ gxx_impl_linux-ppc64le        ┆ 15.3.0       ┆ h87034f3_7           ┆ conda-forge ┆  14.48 MiB │
+ │ gxx_linux-ppc64le             ┆ 15.3.0       ┆ h8a88253_4           ┆ conda-forge ┆  27.54 KiB │
+ │ icu                           ┆ 75.1         ┆ h5867af4_0           ┆ conda-forge ┆  12.00 MiB │
+ │ kernel-headers_linux-ppc64le  ┆ 3.10.0       ┆ h3602f99_18          ┆ conda-forge ┆ 908.96 KiB │
+ │ keyutils                      ┆ 1.6.3        ┆ h35fc81f_1           ┆ conda-forge ┆ 130.89 KiB │
+ │ krb5                          ┆ 1.22.3       ┆ hc340fdb_1           ┆ conda-forge ┆   1.56 MiB │
+ │ ld_impl_linux-ppc64le         ┆ 2.46.1       ┆ bootstrap_hd7408f3_3 ┆ conda-forge ┆ 993.97 KiB │
+ │ libcurl                       ┆ 8.24.0       ┆ ha7c382c_0           ┆ conda-forge ┆ 588.33 KiB │
+ │ libedit                       ┆ 3.1.20260512 ┆ pl5321h89cf83c_0     ┆ conda-forge ┆ 159.69 KiB │
+ │ libev                         ┆ 4.33         ┆ h0558730_3           ┆ conda-forge ┆  46.52 KiB │
+ │ libexpat                      ┆ 2.11.0       ┆ h4240cd9_0           ┆ conda-forge ┆  94.26 KiB │
+ │ libgcc                        ┆ 16.2.0       ┆ hf62d488_7           ┆ conda-forge ┆ 905.43 KiB │
+ │ libgcc-devel_linux-ppc64le    ┆ 15.3.0       ┆ hb5ab69c_107         ┆ conda-forge ┆ 774.51 KiB │
+ │ libgcc-ng                     ┆ 16.2.0       ┆ hfdc3801_7           ┆ conda-forge ┆  27.91 KiB │
+ │ libgomp                       ┆ 16.2.0       ┆ h80f490b_7           ┆ conda-forge ┆ 654.86 KiB │
+ │ liblzma                       ┆ 5.8.5        ┆ h35fc81f_0           ┆ conda-forge ┆ 142.49 KiB │
+ │ libnghttp2                    ┆ 1.71.0       ┆ h089e499_1           ┆ conda-forge ┆ 969.19 KiB │
+ │ libpsl                        ┆ 0.23.1       ┆ hd23e20a_3           ┆ conda-forge ┆  74.32 KiB │
+ │ libsanitizer                  ┆ 15.3.0       ┆ hf288ad1_7           ┆ conda-forge ┆   6.15 MiB │
+ │ libssh2                       ┆ 1.11.1       ┆ h6f193d6_3           ┆ conda-forge ┆ 335.22 KiB │
+ │ libstdcxx                     ┆ 16.2.0       ┆ h31c573d_7           ┆ conda-forge ┆   6.48 MiB │
+ │ libstdcxx-devel_linux-ppc64le ┆ 15.3.0       ┆ he38915a_107         ┆ conda-forge ┆  17.50 MiB │
+ │ libstdcxx-ng                  ┆ 16.2.0       ┆ h6e3988f_7           ┆ conda-forge ┆  27.95 KiB │
+ │ libuv                         ┆ 1.52.1       ┆ h0558730_1           ┆ conda-forge ┆ 448.07 KiB │
+ │ libzlib                       ┆ 1.3.2        ┆ h20c2a5d_4           ┆ conda-forge ┆  73.96 KiB │
+ │ ncurses                       ┆ 6.6          ┆ h04d3579_1           ┆ conda-forge ┆ 995.57 KiB │
+ │ ninja                         ┆ 1.13.2       ┆ h7cb76f5_1           ┆ conda-forge ┆ 188.29 KiB │
+ │ openssl                       ┆ 4.1.1        ┆ h07617cc_0           ┆ conda-forge ┆   3.39 MiB │
+ │ rhash                         ┆ 1.4.6        ┆ hfc7e52b_2           ┆ conda-forge ┆ 216.68 KiB │
+ │ sysroot_linux-ppc64le         ┆ 2.17         ┆ hb9c6658_18          ┆ conda-forge ┆  15.14 MiB │
+ │ tzdata                        ┆ 2026e        ┆ h5d301ff_0           ┆ conda-forge ┆ 116.41 KiB │
+ │ zstd                          ┆ 1.6.0        ┆ h483cb07_0           ┆ conda-forge ┆ 587.84 KiB │
+ ╰───────────────────────────────┴──────────────┴──────────────────────┴─────────────┴────────────╯
+
+ ╭─ Resolving host environment
+ │   Platform: linux-ppc64le [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=ppc64le]
+ │   Channels: 
+ │    - file:///home/conda/feedstock_root/build_artifacts/
+ │    - conda-forge
+ │   Specs:
+ │    - python 3.11.* *_cpython
+ │    - pip
+ │    - setuptools >=45
+ │    - setuptools-scm >=3.4
+ │    - pcre 8.*
+ │    - tinyxml2 11.0.*
+ │    - libgcc >=15
+ │    - libstdcxx >=15
+ │    - libgcc >=15
+ │
+ ╰─────────────────── (took 0 seconds)
+ 
+ ╭───────────────────────┬────────────┬──────────────────────┬─────────────┬────────────╮
+ │ Package               ┆ Version    ┆ Build                ┆ Channel     ┆       Size │
+ ╞═══════════════════════╪════════════╪══════════════════════╪═════════════╪════════════╡
+ │ _openmp_mutex         ┆ 4.5        ┆ 20_gnu               ┆ conda-forge ┆  28.33 KiB │
+ │ bzip2                 ┆ 1.0.8      ┆ heb0841c_10          ┆ conda-forge ┆ 201.29 KiB │
+ │ ca-certificates       ┆ 2026.11.20 ┆ hbd8a1cb_0           ┆ conda-forge ┆ 120.72 KiB │
+ │ ld_impl_linux-ppc64le ┆ 2.46.1     ┆ default_h9d33456_103 ┆ conda-forge ┆ 993.93 KiB │
+ │ libexpat              ┆ 2.11.0     ┆ h4240cd9_0           ┆ conda-forge ┆  94.26 KiB │
+ │ libffi                ┆ 3.7.0      ┆ h60bc699_1           ┆ conda-forge ┆  71.43 KiB │
+ │ libgcc                ┆ 16.2.0     ┆ hf62d488_7           ┆ conda-forge ┆ 905.43 KiB │
+ │ libgcc-ng             ┆ 16.2.0     ┆ hfdc3801_7           ┆ conda-forge ┆  27.91 KiB │
+ │ libgomp               ┆ 16.2.0     ┆ h80f490b_7           ┆ conda-forge ┆ 654.86 KiB │
+ │ liblzma               ┆ 5.8.5      ┆ h35fc81f_0           ┆ conda-forge ┆ 142.49 KiB │
+ │ libnsl                ┆ 2.0.1      ┆ h190368a_1           ┆ conda-forge ┆  35.35 KiB │
+ │ libpython             ┆ 3.11.18    ┆ hdb6309c_0_cpython   ┆ conda-forge ┆   1.70 MiB │
+ │ libsqlite             ┆ 3.55.0     ┆ h2a12455_100         ┆ conda-forge ┆   1.08 MiB │
+ │ libstdcxx             ┆ 16.2.0     ┆ h31c573d_7           ┆ conda-forge ┆   6.48 MiB │
+ │ libstdcxx-ng          ┆ 16.2.0     ┆ h6e3988f_7           ┆ conda-forge ┆  27.95 KiB │
+ │ libuuid               ┆ 2.42.4     ┆ h6953f62_1           ┆ conda-forge ┆  39.29 KiB │
+ │ libxcrypt             ┆ 4.4.38     ┆ h0558730_0           ┆ conda-forge ┆ 142.48 KiB │
+ │ libzlib               ┆ 1.3.2      ┆ h20c2a5d_4           ┆ conda-forge ┆  73.96 KiB │
+ │ ncurses               ┆ 6.6        ┆ h04d3579_1           ┆ conda-forge ┆ 995.57 KiB │
+ │ openssl               ┆ 3.6.5      ┆ h07617cc_0           ┆ conda-forge ┆   3.30 MiB │
+ │ packaging             ┆ 26.4       ┆ pyhc364b38_0         ┆ conda-forge ┆ 120.59 KiB │
+ │ pcre                  ┆ 8.45       ┆ h3b9df90_0           ┆ conda-forge ┆ 297.73 KiB │
+ │ pip                   ┆ 26.3.1     ┆ pyh8b19718_0         ┆ conda-forge ┆   1.08 MiB │
+ │ python                ┆ 3.11.18    ┆ h9242c39_0_cpython   ┆ conda-forge ┆  13.62 MiB │
+ │ readline              ┆ 8.3        ┆ h8e39b3f_2           ┆ conda-forge ┆ 406.94 KiB │
+ │ setuptools            ┆ 84.2.1     ┆ pyhe730653_0         ┆ conda-forge ┆ 554.14 KiB │
+ │ setuptools-scm        ┆ 10.3.4     ┆ pyh5ded981_0         ┆ conda-forge ┆  31.96 KiB │
+ │ tinyxml2              ┆ 11.0.0     ┆ hb11c719_1           ┆ conda-forge ┆ 136.00 KiB │
+ │ tomli                 ┆ 2.5.0      ┆ pyh5ded981_0         ┆ conda-forge ┆  21.18 KiB │
+ │ typing_extensions     ┆ 4.16.0     ┆ pyhcf101f3_0         ┆ conda-forge ┆  51.40 KiB │
+ │ tzdata                ┆ 2026e      ┆ h5d301ff_0           ┆ conda-forge ┆ 116.41 KiB │
+ │ vcs_versioning        ┆ 2.6.0      ┆ pyh5ded981_0         ┆ conda-forge ┆  92.88 KiB │
+ │ wheel                 ┆ 0.48.0     ┆ pyhd8ed1ab_0         ┆ conda-forge ┆  33.72 KiB │
+ │ zstd                  ┆ 1.5.7      ┆ h3f5ebd5_7           ┆ conda-forge ┆ 676.91 KiB │
+ ╰───────────────────────┴────────────┴──────────────────────┴─────────────┴────────────╯
+ 
+ Finalized run dependencies (cppcheck-2.23.0-py311h24b5f70_0):
+ ╭──────────────────┬─────────────────────────────────────────────╮
+ │ Name             ┆ Spec                                        │
+ ╞══════════════════╪═════════════════════════════════════════════╡
+ │ Run dependencies ┆                                             │
+ │ libgcc           ┆ >=15 (RE of [build: gcc_linux-ppc64le])     │
+ │                  ┆ >=15 (RE of [build: gxx_linux-ppc64le])     │
+ │ libstdcxx        ┆ >=15 (RE of [build: gxx_linux-ppc64le])     │
+ │ pcre             ┆ >=8.45,<9.0a0 (RE of [host: pcre])          │
+ │ pygments         ┆ *                                           │
+ │ python           ┆ *                                           │
+ │ python_abi       ┆ 3.11.* *_cp311 (RE of [host: python])       │
+ │ tinyxml2         ┆ >=11.0.0,<11.1.0a0 (RE of [host: tinyxml2]) │
+ ╰──────────────────┴─────────────────────────────────────────────╯
+
+ ╭─ Installing build environment
+ │
+ ╰─────────────────── (took 0 seconds)
+ ✔ Successfully updated the build environment
+
+ ╭─ Installing host environment
+ │
+ ╰─────────────────── (took 0 seconds)
+ ✔ Successfully updated the host environment
+ INFO: activate-binutils_linux-ppc64le.sh made the following environmental changes:
+ +ADDR2LINE=powerpc64le-conda-linux-gnu-addr2line
+ +AR=powerpc64le-conda-linux-gnu-ar
+ +AS=powerpc64le-conda-linux-gnu-as
+ +CXXFILT=powerpc64le-conda-linux-gnu-c++filt
+ +ELFEDIT=powerpc64le-conda-linux-gnu-elfedit
+ +GPROF=powerpc64le-conda-linux-gnu-gprof
+ +LD=powerpc64le-conda-linux-gnu-ld
+ +NM=powerpc64le-conda-linux-gnu-nm
+ +OBJCOPY=powerpc64le-conda-linux-gnu-objcopy
+ +OBJDUMP=powerpc64le-conda-linux-gnu-objdump
+ +RANLIB=powerpc64le-conda-linux-gnu-ranlib
+ +READELF=powerpc64le-conda-linux-gnu-readelf
+ +SIZE=powerpc64le-conda-linux-gnu-size
+ +STRINGS=powerpc64le-conda-linux-gnu-strings
+ +STRIP=powerpc64le-conda-linux-gnu-strip
+ INFO: activate-gcc_linux-ppc64le.sh made the following environmental changes:
+ +BUILD=powerpc64le-conda-linux-gnu
+ +CC=powerpc64le-conda-linux-gnu-cc
+ +CC_FOR_BUILD=powerpc64le-conda-linux-gnu-cc
+ +CFLAGS=-mcpu=power8 -mtune=power8 -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O3 -pipe -fno-merge-constants -isystem $PREFIX/include -fdebug-prefix-map=$SRC_DIR=/usr/local/src/conda/cppcheck-2.23.0 -fdebug-prefix-map=$PREFIX=/usr/local/src/conda-prefix
+ +CMAKE_ARGS=-DCMAKE_AR=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-ld -DCMAKE_STRIP=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-strip -DCMAKE_BUILD_TYPE=Release -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY -DCMAKE_FIND_ROOT_PATH=$PREFIX;$BUILD_PREFIX/powerpc64le-conda-linux-gnu/sysroot -DCMAKE_INSTALL_PREFIX=$PREFIX -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_PROGRAM_PATH=$BUILD_PREFIX/bin;$PREFIX/bin -DCMAKE_POLICY_DEFAULT_CMP0094=NEW
+ +CMAKE_PREFIX_PATH=$PREFIX:$BUILD_PREFIX/powerpc64le-conda-linux-gnu/sysroot/usr
+ +CONDA_BUILD_CROSS_COMPILATION=
+ +CONDA_BUILD_SYSROOT=$BUILD_PREFIX/powerpc64le-conda-linux-gnu/sysroot
+ +CONDA_TOOLCHAIN_BUILD=powerpc64le-conda-linux-gnu
+ +CONDA_TOOLCHAIN_HOST=powerpc64le-conda-linux-gnu
+ +CPP=powerpc64le-conda-linux-gnu-cpp
+ +CPPFLAGS=-DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem $PREFIX/include
+ +CPP_FOR_BUILD=powerpc64le-conda-linux-gnu-cpp
+ +DEBUG_CFLAGS=-mcpu=power8 -mtune=power8 -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -pipe -fno-merge-constants -isystem $PREFIX/include -fdebug-prefix-map=$SRC_DIR=/usr/local/src/conda/cppcheck-2.23.0 -fdebug-prefix-map=$PREFIX=/usr/local/src/conda-prefix
+ +DEBUG_CPPFLAGS=-D_DEBUG -D_FORTIFY_SOURCE=2 -Og -isystem $PREFIX/include
+ +GCC=powerpc64le-conda-linux-gnu-gcc
+ +GCC_AR=powerpc64le-conda-linux-gnu-gcc-ar
+ +GCC_NM=powerpc64le-conda-linux-gnu-gcc-nm
+ +GCC_RANLIB=powerpc64le-conda-linux-gnu-gcc-ranlib
+ +HOST=powerpc64le-conda-linux-gnu
+ +LDFLAGS=-Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--allow-shlib-undefined -Wl,-rpath,$PREFIX/lib -Wl,-rpath-link,$PREFIX/lib -L$PREFIX/lib
+ +LDFLAGS_LD=-O2 --sort-common --as-needed -z relro -z now --allow-shlib-undefined -rpath $PREFIX/lib -rpath-link $PREFIX/lib -L$PREFIX/lib
+ +MESON_ARGS=-Dbuildtype=release --prefix=$PREFIX -Dlibdir=lib
+ +build_alias=powerpc64le-conda-linux-gnu
+ +host_alias=powerpc64le-conda-linux-gnu
+ -BUILD=powerpc64le-conda_cos7-linux-gnu
+ -CONDA_BUILD_CROSS_COMPILATION=0
+ INFO: activate-gxx_linux-ppc64le.sh made the following environmental changes:
+ +CXX=powerpc64le-conda-linux-gnu-c++
+ +CXXFLAGS=-fvisibility-inlines-hidden -fmessage-length=0 -mcpu=power8 -mtune=power8 -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O3 -pipe -fno-merge-constants -isystem $PREFIX/include -fdebug-prefix-map=$SRC_DIR=/usr/local/src/conda/cppcheck-2.23.0 -fdebug-prefix-map=$PREFIX=/usr/local/src/conda-prefix
+ +CXX_FOR_BUILD=powerpc64le-conda-linux-gnu-c++
+ +DEBUG_CXXFLAGS=-fvisibility-inlines-hidden -fmessage-length=0 -mcpu=power8 -mtune=power8 -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -pipe -fno-merge-constants -isystem $PREFIX/include -fdebug-prefix-map=$SRC_DIR=/usr/local/src/conda/cppcheck-2.23.0 -fdebug-prefix-map=$PREFIX=/usr/local/src/conda-prefix
+ +GXX=powerpc64le-conda-linux-gnu-g++
+ + declare -a CMAKE_PLATFORM_FLAGS
+ + [[ linux-ppc64le == \o\s\x\-\a\r\m\6\4 ]]
+ + mkdir build
+ + cd build
+ + cmake -DCMAKE_AR=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-ld -DCMAKE_STRIP=$BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-strip -DCMAKE_BUILD_TYPE=Release -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY '-DCMAKE_FIND_ROOT_PATH=$PREFIX;$BUILD_PREFIX/powerpc64le-conda-linux-gnu/sysroot' -DCMAKE_INSTALL_PREFIX=$PREFIX -DCMAKE_INSTALL_LIBDIR=lib '-DCMAKE_PROGRAM_PATH=$BUILD_PREFIX/bin;$PREFIX/bin' -DCMAKE_POLICY_DEFAULT_CMP0094=NEW -GNinja -DHAVE_RULES=ON -DUSE_MATCHCOMPILER=ON -DFILESDIR=$PREFIX/share/Cppcheck -DUSE_MATCHCOMPILER=ON -DUSE_BUNDLED_TINYXML2=OFF -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON $SRC_DIR
+ -- The CXX compiler identification is GNU 15.3.0
+ -- Detecting CXX compiler ABI info
+ -- Detecting CXX compiler ABI info - done
+ -- Check for working CXX compiler: $BUILD_PREFIX/bin/powerpc64le-conda-linux-gnu-c++ - skipped
+ -- Detecting CXX compile features
+ -- Detecting CXX compile features - done
+ CMake Error at cmake/findDependencies.cmake:32 (message):
+   pcre2 dependency for RULES has not been found
+ Call Stack (most recent call first):
+ -- Configuring incomplete, errors occurred!
+   CMakeLists.txt:24 (include)
+ × error Script failed with status 1
+ × error 
+ × error Script execution failed.
+ × error 
+ × error   Work directory: /home/conda/feedstock_root/build_artifacts/bld/rattler-build_cppcheck_h24b5f70_1796996974/work
+ × error   Prefix: /home/conda/feedstock_root/build_artifacts/bld/rattler-build_cppcheck_h24b5f70_1796996974/host_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh
+ × error   Build prefix: /home/conda/feedstock_root/build_artifacts/bld/rattler-build_cppcheck_h24b5f70_1796996974/build_env
+ × error 
+ × error To run the script manually, use the following command:
+ × error 
+ × error   cd "/home/conda/feedstock_root/build_artifacts/bld/rattler-build_cppcheck_h24b5f70_1796996974/work" && ./conda_build.sh
+ × error 
+ × error To run commands interactively in the build environment:
+ × error 
+ × error   cd "/home/conda/feedstock_root/build_artifacts/bld/rattler-build_cppcheck_h24b5f70_1796996974/work" && source build_env.sh
+Error:   × Script failed to execute
+
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Run docker build
+##[section]Starting: Checkout conda-forge/cppcheck-feedstock@refs/pull/117/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: conda-forge/cppcheck-feedstock (GitHub)
+##[section]Finishing: Checkout conda-forge/cppcheck-feedstock@refs/pull/117/merge to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 2 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: linux linux_ppc64le_python3.11.____cpython

@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0058",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "runtime-coreclr libraries-jitstress",
+ "build_id": 1742463,
+ "job_name": "Monitor Helix Jobs",
+ "failed_step": "Monitor Helix Jobs",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742463",
+ "commit_sha": "d8194b53424c5ec66f94584b04226221fe5920fe",
+ "finished_at": "2026-12-21T13:22:32.9630958Z",
+ "agent_os": "linux",
+ "log_sha256": "9c5830e0254bf6041a469c0d997d00f166cb8bb7b7b034bcf46eb8e008b53550",
+ "log_line_count": 17998,
+ "issues": [
+  "Failed to process test results for work item 'Microsoft.Extensions.DependencyInjection.ExternalContainers.Tests' in job 'windows-x64 Release - windows.amd64.open.rt (9a02ef0b-dd22-414b-b808-2f87dc7339ef)'. The Helix job remains untagged so a later monitor invocation can replay it.",
+  "Failed to process test results for work item 'System.Security.Cryptography.Tests' in job 'windows-x86 Release - windows.10.amd64.open.rt (7be8a34e-29c0-491c-8d0a-33f5e9fd5a80)'. The Helix job remains untagged so a later monitor invocation can replay it.",
+  "Failed to process test results for work item 'System.Text.Json.Tests' in job 'windows-x86 Release - windows.10.amd64.open.rt (285c3ce1-d3ed-41c6-aa66-d31c3714f793)'. The Helix job remains untagged so a later monitor invocation can replay it.",
+  "Failed to process test results for work item 'System.Text.Json.Tests' in job 'windows-x86 Release - windows.10.amd64.open.rt (7be8a34e-29c0-491c-8d0a-33f5e9fd5a80)'. The Helix job remains untagged so a later monitor invocation can replay it.",
+  "Failed to process test results for work item 'System.Threading.Overlapped.Tests' in job 'windows-x86 Release - windows.10.amd64.open.rt (7f3799ec-187b-4759-8706-17473e2a21db)'. The Helix job remains untagged so a later monitor invocation can replay it."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9011"
+}

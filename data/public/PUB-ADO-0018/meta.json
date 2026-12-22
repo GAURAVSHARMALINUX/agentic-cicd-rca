@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0018",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-tools",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "tools - azsdk-cli - ci",
+ "build_id": 7202059,
+ "job_name": "Test_Linux",
+ "failed_step": "Test",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7202059",
+ "commit_sha": "5620efb71398afdfe6f1d3cc4fff310bfbf5d272",
+ "finished_at": "2026-12-18T16:35:31.0745541Z",
+ "agent_os": "linux",
+ "log_sha256": "90c78a7f8339a2af805a1264b70d51feeee1b012aca60eccd620e8e3db63ebce",
+ "log_line_count": 4071,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0035"
+}

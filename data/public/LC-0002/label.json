@@ -1,0 +1,54 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "LC-0002",
+ "source": "logchunks",
+ "run": {
+  "project": "redox-os/redox",
+  "job_name": "travis-ci job",
+  "failed_step": "(unknown)",
+  "log_sha256": "aad6f630ce281b7aff76529553b72028b2c13201a9777735294758f60d942873",
+  "log_line_count": 3797,
+  "agent_os": "linux",
+  "run_url": "https://zenodo.org/records/3632351"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "The package server returns 404 for shellstorm.sig, so the installer panics and 'make travis' fails.",
+ "suggested_fix": "Publish the missing package signature or drop shellstorm from the package list.",
+ "evidence": [
+  {
+   "line_start": 3765,
+   "line_end": 3765,
+   "role": "cause",
+   "text": "* Failure 404 Not Found"
+  },
+  {
+   "line_start": 3766,
+   "line_end": 3766,
+   "role": "context",
+   "text": "thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: Custom { kind: NotFound, error: StringError(\"https://static.redox-os.org/pkg/x86_64-unknown-redox/shellstorm.sig not found\") }', libcore/result.rs:945:5"
+  },
+  {
+   "line_start": 3774,
+   "line_end": 3774,
+   "role": "symptom",
+   "text": "\u001b[31;1mThe command \"make clean && make travis\" exited with 2.\u001b[0m"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement",
+  "reference": "LogChunks chunk for build 357884038"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

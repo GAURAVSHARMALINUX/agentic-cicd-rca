@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0030",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "runtime-coreclr libraries-pgo",
+ "build_id": 1741488,
+ "job_name": "Monitor Helix Jobs",
+ "failed_step": "Monitor Helix Jobs",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1741488",
+ "commit_sha": "e5b08ac13dd7eb3331d60c3d603547980f4ab67d",
+ "finished_at": "2026-12-20T17:50:23.6627506Z",
+ "agent_os": "linux",
+ "log_sha256": "7d35a60c3fec8257229f102a9fadcce40e8bdf76e3bf9f7de8611716418c5030",
+ "log_line_count": 18078,
+ "issues": [
+  "Failed to process test results for work item 'System.Text.RegularExpressions.Tests' in job 'linux-arm64 Release - azurelinux.4.arm64.open (d10f6bc0-8067-47ca-8942-473e2eff00fd)'. The Helix job remains untagged so a later monitor invocation can replay it.",
+  "Failed to process test results for work item 'System.Private.Xml.Tests' in job 'linux-x64 Release - azurelinux.4.amd64.open (00ce5a26-9e9e-466b-bf46-421747c2077f)'. The Helix job remains untagged so a later monitor invocation can replay it.",
+  "Failed to process test results for work item 'System.Diagnostics.DiagnosticSource.Tests' in job 'linux-x64 Release - azurelinux.4.amd64.open (97360b14-34cc-45a1-98e5-035ecf52075b)'. The Helix job remains untagged so a later monitor invocation can replay it.",
+  "Failed to process test results for work item 'System.Diagnostics.DiagnosticSource.Tests' in job 'linux-x64 Release - azurelinux.4.amd64.open (94b8e97d-69a2-4dfc-81c1-9baf79e5311b)'. The Helix job remains untagged so a later monitor invocation can replay it.",
+  "Failed to process test results for work item 'System.Private.Xml.Tests' in job 'linux-x64 Release - azurelinux.4.amd64.open (97360b14-34cc-45a1-98e5-035ecf52075b)'. The Helix job remains untagged so a later monitor invocation can replay it."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9012"
+}

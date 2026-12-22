@@ -1,0 +1,1968 @@
+##[section]Starting: linux-ppc64le Release CoreCLR_Bootstrapped
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 399'
+Agent machine name: '73a04265c000001'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.3
+Interactive Mode: True
+Request Id: bb689639-f0e6-4006-ad85-acddb3e401f5
+Pool Name: NetCore-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Downloading task: CopyFiles (2.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Initialize containers
+DockerActionRetries variable value: True
+##[command]/bin/docker version --format '{{.Server.APIVersion}}'
+'1.44'
+Docker daemon API version: '1.44'
+##[command]/bin/docker version --format '{{.Client.APIVersion}}'
+'1.44'
+Docker client API version: '1.44'
+##[command]/bin/docker ps --all --quiet --no-trunc --filter "label=4984f8"
+##[command]/bin/docker network prune --force --filter "label=4984f8"
+Pulling container image: mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-cross-ppc64le@sha256:3163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450
+DockerActionRetries variable value: True
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-cross-ppc64le@sha256:3163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450
+mcr.microsoft.com/dotnet-buildtools/prereqs@sha256:3163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450: Pulling from dotnet-buildtools/prereqs
+936842d9db9f: Pulling fs layer
+c7102e847af8: Pulling fs layer
+499c236eace1: Pulling fs layer
+56024b7157cd: Pulling fs layer
+7518d272e8fb: Pulling fs layer
+f4415d185c3b: Pulling fs layer
+89bf07077c7a: Pulling fs layer
+c766b86c9720: Pulling fs layer
+56024b7157cd: Waiting
+7518d272e8fb: Waiting
+f4415d185c3b: Waiting
+89bf07077c7a: Waiting
+c766b86c9720: Waiting
+499c236eace1: Verifying Checksum
+499c236eace1: Download complete
+936842d9db9f: Verifying Checksum
+936842d9db9f: Download complete
+7518d272e8fb: Verifying Checksum
+7518d272e8fb: Download complete
+f4415d185c3b: Verifying Checksum
+f4415d185c3b: Download complete
+56024b7157cd: Verifying Checksum
+56024b7157cd: Download complete
+c7102e847af8: Verifying Checksum
+c7102e847af8: Download complete
+936842d9db9f: Pull complete
+c766b86c9720: Verifying Checksum
+c766b86c9720: Download complete
+89bf07077c7a: Verifying Checksum
+89bf07077c7a: Download complete
+c7102e847af8: Pull complete
+499c236eace1: Pull complete
+56024b7157cd: Pull complete
+7518d272e8fb: Pull complete
+f4415d185c3b: Pull complete
+89bf07077c7a: Pull complete
+c766b86c9720: Pull complete
+Digest: sha256:3163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450
+Status: Downloaded newer image for mcr.microsoft.com/dotnet-buildtools/prereqs@sha256:3163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450
+mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-cross-ppc64le@sha256:3163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450
+Final exit code for Docker pull: 0
+##[command]/bin/docker info -f "{{range .Plugins.Network}}{{println .}}{{end}}"
+bridge
+host
+ipvlan
+macvlan
+null
+overlay
+##[command]/bin/docker network create --label 4984f8 vsts_network_c3854e14083f44dd9479f99e851668c9
+753b11586df5d58654784e2ad3855b39a6cba30bd6144369d23df6fcc0793f33
+##[command]/bin/docker inspect --format="{{index .Config.Labels \"com.azure.dev.pipelines.agent.handler.node.path\"}}" mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-cross-ppc64le@sha256:3163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450
+Creating Docker container...
+##[command]/bin/docker create --name linux_ppc64le_mcrmicrosoftcomdotnetbuildtoolsprereqsazurelinux40net120crossppc64lesha2563163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450_97cea5 --label 4984f8 --network vsts_network_c3854e14083f44dd9479f99e851668c9  -e "ROOTFS_DIR=/crossrootfs/ppc64le" -v "/mnt/vss/_work/1":"/__w/1" -v "/mnt/vss/_work/_temp":"/__w/_temp" -v "/mnt/vss/_work/_tasks":"/__w/_tasks" -v "/mnt/vss/_work/_tool":"/__t" -v "/usr/local/vss-agent/5.282.0/externals":"/__a/externals":ro -v "/mnt/vss/_work/.taskkey":"/__w/.taskkey" mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-cross-ppc64le@sha256:3163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450 bash -c "sleep infinity"
+485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0
+Starting Docker container...
+DockerActionRetries variable value: True
+##[command]/bin/docker start 485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0
+485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0
+Final exit code for Docker start: 0
+Container started successfully
+##[command]/bin/docker ps --all --filter id=485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 Up Less than a second
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 bash -c "/__a/externals/node24/bin/node --version"
+[Container] Selected Node version: Node24 (Strategy: Node24Strategy)
+Container node selection: Node24 - Node24 available in container via UseNode24ToStartContainer knob
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 sh -c "command -v bash"
+##[command]whoami 
+cloudtest
+##[command]id -u cloudtest
+2001
+##[command]id -g cloudtest
+2001
+##[command]id -gn cloudtest
+cloudtest
+Try to create a user with UID '2001' inside the container.
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 bash -c "getent passwd 2001 | cut -d: -f1 "
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 bash -c "if [[ -e '/etc/alpine-release' ]]; then echo 'Alpine-based image detected.'; fi"
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 useradd -m -u 2001 cloudtest_azpcontainer
+Grant user 'cloudtest_azpcontainer' SUDO privilege and allow it run any command without authentication.
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 groupadd azure_pipelines_sudo
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 usermod -a -G azure_pipelines_sudo cloudtest_azpcontainer
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 su -c "echo '%azure_pipelines_sudo ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers"
+##[command]/bin/docker exec  485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0 bash -c "/__a/externals/node24/bin/node -v"
+Container startup completed successfully
+##[section]Finishing: Initialize containers
+##[section]Starting: Checkout dotnet/runtime@main to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/runtime (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/runtime
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/runtime.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=20  +ed5178e2e200b3a083d37757e93b8cbc28f458d9:refs/remotes/origin/ed5178e2e200b3a083d37757e93b8cbc28f458d9
+remote: Enumerating objects: 64295, done.        
+remote: Counting objects:   0% (1/64295)        
+remote: Counting objects:   1% (643/64295)        
+remote: Counting objects:   2% (1286/64295)        
+remote: Counting objects:   3% (1929/64295)        
+remote: Counting objects:   4% (2572/64295)        
+remote: Counting objects:   5% (3215/64295)        
+remote: Counting objects:   6% (3858/64295)        
+remote: Counting objects:   7% (4501/64295)        
+remote: Counting objects:   8% (5144/64295)        
+remote: Counting objects:   9% (5787/64295)        
+remote: Counting objects:  10% (6430/64295)        
+remote: Counting objects:  11% (7073/64295)        
+remote: Counting objects:  12% (7716/64295)        
+remote: Counting objects:  13% (8359/64295)        
+remote: Counting objects:  14% (9002/64295)        
+remote: Counting objects:  15% (9645/64295)        
+remote: Counting objects:  16% (10288/64295)        
+remote: Counting objects:  17% (10931/64295)        
+remote: Counting objects:  18% (11574/64295)        
+remote: Counting objects:  19% (12217/64295)        
+remote: Counting objects:  20% (12859/64295)        
+remote: Counting objects:  21% (13502/64295)        
+remote: Counting objects:  22% (14145/64295)        
+remote: Counting objects:  23% (14788/64295)        
+remote: Counting objects:  24% (15431/64295)        
+remote: Counting objects:  25% (16074/64295)        
+remote: Counting objects:  26% (16717/64295)        
+remote: Counting objects:  27% (17360/64295)        
+remote: Counting objects:  28% (18003/64295)        
+remote: Counting objects:  29% (18646/64295)        
+remote: Counting objects:  30% (19289/64295)        
+remote: Counting objects:  31% (19932/64295)        
+remote: Counting objects:  32% (20575/64295)        
+remote: Counting objects:  33% (21218/64295)        
+remote: Counting objects:  34% (21861/64295)        
+remote: Counting objects:  35% (22504/64295)        
+remote: Counting objects:  36% (23147/64295)        
+remote: Counting objects:  37% (23790/64295)        
+remote: Counting objects:  38% (24433/64295)        
+remote: Counting objects:  39% (25076/64295)        
+remote: Counting objects:  40% (25718/64295)        
+remote: Counting objects:  41% (26361/64295)        
+remote: Counting objects:  42% (27004/64295)        
+remote: Counting objects:  43% (27647/64295)        
+remote: Counting objects:  44% (28290/64295)        
+remote: Counting objects:  45% (28933/64295)        
+remote: Counting objects:  46% (29576/64295)        
+remote: Counting objects:  47% (30219/64295)        
+remote: Counting objects:  48% (30862/64295)        
+remote: Counting objects:  49% (31505/64295)        
+remote: Counting objects:  50% (32148/64295)        
+remote: Counting objects:  51% (32791/64295)        
+remote: Counting objects:  52% (33434/64295)        
+remote: Counting objects:  53% (34077/64295)        
+remote: Counting objects:  54% (34720/64295)        
+remote: Counting objects:  55% (35363/64295)        
+remote: Counting objects:  56% (36006/64295)        
+remote: Counting objects:  57% (36649/64295)        
+remote: Counting objects:  58% (37292/64295)        
+remote: Counting objects:  59% (37935/64295)        
+remote: Counting objects:  60% (38577/64295)        
+remote: Counting objects:  61% (39220/64295)        
+remote: Counting objects:  62% (39863/64295)        
+remote: Counting objects:  63% (40506/64295)        
+remote: Counting objects:  64% (41149/64295)        
+remote: Counting objects:  65% (41792/64295)        
+remote: Counting objects:  66% (42435/64295)        
+remote: Counting objects:  67% (43078/64295)        
+remote: Counting objects:  68% (43721/64295)        
+remote: Counting objects:  69% (44364/64295)        
+remote: Counting objects:  70% (45007/64295)        
+remote: Counting objects:  71% (45650/64295)        
+remote: Counting objects:  72% (46293/64295)        
+remote: Counting objects:  73% (46936/64295)        
+remote: Counting objects:  74% (47579/64295)        
+remote: Counting objects:  75% (48222/64295)        
+remote: Counting objects:  76% (48865/64295)        
+remote: Counting objects:  77% (49508/64295)        
+remote: Counting objects:  78% (50151/64295)        
+remote: Counting objects:  79% (50794/64295)        
+remote: Counting objects:  80% (51436/64295)        
+remote: Counting objects:  81% (52079/64295)        
+remote: Counting objects:  82% (52722/64295)        
+remote: Counting objects:  83% (53365/64295)        
+remote: Counting objects:  84% (54008/64295)        
+remote: Counting objects:  85% (54651/64295)        
+remote: Counting objects:  86% (55294/64295)        
+remote: Counting objects:  87% (55937/64295)        
+remote: Counting objects:  88% (56580/64295)        
+remote: Counting objects:  89% (57223/64295)        
+remote: Counting objects:  90% (57866/64295)        
+remote: Counting objects:  91% (58509/64295)        
+remote: Counting objects:  92% (59152/64295)        
+remote: Counting objects:  93% (59795/64295)        
+remote: Counting objects:  94% (60438/64295)        
+remote: Counting objects:  95% (61081/64295)        
+remote: Counting objects:  96% (61724/64295)        
+remote: Counting objects:  97% (62367/64295)        
+remote: Counting objects:  98% (63010/64295)        
+remote: Counting objects:  99% (63653/64295)        
+remote: Counting objects: 100% (64295/64295)        
+remote: Counting objects: 100% (64295/64295), done.        
+remote: Compressing objects:   0% (1/41637)        
+remote: Compressing objects:   1% (417/41637)        
+remote: Compressing objects:   2% (833/41637)        
+remote: Compressing objects:   3% (1250/41637)        
+remote: Compressing objects:   4% (1666/41637)        
+remote: Compressing objects:   4% (2060/41637)        
+remote: Compressing objects:   5% (2082/41637)        
+remote: Compressing objects:   6% (2499/41637)        
+remote: Compressing objects:   7% (2915/41637)        
+remote: Compressing objects:   8% (3331/41637)        
+remote: Compressing objects:   9% (3748/41637)        
+remote: Compressing objects:  10% (4164/41637)        
+remote: Compressing objects:  11% (4581/41637)        
+remote: Compressing objects:  11% (4931/41637)        
+remote: Compressing objects:  12% (4997/41637)        
+remote: Compressing objects:  13% (5413/41637)        
+remote: Compressing objects:  14% (5830/41637)        
+remote: Compressing objects:  15% (6246/41637)        
+remote: Compressing objects:  16% (6662/41637)        
+remote: Compressing objects:  17% (7079/41637)        
+remote: Compressing objects:  18% (7495/41637)        
+remote: Compressing objects:  18% (7551/41637)        
+remote: Compressing objects:  19% (7912/41637)        
+remote: Compressing objects:  20% (8328/41637)        
+remote: Compressing objects:  21% (8744/41637)        
+remote: Compressing objects:  22% (9161/41637)        
+remote: Compressing objects:  23% (9577/41637)        
+remote: Compressing objects:  24% (9993/41637)        
+remote: Compressing objects:  25% (10410/41637)        
+remote: Compressing objects:  26% (10826/41637)        
+remote: Compressing objects:  27% (11242/41637)        
+remote: Compressing objects:  27% (11650/41637)        
+remote: Compressing objects:  28% (11659/41637)        
+remote: Compressing objects:  29% (12075/41637)        
+remote: Compressing objects:  30% (12492/41637)        
+remote: Compressing objects:  31% (12908/41637)        
+remote: Compressing objects:  32% (13324/41637)        
+remote: Compressing objects:  33% (13741/41637)        
+remote: Compressing objects:  34% (14157/41637)        
+remote: Compressing objects:  35% (14573/41637)        
+remote: Compressing objects:  36% (14990/41637)        
+remote: Compressing objects:  37% (15406/41637)        
+remote: Compressing objects:  37% (15708/41637)        
+remote: Compressing objects:  38% (15823/41637)        
+remote: Compressing objects:  39% (16239/41637)        
+remote: Compressing objects:  40% (16655/41637)        
+remote: Compressing objects:  41% (17072/41637)        
+remote: Compressing objects:  42% (17488/41637)        
+remote: Compressing objects:  43% (17904/41637)        
+remote: Compressing objects:  44% (18321/41637)        
+remote: Compressing objects:  45% (18737/41637)        
+remote: Compressing objects:  46% (19154/41637)        
+remote: Compressing objects:  47% (19570/41637)        
+remote: Compressing objects:  48% (19986/41637)        
+remote: Compressing objects:  49% (20403/41637)        
+remote: Compressing objects:  50% (20819/41637)        
+remote: Compressing objects:  51% (21235/41637)        
+remote: Compressing objects:  51% (21367/41637)        
+remote: Compressing objects:  52% (21652/41637)        
+remote: Compressing objects:  53% (22068/41637)        
+remote: Compressing objects:  54% (22484/41637)        
+remote: Compressing objects:  55% (22901/41637)        
+remote: Compressing objects:  56% (23317/41637)        
+remote: Compressing objects:  57% (23734/41637)        
+remote: Compressing objects:  58% (24150/41637)        
+remote: Compressing objects:  59% (24566/41637)        
+remote: Compressing objects:  60% (24983/41637)        
+remote: Compressing objects:  61% (25399/41637)        
+remote: Compressing objects:  61% (25590/41637)        
+remote: Compressing objects:  62% (25815/41637)        
+remote: Compressing objects:  63% (26232/41637)        
+remote: Compressing objects:  64% (26648/41637)        
+remote: Compressing objects:  65% (27065/41637)        
+remote: Compressing objects:  66% (27481/41637)        
+remote: Compressing objects:  67% (27897/41637)        
+remote: Compressing objects:  68% (28314/41637)        
+remote: Compressing objects:  69% (28730/41637)        
+remote: Compressing objects:  70% (29146/41637)        
+remote: Compressing objects:  71% (29563/41637)        
+remote: Compressing objects:  72% (29979/41637)        
+remote: Compressing objects:  73% (30396/41637)        
+remote: Compressing objects:  74% (30812/41637)        
+remote: Compressing objects:  75% (31228/41637)        
+remote: Compressing objects:  76% (31645/41637)        
+remote: Compressing objects:  77% (32061/41637)        
+remote: Compressing objects:  78% (32477/41637)        
+remote: Compressing objects:  79% (32894/41637)        
+remote: Compressing objects:  80% (33310/41637)        
+remote: Compressing objects:  81% (33726/41637)        
+remote: Compressing objects:  81% (34065/41637)        
+remote: Compressing objects:  82% (34143/41637)        
+remote: Compressing objects:  83% (34559/41637)        
+remote: Compressing objects:  84% (34976/41637)        
+remote: Compressing objects:  85% (35392/41637)        
+remote: Compressing objects:  86% (35808/41637)        
+remote: Compressing objects:  87% (36225/41637)        
+remote: Compressing objects:  88% (36641/41637)        
+remote: Compressing objects:  89% (37057/41637)        
+remote: Compressing objects:  90% (37474/41637)        
+remote: Compressing objects:  91% (37890/41637)        
+remote: Compressing objects:  92% (38307/41637)        
+remote: Compressing objects:  93% (38723/41637)        
+remote: Compressing objects:  94% (39139/41637)        
+remote: Compressing objects:  95% (39556/41637)        
+remote: Compressing objects:  96% (39972/41637)        
+remote: Compressing objects:  97% (40388/41637)        
+remote: Compressing objects:  98% (40805/41637)        
+remote: Compressing objects:  99% (41221/41637)        
+remote: Compressing objects: 100% (41637/41637)        
+remote: Compressing objects: 100% (41637/41637), done.        
+Receiving objects:   0% (1/64295)
+Receiving objects:   1% (643/64295)
+Receiving objects:   2% (1286/64295)
+Receiving objects:   3% (1929/64295)
+Receiving objects:   4% (2572/64295), 9.63 MiB | 19.25 MiB/s
+Receiving objects:   4% (2704/64295), 13.07 MiB | 13.08 MiB/s
+Receiving objects:   5% (3215/64295), 13.07 MiB | 13.08 MiB/s
+Receiving objects:   6% (3858/64295), 13.07 MiB | 13.08 MiB/s
+Receiving objects:   7% (4501/64295), 16.87 MiB | 11.25 MiB/s
+Receiving objects:   8% (5144/64295), 16.87 MiB | 11.25 MiB/s
+Receiving objects:   9% (5787/64295), 16.87 MiB | 11.25 MiB/s
+Receiving objects:  10% (6430/64295), 16.87 MiB | 11.25 MiB/s
+Receiving objects:  10% (6769/64295), 21.93 MiB | 10.95 MiB/s
+Receiving objects:  11% (7073/64295), 21.93 MiB | 10.95 MiB/s
+Receiving objects:  12% (7716/64295), 21.93 MiB | 10.95 MiB/s
+Receiving objects:  13% (8359/64295), 21.93 MiB | 10.95 MiB/s
+Receiving objects:  14% (9002/64295), 21.93 MiB | 10.95 MiB/s
+Receiving objects:  15% (9645/64295), 21.93 MiB | 10.95 MiB/s
+Receiving objects:  16% (10288/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  17% (10931/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  18% (11574/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  19% (12217/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  20% (12859/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  21% (13502/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  22% (14145/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  23% (14788/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  24% (15431/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  25% (16074/64295), 26.43 MiB | 10.57 MiB/s
+Receiving objects:  25% (16424/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  26% (16717/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  27% (17360/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  28% (18003/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  29% (18646/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  30% (19289/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  31% (19932/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  32% (20575/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  33% (21218/64295), 38.99 MiB | 12.99 MiB/s
+Receiving objects:  34% (21861/64295), 47.40 MiB | 13.53 MiB/s
+Receiving objects:  35% (22504/64295), 47.40 MiB | 13.53 MiB/s
+Receiving objects:  36% (23147/64295), 47.40 MiB | 13.53 MiB/s
+Receiving objects:  37% (23790/64295), 47.40 MiB | 13.53 MiB/s
+Receiving objects:  38% (24433/64295), 47.40 MiB | 13.53 MiB/s
+Receiving objects:  38% (24512/64295), 47.40 MiB | 13.53 MiB/s
+Receiving objects:  39% (25076/64295), 52.73 MiB | 13.17 MiB/s
+Receiving objects:  40% (25718/64295), 52.73 MiB | 13.17 MiB/s
+Receiving objects:  41% (26361/64295), 52.73 MiB | 13.17 MiB/s
+Receiving objects:  42% (27004/64295), 52.73 MiB | 13.17 MiB/s
+Receiving objects:  43% (27647/64295), 52.73 MiB | 13.17 MiB/s
+Receiving objects:  44% (28290/64295), 52.73 MiB | 13.17 MiB/s
+Receiving objects:  45% (28933/64295), 52.73 MiB | 13.17 MiB/s
+Receiving objects:  46% (29576/64295), 52.73 MiB | 13.17 MiB/s
+Receiving objects:  47% (30219/64295), 59.90 MiB | 13.28 MiB/s
+Receiving objects:  48% (30862/64295), 59.90 MiB | 13.28 MiB/s
+Receiving objects:  49% (31505/64295), 59.90 MiB | 13.28 MiB/s
+Receiving objects:  50% (32148/64295), 59.90 MiB | 13.28 MiB/s
+Receiving objects:  51% (32791/64295), 59.90 MiB | 13.28 MiB/s
+Receiving objects:  52% (33434/64295), 59.90 MiB | 13.28 MiB/s
+Receiving objects:  53% (34077/64295), 59.90 MiB | 13.28 MiB/s
+Receiving objects:  53% (34145/64295), 59.90 MiB | 13.28 MiB/s
+Receiving objects:  54% (34720/64295), 67.73 MiB | 12.89 MiB/s
+Receiving objects:  55% (35363/64295), 67.73 MiB | 12.89 MiB/s
+Receiving objects:  56% (36006/64295), 67.73 MiB | 12.89 MiB/s
+Receiving objects:  57% (36649/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  58% (37292/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  59% (37935/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  60% (38577/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  61% (39220/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  62% (39863/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  63% (40506/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  64% (41149/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  64% (41463/64295), 73.14 MiB | 13.32 MiB/s
+Receiving objects:  65% (41792/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  66% (42435/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  67% (43078/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  68% (43721/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  69% (44364/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  70% (45007/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  71% (45650/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  72% (46293/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  73% (46936/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  74% (47579/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  75% (48222/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  76% (48865/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  77% (49508/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  78% (50151/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  79% (50794/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  80% (51436/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  81% (52079/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  82% (52722/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  83% (53365/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  84% (54008/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  85% (54651/64295), 80.95 MiB | 14.21 MiB/s
+Receiving objects:  86% (55294/64295), 89.68 MiB | 14.86 MiB/s
+Receiving objects:  86% (55296/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  87% (55937/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  88% (56580/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  89% (57223/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  90% (57866/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  91% (58509/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  92% (59152/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  93% (59795/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  94% (60438/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  95% (61081/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  96% (61724/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  97% (62367/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  98% (63010/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects:  99% (63653/64295), 90.64 MiB | 13.43 MiB/s
+remote: Total 64295 (delta 22658), reused 48163 (delta 19999), pack-reused 0 (from 0)        
+Receiving objects: 100% (64295/64295), 90.64 MiB | 13.43 MiB/s
+Receiving objects: 100% (64295/64295), 97.02 MiB | 12.57 MiB/s, done.
+Resolving deltas:   0% (0/22658)
+Resolving deltas:   1% (227/22658)
+Resolving deltas:   2% (454/22658)
+Resolving deltas:   3% (680/22658)
+Resolving deltas:   4% (907/22658)
+Resolving deltas:   5% (1134/22658)
+Resolving deltas:   6% (1360/22658)
+Resolving deltas:   7% (1587/22658)
+Resolving deltas:   8% (1813/22658)
+Resolving deltas:   9% (2040/22658)
+Resolving deltas:  10% (2266/22658)
+Resolving deltas:  11% (2494/22658)
+Resolving deltas:  12% (2719/22658)
+Resolving deltas:  13% (2946/22658)
+Resolving deltas:  14% (3173/22658)
+Resolving deltas:  15% (3399/22658)
+Resolving deltas:  16% (3626/22658)
+Resolving deltas:  17% (3853/22658)
+Resolving deltas:  18% (4079/22658)
+Resolving deltas:  19% (4306/22658)
+Resolving deltas:  20% (4532/22658)
+Resolving deltas:  21% (4759/22658)
+Resolving deltas:  22% (4985/22658)
+Resolving deltas:  23% (5212/22658)
+Resolving deltas:  24% (5439/22658)
+Resolving deltas:  25% (5665/22658)
+Resolving deltas:  26% (5892/22658)
+Resolving deltas:  27% (6118/22658)
+Resolving deltas:  28% (6345/22658)
+Resolving deltas:  29% (6571/22658)
+Resolving deltas:  30% (6798/22658)
+Resolving deltas:  31% (7025/22658)
+Resolving deltas:  32% (7251/22658)
+Resolving deltas:  33% (7478/22658)
+Resolving deltas:  34% (7704/22658)
+Resolving deltas:  35% (7931/22658)
+Resolving deltas:  36% (8157/22658)
+Resolving deltas:  37% (8384/22658)
+Resolving deltas:  38% (8611/22658)
+Resolving deltas:  39% (8837/22658)
+Resolving deltas:  40% (9064/22658)
+Resolving deltas:  41% (9290/22658)
+Resolving deltas:  42% (9517/22658)
+Resolving deltas:  43% (9744/22658)
+Resolving deltas:  44% (9970/22658)
+Resolving deltas:  45% (10197/22658)
+Resolving deltas:  46% (10423/22658)
+Resolving deltas:  47% (10650/22658)
+Resolving deltas:  48% (10876/22658)
+Resolving deltas:  49% (11104/22658)
+Resolving deltas:  50% (11329/22658)
+Resolving deltas:  51% (11557/22658)
+Resolving deltas:  52% (11783/22658)
+Resolving deltas:  53% (12009/22658)
+Resolving deltas:  54% (12236/22658)
+Resolving deltas:  55% (12462/22658)
+Resolving deltas:  56% (12691/22658)
+Resolving deltas:  57% (12917/22658)
+Resolving deltas:  58% (13142/22658)
+Resolving deltas:  59% (13369/22658)
+Resolving deltas:  60% (13595/22658)
+Resolving deltas:  61% (13822/22658)
+Resolving deltas:  62% (14048/22658)
+Resolving deltas:  63% (14275/22658)
+Resolving deltas:  64% (14502/22658)
+Resolving deltas:  65% (14728/22658)
+Resolving deltas:  66% (14955/22658)
+Resolving deltas:  67% (15181/22658)
+Resolving deltas:  68% (15408/22658)
+Resolving deltas:  69% (15635/22658)
+Resolving deltas:  70% (15861/22658)
+Resolving deltas:  71% (16088/22658)
+Resolving deltas:  72% (16315/22658)
+Resolving deltas:  73% (16541/22658)
+Resolving deltas:  74% (16767/22658)
+Resolving deltas:  75% (16994/22658)
+Resolving deltas:  76% (17221/22658)
+Resolving deltas:  77% (17447/22658)
+Resolving deltas:  78% (17674/22658)
+Resolving deltas:  79% (17900/22658)
+Resolving deltas:  80% (18127/22658)
+Resolving deltas:  81% (18353/22658)
+Resolving deltas:  82% (18580/22658)
+Resolving deltas:  83% (18807/22658)
+Resolving deltas:  84% (19034/22658)
+Resolving deltas:  85% (19260/22658)
+Resolving deltas:  86% (19486/22658)
+Resolving deltas:  87% (19713/22658)
+Resolving deltas:  88% (19940/22658)
+Resolving deltas:  89% (20166/22658)
+Resolving deltas:  90% (20393/22658)
+Resolving deltas:  91% (20619/22658)
+Resolving deltas:  92% (20846/22658)
+Resolving deltas:  93% (21072/22658)
+Resolving deltas:  94% (21299/22658)
+Resolving deltas:  95% (21526/22658)
+Resolving deltas:  96% (21752/22658)
+Resolving deltas:  97% (21979/22658)
+Resolving deltas:  98% (22205/22658)
+Resolving deltas:  99% (22433/22658)
+Resolving deltas: 100% (22658/22658)
+Resolving deltas: 100% (22658/22658), done.
+From https://github.com/dotnet/runtime
+ * [new ref]           <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=20  +ed5178e2e200b3a083d37757e93b8cbc28f458d9
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/dotnet/runtime
+ * branch              ed5178e2e200b3a083d37757e93b8cbc28f458d9 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/origin/ed5178e2e200b3a083d37757e93b8cbc28f458d9
+Updating files:  17% (10023/57913)
+Updating files:  18% (10425/57913)
+Updating files:  19% (11004/57913)
+Updating files:  20% (11583/57913)
+Updating files:  21% (12162/57913)
+Updating files:  22% (12741/57913)
+Updating files:  23% (13320/57913)
+Updating files:  24% (13900/57913)
+Updating files:  25% (14479/57913)
+Updating files:  26% (15058/57913)
+Updating files:  27% (15637/57913)
+Updating files:  28% (16216/57913)
+Updating files:  29% (16795/57913)
+Updating files:  30% (17374/57913)
+Updating files:  31% (17954/57913)
+Updating files:  32% (18533/57913)
+Updating files:  33% (19112/57913)
+Updating files:  34% (19691/57913)
+Updating files:  35% (20270/57913)
+Updating files:  36% (20849/57913)
+Updating files:  37% (21428/57913)
+Updating files:  38% (22007/57913)
+Updating files:  38% (22448/57913)
+Updating files:  39% (22587/57913)
+Updating files:  40% (23166/57913)
+Updating files:  41% (23745/57913)
+Updating files:  42% (24324/57913)
+Updating files:  43% (24903/57913)
+Updating files:  44% (25482/57913)
+Updating files:  45% (26061/57913)
+Updating files:  46% (26640/57913)
+Updating files:  47% (27220/57913)
+Updating files:  48% (27799/57913)
+Updating files:  49% (28378/57913)
+Updating files:  50% (28957/57913)
+Updating files:  51% (29536/57913)
+Updating files:  52% (30115/57913)
+Updating files:  53% (30694/57913)
+Updating files:  54% (31274/57913)
+Updating files:  55% (31853/57913)
+Updating files:  56% (32432/57913)
+Updating files:  57% (33011/57913)
+Updating files:  58% (33590/57913)
+Updating files:  59% (34169/57913)
+Updating files:  60% (34748/57913)
+Updating files:  61% (35327/57913)
+Updating files:  61% (35644/57913)
+Updating files:  62% (35907/57913)
+Updating files:  63% (36486/57913)
+Updating files:  64% (37065/57913)
+Updating files:  65% (37644/57913)
+Updating files:  66% (38223/57913)
+Updating files:  67% (38802/57913)
+Updating files:  68% (39381/57913)
+Updating files:  69% (39960/57913)
+Updating files:  70% (40540/57913)
+Updating files:  71% (41119/57913)
+Updating files:  72% (41698/57913)
+Updating files:  73% (42277/57913)
+Updating files:  74% (42856/57913)
+Updating files:  75% (43435/57913)
+Updating files:  76% (44014/57913)
+Updating files:  77% (44594/57913)
+Updating files:  78% (45173/57913)
+Updating files:  79% (45752/57913)
+Updating files:  80% (46331/57913)
+Updating files:  81% (46910/57913)
+Updating files:  82% (47489/57913)
+Updating files:  83% (48068/57913)
+Updating files:  84% (48647/57913)
+Updating files:  85% (49227/57913)
+Updating files:  86% (49806/57913)
+Updating files:  86% (50113/57913)
+Updating files:  87% (50385/57913)
+Updating files:  88% (50964/57913)
+Updating files:  89% (51543/57913)
+Updating files:  90% (52122/57913)
+Updating files:  91% (52701/57913)
+Updating files:  92% (53280/57913)
+Updating files:  93% (53860/57913)
+Updating files:  94% (54439/57913)
+Updating files:  95% (55018/57913)
+Updating files:  96% (55597/57913)
+Updating files:  97% (56176/57913)
+Updating files:  98% (56755/57913)
+Updating files:  99% (57334/57913)
+Updating files: 100% (57913/57913)
+Updating files: 100% (57913/57913), done.
+Note: switching to 'refs/remotes/origin/ed5178e2e200b3a083d37757e93b8cbc28f458d9'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at ed5178e2 Complete SemaphoreSlim async waiters after releasing the lock (#139637)
+##[section]Finishing: Checkout dotnet/runtime@main to s
+##[section]Starting: Build product
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+/__w/1/s/build.sh -ci -arch ppc64le -os linux -cross -s clr+libs+host+packs -c Release --bootstrap     
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/2de3aaea-8e89-465f-9f9a-efe3e7956f95.sh
+Downloading 'https://builds.dotnet.microsoft.com/dotnet/scripts/v1/dotnet-install.sh'
+  Attempting to install 'sdk v12.0.100-alpha.1.26609.104' from public_location.
+dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: The resource at primary link 'https://builds.dotnet.microsoft.com/dotnet/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz' is not available.
+dotnet-install: Attempting to download using primary link https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: Remote file https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz size is 218670446 bytes.
+dotnet-install: Extracting archive from https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 218670446 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 12.0.100-alpha.1.26609.104
+dotnet-install: Adding to current process PATH: `/__w/1/s/.dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+Downloading package Microsoft.DotNet.Arcade.Sdk, version 12.0.0-beta.26610.125.
+Package 'Microsoft.DotNet.Arcade.Sdk' (12.0.0-beta.26610.125) successfully downloaded to '/__w/1/s//.packages/'.
+
+  Tool 'coverlet.console' (version '6.0.4') was restored. Available commands: coverlet
+  Tool 'dotnet-reportgenerator-globaltool' (version '5.4.3') was restored. Available commands: reportgenerator
+  Tool 'microsoft.dotnet.xharness.cli' (version '11.0.0-prerelease.26611.4') was restored. Available commands: xharness
+  Tool 'microsoft.visualstudio.slngen.tool' (version '12.0.15') was restored. Available commands: slngen
+  Tool 'microsoft.dotnet.helix.jobmonitor' (version '12.0.0-beta.26610.125') was restored. Available commands: dotnet-helix-job-monitor
+  
+  A newer version of tool 'coverlet.console' is available (version '10.1.1'). Consider updating your manifest file.
+  A newer version of tool 'dotnet-reportgenerator-globaltool' is available (version '5.6.3'). Consider updating your manifest file.
+  A newer version of tool 'microsoft.visualstudio.slngen.tool' is available (version '13.0.4'). Consider updating your manifest file.
+  
+  Restore was successful.
+  Determining projects to restore...
+  Restored /__w/1/s/artifacts/toolset/12.0.0-beta.26610.125/Build.proj (in 2.16 sec).
+  Restored /__w/1/s/artifacts/toolset/12.0.0-beta.26610.125/AfterSigning.proj (in 2.16 sec).
+  Restored /__w/1/s/artifacts/toolset/12.0.0-beta.26610.125/AfterSolutionBuild.proj (in 2.16 sec).
+  Determining projects to restore...
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Data.Odbc.csproj (in 1.27 sec).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.CodeDom.csproj (in 1.27 sec).
+  Restored /__w/1/s/src/libraries/shims/stubs/Microsoft.Win32.SystemEvents.csproj (in 1.27 sec).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Configuration.ConfigurationManager.csproj (in 1.27 sec).
+  Restored /__w/1/s/src/libraries/shims/netstandard/src/netstandard.csproj (in 33 ms).
+  Restored /__w/1/s/src/libraries/shims/WindowsBase/src/WindowsBase.csproj (in 454 ms).
+  Restored /__w/1/s/src/libraries/shims/mscorlib/ref/mscorlib.csproj (in 457 ms).
+  Restored /__w/1/s/src/libraries/shims/mscorlib/src/mscorlib.csproj (in 456 ms).
+  Restored /__w/1/s/src/libraries/shims/System/ref/System.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/shims/System/src/System.csproj (in 410 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Xml/src/System.Xml.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Xml.XmlDocument/src/System.Xml.XmlDocument.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Windows/src/System.Windows.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Web/src/System.Web.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/System.ValueTuple/src/System.ValueTuple.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Xml.Serialization/src/System.Xml.Serialization.csproj (in 16 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Threading.Timer/src/System.Threading.Timer.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Threading.Tasks/src/System.Threading.Tasks.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Threading.Tasks.Extensions/src/System.Threading.Tasks.Extensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Text.Encoding/src/System.Text.Encoding.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Xml.Linq/src/System.Xml.Linq.csproj (in 16 ms).
+  Restored /__w/1/s/src/libraries/shims/System.ServiceProcess/src/System.ServiceProcess.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security/src/System.Security.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.SecureString/src/System.Security.SecureString.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Principal/src/System.Security.Principal.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.X509Certificates/src/System.Security.Cryptography.X509Certificates.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Primitives/src/System.Security.Cryptography.Primitives.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Transactions/src/System.Transactions.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.OpenSsl/src/System.Security.Cryptography.OpenSsl.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Encoding/src/System.Security.Cryptography.Encoding.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Csp/src/System.Security.Cryptography.Csp.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.ServiceModel.Web/src/System.ServiceModel.Web.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Algorithms/src/System.Security.Cryptography.Algorithms.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.InteropServices.RuntimeInformation/src/System.Runtime.InteropServices.RuntimeInformation.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Cng/src/System.Security.Cryptography.Cng.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.Extensions/src/System.Runtime.Extensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.Handles/src/System.Runtime.Handles.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.CompilerServices.Unsafe/src/System.Runtime.CompilerServices.Unsafe.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Resources.ResourceManager/src/System.Resources.ResourceManager.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Resources.Reader/src/System.Resources.Reader.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Reflection/src/System.Reflection.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Reflection.Extensions/src/System.Reflection.Extensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Numerics/src/System.Numerics.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO/src/System.IO.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO.UnmanagedMemoryStream/src/System.IO.UnmanagedMemoryStream.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO.FileSystem/src/System.IO.FileSystem.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.Serialization/src/System.Runtime.Serialization.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO.FileSystem.Primitives/src/System.IO.FileSystem.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Globalization/src/System.Globalization.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Globalization.Extensions/src/System.Globalization.Extensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO.Compression.FileSystem/src/System.IO.Compression.FileSystem.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Net.ServicePoint/src/System.Net.ServicePoint.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Globalization.Calendars/src/System.Globalization.Calendars.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Diagnostics.Tools/src/System.Diagnostics.Tools.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Net/src/System.Net.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Diagnostics.Debug/src/System.Diagnostics.Debug.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Dynamic.Runtime/src/System.Dynamic.Runtime.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Data/ref/System.Data.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Drawing/src/System.Drawing.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Configuration/src/System.Configuration.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Data/src/System.Data.csproj (in 20 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit.ILGeneration/src/System.Reflection.Emit.ILGeneration.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit.ILGeneration/ref/System.Reflection.Emit.ILGeneration.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Data.DataSetExtensions/src/System.Data.DataSetExtensions.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Core/src/System.Core.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.DispatchProxy/ref/System.Reflection.DispatchProxy.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.DispatchProxy/src/System.Reflection.DispatchProxy.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Private.Uri/src/System.Private.Uri.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Private.CoreLib/ref/System.Private.CoreLib.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/System.Private.Xml.Linq/src/System.Private.Xml.Linq.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/System.Private.Xml/src/System.Private.Xml.csproj (in 30 ms).
+  Restored /__w/1/s/src/libraries/System.Private.DataContractSerialization/src/System.Private.DataContractSerialization.csproj (in 20 ms).
+  Restored /__w/1/s/src/libraries/System.ObjectModel/src/System.ObjectModel.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.ObjectModel/ref/System.ObjectModel.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Numerics.Vectors/ref/System.Numerics.Vectors.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Numerics.Vectors/src/System.Numerics.Vectors.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebSockets/ref/System.Net.WebSockets.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebSockets.Client/src/System.Net.WebSockets.Client.csproj (in 20 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebSockets/src/System.Net.WebSockets.csproj (in 30 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebSockets.Client/ref/System.Net.WebSockets.Client.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebProxy/ref/System.Net.WebProxy.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebHeaderCollection/src/System.Net.WebHeaderCollection.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebProxy/src/System.Net.WebProxy.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebHeaderCollection/ref/System.Net.WebHeaderCollection.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebClient/ref/System.Net.WebClient.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebClient/src/System.Net.WebClient.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Sockets/ref/System.Net.Sockets.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Sockets/src/System.Net.Sockets.csproj (in 38 ms).
+  Restored /__w/1/s/src/libraries/System.Net.ServerSentEvents/src/System.Net.ServerSentEvents.csproj (in 3.62 sec).
+  Restored /__w/1/s/src/libraries/System.Net.ServerSentEvents/ref/System.Net.ServerSentEvents.csproj (in 3.6 sec).
+  Restored /__w/1/s/src/libraries/System.Net.Security/ref/System.Net.Security.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Security/src/System.Net.Security.csproj (in 39 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Requests/ref/System.Net.Requests.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Requests/src/System.Net.Requests.csproj (in 40 ms).
+  Restored /__w/1/s/src/libraries/System.Private.CoreLib/gen/System.Private.CoreLib.Generators.csproj (in 3.86 sec).
+  Restored /__w/1/s/src/libraries/System.Private.CoreLib/gen/EventSourceGenerator.csproj (in 3.84 sec).
+  Restored /__w/1/s/src/libraries/System.Net.Primitives/ref/System.Net.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Quic/ref/System.Net.Quic.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Ping/ref/System.Net.Ping.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Primitives/src/System.Net.Primitives.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/System.Net.NetworkInformation/ref/System.Net.NetworkInformation.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Quic/src/System.Net.Quic.csproj (in 52 ms).
+  Restored /__w/1/s/src/libraries/System.Net.NameResolution/ref/System.Net.NameResolution.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.NetworkInformation/src/System.Net.NetworkInformation.csproj (in 45 ms).
+  Restored /__w/1/s/src/libraries/System.Net.NameResolution/src/System.Net.NameResolution.csproj (in 30 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Ping/src/System.Net.Ping.csproj (in 56 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Mail/ref/System.Net.Mail.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Net.HttpListener/ref/System.Net.HttpListener.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http/ref/System.Net.Http.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Net.HttpListener/src/System.Net.HttpListener.csproj (in 43 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Mail/src/System.Net.Mail.csproj (in 48 ms).
+  Restored /__w/1/s/src/libraries/System.Memory/src/System.Memory.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Memory/ref/System.Memory.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Linq/src/System.Linq.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Linq/ref/System.Linq.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http/src/System.Net.Http.csproj (in 69 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Queryable/ref/System.Linq.Queryable.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Parallel/src/System.Linq.Parallel.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Parallel/ref/System.Linq.Parallel.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Queryable/src/System.Linq.Queryable.csproj (in 13 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Expressions/ref/System.Linq.Expressions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Expressions/src/System.Linq.Expressions.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.AsyncEnumerable/ref/System.Linq.AsyncEnumerable.csproj (in 149 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http.Json/ref/System.Net.Http.Json.csproj (in 239 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipes/ref/System.IO.Pipes.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipes/src/System.IO.Pipes.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipes.AccessControl/ref/System.IO.Pipes.AccessControl.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipes.AccessControl/src/System.IO.Pipes.AccessControl.csproj (in 13 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipelines/ref/System.IO.Pipelines.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.IO.MemoryMappedFiles/src/System.IO.MemoryMappedFiles.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.IO.MemoryMappedFiles/ref/System.IO.MemoryMappedFiles.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.IO.IsolatedStorage/src/System.IO.IsolatedStorage.csproj (in 19 ms).
+  Restored /__w/1/s/src/libraries/System.IO.IsolatedStorage/ref/System.IO.IsolatedStorage.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.AsyncEnumerable/src/System.Linq.AsyncEnumerable.csproj (in 323 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.Watcher/src/System.IO.FileSystem.Watcher.csproj (in 23 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.Watcher/ref/System.IO.FileSystem.Watcher.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.DriveInfo/ref/System.IO.FileSystem.DriveInfo.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.DriveInfo/src/System.IO.FileSystem.DriveInfo.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http.Json/src/System.Net.Http.Json.csproj (in 418 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.AccessControl/src/System.IO.FileSystem.AccessControl.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.AccessControl/ref/System.IO.FileSystem.AccessControl.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipelines/src/System.IO.Pipelines.csproj (in 163 ms).
+  Restored /__w/1/s/src/tools/illink/src/ILLink.RoslynAnalyzer/ILLink.RoslynAnalyzer.csproj (in 115 ms).
+  Restored /__w/1/s/src/tools/illink/src/linker/ref/Mono.Linker.csproj (in 154 ms).
+  Restored /__w/1/s/src/tools/illink/src/linker/Mono.Linker.csproj (in 308 ms).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator.Tasks/Microsoft.DotNet.HotReload.Utils.Generator.Tasks.csproj (in 264 ms).
+  Restored /__w/1/s/src/tools/illink/src/ILLink.Tasks/ILLink.Tasks.csproj (in 1.18 sec).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator.Data/Microsoft.DotNet.HotReload.Utils.Generator.Data.csproj (in 1 ms).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator/Microsoft.DotNet.HotReload.Utils.Generator.csproj (in 2.49 sec).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator.BuildTool/Microsoft.DotNet.HotReload.Utils.Generator.BuildTool.csproj (in 1.45 sec).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator.Frontend/Microsoft.DotNet.HotReload.Utils.Generator.Frontend.csproj (in 2.06 sec).
+  Restored /__w/1/s/src/tasks/tasks.proj (in 2 ms).
+  Restored /__w/1/s/src/tasks/installer.tasks/installer.tasks.csproj (in 2 ms).
+  Restored /__w/1/s/src/tasks/HelixTestTasks/HelixTestTasks.csproj (in 3 ms).
+  Restored /__w/1/s/src/tasks/Crossgen2Tasks/Crossgen2Tasks.csproj (in 2 ms).
+  Restored /__w/1/s/src/tools/illink/src/ILLink.CodeFix/ILLink.CodeFixProvider.csproj (in 2.53 sec).
+  Restored /__w/1/s/src/native/corehost/corehost.proj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Windows.Extensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.ServiceModel.Syndication.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.ServiceProcess.ServiceController.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Security.Permissions.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Security.Cryptography.Xml.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Security.Cryptography.Pkcs.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Security.Cryptography.ProtectedData.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Runtime.Serialization.Schema.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.IO.Ports.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.IO.Packaging.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Diagnostics.PerformanceCounter.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Diagnostics.EventLog.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Data.SqlClient.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Data.OleDb.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Drawing.Common.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Buffers/src/System.Buffers.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.AppContext/src/System.AppContext.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/sfx.proj (in 1 ms).
+  Restored /__w/1/s/src/libraries/sfx-src.proj (in 1 ms).
+  Restored /__w/1/s/src/libraries/sfx-gen.proj (in 2 ms).
+  Restored /__w/1/s/src/libraries/pretest.proj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/Microsoft.VisualBasic/src/Microsoft.VisualBasic.csproj (in 35 ms).
+  Restored /__w/1/s/src/libraries/shims/System.ComponentModel.DataAnnotations/src/System.ComponentModel.DataAnnotations.csproj (in 44 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XmlSerializer/ref/System.Xml.XmlSerializer.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XmlSerializer/src/System.Xml.XmlSerializer.csproj (in 32 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XPath/ref/System.Xml.XPath.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XPath/src/System.Xml.XPath.csproj (in 44 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XPath.XDocument/ref/System.Xml.XPath.XDocument.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XPath.XDocument/src/System.Xml.XPath.XDocument.csproj (in 41 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XDocument/ref/System.Xml.XDocument.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/sfx-finish.proj (in 257 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.ReaderWriter/ref/System.Xml.ReaderWriter.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Web.HttpUtility/src/System.Web.HttpUtility.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Web.HttpUtility/ref/System.Web.HttpUtility.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XDocument/src/System.Xml.XDocument.csproj (in 43 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.ReaderWriter/src/System.Xml.ReaderWriter.csproj (in 31 ms).
+  Restored /__w/1/s/src/libraries/System.Threading/src/System.Threading.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/<HOST>/ref/<HOST>.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading/ref/System.Threading.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.ThreadPool/src/System.Threading.ThreadPool.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.ThreadPool/ref/System.Threading.ThreadPool.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Thread/src/System.Threading.Thread.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/externals.csproj (in 303 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Thread/ref/System.Threading.Thread.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Tasks.Parallel/ref/System.Threading.Tasks.Parallel.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Tasks.Parallel/src/System.Threading.Tasks.Parallel.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Overlapped/src/System.Threading.Overlapped.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Overlapped/ref/System.Threading.Overlapped.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/<HOST>/src/<HOST>.csproj (in 62 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Tasks.Dataflow/ref/System.Threading.Tasks.Dataflow.csproj (in 312 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Channels/ref/System.Threading.Channels.csproj (in 247 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Channels/src/System.Threading.Channels.csproj (in 290 ms).
+  Restored /__w/1/s/src/libraries/System.Text.RegularExpressions/src/System.Text.RegularExpressions.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/System.Text.RegularExpressions/ref/System.Text.RegularExpressions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.AccessControl/ref/System.Threading.AccessControl.csproj (in 162 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Tasks.Dataflow/src/System.Threading.Tasks.Dataflow.csproj (in 600 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.AccessControl/src/System.Threading.AccessControl.csproj (in 287 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/ref/System.Text.Json.csproj (in 20 ms).
+  Restored /__w/1/s/src/libraries/System.Text.RegularExpressions/gen/System.Text.RegularExpressions.Generator.csproj (in 283 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/src/System.Text.Json.csproj (in 241 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encodings.Web/src/System.Text.Encodings.Web.csproj (in 166 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encodings.Web/ref/System.Text.Encodings.Web.csproj (in 11 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encoding.Extensions/src/System.Text.Encoding.Extensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encoding.Extensions/ref/System.Text.Encoding.Extensions.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encoding.CodePages/src/System.Text.Encoding.CodePages.csproj (in 132 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encoding.CodePages/ref/System.Text.Encoding.CodePages.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Principal.Windows/src/System.Security.Principal.Windows.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Principal.Windows/ref/System.Security.Principal.Windows.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/gen/System.Text.Json.SourceGeneration.Roslyn4.4.csproj (in 1.6 sec).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography/src/System.Security.Cryptography.csproj (in 946 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Claims/src/System.Security.Claims.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography/ref/System.Security.Cryptography.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Claims/ref/System.Security.Claims.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Security.AccessControl/ref/System.Security.AccessControl.csproj (in 10 ms).
+  Restored /__w/1/s/src/libraries/System.Security.AccessControl/src/System.Security.AccessControl.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime/ref/System.Runtime.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime/src/System.Runtime.csproj (in 125 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Xml/ref/System.Runtime.Serialization.Xml.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Primitives/src/System.Runtime.Serialization.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Primitives/ref/System.Runtime.Serialization.Primitives.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/gen/System.Text.Json.SourceGeneration.Roslyn4.0.csproj (in 1.86 sec).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Json/ref/System.Runtime.Serialization.Json.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/gen/System.Text.Json.SourceGeneration.Roslyn3.11.csproj (in 1.87 sec).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Formatters/ref/System.Runtime.Serialization.Formatters.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Xml/src/System.Runtime.Serialization.Xml.csproj (in 41 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Numerics/ref/System.Runtime.Numerics.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Numerics/src/System.Runtime.Numerics.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Loader/ref/System.Runtime.Loader.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Loader/src/System.Runtime.Loader.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Intrinsics/ref/System.Runtime.Intrinsics.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Intrinsics/src/System.Runtime.Intrinsics.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Json/src/System.Runtime.Serialization.Json.csproj (in 43 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/ref/System.Runtime.InteropServices.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/src/System.Runtime.InteropServices.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/gen/DownlevelLibraryImportGenerator/DownlevelLibraryImportGenerator.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/gen/LibraryImportGenerator/LibraryImportGenerator.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/gen/ComInterfaceGenerator/ComInterfaceGenerator.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices.JavaScript/ref/System.Runtime.InteropServices.JavaScript.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices.JavaScript/src/System.Runtime.InteropServices.JavaScript.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.CompilerServices.VisualC/src/System.Runtime.CompilerServices.VisualC.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices.JavaScript/gen/JSImportGenerator/JSImportGenerator.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.CompilerServices.VisualC/ref/System.Runtime.CompilerServices.VisualC.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Resources.Writer/src/System.Resources.Writer.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Resources.Writer/ref/System.Resources.Writer.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.TypeExtensions/ref/System.Reflection.TypeExtensions.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.TypeExtensions/src/System.Reflection.TypeExtensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Primitives/src/System.Reflection.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Primitives/ref/System.Reflection.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Metadata/ref/System.Reflection.Metadata.csproj (in 10 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit/src/System.Reflection.Emit.csproj (in 11 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit/ref/System.Reflection.Emit.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit.Lightweight/src/System.Reflection.Emit.Lightweight.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Formatters/src/System.Runtime.Serialization.Formatters.csproj (in 168 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit.Lightweight/ref/System.Reflection.Emit.Lightweight.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression/ref/System.IO.Compression.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression/src/System.IO.Compression.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression.ZipFile/src/System.IO.Compression.ZipFile.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression.ZipFile/ref/System.IO.Compression.ZipFile.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression.Brotli/ref/System.IO.Compression.Brotli.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Tar/src/System.Formats.Tar.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Tar/ref/System.Formats.Tar.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression.Brotli/src/System.IO.Compression.Brotli.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Metadata/src/System.Reflection.Metadata.csproj (in 124 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Asn1/ref/System.Formats.Asn1.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Drawing.Primitives/ref/System.Drawing.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Tracing/src/System.Diagnostics.Tracing.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Drawing.Primitives/src/System.Drawing.Primitives.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Tracing/ref/System.Diagnostics.Tracing.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.TraceSource/src/System.Diagnostics.TraceSource.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.TraceSource/ref/System.Diagnostics.TraceSource.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.TextWriterTraceListener/ref/System.Diagnostics.TextWriterTraceListener.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.StackTrace/src/System.Diagnostics.StackTrace.csproj (in 11 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.StackTrace/ref/System.Diagnostics.StackTrace.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.TextWriterTraceListener/src/System.Diagnostics.TextWriterTraceListener.csproj (in 40 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Process/ref/System.Diagnostics.Process.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Process/src/System.Diagnostics.Process.csproj (in 41 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.FileVersionInfo/ref/System.Diagnostics.FileVersionInfo.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Asn1/src/System.Formats.Asn1.csproj (in 147 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.FileVersionInfo/src/System.Diagnostics.FileVersionInfo.csproj (in 13 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Contracts/src/System.Diagnostics.Contracts.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Contracts/ref/System.Diagnostics.Contracts.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.DiagnosticSource/ref/System.Diagnostics.DiagnosticSource.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/System.Data.Common/ref/System.Data.Common.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Console/src/System.Console.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/System.Console/ref/System.Console.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel/src/System.ComponentModel.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel/ref/System.ComponentModel.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Data.Common/src/System.Data.Common.csproj (in 22 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.TypeConverter/ref/System.ComponentModel.TypeConverter.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Primitives/src/System.ComponentModel.Primitives.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Primitives/ref/System.ComponentModel.Primitives.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.EventBasedAsync/src/System.ComponentModel.EventBasedAsync.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.EventBasedAsync/ref/System.ComponentModel.EventBasedAsync.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.TypeConverter/src/System.ComponentModel.TypeConverter.csproj (in 27 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Annotations/ref/System.ComponentModel.Annotations.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Collections/src/System.Collections.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Collections/ref/System.Collections.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Annotations/src/System.ComponentModel.Annotations.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Specialized/src/System.Collections.Specialized.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Specialized/ref/System.Collections.Specialized.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.NonGeneric/src/System.Collections.NonGeneric.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.NonGeneric/ref/System.Collections.NonGeneric.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Immutable/ref/System.Collections.Immutable.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Concurrent/src/System.Collections.Concurrent.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Concurrent/ref/System.Collections.Concurrent.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Registry/src/Microsoft.Win32.Registry.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.DiagnosticSource/src/System.Diagnostics.DiagnosticSource.csproj (in 175 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Registry/ref/Microsoft.Win32.Registry.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Primitives/src/Microsoft.Win32.Primitives.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Primitives/ref/Microsoft.Win32.Primitives.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.VisualBasic.Core/ref/Microsoft.VisualBasic.Core.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.NETCore.Platforms/src/Microsoft.NETCore.Platforms.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.VisualBasic.Core/src/Microsoft.VisualBasic.Core.vbproj (in 20 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Primitives/ref/Microsoft.Extensions.Primitives.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Immutable/src/System.Collections.Immutable.csproj (in 114 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Primitives/src/Microsoft.Extensions.Primitives.csproj (in 128 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options/gen/Microsoft.Extensions.Options.SourceGeneration.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options/ref/Microsoft.Extensions.Options.csproj (in 158 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/ref/Microsoft.Extensions.Logging.Abstractions.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/gen/Microsoft.Extensions.Logging.Generators.Roslyn4.4.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/gen/Microsoft.Extensions.Logging.Generators.Roslyn4.0.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/gen/Microsoft.Extensions.Logging.Generators.Roslyn3.11.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options/src/Microsoft.Extensions.Options.csproj (in 285 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/src/Microsoft.Extensions.Logging.Abstractions.csproj (in 201 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting.Abstractions/ref/Microsoft.Extensions.Hosting.Abstractions.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileProviders.Abstractions/ref/Microsoft.Extensions.FileProviders.Abstractions.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting.Abstractions/src/Microsoft.Extensions.Hosting.Abstractions.csproj (in 153 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Diagnostics.Abstractions/ref/Microsoft.Extensions.Diagnostics.Abstractions.csproj (in 11 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileProviders.Abstractions/src/Microsoft.Extensions.FileProviders.Abstractions.csproj (in 136 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyInjection.Abstractions/ref/Microsoft.Extensions.DependencyInjection.Abstractions.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Diagnostics.Abstractions/src/Microsoft.Extensions.Diagnostics.Abstractions.csproj (in 153 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Abstractions/ref/Microsoft.Extensions.Configuration.Abstractions.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyInjection.Abstractions/src/Microsoft.Extensions.DependencyInjection.Abstractions.csproj (in 154 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Abstractions/src/Microsoft.Extensions.Configuration.Abstractions.csproj (in 129 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Caching.Abstractions/ref/Microsoft.Extensions.Caching.Abstractions.csproj (in 63 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.CSharp/ref/Microsoft.CSharp.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.CSharp/src/Microsoft.CSharp.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Caching.Abstractions/src/Microsoft.Extensions.Caching.Abstractions.csproj (in 171 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Bcl.AsyncInterfaces/src/Microsoft.Bcl.AsyncInterfaces.csproj (in 63 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Bcl.Memory/src/Microsoft.Bcl.Memory.csproj (in 137 ms).
+  Restored /__w/1/s/src/coreclr/tools/cdac-build-tool/cdac-build-tool.csproj (in 1.07 sec).
+  Restored /__w/1/s/src/coreclr/runtime.proj (in 1.19 sec).
+  Restored /__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/coreclr/runtime-prereqs.proj (in 1.12 sec).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/gen/Microsoft.Interop.SourceGeneration/Microsoft.Interop.SourceGeneration.csproj (in 2.83 sec).
+  Restored /__w/1/s/Build.proj (in 369 ms).
+  Crossgen2Tasks -> /__w/1/s/artifacts/bin/Crossgen2Tasks/Release/Crossgen2Tasks.dll
+  installer.tasks -> /__w/1/s/artifacts/bin/installer.tasks/Release/installer.tasks.dll
+  HelixTestTasks -> /__w/1/s/artifacts/bin/HelixTestTasks/Release/net/HelixTestTasks.dll
+  EventSourceGenerator -> /__w/1/s/artifacts/bin/EventSourceGenerator/Release/netstandard2.0/EventSourceGenerator.dll
+  System.Private.CoreLib.Generators -> /__w/1/s/artifacts/bin/System.Private.CoreLib.Generators/Release/netstandard2.0/System.Private.CoreLib.Generators.dll
+  Microsoft.Interop.SourceGeneration -> /__w/1/s/artifacts/bin/Microsoft.Interop.SourceGeneration/Release/netstandard2.0/Microsoft.Interop.SourceGeneration.dll
+  LibraryImportGenerator -> /__w/1/s/artifacts/bin/LibraryImportGenerator/Release/netstandard2.0/Microsoft.Interop.LibraryImportGenerator.dll
+  ILLink.RoslynAnalyzer -> /__w/1/s/artifacts/bin/ILLink.RoslynAnalyzer/Release/netstandard2.0/ILLink.RoslynAnalyzer.dll
+  ILLink.CodeFixProvider -> /__w/1/s/artifacts/bin/ILLink.CodeFixProvider/Release/netstandard2.0/ILLink.CodeFixProvider.dll
+  Mono.Linker -> /__w/1/s/artifacts/bin/Mono.Linker/ref/Release/net12.0/illink.dll
+  Mono.Linker -> /__w/1/s/artifacts/bin/Mono.Linker/Release/net12.0/illink.dll
+  ILLink.Tasks -> /__w/1/s/artifacts/bin/ILLink.Tasks/Release/net/ILLink.Tasks.dll
+  System.Private.CoreLib -> /__w/1/s/artifacts/bin/System.Private.CoreLib/ref/Release/net12.0/System.Private.CoreLib.dll
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(448,62): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__PAL_LIMITED_CONTEXT' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(448,62): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__PAL_LIMITED_CONTEXT'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(451,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__IP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(451,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__IP'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(454,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__FP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(454,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__FP'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(12,58): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__REGDISPLAY' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(12,58): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__REGDISPLAY'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(15,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__SP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(15,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__SP'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(18,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__ControlPC' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(18,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__ControlPC'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(20,10): error CS0636: The FieldOffset attribute can only be placed on members of types marked with the StructLayout(LayoutKind.Explicit) [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(20,10): error CS0636: The FieldOffset attribute can only be placed on members of types marked with the StructLayout(LayoutKind.Explicit)
+
+Build FAILED.
+
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(448,62): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__PAL_LIMITED_CONTEXT' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(451,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__IP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(454,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__FP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(12,58): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__REGDISPLAY' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(15,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__SP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(18,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__ControlPC' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(20,10): error CS0636: The FieldOffset attribute can only be placed on members of types marked with the StructLayout(LayoutKind.Explicit) [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+    0 Warning(s)
+    7 Error(s)
+
+Time Elapsed 00:01:23.00
+Build failed with exit code 1. Check errors above.
+Cleaning up artifacts from bootstrap build...
+
+  Tool 'coverlet.console' (version '6.0.4') was restored. Available commands: coverlet
+  Tool 'dotnet-reportgenerator-globaltool' (version '5.4.3') was restored. Available commands: reportgenerator
+  Tool 'microsoft.dotnet.xharness.cli' (version '11.0.0-prerelease.26611.4') was restored. Available commands: xharness
+  Tool 'microsoft.visualstudio.slngen.tool' (version '12.0.15') was restored. Available commands: slngen
+  Tool 'microsoft.dotnet.helix.jobmonitor' (version '12.0.0-beta.26610.125') was restored. Available commands: dotnet-helix-job-monitor
+  
+  Restore was successful.
+  Determining projects to restore...
+  Restored /__w/1/s/artifacts/toolset/12.0.0-beta.26610.125/AfterSigning.proj (in 320 ms).
+  Restored /__w/1/s/artifacts/toolset/12.0.0-beta.26610.125/AfterSolutionBuild.proj (in 320 ms).
+  Restored /__w/1/s/artifacts/toolset/12.0.0-beta.26610.125/Build.proj (in 320 ms).
+  Determining projects to restore...
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator.Tasks/Microsoft.DotNet.HotReload.Utils.Generator.Tasks.csproj (in 271 ms).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator.Data/Microsoft.DotNet.HotReload.Utils.Generator.Data.csproj (in 1 ms).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator.Frontend/Microsoft.DotNet.HotReload.Utils.Generator.Frontend.csproj (in 305 ms).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator/Microsoft.DotNet.HotReload.Utils.Generator.csproj (in 305 ms).
+  Restored /__w/1/s/src/tools/hotreload-delta-gen/Microsoft.DotNet.HotReload.Utils.Generator.BuildTool/Microsoft.DotNet.HotReload.Utils.Generator.BuildTool.csproj (in 7 ms).
+  Restored /__w/1/s/src/tasks/tasks.proj (in 2 ms).
+  Restored /__w/1/s/src/tasks/installer.tasks/installer.tasks.csproj (in 1 ms).
+  Restored /__w/1/s/src/tasks/HelixTestTasks/HelixTestTasks.csproj (in 2 ms).
+  Restored /__w/1/s/src/tools/StressLogAnalyzer/src/StressLogAnalyzer.csproj (in 7 ms).
+  Restored /__w/1/s/src/tasks/Crossgen2Tasks/Crossgen2Tasks.csproj (in 1 ms).
+  Restored /__w/1/s/src/native/managed/cdac/Microsoft.Diagnostics.DataContractReader/Microsoft.Diagnostics.DataContractReader.csproj (in 4 ms).
+  Restored /__w/1/s/src/native/managed/cdac/Microsoft.Diagnostics.DataContractReader.Contracts/Microsoft.Diagnostics.DataContractReader.Contracts.csproj (in 4 ms).
+  Restored /__w/1/s/src/native/managed/cdac/Microsoft.Diagnostics.DataContractReader.Abstractions/Microsoft.Diagnostics.DataContractReader.Abstractions.csproj (in 1 ms).
+  Restored /__w/1/s/src/native/libs/build-native.proj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.ValueTuple/src/System.ValueTuple.csproj (in 11 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Threading.Timer/src/System.Threading.Timer.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Threading.Tasks/src/System.Threading.Tasks.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Threading.Tasks.Extensions/src/System.Threading.Tasks.Extensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Text.Encoding/src/System.Text.Encoding.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.ServiceProcess/src/System.ServiceProcess.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Transactions/src/System.Transactions.csproj (in 38 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security/src/System.Security.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.SecureString/src/System.Security.SecureString.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Principal/src/System.Security.Principal.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.ServiceModel.Web/src/System.ServiceModel.Web.csproj (in 22 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Primitives/src/System.Security.Cryptography.Primitives.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.X509Certificates/src/System.Security.Cryptography.X509Certificates.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.OpenSsl/src/System.Security.Cryptography.OpenSsl.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Encoding/src/System.Security.Cryptography.Encoding.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Csp/src/System.Security.Cryptography.Csp.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Cng/src/System.Security.Cryptography.Cng.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Security.Cryptography.Algorithms/src/System.Security.Cryptography.Algorithms.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.InteropServices.RuntimeInformation/src/System.Runtime.InteropServices.RuntimeInformation.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.Handles/src/System.Runtime.Handles.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.Extensions/src/System.Runtime.Extensions.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.CompilerServices.Unsafe/src/System.Runtime.CompilerServices.Unsafe.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Resources.ResourceManager/src/System.Resources.ResourceManager.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Resources.Reader/src/System.Resources.Reader.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Reflection/src/System.Reflection.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Reflection.Extensions/src/System.Reflection.Extensions.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Numerics/src/System.Numerics.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Runtime.Serialization/src/System.Runtime.Serialization.csproj (in 27 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Net/src/System.Net.csproj (in 21 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO/src/System.IO.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO.UnmanagedMemoryStream/src/System.IO.UnmanagedMemoryStream.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Net.ServicePoint/src/System.Net.ServicePoint.csproj (in 20 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO.FileSystem/src/System.IO.FileSystem.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO.FileSystem.Primitives/src/System.IO.FileSystem.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Globalization/src/System.Globalization.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Globalization.Extensions/src/System.Globalization.Extensions.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Globalization.Calendars/src/System.Globalization.Calendars.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.IO.Compression.FileSystem/src/System.IO.Compression.FileSystem.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Dynamic.Runtime/src/System.Dynamic.Runtime.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Diagnostics.Tools/src/System.Diagnostics.Tools.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Diagnostics.Debug/src/System.Diagnostics.Debug.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Drawing/src/System.Drawing.csproj (in 19 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Data/ref/System.Data.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Data/src/System.Data.csproj (in 23 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Data.DataSetExtensions/src/System.Data.DataSetExtensions.csproj (in 38 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Configuration/src/System.Configuration.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Core/src/System.Core.csproj (in 35 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Buffers/src/System.Buffers.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.ComponentModel.DataAnnotations/src/System.ComponentModel.DataAnnotations.csproj (in 28 ms).
+  Restored /__w/1/s/src/libraries/shims/System.AppContext/src/System.AppContext.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/sfx.proj (in 1 ms).
+  Restored /__w/1/s/src/libraries/sfx-src.proj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/Microsoft.VisualBasic/src/Microsoft.VisualBasic.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/sfx-finish.proj (in 2 ms).
+  Restored /__w/1/s/src/libraries/pretest.proj (in 1 ms).
+  Restored /__w/1/s/src/libraries/oob.proj (in 3 ms).
+  Restored /__w/1/s/src/libraries/sfx-gen.proj (in 31 ms).
+  Restored /__w/1/s/src/libraries/oob-trim.proj (in 4 ms).
+  Restored /__w/1/s/src/libraries/oob-src.proj (in 10 ms).
+  Restored /__w/1/s/src/libraries/externals.csproj (in 14 ms).
+  Restored /__w/1/s/src/tools/ilasm/src/ILAssembler/ILAssembler.csproj (in 1.02 sec).
+  Restored /__w/1/s/src/libraries/System.Xml.XmlSerializer/src/System.Xml.XmlSerializer.csproj (in 52 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XmlSerializer/ref/System.Xml.XmlSerializer.csproj (in 104 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XPath/ref/System.Xml.XPath.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XPath/src/System.Xml.XPath.csproj (in 26 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XPath.XDocument/ref/System.Xml.XPath.XDocument.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XPath.XDocument/src/System.Xml.XPath.XDocument.csproj (in 16 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XDocument/ref/System.Xml.XDocument.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.XDocument/src/System.Xml.XDocument.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.ReaderWriter/ref/System.Xml.ReaderWriter.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Xml.ReaderWriter/src/System.Xml.ReaderWriter.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/System.Windows.Extensions/ref/System.Windows.Extensions.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Web.HttpUtility/src/System.Web.HttpUtility.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Web.HttpUtility/ref/System.Web.HttpUtility.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/<HOST>/src/<HOST>.csproj (in 26 ms).
+  Restored /__w/1/s/src/libraries/<HOST>/ref/<HOST>.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading/src/System.Threading.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading/ref/System.Threading.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.WebAssembly.Threading/ref/System.Threading.WebAssembly.Threading.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.ThreadPool/src/System.Threading.ThreadPool.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.ThreadPool/ref/System.Threading.ThreadPool.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.ThreadPool.WebAssembly.Threading/ref/System.Threading.ThreadPool.WebAssembly.Threading.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Thread/src/System.Threading.Thread.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Thread/ref/System.Threading.Thread.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Thread.WebAssembly.Threading/ref/System.Threading.Thread.WebAssembly.Threading.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Tasks.Parallel/src/System.Threading.Tasks.Parallel.csproj (in 4 ms).
+  Restored /__w/1/s/src/native/managed/cdac/gen/Microsoft.Diagnostics.DataContractReader.DataGenerator.csproj (in 1.53 sec).
+  Restored /__w/1/s/src/libraries/System.Threading.Tasks.Parallel/ref/System.Threading.Tasks.Parallel.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Tasks.Dataflow/ref/System.Threading.Tasks.Dataflow.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Tasks.Dataflow/src/System.Threading.Tasks.Dataflow.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.RateLimiting/ref/System.Threading.RateLimiting.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Overlapped/src/System.Threading.Overlapped.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Overlapped/ref/System.Threading.Overlapped.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Windows.Extensions/src/System.Windows.Extensions.csproj (in 180 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Channels/src/System.Threading.Channels.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.TraceSource/ref/Microsoft.Extensions.Logging.TraceSource.csproj (in 35 ms).
+  Restored /__w/1/s/src/libraries/apicompat/ApiCompat.proj (in 1.13 sec).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.EventSource/ref/Microsoft.Extensions.Logging.EventSource.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.RateLimiting/src/System.Threading.RateLimiting.csproj (in 184 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.EventLog/ref/Microsoft.Extensions.Logging.EventLog.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.TraceSource/src/Microsoft.Extensions.Logging.TraceSource.csproj (in 175 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Debug/ref/Microsoft.Extensions.Logging.Debug.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.EventSource/src/Microsoft.Extensions.Logging.EventSource.csproj (in 172 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Console/ref/Microsoft.Extensions.Logging.Console.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.EventLog/src/Microsoft.Extensions.Logging.EventLog.csproj (in 180 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Configuration/ref/Microsoft.Extensions.Logging.Configuration.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Debug/src/Microsoft.Extensions.Logging.Debug.csproj (in 160 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/ref/Microsoft.Extensions.Logging.Abstractions.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/src/Microsoft.Extensions.Logging.Abstractions.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/gen/Microsoft.Extensions.Logging.Generators.Roslyn4.4.csproj (in 29 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/gen/Microsoft.Extensions.Logging.Generators.Roslyn4.0.csproj (in 29 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Abstractions/gen/Microsoft.Extensions.Logging.Generators.Roslyn3.11.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Http/ref/Microsoft.Extensions.Http.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Console/src/Microsoft.Extensions.Logging.Console.csproj (in 190 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting/ref/Microsoft.Extensions.Hosting.csproj (in 24 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging.Configuration/src/Microsoft.Extensions.Logging.Configuration.csproj (in 171 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting.WindowsServices/ref/Microsoft.Extensions.Hosting.WindowsServices.csproj (in 24 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Http/src/Microsoft.Extensions.Http.csproj (in 162 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting.Systemd/ref/Microsoft.Extensions.Hosting.Systemd.csproj (in 25 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting/src/Microsoft.Extensions.Hosting.csproj (in 219 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting.Abstractions/ref/Microsoft.Extensions.Hosting.Abstractions.csproj (in 16 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.HostFactoryResolver/src/Microsoft.Extensions.HostFactoryResolver.Sources.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting.Abstractions/src/Microsoft.Extensions.Hosting.Abstractions.csproj (in 62 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileSystemGlobbing/ref/Microsoft.Extensions.FileSystemGlobbing.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting.WindowsServices/src/Microsoft.Extensions.Hosting.WindowsServices.csproj (in 201 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileProviders.Physical/ref/Microsoft.Extensions.FileProviders.Physical.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Hosting.Systemd/src/Microsoft.Extensions.Hosting.Systemd.csproj (in 205 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileProviders.Composite/ref/Microsoft.Extensions.FileProviders.Composite.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileProviders.Abstractions/src/Microsoft.Extensions.FileProviders.Abstractions.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileProviders.Abstractions/ref/Microsoft.Extensions.FileProviders.Abstractions.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileSystemGlobbing/src/Microsoft.Extensions.FileSystemGlobbing.csproj (in 120 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Diagnostics/ref/Microsoft.Extensions.Diagnostics.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Diagnostics.Abstractions/src/Microsoft.Extensions.Diagnostics.Abstractions.csproj (in 18 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Diagnostics.Abstractions/ref/Microsoft.Extensions.Diagnostics.Abstractions.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileProviders.Composite/src/Microsoft.Extensions.FileProviders.Composite.csproj (in 186 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyModel/ref/Microsoft.Extensions.DependencyModel.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Diagnostics/src/Microsoft.Extensions.Diagnostics.csproj (in 169 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyInjection/ref/Microsoft.Extensions.DependencyInjection.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyModel/src/Microsoft.Extensions.DependencyModel.csproj (in 144 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyInjection.Abstractions/src/Microsoft.Extensions.DependencyInjection.Abstractions.csproj (in 29 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyInjection.Abstractions/ref/Microsoft.Extensions.DependencyInjection.Abstractions.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyInjection/src/Microsoft.Extensions.DependencyInjection.csproj (in 186 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration/ref/Microsoft.Extensions.Configuration.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.FileProviders.Physical/src/Microsoft.Extensions.FileProviders.Physical.csproj (in 446 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Xml/ref/Microsoft.Extensions.Configuration.Xml.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration/src/Microsoft.Extensions.Configuration.csproj (in 133 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.UserSecrets/ref/Microsoft.Extensions.Configuration.UserSecrets.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.UserSecrets/src/Microsoft.Extensions.Configuration.UserSecrets.csproj (in 141 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Json/ref/Microsoft.Extensions.Configuration.Json.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Json/src/Microsoft.Extensions.Configuration.Json.csproj (in 152 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Ini/ref/Microsoft.Extensions.Configuration.Ini.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Xml/src/Microsoft.Extensions.Configuration.Xml.csproj (in 297 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.FileExtensions/ref/Microsoft.Extensions.Configuration.FileExtensions.csproj (in 10 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Ini/src/Microsoft.Extensions.Configuration.Ini.csproj (in 135 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.DependencyInjection.Specification.Tests/src/Microsoft.Extensions.DependencyInjection.Specification.Tests.csproj (in 514 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.EnvironmentVariables/ref/Microsoft.Extensions.Configuration.EnvironmentVariables.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.CommandLine/ref/Microsoft.Extensions.Configuration.CommandLine.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.FileExtensions/src/Microsoft.Extensions.Configuration.FileExtensions.csproj (in 136 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Binder/ref/Microsoft.Extensions.Configuration.Binder.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.EnvironmentVariables/src/Microsoft.Extensions.Configuration.EnvironmentVariables.csproj (in 140 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Abstractions/src/Microsoft.Extensions.Configuration.Abstractions.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Abstractions/ref/Microsoft.Extensions.Configuration.Abstractions.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.CommandLine/src/Microsoft.Extensions.Configuration.CommandLine.csproj (in 136 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Caching.Memory/ref/Microsoft.Extensions.Caching.Memory.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Binder/src/Microsoft.Extensions.Configuration.Binder.csproj (in 143 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Caching.Abstractions/ref/Microsoft.Extensions.Caching.Abstractions.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Caching.Abstractions/src/Microsoft.Extensions.Caching.Abstractions.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.CSharp/ref/Microsoft.CSharp.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.CSharp/src/Microsoft.CSharp.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Bcl.TimeProvider/src/Microsoft.Bcl.TimeProvider.csproj (in 118 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Caching.Memory/src/Microsoft.Extensions.Caching.Memory.csproj (in 158 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Bcl.Memory/src/Microsoft.Bcl.Memory.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Bcl.AsyncInterfaces/src/Microsoft.Bcl.AsyncInterfaces.csproj (in 3 ms).
+  Restored /__w/1/s/src/installer/tests/hostpretest.proj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Bcl.Numerics/src/Microsoft.Bcl.Numerics.csproj (in 143 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Bcl.Cryptography/src/Microsoft.Bcl.Cryptography.csproj (in 216 ms).
+  Restored /__w/1/s/src/installer/tests/TestUtils/TestUtils.csproj (in 409 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Configuration.Binder/gen/Microsoft.Extensions.Configuration.Binder.SourceGeneration.csproj (in 672 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/WindowsSpecific/WindowsSpecific.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/StartupHookWithAssemblyResolver/StartupHookWithAssemblyResolver.csproj (in 3 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/StartupHook/StartupHook.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/SingleFileApiTests/SingleFileApiTests.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/SharedLibrary/SharedLibrary.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/ServicedLibrary/ServicedLibrary.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/ManagedHost/RegFreeCom.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/ManagedHost/ManagedHost.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/LocalizedApp/LocalizedApp.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/HostApiInvokerApp/HostApiInvokerApp.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/HelloWorld/SelfContained.csproj (in 1.8 sec).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/HelloWorld/HelloWorld_中文.csproj (in 2 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/HelloWorld/HelloWorld.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/HammerServicing/HammerServicing.csproj (in 5 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/Component/Component.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/ComLibraryMissingGuid/ComLibraryMissingGuid.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/ComLibraryConflictingGuid/ComLibraryConflictingGuid.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/ComLibrary2/ComLibrary2.csproj (in 2 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/ComLibrary/ComLibrary.csproj (in 2 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/AppWithUnknownLanguageResource/AppWithUnknownLanguageResource.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/AppWithSubDirs/AppWithSubDirs.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/tests/Assets/Projects/AppWithCustomEntryPoints/AppWithCustomEntryPoints.csproj (in 2 ms).
+  Restored /__w/1/s/src/installer/tests/Microsoft.DotNet.CoreSetup.Packaging.Tests/Microsoft.DotNet.CoreSetup.Packaging.Tests.csproj (in 2.3 sec).
+  Restored /__w/1/s/src/installer/pkg/sfx/sharedframeworks.proj (in 3 ms).
+  Restored /__w/1/s/src/installer/tests/AppHost.Bundle.Tests/AppHost.Bundle.Tests.csproj (in 108 ms).
+  Restored /__w/1/s/src/installer/tests/Microsoft.NET.HostModel.Tests/Microsoft.NET.HostModel.Tests.csproj (in 2.52 sec).
+  Restored /__w/1/s/src/installer/tests/HostActivation.Tests/HostActivation.Tests.csproj (in 2.12 sec).
+  Restored /__w/1/s/src/installer/pkg/projects/Microsoft.NETCore.DotNetAppHost/runtime.Microsoft.NETCore.DotNetAppHost.proj (in 1 ms).
+  Restored /__w/1/s/src/installer/pkg/projects/Microsoft.NETCore.DotNetAppHost/Microsoft.NETCore.DotNetAppHost.proj (in 1 ms).
+  Restored /__w/1/s/src/coreclr/tools/tieringtest/tieringtest.csproj (in 1 ms).
+  Restored /__w/1/s/src/coreclr/tools/runincontext/runincontext.csproj (in 1 ms).
+  Restored /__w/1/s/src/installer/managed/Microsoft.NET.HostModel/Microsoft.NET.HostModel.csproj (in 246 ms).
+  Restored /__w/1/s/src/installer/pkg/sfx/Microsoft.NETCore.App/Microsoft.NETCore.App.Crossgen2.sfxproj (in 381 ms).
+  Restored /__w/1/s/src/installer/pkg/sfx/Microsoft.NETCore.App/Microsoft.NETCore.App.Ref.sfxproj (in 557 ms).
+  Restored /__w/1/s/src/coreclr/tools/cdac-build-tool/cdac-build-tool.csproj (in 2 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/crossgen2/crossgen2_publish.csproj (in 20 ms).
+  Restored /__w/1/s/src/coreclr/tools/r2rtest/R2RTest.csproj (in 631 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/crossgen2/crossgen2.csproj (in 708 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler/repro/repro.csproj (in 2 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler/ILCompiler_publish.csproj (in 15 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/crossgen2/crossgen2_inbuild.csproj (in 4.55 sec).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler/ILCompiler_inbuild.csproj (in 3.46 sec).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler/ILCompiler.csproj (in 28 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.RyuJit/ILCompiler.RyuJit.csproj (in 14 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.TypeSystem/ILCompiler.TypeSystem.csproj (in 3 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.ReadyToRun/ILCompiler.ReadyToRun.csproj (in 9 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.MetadataTransform/ILCompiler.MetadataTransform.csproj (in 3 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.Diagnostics/ILCompiler.Diagnostics.csproj (in 2 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.DependencyAnalysisFramework/ILCompiler.DependencyAnalysisFramework.csproj (in 3 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.Compiler/ILCompiler.Compiler.csproj (in 6 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.Build.Tasks/ILCompiler.Build.Tasks.csproj (in 5 ms).
+  Restored /__w/1/s/src/coreclr/tools/PdbChecker/PdbChecker.csproj (in 2 ms).
+  Restored /__w/1/s/src/coreclr/tools/ILVerify/ILVerify.csproj (in 1 ms).
+  Restored /__w/1/s/src/coreclr/tools/ILVerification/ILVerification.csproj (in 1 ms).
+  Restored /__w/1/s/src/coreclr/tools/ILTrim/ILTrim.csproj (in 2 ms).
+  Restored /__w/1/s/src/coreclr/tools/ILTrim.Core/ILTrim.Core.csproj (in 14 ms).
+  Restored /__w/1/s/src/coreclr/tools/AssemblyChecker/AssemblyChecker.csproj (in 1 ms).
+  Restored /__w/1/s/src/coreclr/runtime.proj (in 8 ms).
+  Restored /__w/1/s/src/coreclr/runtime-prereqs.proj (in 5 ms).
+  Restored /__w/1/s/src/coreclr/nativeaot/BuildIntegration/BuildIntegration.proj (in 0.5 ms).
+  Restored /__w/1/s/src/coreclr/merge-mibc.proj (in 0.8 ms).
+  Restored /__w/1/s/src/coreclr/crossgen-corelib.proj (in 0.9 ms).
+  Restored /__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/coreclr/.nuget/coreclr-packages.proj (in 0.8 ms).
+  Restored /__w/1/s/src/coreclr/.nuget/Microsoft.NETCore.TestHost/runtime.Microsoft.NETCore.TestHost.proj (in 0.8 ms).
+  Restored /__w/1/s/src/coreclr/.nuget/Microsoft.NETCore.TestHost/Microsoft.NETCore.TestHost.proj (in 0.8 ms).
+  Restored /__w/1/s/src/coreclr/tools/r2rdump/R2RDump.csproj (in 9.63 sec).
+  Restored /__w/1/s/src/coreclr/tools/dotnet-pgo/dotnet-pgo.csproj (in 9.5 sec).
+  Restored /__w/1/s/src/coreclr/.nuget/Microsoft.NET.Sdk.IL/Microsoft.NET.Sdk.IL.proj (in 0.5 ms).
+  Restored /__w/1/s/Build.proj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Data.Odbc.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Configuration.ConfigurationManager.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.CodeDom.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/Microsoft.Win32.SystemEvents.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/shims/netstandard/src/netstandard.csproj (in 24 ms).
+  Restored /__w/1/s/src/libraries/shims/mscorlib/src/mscorlib.csproj (in 8 ms).
+  Restored /__w/1/s/src/coreclr/.nuget/Microsoft.NETCore.ILDAsm/Microsoft.NETCore.ILDAsm.Package.proj (in 115 ms).
+  Restored /__w/1/s/src/libraries/shims/WindowsBase/src/WindowsBase.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/mscorlib/ref/mscorlib.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/shims/System/ref/System.csproj (in 10 ms).
+  Restored /__w/1/s/src/coreclr/.nuget/Microsoft.NETCore.ILAsm/Microsoft.NETCore.ILAsm.Package.proj (in 135 ms).
+  Restored /__w/1/s/src/libraries/shims/System/src/System.csproj (in 25 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Xml/src/System.Xml.csproj (in 24 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Xml.Serialization/src/System.Xml.Serialization.csproj (in 10 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Xml.XmlDocument/src/System.Xml.XmlDocument.csproj (in 20 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Web/src/System.Web.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Windows/src/System.Windows.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encodings.Web/ref/System.Text.Encodings.Web.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/shims/System.Xml.Linq/src/System.Xml.Linq.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encoding.Extensions/src/System.Text.Encoding.Extensions.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encoding.Extensions/ref/System.Text.Encoding.Extensions.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encodings.Web/src/System.Text.Encodings.Web.csproj (in 13 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encoding.CodePages/ref/System.Text.Encoding.CodePages.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Speech/ref/System.Speech.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Encoding.CodePages/src/System.Text.Encoding.CodePages.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.ServiceProcess.ServiceController/ref/System.ServiceProcess.ServiceController.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.ServiceProcess.ServiceController/src/System.ServiceProcess.ServiceController.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.ServiceModel.Syndication/src/System.ServiceModel.Syndication.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.ServiceModel.Syndication/ref/System.ServiceModel.Syndication.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Principal.Windows/src/System.Security.Principal.Windows.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Principal.Windows/ref/System.Security.Principal.Windows.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Permissions/src/System.Security.Permissions.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Permissions/ref/System.Security.Permissions.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography/ref/System.Security.Cryptography.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography.Xml/src/System.Security.Cryptography.Xml.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography.Xml/ref/System.Security.Cryptography.Xml.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Speech/src/System.Speech.csproj (in 275 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography/src/System.Security.Cryptography.csproj (in 28 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography.ProtectedData/src/System.Security.Cryptography.ProtectedData.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography.ProtectedData/ref/System.Security.Cryptography.ProtectedData.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography.Pkcs/src/System.Security.Cryptography.Pkcs.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography.Pkcs/ref/System.Security.Cryptography.Pkcs.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography.Cose/ref/System.Security.Cryptography.Cose.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Claims/src/System.Security.Claims.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Claims/ref/System.Security.Claims.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Security.AccessControl/src/System.Security.AccessControl.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Security.AccessControl/ref/System.Security.AccessControl.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime/src/System.Runtime.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime/ref/System.Runtime.csproj (in 0.4 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Queryable/ref/System.Linq.Queryable.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Parallel/src/System.Linq.Parallel.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Parallel/ref/System.Linq.Parallel.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Expressions/ref/System.Linq.Expressions.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Expressions/src/System.Linq.Expressions.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.AsyncEnumerable/src/System.Linq.AsyncEnumerable.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.AsyncEnumerable/ref/System.Linq.AsyncEnumerable.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/ref/System.IO.Ports.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.osx-x64.runtime.native.System.IO.Ports.proj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.osx-arm64.runtime.native.System.IO.Ports.proj (in 0.4 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/src/System.IO.Ports.csproj (in 23 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.maccatalyst-x64.runtime.native.System.IO.Ports.proj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.maccatalyst-arm64.runtime.native.System.IO.Ports.proj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.linux-x64.runtime.native.System.IO.Ports.proj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.linux-musl-x64.runtime.native.System.IO.Ports.proj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.linux-musl-arm64.runtime.native.System.IO.Ports.proj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Security.Cryptography.Cose/src/System.Security.Cryptography.Cose.csproj (in 141 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.linux-musl-arm.runtime.native.System.IO.Ports.proj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.linux-bionic-x64.runtime.native.System.IO.Ports.proj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.linux-bionic-arm64.runtime.native.System.IO.Ports.proj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.linux-arm64.runtime.native.System.IO.Ports.proj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.linux-arm.runtime.native.System.IO.Ports.proj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.android-x64.runtime.native.System.IO.Ports.proj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.android-x86.runtime.native.System.IO.Ports.proj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.android-arm64.runtime.native.System.IO.Ports.proj (in 0.4 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.android-arm.runtime.native.System.IO.Ports.proj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipes/ref/System.IO.Pipes.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipes/src/System.IO.Pipes.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipes.AccessControl/src/System.IO.Pipes.AccessControl.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipes.AccessControl/ref/System.IO.Pipes.AccessControl.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipelines/src/System.IO.Pipelines.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Pipelines/ref/System.IO.Pipelines.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Packaging/src/System.IO.Packaging.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Packaging/ref/System.IO.Packaging.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.IO.MemoryMappedFiles/ref/System.IO.MemoryMappedFiles.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.IO.MemoryMappedFiles/src/System.IO.MemoryMappedFiles.csproj (in 78 ms).
+  Restored /__w/1/s/src/libraries/System.IO.IsolatedStorage/ref/System.IO.IsolatedStorage.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/System.IO.IsolatedStorage/src/System.IO.IsolatedStorage.csproj (in 10 ms).
+  Restored /__w/1/s/src/coreclr/tools/aot/ILCompiler.Reflection.ReadyToRun/ILCompiler.Reflection.ReadyToRun.csproj (in 4.58 sec).
+  Restored /__w/1/s/src/libraries/System.IO.Hashing/ref/System.IO.Hashing.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.Watcher/ref/System.IO.FileSystem.Watcher.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Ports/pkg/runtime.native.System.IO.Ports.proj (in 178 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.DriveInfo/ref/System.IO.FileSystem.DriveInfo.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.DriveInfo/src/System.IO.FileSystem.DriveInfo.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.AccessControl/ref/System.IO.FileSystem.AccessControl.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.AccessControl/src/System.IO.FileSystem.AccessControl.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.FileSystem.Watcher/src/System.IO.FileSystem.Watcher.csproj (in 10 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression/ref/System.IO.Compression.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression.ZipFile/ref/System.IO.Compression.ZipFile.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression.ZipFile/src/System.IO.Compression.ZipFile.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression.Brotli/ref/System.IO.Compression.Brotli.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression/src/System.IO.Compression.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Tar/ref/System.Formats.Tar.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Tar/src/System.Formats.Tar.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Compression.Brotli/src/System.IO.Compression.Brotli.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Nrbf/ref/System.Formats.Nrbf.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Cbor/ref/System.Formats.Cbor.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.IO.Hashing/src/System.IO.Hashing.csproj (in 64 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Asn1/src/System.Formats.Asn1.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Drawing.Primitives/src/System.Drawing.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Asn1/ref/System.Formats.Asn1.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Drawing.Primitives/ref/System.Drawing.Primitives.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Nrbf/src/System.Formats.Nrbf.csproj (in 127 ms).
+  Restored /__w/1/s/src/libraries/System.DirectoryServices/ref/System.DirectoryServices.csproj (in 122 ms).
+  Restored /__w/1/s/src/libraries/System.DirectoryServices.Protocols/ref/System.DirectoryServices.Protocols.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Formats.Cbor/src/System.Formats.Cbor.csproj (in 202 ms).
+  Restored /__w/1/s/src/libraries/System.DirectoryServices.AccountManagement/ref/System.DirectoryServices.AccountManagement.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Tracing/src/System.Diagnostics.Tracing.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Tracing/ref/System.Diagnostics.Tracing.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.TraceSource/src/System.Diagnostics.TraceSource.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.TraceSource/ref/System.Diagnostics.TraceSource.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.TextWriterTraceListener/src/System.Diagnostics.TextWriterTraceListener.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.TextWriterTraceListener/ref/System.Diagnostics.TextWriterTraceListener.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.StackTrace/src/System.Diagnostics.StackTrace.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.StackTrace/ref/System.Diagnostics.StackTrace.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Process/src/System.Diagnostics.Process.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Process/ref/System.Diagnostics.Process.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.DirectoryServices/src/System.DirectoryServices.csproj (in 243 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.PerformanceCounter/ref/System.Diagnostics.PerformanceCounter.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.DirectoryServices.Protocols/src/System.DirectoryServices.Protocols.csproj (in 146 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.FileVersionInfo/ref/System.Diagnostics.FileVersionInfo.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.FileVersionInfo/src/System.Diagnostics.FileVersionInfo.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.PerformanceCounter/src/System.Diagnostics.PerformanceCounter.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.EventLog/src/Messages/System.Diagnostics.EventLog.Messages.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.EventLog/src/System.Diagnostics.EventLog.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.DiagnosticSource/ref/System.Diagnostics.DiagnosticSource.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.EventLog/ref/System.Diagnostics.EventLog.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Contracts/src/System.Diagnostics.Contracts.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.DiagnosticSource/src/System.Diagnostics.DiagnosticSource.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Diagnostics.Contracts/ref/System.Diagnostics.Contracts.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.DirectoryServices.AccountManagement/src/System.DirectoryServices.AccountManagement.csproj (in 139 ms).
+  Restored /__w/1/s/src/libraries/System.Data.Odbc/src/System.Data.Odbc.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Data.Odbc/ref/System.Data.Odbc.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Data.Common/ref/System.Data.Common.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Console/src/System.Console.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Data.OleDb/src/System.Data.OleDb.csproj (in 14 ms).
+  Restored /__w/1/s/src/libraries/System.Console/ref/System.Console.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Data.Common/src/System.Data.Common.csproj (in 13 ms).
+  Restored /__w/1/s/src/libraries/System.Configuration.ConfigurationManager/ref/System.Configuration.ConfigurationManager.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Configuration.ConfigurationManager/src/System.Configuration.ConfigurationManager.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Data.OleDb/ref/System.Data.OleDb.csproj (in 75 ms).
+  Restored /__w/1/s/src/libraries/System.Composition.Runtime/src/System.Composition.Runtime.csproj (in 68 ms).
+  Restored /__w/1/s/src/libraries/System.Composition/src/System.Composition.csproj (in 73 ms).
+  Restored /__w/1/s/src/libraries/System.Composition.Hosting/src/System.Composition.Hosting.csproj (in 63 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel/src/System.ComponentModel.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel/ref/System.ComponentModel.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.TypeConverter/src/System.ComponentModel.TypeConverter.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Composition.TypedParts/src/System.Composition.TypedParts.csproj (in 122 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.TypeConverter/ref/System.ComponentModel.TypeConverter.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Primitives/ref/System.ComponentModel.Primitives.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Primitives/src/System.ComponentModel.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.EventBasedAsync/ref/System.ComponentModel.EventBasedAsync.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.EventBasedAsync/src/System.ComponentModel.EventBasedAsync.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Composition/ref/System.ComponentModel.Composition.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Composition.AttributedModel/src/System.Composition.AttributedModel.csproj (in 71 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Composition.Registration/ref/System.ComponentModel.Composition.Registration.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Composition.Convention/src/System.Composition.Convention.csproj (in 82 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Annotations/ref/System.ComponentModel.Annotations.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/System.Collections/src/System.Collections.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Collections/ref/System.Collections.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Specialized/src/System.Collections.Specialized.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Specialized/ref/System.Collections.Specialized.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Annotations/src/System.ComponentModel.Annotations.csproj (in 10 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.NonGeneric/src/System.Collections.NonGeneric.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.NonGeneric/ref/System.Collections.NonGeneric.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Immutable/ref/System.Collections.Immutable.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Immutable/src/System.Collections.Immutable.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Concurrent/src/System.Collections.Concurrent.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/System.Collections.Concurrent/ref/System.Collections.Concurrent.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.CodeDom/ref/System.CodeDom.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.CodeDom/src/System.CodeDom.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.SystemEvents/src/Microsoft.Win32.SystemEvents.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.SystemEvents/ref/Microsoft.Win32.SystemEvents.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Registry/ref/Microsoft.Win32.Registry.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Registry/src/Microsoft.Win32.Registry.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Registry.AccessControl/ref/Microsoft.Win32.Registry.AccessControl.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Primitives/src/Microsoft.Win32.Primitives.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Primitives/ref/Microsoft.Win32.Primitives.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.VisualBasic.Core/src/Microsoft.VisualBasic.Core.vbproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.VisualBasic.Core/ref/Microsoft.VisualBasic.Core.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.NETCore.Platforms/src/Microsoft.NETCore.Platforms.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Composition/src/System.ComponentModel.Composition.csproj (in 124 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Primitives/src/Microsoft.Extensions.Primitives.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.ComponentModel.Composition.Registration/src/System.ComponentModel.Composition.Registration.csproj (in 126 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Primitives/ref/Microsoft.Extensions.Primitives.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options/ref/Microsoft.Extensions.Options.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options/gen/Microsoft.Extensions.Options.SourceGeneration.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options/src/Microsoft.Extensions.Options.csproj (in 11 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options.DataAnnotations/ref/Microsoft.Extensions.Options.DataAnnotations.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.NET.WebAssembly.Threading/src/Microsoft.NET.WebAssembly.Threading.proj (in 109 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Win32.Registry.AccessControl/src/Microsoft.Win32.Registry.AccessControl.csproj (in 151 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options.ConfigurationExtensions/ref/Microsoft.Extensions.Options.ConfigurationExtensions.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging/ref/Microsoft.Extensions.Logging.csproj (in 9 ms).
+  Restored /__w/1/s/src/tools/illink/src/linker/ref/Mono.Linker.csproj (in 1 ms).
+  Restored /__w/1/s/src/tools/illink/src/linker/Mono.Linker.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/tools/illink/src/ILLink.Tasks/ILLink.Tasks.csproj (in 2 ms).
+  Restored /__w/1/s/src/tools/illink/src/ILLink.RoslynAnalyzer/ILLink.RoslynAnalyzer.csproj (in 13 ms).
+  Restored /__w/1/s/src/tools/illink/src/ILLink.CodeFix/ILLink.CodeFixProvider.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options.DataAnnotations/src/Microsoft.Extensions.Options.DataAnnotations.csproj (in 129 ms).
+  Restored /__w/1/s/src/tools/ildasm/src/ildasm/ildasm.csproj (in 2 ms).
+  Restored /__w/1/s/src/tools/ildasm/src/ILDisassembler/ILDisassembler.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Options.ConfigurationExtensions/src/Microsoft.Extensions.Options.ConfigurationExtensions.csproj (in 144 ms).
+  Restored /__w/1/s/src/libraries/Microsoft.Extensions.Logging/src/Microsoft.Extensions.Logging.csproj (in 171 ms).
+  Restored /__w/1/s/src/tools/ilasm/src/ilasm/ilasm.csproj (in 2 ms).
+  Restored /__w/1/s/src/native/corehost/corehost.proj (in 0.4 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Windows.Extensions.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.ServiceProcess.ServiceController.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.ServiceModel.Syndication.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Security.Permissions.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Security.Cryptography.Xml.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Security.Cryptography.ProtectedData.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Security.Cryptography.Pkcs.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Runtime.Serialization.Schema.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.IO.Ports.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.IO.Packaging.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Drawing.Common.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Diagnostics.PerformanceCounter.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Diagnostics.EventLog.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Data.SqlClient.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/shims/stubs/System.Data.OleDb.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.Channels/ref/System.Threading.Channels.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.AccessControl/src/System.Threading.AccessControl.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Threading.AccessControl/ref/System.Threading.AccessControl.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Text.RegularExpressions/src/System.Text.RegularExpressions.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Text.RegularExpressions/ref/System.Text.RegularExpressions.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Text.RegularExpressions/gen/System.Text.RegularExpressions.Generator.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/src/System.Text.Json.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/ref/System.Text.Json.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/gen/System.Text.Json.SourceGeneration.Roslyn4.4.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/gen/System.Text.Json.SourceGeneration.Roslyn4.0.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Text.Json/gen/System.Text.Json.SourceGeneration.Roslyn3.11.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Xml/src/System.Runtime.Serialization.Xml.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Xml/ref/System.Runtime.Serialization.Xml.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Schema/src/System.Runtime.Serialization.Schema.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Schema/ref/System.Runtime.Serialization.Schema.csproj (in 36 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Primitives/src/System.Runtime.Serialization.Primitives.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Primitives/ref/System.Runtime.Serialization.Primitives.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Json/src/System.Runtime.Serialization.Json.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Json/ref/System.Runtime.Serialization.Json.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Formatters/src/System.Runtime.Serialization.Formatters.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Serialization.Formatters/ref/System.Runtime.Serialization.Formatters.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Numerics/src/System.Runtime.Numerics.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Numerics/ref/System.Runtime.Numerics.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Loader/src/System.Runtime.Loader.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Loader/ref/System.Runtime.Loader.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Intrinsics/src/System.Runtime.Intrinsics.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Intrinsics/ref/System.Runtime.Intrinsics.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/src/System.Runtime.InteropServices.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/ref/System.Runtime.InteropServices.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/gen/Microsoft.Interop.SourceGeneration/Microsoft.Interop.SourceGeneration.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/gen/LibraryImportGenerator/LibraryImportGenerator.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/gen/DownlevelLibraryImportGenerator/DownlevelLibraryImportGenerator.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices/gen/ComInterfaceGenerator/ComInterfaceGenerator.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices.JavaScript/src/System.Runtime.InteropServices.JavaScript.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices.JavaScript/ref/System.Runtime.InteropServices.JavaScript.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.InteropServices.JavaScript/gen/JSImportGenerator/JSImportGenerator.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.CompilerServices.VisualC/src/System.Runtime.CompilerServices.VisualC.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.CompilerServices.VisualC/ref/System.Runtime.CompilerServices.VisualC.csproj (in 0.4 ms).
+  Restored /__w/1/s/src/tools/ildasm/tests/ILDisassembler.Tests/ILDisassembler.Tests.csproj (in 503 ms).
+  Restored /__w/1/s/src/tools/ilasm/tests/ilasm.Tests/ilasm.Tests.csproj (in 483 ms).
+  Restored /__w/1/s/src/tools/ilasm/tests/ILAssembler.Tests/ILAssembler.Tests.csproj (in 466 ms).
+  Restored /__w/1/s/src/libraries/System.Resources.Writer/src/System.Resources.Writer.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Caching/ref/System.Runtime.Caching.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Resources.Writer/ref/System.Resources.Writer.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.TypeExtensions/src/System.Reflection.TypeExtensions.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Resources.Extensions/ref/System.Resources.Extensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.TypeExtensions/ref/System.Reflection.TypeExtensions.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Primitives/src/System.Reflection.Primitives.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Primitives/ref/System.Reflection.Primitives.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.MetadataLoadContext/ref/System.Reflection.MetadataLoadContext.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Runtime.Caching/src/System.Runtime.Caching.csproj (in 135 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Metadata/src/System.Reflection.Metadata.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Metadata/ref/System.Reflection.Metadata.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit/src/System.Reflection.Emit.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit/ref/System.Reflection.Emit.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit.Lightweight/src/System.Reflection.Emit.Lightweight.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit.Lightweight/ref/System.Reflection.Emit.Lightweight.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit.ILGeneration/src/System.Reflection.Emit.ILGeneration.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Emit.ILGeneration/ref/System.Reflection.Emit.ILGeneration.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.DispatchProxy/ref/System.Reflection.DispatchProxy.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.DispatchProxy/src/System.Reflection.DispatchProxy.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Context/ref/System.Reflection.Context.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Private.Xml/src/System.Private.Xml.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.MetadataLoadContext/src/System.Reflection.MetadataLoadContext.csproj (in 76 ms).
+  Restored /__w/1/s/src/libraries/System.Private.Xml.Linq/src/System.Private.Xml.Linq.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Private.Uri/src/System.Private.Uri.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Private.CoreLib/ref/System.Private.CoreLib.csproj (in 0.4 ms).
+  Restored /__w/1/s/src/libraries/System.Private.CoreLib/gen/System.Private.CoreLib.Generators.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Private.CoreLib/gen/EventSourceGenerator.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.ObjectModel/src/System.ObjectModel.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.ObjectModel/ref/System.ObjectModel.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/libraries/System.Numerics.Vectors/src/System.Numerics.Vectors.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Private.DataContractSerialization/src/System.Private.DataContractSerialization.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/System.Numerics.Vectors/ref/System.Numerics.Vectors.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Numerics.Tensors/ref/System.Numerics.Tensors.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebSockets/src/System.Net.WebSockets.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebSockets/ref/System.Net.WebSockets.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Resources.Extensions/src/System.Resources.Extensions.csproj (in 142 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebSockets.Client/ref/System.Net.WebSockets.Client.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebSockets.Client/src/System.Net.WebSockets.Client.csproj (in 10 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebProxy/src/System.Net.WebProxy.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebProxy/ref/System.Net.WebProxy.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebHeaderCollection/ref/System.Net.WebHeaderCollection.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebHeaderCollection/src/System.Net.WebHeaderCollection.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebClient/ref/System.Net.WebClient.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Reflection.Context/src/System.Reflection.Context.csproj (in 117 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Sockets/ref/System.Net.Sockets.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.ServerSentEvents/src/System.Net.ServerSentEvents.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Net.ServerSentEvents/ref/System.Net.ServerSentEvents.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.WebClient/src/System.Net.WebClient.csproj (in 11 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Security/ref/System.Net.Security.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Sockets/src/System.Net.Sockets.csproj (in 17 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Requests/ref/System.Net.Requests.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Security/src/System.Net.Security.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Quic/ref/System.Net.Quic.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Requests/src/System.Net.Requests.csproj (in 11 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Primitives/ref/System.Net.Primitives.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Quic/src/System.Net.Quic.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Primitives/src/System.Net.Primitives.csproj (in 9 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Ping/ref/System.Net.Ping.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Net.NetworkInformation/ref/System.Net.NetworkInformation.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/libraries/System.Net.NetworkInformation/src/System.Net.NetworkInformation.csproj (in 8 ms).
+  Restored /__w/1/s/src/libraries/System.Net.NameResolution/src/System.Net.NameResolution.csproj (in 7 ms).
+  Restored /__w/1/s/src/libraries/System.Net.NameResolution/ref/System.Net.NameResolution.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Ping/src/System.Net.Ping.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Mail/ref/System.Net.Mail.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Numerics.Tensors/src/System.Numerics.Tensors.csproj (in 147 ms).
+  Restored /__w/1/s/src/libraries/System.Net.HttpListener/ref/System.Net.HttpListener.csproj (in 6 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Mail/src/System.Net.Mail.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http/ref/System.Net.Http.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http.WinHttpHandler/ref/System.Net.Http.WinHttpHandler.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Net.HttpListener/src/System.Net.HttpListener.csproj (in 15 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http.Json/ref/System.Net.Http.Json.csproj (in 5 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http/src/System.Net.Http.csproj (in 30 ms).
+  Restored /__w/1/s/src/libraries/System.Memory/src/System.Memory.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Memory/ref/System.Memory.csproj (in 0.5 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http.Json/src/System.Net.Http.Json.csproj (in 12 ms).
+  Restored /__w/1/s/src/libraries/System.Memory.Data/ref/System.Memory.Data.csproj (in 4 ms).
+  Restored /__w/1/s/src/libraries/System.Management/ref/System.Management.csproj (in 2 ms).
+  Restored /__w/1/s/src/libraries/System.Linq/src/System.Linq.csproj (in 1 ms).
+  Restored /__w/1/s/src/libraries/System.Linq/ref/System.Linq.csproj (in 0.6 ms).
+  Restored /__w/1/s/src/libraries/System.Linq.Queryable/src/System.Linq.Queryable.csproj (in 3 ms).
+  Restored /__w/1/s/src/libraries/System.Net.Http.WinHttpHandler/src/System.Net.Http.WinHttpHandler.csproj (in 148 ms).
+  Restored /__w/1/s/src/libraries/System.Management/src/System.Management.csproj (in 124 ms).
+  Restored /__w/1/s/src/libraries/System.Memory.Data/src/System.Memory.Data.csproj (in 138 ms).
+  HelixTestTasks -> /__w/1/s/artifacts/bin/HelixTestTasks/Release/net/HelixTestTasks.dll
+  Crossgen2Tasks -> /__w/1/s/artifacts/bin/Crossgen2Tasks/Release/Crossgen2Tasks.dll
+  installer.tasks -> /__w/1/s/artifacts/bin/installer.tasks/Release/installer.tasks.dll
+  EventSourceGenerator -> /__w/1/s/artifacts/bin/EventSourceGenerator/Release/netstandard2.0/EventSourceGenerator.dll
+  System.Private.CoreLib.Generators -> /__w/1/s/artifacts/bin/System.Private.CoreLib.Generators/Release/netstandard2.0/System.Private.CoreLib.Generators.dll
+  Microsoft.Interop.SourceGeneration -> /__w/1/s/artifacts/bin/Microsoft.Interop.SourceGeneration/Release/netstandard2.0/Microsoft.Interop.SourceGeneration.dll
+  LibraryImportGenerator -> /__w/1/s/artifacts/bin/LibraryImportGenerator/Release/netstandard2.0/Microsoft.Interop.LibraryImportGenerator.dll
+  ILLink.RoslynAnalyzer -> /__w/1/s/artifacts/bin/ILLink.RoslynAnalyzer/Release/netstandard2.0/ILLink.RoslynAnalyzer.dll
+  ILLink.CodeFixProvider -> /__w/1/s/artifacts/bin/ILLink.CodeFixProvider/Release/netstandard2.0/ILLink.CodeFixProvider.dll
+  Mono.Linker -> /__w/1/s/artifacts/bin/Mono.Linker/ref/Release/net12.0/illink.dll
+  Mono.Linker -> /__w/1/s/artifacts/bin/Mono.Linker/Release/net12.0/illink.dll
+  ILLink.Tasks -> /__w/1/s/artifacts/bin/ILLink.Tasks/Release/net/ILLink.Tasks.dll
+  System.Private.CoreLib -> /__w/1/s/artifacts/bin/System.Private.CoreLib/ref/Release/net12.0/System.Private.CoreLib.dll
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(448,62): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__PAL_LIMITED_CONTEXT' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(448,62): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__PAL_LIMITED_CONTEXT'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(451,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__IP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(451,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__IP'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(454,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__FP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(454,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__FP'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(12,58): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__REGDISPLAY' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(12,58): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__REGDISPLAY'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(15,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__SP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(15,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__SP'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(18,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__ControlPC' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(18,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__ControlPC'
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(20,10): error CS0636: The FieldOffset attribute can only be placed on members of types marked with the StructLayout(LayoutKind.Explicit) [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+##[error]src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(20,10): error CS0636: The FieldOffset attribute can only be placed on members of types marked with the StructLayout(LayoutKind.Explicit)
+
+Build FAILED.
+
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(448,62): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__PAL_LIMITED_CONTEXT' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(451,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__IP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/ExceptionHandling.cs(454,37): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__PAL_LIMITED_CONTEXT__FP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(12,58): error CS0117: 'AsmOffsets' does not contain a definition for 'SIZEOF__REGDISPLAY' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(15,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__SP' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(18,33): error CS0117: 'AsmOffsets' does not contain a definition for 'OFFSETOF__REGDISPLAY__ControlPC' [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+/__w/1/s/src/coreclr/nativeaot/Runtime.Base/src/System/Runtime/StackFrameIterator.cs(20,10): error CS0636: The FieldOffset attribute can only be placed on members of types marked with the StructLayout(LayoutKind.Explicit) [/__w/1/s/src/coreclr/System.Private.CoreLib/System.Private.CoreLib.csproj]
+    0 Warning(s)
+    7 Error(s)
+
+Time Elapsed 00:01:11.03
+Build failed with exit code 1. Check errors above.
+
+##[section]Finishing: Build product
+##[section]Starting: Gather CMakeConfigureLog for publish to artifacts
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+found 0 files
+##[section]Finishing: Gather CMakeConfigureLog for publish to artifacts
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['ROSLYN_CACHE_PATH'], ''))
+Expanded: and(False, ne(variables['ROSLYN_CACHE_PATH'], ''))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['ILLINK_EXPERIMENTAL_CACHE'], 'true'))
+Expanded: and(False, eq(variables['ILLINK_EXPERIMENTAL_CACHE'], 'true'))
+Result: False
+
+##[section]Starting: Gather logs for publish to artifacts
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+found 2 files
+Copying /__w/1/s/artifacts/log/Release/Build.binlog to /__w/1/a/artifacts/log/Release/Build.binlog
+Copying /__w/1/s/artifacts/log/Release/bootstrap.binlog to /__w/1/a/artifacts/log/Release/bootstrap.binlog
+##[section]Finishing: Gather logs for publish to artifacts
+##[section]Starting: Publish logs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: Logs_Build_Attempt1_linux__ppc64le_Release_CoreCLR_Bootstrapped
+Uploading pipeline artifact from /mnt/vss/_work/1/a/artifacts/log for build #1742078
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session a33327f3-fbc8-45f0-9555-0ca1031d5754
+Hashtype: Dedup64K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session a33327f3-fbc8-45f0-9555-0ca1031d5754
+2 files processed.
+Processed 2 files from /mnt/vss/_work/1/a/artifacts/log successfully.
+Uploaded 8,523,600 out of 9,225,553 bytes
+Content upload is done!
+
+Content upload statistics:
+Total Content: 18.5 MB
+Physical Content Uploaded: 8.5 MB
+Logical Content Uploaded: 8.5 MB
+Compression Saved: 22.0 bytes
+Deduplication Saved: 9.9 MB
+Number of Chunks Uploaded: 109
+Total Number of Chunks: 352
+
+Associated artifact 54384740 with build 1742078
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session a33327f3-fbc8-45f0-9555-0ca1031d5754
+Uploading pipeline artifact finished.
+##[section]Finishing: Publish logs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout dotnet/runtime@main to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/runtime (GitHub)
+##[section]Finishing: Checkout dotnet/runtime@main to s
+##[section]Starting: Stop Containers
+Stop and remove container: linux_ppc64le_mcrmicrosoftcomdotnetbuildtoolsprereqsazurelinux40net120crossppc64lesha2563163a70e1c0f6aaed23309eac64ee2f235403323a100b073a622a2aaa120c450_97cea5
+##[command]/bin/docker rm --force 485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0
+485d85df9c9b2831882359a5e1cb2fec7669e12735cfbe3106d5cfc4e7351ac0
+Remove container network: vsts_network_c3854e14083f44dd9479f99e851668c9
+##[command]/bin/docker network rm vsts_network_c3854e14083f44dd9479f99e851668c9
+vsts_network_c3854e14083f44dd9479f99e851668c9
+##[section]Finishing: Stop Containers
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: linux-ppc64le Release CoreCLR_Bootstrapped

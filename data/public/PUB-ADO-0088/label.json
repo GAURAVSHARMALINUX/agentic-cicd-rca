@@ -1,0 +1,49 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0088",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/aspnetcore",
+  "job_name": "Monitor Helix Jobs",
+  "failed_step": "Monitor Helix Jobs",
+  "log_sha256": "2626d4f16a36c9b7787eaf84a08ccef51b7d1b750fd6e4c3654b5ef13a5042d3",
+  "log_line_count": 668,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1740931",
+  "commit_sha": "6b2a8da7c6c46f7f49f2de911c39fb95fd1ae6e5"
+ },
+ "category": "FLAKY",
+ "subcategory": "timing_or_race",
+ "root_cause": "Microsoft.AspNetCore.WebSockets.Tests fails on one Ubuntu Helix machine; all other jobs pass and the rerun passed.",
+ "suggested_fix": "Look at the WebSockets test console log and quarantine if it repeats.",
+ "evidence": [
+  {
+   "line_start": 639,
+   "line_end": 639,
+   "role": "cause",
+   "text": "└─ Microsoft.AspNetCore.WebSockets.Tests--net10.0 (Job: Tests: Helix x64 Subset 1 - ubuntu.2204.amd64.open.svc (c2b192e2-4c0b-4a41-9eb5-5aabff1aeb8f)) (Finished, exit code 1)"
+  },
+  {
+   "line_start": 645,
+   "line_end": 645,
+   "role": "symptom",
+   "text": "##[error](NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1')."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1740931 (job 'Monitor Helix Jobs' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0087",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-java",
+  "job_name": "Build",
+  "failed_step": "1ES PT Pre-Job (1ES PT)",
+  "log_sha256": "0d28b3e3634936ab22262141c5627400d33dcbecfdbde15c981bdcceef1260c8",
+  "log_line_count": 874,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7197027",
+  "commit_sha": "c82f3dc42e3cadaf0dafaf962cf6f75ba3e17cfd"
+ },
+ "category": "CREDENTIALS",
+ "subcategory": "token_expired",
+ "root_cause": "The 1ES pre-job step gets HTTP 401 when downloading its scripts/build tools from the Azure Artifacts feed, so the job fails before the build.",
+ "suggested_fix": "Check the pipeline's feed access token/permissions for the Guardian feed and rerun.",
+ "evidence": [
+  {
+   "line_start": 137,
+   "line_end": 137,
+   "role": "cause",
+   "text": "Max retries reached - download failed: Request failed with status code 401"
+  },
+  {
+   "line_start": 265,
+   "line_end": 265,
+   "role": "symptom",
+   "text": "##[error]downloadBuildToolsInstaller.ps1 exited with code 1 after 12.73s:"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

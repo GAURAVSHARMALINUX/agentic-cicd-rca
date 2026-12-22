@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0023",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "runtime-dev-innerloop",
+ "build_id": 1742551,
+ "job_name": "linux-x64 release CoreLib_Libraries_AnalyzersLinker ",
+ "failed_step": "Sccache stats",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742551",
+ "commit_sha": "1531bc129ab9a5ca7c91a533c4af7e5d1f040eb8",
+ "finished_at": "2026-12-21T13:14:38.3498507Z",
+ "agent_os": "linux",
+ "log_sha256": "2f3d37ffe8e9a247b28a9187a1823d126b020fc3cdf7346d06fb170ccdbecc1e",
+ "log_line_count": 293,
+ "issues": [
+  "Value cannot be null. (Parameter 'ContainerId')"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-DN-0014"
+}

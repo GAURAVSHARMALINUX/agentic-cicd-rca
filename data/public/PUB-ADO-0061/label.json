@@ -1,0 +1,52 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0061",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/boto3-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "55c65380e841870b0997df3f26c35bf05773022818047da2362287d0e465137b",
+  "log_line_count": 1649,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651054",
+  "commit_sha": "14832b923acb2a254c757c15989bf0598af43b3f"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "index_stale_or_hash_mismatch",
+ "root_cause": "boto3 1.45.5 needs botocore>=1.45.5 but that botocore build is not yet in the channel index (only 1.45.3), so the test env is unsatisfiable; the rerun after the index updated passed.",
+ "suggested_fix": "Wait for the botocore update to be published (or add it to the same migration) and rerun.",
+ "evidence": [
+  {
+   "line_start": 1338,
+   "line_end": 1338,
+   "role": "cause",
+   "text": "WARNING: failed to get package records, retrying.  exception was: Unsatisfiable dependencies for platform linux-64: {MatchSpec(\"botocore[version='>=1.45.3,<1.46.0']\")}"
+  },
+  {
+   "line_start": 1627,
+   "line_end": 1627,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651054 (job 'linux linux_64_' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "FLAKY"
+ ]
+}

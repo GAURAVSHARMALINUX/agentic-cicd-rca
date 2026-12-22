@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0044",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/cppcheck-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "cppcheck-feedstock",
+ "build_id": 1645349,
+ "job_name": "linux linux_ppc64le_python3.11.____cpython",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1645349",
+ "commit_sha": "455513e6389faf6063405c77418d91ef93453ab8",
+ "finished_at": "2026-12-11T13:50:15.3128232Z",
+ "agent_os": "linux",
+ "log_sha256": "4fc7a58163e25344b4fae7d6f8d880e9ec6d547ccb0093a669cf0dc6ce2b22ff",
+ "log_line_count": 1705,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0052"
+}

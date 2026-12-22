@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0047",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-cpp",
+  "job_name": "CMakeGenerate Linux",
+  "failed_step": "Install dependencies from apt",
+  "log_sha256": "376dffb446515e1d149e413ad74d9bbde401bfe01f574dc1e9579275664c8882",
+  "log_line_count": 2136,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7141652",
+  "commit_sha": "f19756c4c0c30edfe923bdfb87e2881e48965035"
+ },
+ "category": "AGENT",
+ "subcategory": "image_or_toolchain",
+ "root_cause": "dpkg on the agent is in an interrupted state, so every apt-get install fails until 'dpkg --configure -a' is run.",
+ "suggested_fix": "Repair or reimage the agent; add 'sudo dpkg --configure -a' before installs.",
+ "evidence": [
+  {
+   "line_start": 1514,
+   "line_end": 1514,
+   "role": "cause",
+   "text": "E: dpkg was interrupted, you must manually run 'sudo dpkg --configure -a' to correct the problem."
+  },
+  {
+   "line_start": 1516,
+   "line_end": 1516,
+   "role": "symptom",
+   "text": "##[error]PowerShell exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

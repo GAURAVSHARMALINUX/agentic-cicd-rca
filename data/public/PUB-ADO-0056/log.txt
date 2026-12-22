@@ -1,0 +1,1966 @@
+##[section]Starting: Node 24.x
+##[section]Starting: Initialize job
+Agent name: 'azsdk-pool 80'
+Agent machine name: 'b7f7d9ecc000000'
+Current agent version: '5.282.0'
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]1ES Hosted Pool
+SKU: Standard_D4ads_v5
+Image: ubuntu-24.04
+Image Version: 77.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.88, 172.185.1.163
+Interactive Mode: False
+Request Id: 3120d045-7da6-4a4e-8dca-33fdb9bdae7c
+Pool Name: azsdk-pool
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33023597
+Network Isolation Policy: None
+##[endgroup]
+Current image version: '20261129.29.1'
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: 1ESHostedPoolValidation (1.0.33046918)
+Downloading task: 1ESGPTRunTask (4.0.250)
+Downloading task: 1ESNetworkIsolation-linux-x64 (1.0.203)
+Downloading task: DownloadPipelineArtifact (1.284.0)
+Downloading task: CmdLine (2.283.0)
+Downloading task: UseNode (1.284.0)
+Downloading task: UsePythonVersion (0.284.1)
+Downloading task: PowerShell (2.284.0)
+Downloading task: npmAuthenticate (0.283.3)
+Downloading task: PipAuthenticate (1.282.5)
+Downloading task: ComponentGovernanceComponentDetection (0.2621210.2)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Agent Pool Validation
+==============================================================================
+Task         : 1ES Hosted Pool Validation
+Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+Version      : 1.0.33046918
+Author       : 1ES Resource Management
+Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Agent Pool Validation
+##[section]Starting: Checkout Azure/autorest@refs/pull/5235/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: Azure/autorest (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/Azure/autorest
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/Azure/autorest.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/5235/merge:refs/remotes/pull/5235/merge
+remote: Enumerating objects: 162502, done.        
+remote: Counting objects:   0% (1/352)        
+remote: Counting objects:   1% (4/352)        
+remote: Counting objects:   2% (8/352)        
+remote: Counting objects:   3% (11/352)        
+remote: Counting objects:   4% (15/352)        
+remote: Counting objects:   5% (18/352)        
+remote: Counting objects:   6% (22/352)        
+remote: Counting objects:   7% (25/352)        
+remote: Counting objects:   8% (29/352)        
+remote: Counting objects:   9% (32/352)        
+remote: Counting objects:  10% (36/352)        
+remote: Counting objects:  11% (39/352)        
+remote: Counting objects:  12% (43/352)        
+remote: Counting objects:  13% (46/352)        
+remote: Counting objects:  14% (50/352)        
+remote: Counting objects:  15% (53/352)        
+remote: Counting objects:  16% (57/352)        
+remote: Counting objects:  17% (60/352)        
+remote: Counting objects:  18% (64/352)        
+remote: Counting objects:  19% (67/352)        
+remote: Counting objects:  20% (71/352)        
+remote: Counting objects:  21% (74/352)        
+remote: Counting objects:  22% (78/352)        
+remote: Counting objects:  23% (81/352)        
+remote: Counting objects:  24% (85/352)        
+remote: Counting objects:  25% (88/352)        
+remote: Counting objects:  26% (92/352)        
+remote: Counting objects:  27% (96/352)        
+remote: Counting objects:  28% (99/352)        
+remote: Counting objects:  29% (103/352)        
+remote: Counting objects:  30% (106/352)        
+remote: Counting objects:  31% (110/352)        
+remote: Counting objects:  32% (113/352)        
+remote: Counting objects:  33% (117/352)        
+remote: Counting objects:  34% (120/352)        
+remote: Counting objects:  35% (124/352)        
+remote: Counting objects:  36% (127/352)        
+remote: Counting objects:  37% (131/352)        
+remote: Counting objects:  38% (134/352)        
+remote: Counting objects:  39% (138/352)        
+remote: Counting objects:  40% (141/352)        
+remote: Counting objects:  41% (145/352)        
+remote: Counting objects:  42% (148/352)        
+remote: Counting objects:  43% (152/352)        
+remote: Counting objects:  44% (155/352)        
+remote: Counting objects:  45% (159/352)        
+remote: Counting objects:  46% (162/352)        
+remote: Counting objects:  47% (166/352)        
+remote: Counting objects:  48% (169/352)        
+remote: Counting objects:  49% (173/352)        
+remote: Counting objects:  50% (176/352)        
+remote: Counting objects:  51% (180/352)        
+remote: Counting objects:  52% (184/352)        
+remote: Counting objects:  53% (187/352)        
+remote: Counting objects:  54% (191/352)        
+remote: Counting objects:  55% (194/352)        
+remote: Counting objects:  56% (198/352)        
+remote: Counting objects:  57% (201/352)        
+remote: Counting objects:  58% (205/352)        
+remote: Counting objects:  59% (208/352)        
+remote: Counting objects:  60% (212/352)        
+remote: Counting objects:  61% (215/352)        
+remote: Counting objects:  62% (219/352)        
+remote: Counting objects:  63% (222/352)        
+remote: Counting objects:  64% (226/352)        
+remote: Counting objects:  65% (229/352)        
+remote: Counting objects:  66% (233/352)        
+remote: Counting objects:  67% (236/352)        
+remote: Counting objects:  68% (240/352)        
+remote: Counting objects:  69% (243/352)        
+remote: Counting objects:  70% (247/352)        
+remote: Counting objects:  71% (250/352)        
+remote: Counting objects:  72% (254/352)        
+remote: Counting objects:  73% (257/352)        
+remote: Counting objects:  74% (261/352)        
+remote: Counting objects:  75% (264/352)        
+remote: Counting objects:  76% (268/352)        
+remote: Counting objects:  77% (272/352)        
+remote: Counting objects:  78% (275/352)        
+remote: Counting objects:  79% (279/352)        
+remote: Counting objects:  80% (282/352)        
+remote: Counting objects:  81% (286/352)        
+remote: Counting objects:  82% (289/352)        
+remote: Counting objects:  83% (293/352)        
+remote: Counting objects:  84% (296/352)        
+remote: Counting objects:  85% (300/352)        
+remote: Counting objects:  86% (303/352)        
+remote: Counting objects:  87% (307/352)        
+remote: Counting objects:  88% (310/352)        
+remote: Counting objects:  89% (314/352)        
+remote: Counting objects:  90% (317/352)        
+remote: Counting objects:  91% (321/352)        
+remote: Counting objects:  92% (324/352)        
+remote: Counting objects:  93% (328/352)        
+remote: Counting objects:  94% (331/352)        
+remote: Counting objects:  95% (335/352)        
+remote: Counting objects:  96% (338/352)        
+remote: Counting objects:  97% (342/352)        
+remote: Counting objects:  98% (345/352)        
+remote: Counting objects:  99% (349/352)        
+remote: Counting objects: 100% (352/352)        
+remote: Counting objects: 100% (352/352), done.        
+remote: Compressing objects:   0% (1/169)        
+remote: Compressing objects:   1% (2/169)        
+remote: Compressing objects:   2% (4/169)        
+remote: Compressing objects:   3% (6/169)        
+remote: Compressing objects:   4% (7/169)        
+remote: Compressing objects:   5% (9/169)        
+remote: Compressing objects:   6% (11/169)        
+remote: Compressing objects:   7% (12/169)        
+remote: Compressing objects:   8% (14/169)        
+remote: Compressing objects:   9% (16/169)        
+remote: Compressing objects:  10% (17/169)        
+remote: Compressing objects:  11% (19/169)        
+remote: Compressing objects:  12% (21/169)        
+remote: Compressing objects:  13% (22/169)        
+remote: Compressing objects:  14% (24/169)        
+remote: Compressing objects:  15% (26/169)        
+remote: Compressing objects:  16% (28/169)        
+remote: Compressing objects:  17% (29/169)        
+remote: Compressing objects:  18% (31/169)        
+remote: Compressing objects:  19% (33/169)        
+remote: Compressing objects:  20% (34/169)        
+remote: Compressing objects:  21% (36/169)        
+remote: Compressing objects:  22% (38/169)        
+remote: Compressing objects:  23% (39/169)        
+remote: Compressing objects:  24% (41/169)        
+remote: Compressing objects:  25% (43/169)        
+remote: Compressing objects:  26% (44/169)        
+remote: Compressing objects:  27% (46/169)        
+remote: Compressing objects:  28% (48/169)        
+remote: Compressing objects:  29% (50/169)        
+remote: Compressing objects:  30% (51/169)        
+remote: Compressing objects:  31% (53/169)        
+remote: Compressing objects:  32% (55/169)        
+remote: Compressing objects:  33% (56/169)        
+remote: Compressing objects:  34% (58/169)        
+remote: Compressing objects:  35% (60/169)        
+remote: Compressing objects:  36% (61/169)        
+remote: Compressing objects:  37% (63/169)        
+remote: Compressing objects:  38% (65/169)        
+remote: Compressing objects:  39% (66/169)        
+remote: Compressing objects:  40% (68/169)        
+remote: Compressing objects:  41% (70/169)        
+remote: Compressing objects:  42% (71/169)        
+remote: Compressing objects:  43% (73/169)        
+remote: Compressing objects:  44% (75/169)        
+remote: Compressing objects:  45% (77/169)        
+remote: Compressing objects:  46% (78/169)        
+remote: Compressing objects:  47% (80/169)        
+remote: Compressing objects:  48% (82/169)        
+remote: Compressing objects:  49% (83/169)        
+remote: Compressing objects:  50% (85/169)        
+remote: Compressing objects:  51% (87/169)        
+remote: Compressing objects:  52% (88/169)        
+remote: Compressing objects:  53% (90/169)        
+remote: Compressing objects:  54% (92/169)        
+remote: Compressing objects:  55% (93/169)        
+remote: Compressing objects:  56% (95/169)        
+remote: Compressing objects:  57% (97/169)        
+remote: Compressing objects:  58% (99/169)        
+remote: Compressing objects:  59% (100/169)        
+remote: Compressing objects:  60% (102/169)        
+remote: Compressing objects:  61% (104/169)        
+remote: Compressing objects:  62% (105/169)        
+remote: Compressing objects:  63% (107/169)        
+remote: Compressing objects:  64% (109/169)        
+remote: Compressing objects:  65% (110/169)        
+remote: Compressing objects:  66% (112/169)        
+remote: Compressing objects:  67% (114/169)        
+remote: Compressing objects:  68% (115/169)        
+remote: Compressing objects:  69% (117/169)        
+remote: Compressing objects:  70% (119/169)        
+remote: Compressing objects:  71% (120/169)        
+remote: Compressing objects:  72% (122/169)        
+remote: Compressing objects:  73% (124/169)        
+remote: Compressing objects:  74% (126/169)        
+remote: Compressing objects:  75% (127/169)        
+remote: Compressing objects:  76% (129/169)        
+remote: Compressing objects:  77% (131/169)        
+remote: Compressing objects:  78% (132/169)        
+remote: Compressing objects:  79% (134/169)        
+remote: Compressing objects:  80% (136/169)        
+remote: Compressing objects:  81% (137/169)        
+remote: Compressing objects:  82% (139/169)        
+remote: Compressing objects:  83% (141/169)        
+remote: Compressing objects:  84% (142/169)        
+remote: Compressing objects:  85% (144/169)        
+remote: Compressing objects:  86% (146/169)        
+remote: Compressing objects:  87% (148/169)        
+remote: Compressing objects:  88% (149/169)        
+remote: Compressing objects:  89% (151/169)        
+remote: Compressing objects:  90% (153/169)        
+remote: Compressing objects:  91% (154/169)        
+remote: Compressing objects:  92% (156/169)        
+remote: Compressing objects:  93% (158/169)        
+remote: Compressing objects:  94% (159/169)        
+remote: Compressing objects:  95% (161/169)        
+remote: Compressing objects:  96% (163/169)        
+remote: Compressing objects:  97% (164/169)        
+remote: Compressing objects:  98% (166/169)        
+remote: Compressing objects:  99% (168/169)        
+remote: Compressing objects: 100% (169/169)        
+remote: Compressing objects: 100% (169/169), done.        
+Receiving objects:   0% (1/162502)
+Receiving objects:   1% (1626/162502)
+Receiving objects:   2% (3251/162502)
+Receiving objects:   3% (4876/162502)
+Receiving objects:   4% (6501/162502)
+Receiving objects:   5% (8126/162502)
+Receiving objects:   6% (9751/162502)
+Receiving objects:   7% (11376/162502)
+Receiving objects:   8% (13001/162502)
+Receiving objects:   9% (14626/162502)
+Receiving objects:  10% (16251/162502)
+Receiving objects:  11% (17876/162502)
+Receiving objects:  12% (19501/162502)
+Receiving objects:  13% (21126/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  14% (22751/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  15% (24376/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  16% (26001/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  17% (27626/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  18% (29251/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  19% (30876/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  20% (32501/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  21% (34126/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  22% (35751/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  23% (37376/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  24% (39001/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  25% (40626/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  26% (42251/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  27% (43876/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  28% (45501/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  29% (47126/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  30% (48751/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  31% (50376/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  32% (52001/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  33% (53626/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  33% (54892/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  34% (55251/162502), 15.84 MiB | 30.82 MiB/s
+Receiving objects:  35% (56876/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  36% (58501/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  37% (60126/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  38% (61751/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  39% (63376/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  40% (65001/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  41% (66626/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  42% (68251/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  43% (69876/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  44% (71501/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  45% (73126/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  46% (74751/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  47% (76376/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  48% (78001/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  49% (79626/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  50% (81251/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  51% (82877/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  52% (84502/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  53% (86127/162502), 29.78 MiB | 29.35 MiB/s
+Receiving objects:  54% (87752/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  55% (89377/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  56% (91002/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  57% (92627/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  58% (94252/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  59% (95877/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  60% (97502/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  61% (99127/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  62% (100752/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  63% (102377/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  64% (104002/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  65% (105627/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  66% (107252/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  67% (108877/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  68% (110502/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  69% (112127/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  70% (113752/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  71% (115377/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  72% (117002/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  73% (118627/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  74% (120252/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  75% (121877/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  76% (123502/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  77% (125127/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  78% (126752/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  79% (128377/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  80% (130002/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  81% (131627/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  81% (132748/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  82% (133252/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  83% (134877/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  84% (136502/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  85% (138127/162502), 43.16 MiB | 28.25 MiB/s
+Receiving objects:  86% (139752/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  87% (141377/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  88% (143002/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  89% (144627/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  90% (146252/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  91% (147877/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  92% (149502/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  93% (151127/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  94% (152752/162502), 57.40 MiB | 28.31 MiB/s
+Receiving objects:  95% (154377/162502), 70.48 MiB | 27.88 MiB/s
+Receiving objects:  96% (156002/162502), 70.48 MiB | 27.88 MiB/s
+Receiving objects:  97% (157627/162502), 70.48 MiB | 27.88 MiB/s
+Receiving objects:  98% (159252/162502), 70.48 MiB | 27.88 MiB/s
+Receiving objects:  99% (160877/162502), 70.48 MiB | 27.88 MiB/s
+remote: Total 162502 (delta 265), reused 208 (delta 183), pack-reused 162150 (from 2)        
+Receiving objects: 100% (162502/162502), 70.48 MiB | 27.88 MiB/s
+Receiving objects: 100% (162502/162502), 79.83 MiB | 27.93 MiB/s, done.
+Resolving deltas:   0% (0/117667)
+Resolving deltas:   1% (1177/117667)
+Resolving deltas:   2% (2354/117667)
+Resolving deltas:   3% (3531/117667)
+Resolving deltas:   4% (4707/117667)
+Resolving deltas:   5% (5884/117667)
+Resolving deltas:   6% (7061/117667)
+Resolving deltas:   7% (8237/117667)
+Resolving deltas:   8% (9414/117667)
+Resolving deltas:   9% (10591/117667)
+Resolving deltas:  10% (11767/117667)
+Resolving deltas:  11% (12944/117667)
+Resolving deltas:  12% (14121/117667)
+Resolving deltas:  13% (15297/117667)
+Resolving deltas:  14% (16474/117667)
+Resolving deltas:  15% (17651/117667)
+Resolving deltas:  16% (18827/117667)
+Resolving deltas:  17% (20004/117667)
+Resolving deltas:  18% (21181/117667)
+Resolving deltas:  19% (22357/117667)
+Resolving deltas:  20% (23534/117667)
+Resolving deltas:  21% (24711/117667)
+Resolving deltas:  22% (25887/117667)
+Resolving deltas:  23% (27064/117667)
+Resolving deltas:  24% (28241/117667)
+Resolving deltas:  25% (29417/117667)
+Resolving deltas:  26% (30594/117667)
+Resolving deltas:  27% (31771/117667)
+Resolving deltas:  28% (32947/117667)
+Resolving deltas:  29% (34124/117667)
+Resolving deltas:  30% (35301/117667)
+Resolving deltas:  31% (36477/117667)
+Resolving deltas:  32% (37654/117667)
+Resolving deltas:  33% (38831/117667)
+Resolving deltas:  34% (40007/117667)
+Resolving deltas:  35% (41184/117667)
+Resolving deltas:  36% (42361/117667)
+Resolving deltas:  36% (43118/117667)
+Resolving deltas:  37% (43537/117667)
+Resolving deltas:  38% (44714/117667)
+Resolving deltas:  39% (45891/117667)
+Resolving deltas:  40% (47067/117667)
+Resolving deltas:  41% (48244/117667)
+Resolving deltas:  42% (49421/117667)
+Resolving deltas:  43% (50597/117667)
+Resolving deltas:  44% (51774/117667)
+Resolving deltas:  45% (52951/117667)
+Resolving deltas:  46% (54127/117667)
+Resolving deltas:  47% (55304/117667)
+Resolving deltas:  48% (56481/117667)
+Resolving deltas:  49% (57657/117667)
+Resolving deltas:  50% (58834/117667)
+Resolving deltas:  51% (60011/117667)
+Resolving deltas:  52% (61187/117667)
+Resolving deltas:  53% (62365/117667)
+Resolving deltas:  54% (63541/117667)
+Resolving deltas:  55% (64717/117667)
+Resolving deltas:  56% (65894/117667)
+Resolving deltas:  57% (67071/117667)
+Resolving deltas:  58% (68247/117667)
+Resolving deltas:  59% (69424/117667)
+Resolving deltas:  60% (70601/117667)
+Resolving deltas:  61% (71777/117667)
+Resolving deltas:  62% (72954/117667)
+Resolving deltas:  63% (74131/117667)
+Resolving deltas:  64% (75307/117667)
+Resolving deltas:  65% (76484/117667)
+Resolving deltas:  66% (77661/117667)
+Resolving deltas:  67% (78837/117667)
+Resolving deltas:  68% (80014/117667)
+Resolving deltas:  69% (81191/117667)
+Resolving deltas:  70% (82367/117667)
+Resolving deltas:  71% (83544/117667)
+Resolving deltas:  72% (84721/117667)
+Resolving deltas:  73% (85897/117667)
+Resolving deltas:  74% (87074/117667)
+Resolving deltas:  75% (88251/117667)
+Resolving deltas:  76% (89427/117667)
+Resolving deltas:  77% (90604/117667)
+Resolving deltas:  78% (91781/117667)
+Resolving deltas:  79% (92957/117667)
+Resolving deltas:  80% (94134/117667)
+Resolving deltas:  81% (95311/117667)
+Resolving deltas:  82% (96487/117667)
+Resolving deltas:  83% (97664/117667)
+Resolving deltas:  84% (98841/117667)
+Resolving deltas:  85% (100017/117667)
+Resolving deltas:  86% (101194/117667)
+Resolving deltas:  87% (102371/117667)
+Resolving deltas:  88% (103547/117667)
+Resolving deltas:  89% (104724/117667)
+Resolving deltas:  90% (105901/117667)
+Resolving deltas:  91% (107077/117667)
+Resolving deltas:  92% (108254/117667)
+Resolving deltas:  93% (109431/117667)
+Resolving deltas:  94% (110607/117667)
+Resolving deltas:  95% (111784/117667)
+Resolving deltas:  96% (112961/117667)
+Resolving deltas:  97% (114137/117667)
+Resolving deltas:  98% (115314/117667)
+Resolving deltas:  99% (116492/117667)
+Resolving deltas: 100% (117667/117667)
+Resolving deltas: 100% (117667/117667), done.
+From https://github.com/Azure/autorest
+ * [new branch]          <REF>     -> <REF>
+ * [new branch]          <REF>            -> <REF>
+ * [new branch]          <REF>        -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>         -> <REF>
+ * [new branch]          <REF>       -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>    -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>  -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>       -> <REF>
+ * [new branch]          <REF>     -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>       -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>        -> <REF>
+ * [new branch]          <REF>   -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>      -> <REF>
+ * [new branch]          <REF>            -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>                  -> <REF>
+ * [new branch]          <REF>             -> <REF>
+ * [new branch]          <REF>   -> <REF>
+ * [new branch]          <REF>        -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>         -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>           -> <REF>
+ * [new branch]          <REF>                   -> <REF>
+ * [new branch]          <REF>                     -> <REF>
+ * [new branch]          <REF>          -> <REF>
+ * [new branch]          <REF>      -> <REF>
+ * [new branch]          <REF>         -> <REF>
+ * [new branch]          <REF>            -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>   -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>       -> <REF>
+ * [new branch]          <REF>            -> <REF>
+ * [new branch]          <REF>          -> <REF>
+ * [new branch]          <REF>    -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF> -> <REF>
+ * [new branch]          <REF>                       -> <REF>
+ * [new branch]          <REF>       -> <REF>
+ * [new ref]             <REF>     -> <REF>
+ * [new tag]             <REF>               -> <REF>
+ * [new tag]             <REF>                 -> <REF>
+ * [new tag]             <REF>                 -> <REF>
+ * [new tag]             <REF>                 -> <REF>
+ * [new tag]             <REF>  -> <REF>
+ * [new tag]             <REF>    -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF>          -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>       -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF>      -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>           -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>   -> <REF>
+ * [new tag]             <REF>              -> <REF>
+ * [new tag]             <REF>              -> <REF>
+ * [new tag]             <REF>              -> <REF>
+ * [new tag]             <REF>              -> <REF>
+ * [new tag]             <REF>              -> <REF>
+ * [new tag]             <REF>             -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>         -> <REF>
+ * [new tag]             <REF>           -> <REF>
+ * [new tag]             <REF>           -> <REF>
+ * [new tag]             <REF>           -> <REF>
+ * [new tag]             <REF>           -> <REF>
+ * [new tag]             <REF>           -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>     -> <REF>
+ * [new tag]             <REF>                -> <REF>
+ * [new tag]             <REF>                -> <REF>
+ * [new tag]             <REF>                -> <REF>
+ * [new tag]             <REF>                -> <REF>
+ * [new tag]             <REF>        -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF> -> <REF>
+ * [new tag]             <REF>                   -> <REF>
+ * [new tag]             <REF>                -> <REF>
+ * [new tag]             <REF>                -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +1aa49b2e67e01adf7d7cd1acc7f265a63d7c5f64
+From https://github.com/Azure/autorest
+ * branch                1aa49b2e67e01adf7d7cd1acc7f265a63d7c5f64 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/pull/5235/merge
+Note: switching to 'refs/remotes/pull/5235/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 1aa49b2e6 Merge 34a5eb069bae182941e0227d441a16f5f235e59c into c96c7a62606125f28591ce0e1e20f5826036aaf3
+##[section]Finishing: Checkout Azure/autorest@refs/pull/5235/merge to s
+##[section]Starting: 1ES PT Pre-Job (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+alwaysDownloadScripts is enabled, will attempt to download scripts from feed
+Attempting to download scripts from NuGet feed...
+Fetching pipeline run data...
+Attempting to fetch pipeline run data (attempt 0/4)...
+Successfully fetched pipeline run data
+Pipeline run data fetched successfully
+Found target alias: 1ESPipelineTemplates
+Pipeline template version: aeb9595032bb9fa22c51137818116ba709596e48
+Org  : azure-sdk
+Feed : Guardian1ESPTUpstreamOrgFeed
+Pkg  : 1ESPT.RunTask 1.0.0-aeb9595032bb9fa22c51137818116ba709596e48
+Dest : /opt/hostedtoolcache/1espt/scripts
+
+Attempt 0/3 : GET https://pkgs.dev.azure.com/azure-sdk/_packaging/Guardian1ESPTUpstreamOrgFeed/nuget/v3/index.json
+Download succeeded.
+Attempt 0/3 : GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1espt.runtask/1.0.0-aeb9595032bb9fa22c51137818116ba709596e48/1espt.runtask.1.0.0-aeb9595032bb9fa22c51137818116ba709596e48.nupkg
+Download succeeded.
+
+Scripts folder extracted to /opt/hostedtoolcache/1espt/scripts
+Successfully downloaded scripts from NuGet feed
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/one_es_pt_pre_job/oneESPTPreJob.ps1 -TargetName host -StepTargets [] -StepsLength 14 -SkipStatelessValidation False -OS linux
+##[section]Pre-Job Implementation Selection
+Reason: Python available - using Python implementation
+
+Using Python implementation: /opt/hostedtoolcache/1espt/scripts/one_es_pt_pre_job/one_es_pt_pre_job.py
+Executing: /opt/1espt/python/.venv/bin/python "/opt/hostedtoolcache/1espt/scripts/one_es_pt_pre_job/one_es_pt_pre_job.py" --target_name host --step_targets "[]" --steps_length 14 --skip_stateless_validation False --os linux
+##[group]setup asan environment
+[15:07:15.316] No ASan configuration provided. Skipping.
+##[endgroup]
+
+##[group]calculate usable processors
+[15:07:15.318] Found 4 processors. Setting usable processor count for scanning to 3
+##[endgroup]
+
+##[group]setup cache directory
+[15:07:15.318] /mnt/vss/_work/1/1es_pt_binary_analysis_cache is cache_directory
+##[endgroup]
+
+##[group]initialize vhd configuration
+[15:07:15.321] Initializing VHD configuration...
+##[endgroup]
+
+##[group]infer 1espt ado ring
+[15:07:15.318] Starting inference of 1ES PT ADO ring...
+[15:07:15.318] Python location: /opt/1espt/python/.venv/bin/python
+[15:07:15.318] ADO ring utils path: /opt/hostedtoolcache/1espt/scripts/one_es_pt_ado_ring.py
+[15:07:15.318] Executing Python script: /opt/1espt/python/.venv/bin/python /opt/hostedtoolcache/1espt/scripts/one_es_pt_ado_ring.py
+[15:07:15.647] Python script completed in 0.33 seconds
+[15:07:15.647] Starting inference of 1ES PT ADO ring...
+[debug] Parsing organization name from https://dev.azure.com/azure-sdk/
+Extracted ADO organization: azure-sdk
+Identified ADO Ring: ring2
+Set 1ES_PT_ADO_Ring environment variable to: ring2
+
+[15:07:15.647] Set 1ES_PT_ADO_Ring in process environment to: ring2
+##[endgroup]
+
+##[group]fetch default repository branch
+[15:07:15.322] Fetching default branch for repo.
+[15:07:15.322] URI: https://dev.azure.com/azure-sdk/ Repo: Azure/autorest RepositoryId: Azure/autorest
+[15:07:16.176] Failed to fetch default repository branch: HTTP Error 404: Not Found
+[15:07:16.176] Falling back to running the CodeQL checks.
+[15:07:16.176] Set default branch to: refs/pull/5235/merge
+[15:07:16.176] Current branch is refs/pull/5235/merge
+##[endgroup]
+
+##[group]get hosted pool info
+[15:07:15.315] Retrieving hosted pool information...
+[15:07:15.319] Running the Linux Geneva monitoring agent probe.
+[15:07:15.399] Hosted-pool Geneva check passed: Geneva Mon/mdsd: passed; AMA core: passed; Geneva certificate: not checked.
+[15:07:15.399] {"azureCloud": "Public", "environment": "prod", "stamp": "ncus-default", "host": "Azure", "pool": "azsdk-pool", "os": "linux", "sku": "Standard_D4ads_v5", "image": "ubuntu-24.04", "imageResource": "/subscriptions/723b64f0-884d-4994-b6de-8960d049cb7e/resourceGroups/CloudTestImages/providers/Microsoft.Compute/galleries/CloudTestGallery/images/MMSUbuntu24.04-g2-Secure/versions/77.0.0", "imageVersion": "77.0.0", "agentProfileType": "Stateless", "networkIsolationPolicy": "None", "selfManaged": false, "poolType": "Unknown", "isSelfManagedAllowed": false, "resourceManagerUrl": "https://default.ncus.prod.cloudtest.microsoft.com/resourcemanagerapi/", "resourceId": "/SUBSCRIPTIONS/A18897A6-7E44-457D-9260-F2854C0ACA42/RESOURCEGROUPS/AZSDK-POOLS/PROVIDERS/MICROSOFT.CLOUDTEST/HOSTEDPOOLS/AZSDK-POOL", "workerBuildVersion": "33023597", "publicIps": ["52.159.208.88", "172.185.1.163"]}
+[15:07:15.399] Setting default PIP_REPORT value of 'component-detection-pip-report.json'.
+[15:07:15.399] 1ESHostedPool detected.
+[15:07:15.399] Checking for disallowed pools...
+[15:07:15.399] Executing PowerShell script: pwsh -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/blockDisallowedPools.ps1 -BypassDisallowedPoolsCheck False -pool azsdk-pool
+[15:07:15.399] Script path: /opt/hostedtoolcache/1espt/scripts/blockDisallowedPools.ps1
+[15:07:16.532] PowerShell script completed in 1.13 seconds
+[15:07:16.532] Running block disallowed pools script
+
+[15:07:16.533] 1ES PT artifact detected.
+##[endgroup]
+
+##[group]validate host architecture
+[15:07:16.533] Specified hostArchitecture 'amd64' matches with the machine architecture
+##[endgroup]
+
+##[group]validate stateless agent
+[15:07:16.533] Validating stateless agent configuration...
+[15:07:16.533] Running agent host job on a stateless agent
+##[endgroup]
+
+##[group]check image prerequisites and age
+[15:07:16.534] Image ubuntu-24.04 with version 77.0.0 is 8.1 days old - age check passed.
+##[endgroup]
+
+##[group]setup golang proxy module
+[15:07:15.321] Executing PowerShell script: pwsh -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/golangModuleProxyStartStop.ps1 -action startIfEnabled -startedBy 1ES Pipeline Templates
+[15:07:15.321] Script path: /opt/hostedtoolcache/1espt/scripts/golangModuleProxyStartStop.ps1
+[15:07:16.623] PowerShell script completed in 1.30 seconds
+[15:07:16.623] Reading auto-onboarded pipelines from: /opt/hostedtoolcache/1espt/scripts/data/goProxyAutoOnboardedPipelines.json
+Pipeline ProjectId='29ec6040-b234-4e31-b139-33dc4287b756' BuildDefinitionId='1387' not found in auto-onboarded list.
+Golang internal module proxy not enabled
+To ensure that all golang builds use the internal public module proxy, GOPROXY is set to a deliberately invalid value by default. See https://aka.ms/goproxy for how to enable the proxy via a Pipeline template feature flag.
+GOPROXY environment variable set to https://After_August_2025_new_golang_builds_must_pull_public_modules_from_the_internal_public_module_proxy_by_enabling_a_Pipeline_template_feature_flag._See_aka.ms/goproxy_for_how_to_onboard for the current job.
+
+##[endgroup]
+
+##[group]configure mdeav
+[INFO] stdout: loaded
+[INFO] Using azsecd executable: /usr/local/bin/azsecd
+[INFO] Starting disable MDEAV: sudo -n /usr/local/bin/azsecd config -s mdeav -d Disabled
+[INFO] Succeeded: disable MDEAV; exit code 0; elapsed 0.06s.
+[INFO] Starting restart azsecd: sudo -n systemctl restart azsecd.service
+[INFO] Succeeded: restart azsecd; exit code 0; elapsed 2.05s.
+[INFO] Starting verify azsecd is active: sudo -n systemctl is-active --quiet azsecd.service
+[INFO] Succeeded: verify azsecd is active; exit code 0; elapsed 0.02s.
+[INFO] MDEAV configuration command succeeded; azsecd restart completed and service is active. Cancellation of existing scans is not verified.
+##[endgroup]
+
+##[group]install build tools
+[15:07:22.167] Installing 1ES Build Tools...
+[15:07:22.168] 1ES Build Tools installer root directory exists: /opt/hostedtoolcache/1ES.BuildToolsInstaller
+[15:07:22.185] 1ES Build Tools installer versioned directory exists: /opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0
+[15:07:22.185] Executing PowerShell script: pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -File /opt/hostedtoolcache/1espt/scripts/downloadBuildToolsInstaller.ps1
+[15:07:22.185] Script path: /opt/hostedtoolcache/1espt/scripts/downloadBuildToolsInstaller.ps1
+[15:07:22.185] Subprocess timeout: 600s
+[15:07:40.745] PowerShell script completed in 18.56 seconds
+Set environment variable: ONEES_TOOL_LOCATION_GUARDIAN_DEFAULT_LINUX=/opt/hostedtoolcache/guardian/0.293.26342.1
+Set environment variable: ONEES_TOOL_CONFIG_LOCATION_GUARDIAN=/tmp/downloaded_config/public/tools/guardian
+[15:07:40.745] [15:07:22.576] Detected installer package: microsoft.1es.buildtoolsinstaller.linux-x64 (architecture: X64)
+[15:07:22.635] 1ES Build Tools installer directory /opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0 already exists. Skipping installer download.
+[15:07:22.635] Parsing required tools from JSON
+[15:07:22.667] Required tools JSON (UTF-8 Base64): base64:WwogIHsKICAgICJ0b29sIjogImd1YXJkaWFuIiwKICAgICJwYWNrYWdlU2VsZWN0b3IiOiAicnVudGltZVJpZCIsCiAgICAib3V0cHV0VmFyaWFibGUiOiAiT05FRVNfVE9PTF9MT0NBVElPTl9ndWFyZGlhbl9kZWZhdWx0X2xpbnV4IiwKICAgICJydW5Ub29sSW5mbyI6IFsKICAgICAgewogICAgICAgICJob29rIjogInByZUpvYiIsCiAgICAgICAgImpvYlR5cGUiOiAiYnVpbGRKb2IiLAogICAgICAgICJwd3NoIjogImlmICgkZW52OkdETl8xRVNUT09MX1ZFUlNJT04pIHtcbiAgV3JpdGUtSG9zdCBcIkd1YXJkaWFuIGFscmVhZHkgY29uZmlndXJlZCB3aXRoIHZlcnNpb24gJCgkZW52OkdETl8xRVNUT09MX1ZFUlNJT04pLCBza2lwcGluZy5cIlxuICBleGl0IDBcbn1cbiRzcmMgPSAkZW52Ok9ORUVTX1RPT0xfTE9DQVRJT05cbmlmIChbc3RyaW5nXTo6SXNOdWxsT3JXaGl0ZVNwYWNlKCRzcmMpIC1vciAkc3JjLlRyaW1TdGFydCgpLlN0YXJ0c1dpdGgoJyQoJykpIHtcbiAgV3JpdGUtSG9zdCBcIkVycm9yOiBPTkVFU19UT09MX0xPQ0FUSU9OIGlzIG5vdCBzZXQgb3IgaXMgZW1wdHkuXCJcbiAgZXhpdCAxXG59XG4kc3JjID0gJHNyYy5UcmltRW5kKCcvJywgJ1xcJylcbiR2ZXJzaW9uID0gU3BsaXQtUGF0aCAkc3JjIC1MZWFmXG5Xcml0ZS1Ib3N0IFwiIyN2c29bdGFzay5zZXR2YXJpYWJsZSB2YXJpYWJsZT1HRE5fMUVTVE9PTF9WRVJTSU9OXSR2ZXJzaW9uXCJcbiIKICAgICAgfQogICAgXQogIH0KXQ==
+[15:07:22.687] Detected process bitness context: (isWindowsHost: False, is64BitOS: True, is64BitProcess: True, isWow64Process: False)
+[15:07:22.807] Built installer configuration: {
+  "tool": "guardian",
+  "packageSelector": "linux-x64",
+  "outputVariable": "ONEES_TOOL_LOCATION_guardian_default_linux",
+  "configOutputVariable": "ONEES_TOOL_CONFIG_LOCATION_guardian",
+  "version": "ring2"
+}
+[15:07:22.835] Written installer configuration to /mnt/vss/_work/_temp/installerConfiguration.json
+[15:07:22.836] Setting executable permission on /opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0/1ES.BuildToolsInstaller
+[15:07:22.849] Running installer: /opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0/1ES.BuildToolsInstaller install --config /mnt/vss/_work/_temp/installerConfiguration.json
+[15:07:30.71] NuGet certificate revocation mode: offline (BuildToolsInstaller default).
+[15:07:34.96] Resolving latest version of the configuration package
+[15:07:34.96] Using latest version of the configuration package
+[15:07:36.77] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/index.json
+[15:07:36.89] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/index.json 125ms
+[15:07:36.98] Download started for package '1ES.Tools.Config' and version '2026.12.15-33058047' to '/tmp/downloaded_config'.
+[15:07:36.98] Finding resource against source repository 'SourceFeed=https://pkgs.dev.azure.com/azure-sdk/_packaging/Guardian1ESPTUpstreamOrgFeed/nuget/v3/index.json'. Authentication is on: True
+[15:07:36.98] [Information]:  CACHE https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/index.json
+[15:07:37.01] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/2026.12.15-33058047/1es.tools.config.2026.12.15-33058047.nupkg
+[15:07:37.26] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/1es.tools.config/2026.12.15-33058047/1es.tools.config.2026.12.15-33058047.nupkg 254ms
+[15:07:37.39] Finished downloading package '1ES.Tools.Config' with version '2026.12.15-33058047' in 411ms
+[15:07:39.25] Download started for package 'Microsoft.Guardian.Cli.linux-x64' and version '0.293.26342.1' to '/opt/hostedtoolcache/guardian/0.293.26342.1'.
+[15:07:39.25] Finding resource against source repository 'SourceFeed=https://pkgs.dev.azure.com/azure-sdk/_packaging/Guardian1ESPTUpstreamOrgFeed/nuget/v3/index.json'. Authentication is on: True
+[15:07:39.25] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.guardian.cli.linux-x64/index.json
+[15:07:39.42] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.guardian.cli.linux-x64/index.json 162ms
+[15:07:39.42] [Information]:  GET https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.guardian.cli.linux-x64/0.293.26342.1/microsoft.guardian.cli.linux-x64.0.293.26342.1.nupkg
+[15:07:39.53] [Information]:  OK https://pkgs.dev.azure.com/azure-sdk/_packaging/381814cc-a8e4-43c6-83de-21644e9312c0/nuget/v3/flat2/microsoft.guardian.cli.linux-x64/0.293.26342.1/microsoft.guardian.cli.linux-x64.0.293.26342.1.nupkg 108ms
+[15:07:40.58] Finished downloading package 'Microsoft.Guardian.Cli.linux-x64' with version '0.293.26342.1' in 1328ms
+Setting $(ONEES_TOOL_LOCATION_guardian_default_linux)=/opt/hostedtoolcache/guardian/0.293.26342.1
+Setting $(ONEES_TOOL_CONFIG_LOCATION_guardian)=/tmp/downloaded_config/public/tools/guardian
+[15:07:40.604] Installer completed successfully
+
+[15:07:40.745] /usr/bin/chmod: changing permissions of '/opt/hostedtoolcache/1ES.BuildToolsInstaller/20260805.1.0/1ES.BuildToolsInstaller': Operation not permitted
+
+##[endgroup]
+
+##[group]Run tool guardian (preJob)
+[15:07:40.747] Executing tool 'guardian'
+[DEBUG] Running command (UTF-8 JSON Base64): base64:WyIvb3B0LzFlc3B0L3B5dGhvbi8udmVudi9iaW4vcHl0aG9uIiwiL29wdC9ob3N0ZWR0b29sY2FjaGUvMWVzcHQvc2NyaXB0cy9vbmVfZXNfcHRfY29tbW9uL3J1bl8xZXNfdG9vbC5weSIsIi0tdG9vbCIsImd1YXJkaWFuIiwiLS1vcyIsImxpbnV4IiwiLS12ZXJzaW9uIiwiZGVmYXVsdCIsIi0tcGFja2FnZS1zZWxlY3RvciIsInJ1bnRpbWVSaWQiLCItLXRvb2wtbG9jYXRpb24tdmFyIiwiT05FRVNfVE9PTF9MT0NBVElPTl9ndWFyZGlhbl9kZWZhdWx0X2xpbnV4IiwiLS10b29sLXJvbGxvdXQtdmFyIiwiT05FRVNfVE9PTF9MT0NBVElPTl9ndWFyZGlhbl9kZWZhdWx0X2xpbnV4X1BIQVNFRF9ST0xMT1VUIiwiLS10b29sLWNvbmZpZy12YXIiLCIiLCItLXB3c2giLCJpZiAoJGVudjpHRE5fMUVTVE9PTF9WRVJTSU9OKSB7XG4gIFdyaXRlLUhvc3QgXCJHdWFyZGlhbiBhbHJlYWR5IGNvbmZpZ3VyZWQgd2l0aCB2ZXJzaW9uICQoJGVudjpHRE5fMUVTVE9PTF9WRVJTSU9OKSwgc2tpcHBpbmcuXCJcbiAgZXhpdCAwXG59XG4kc3JjID0gJGVudjpPTkVFU19UT09MX0xPQ0FUSU9OXG5pZiAoW3N0cmluZ106OklzTnVsbE9yV2hpdGVTcGFjZSgkc3JjKSAtb3IgJHNyYy5UcmltU3RhcnQoKS5TdGFydHNXaXRoKCckKCcpKSB7XG4gIFdyaXRlLUhvc3QgXCJFcnJvcjogT05FRVNfVE9PTF9MT0NBVElPTiBpcyBub3Qgc2V0IG9yIGlzIGVtcHR5LlwiXG4gIGV4aXQgMVxufVxuJHNyYyA9ICRzcmMuVHJpbUVuZCgnLycsICdcXCcpXG4kdmVyc2lvbiA9IFNwbGl0LVBhdGggJHNyYyAtTGVhZlxuV3JpdGUtSG9zdCBcIiMjdnNvW3Rhc2suc2V0dmFyaWFibGUgdmFyaWFibGU9R0ROXzFFU1RPT0xfVkVSU0lPTl0kdmVyc2lvblwiXG4iXQ==
+[15:07:40.747] Tool 'guardian' started (timeout: 300s)
+[INFO] ==== Running tool: guardian, version: default, on OS: linux ====
+[DEBUG] Set ONEES_TOOL_LOCATION to: /opt/hostedtoolcache/guardian/0.293.26342.1
+[INFO] ==== Tool execution completed with exit code: 0 ====
+[15:07:41.170] Tool 'guardian' finished in 0.42s with exit code 0
+##[endgroup]
+
+##[group]run tools
+[INFO] Running tools for hook: preJob, OS: linux
+[INFO] Parsing tools configuration from JSON string
+[INFO] Executed 1 tool(s)
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Pre-Job (1ES PT)
+##[section]Starting: 🔒 Start Network Isolation
+==============================================================================
+Task         : 1ES Network Isolation (linux-x64)
+Description  : Audits or Enforces disallowed network connections during the current run.
+Version      : 1.0.203
+Author       : CloudBuild
+Help         : https://aka.ms/1es/netiso
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Setting NETWORK_ISOLATION_TASK_VERSION to version: 1.0.203
+Setting EnableFixedDropLocation to true
+Setting UPACK_ENABLEFIXEDARTIFACTTOOLLOCATION to true
+Setting execute permissions on all files...
+Running 'sudo' with arguments: -E SYSTEM_COLLECTIONURI=https://dev.azure.com/azure-sdk/ SYSTEM_TEAMPROJECT=public BUILD_REPOSITORY_NAME=Azure/autorest BUILD_BUILDID=7184782 SYSTEM_DEFINITIONID=1387 ONEES_PT_ADO_RING=ring2 /mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/NetworkIsolationExe Enforce -UserName cloudtest -Policies Permissive, CFSClean
+##[group]Running Network Isolation Tool
+##[INFO] Setting up telemetry with buildId=[7184782]
+##[INFO] Executing 'Enforce' command.
+##[INFO] Running NetworkIsolationTool in Enforce mode under the user cloudtest
+##[DEBUG] Downloading Network Isolation configs from URI=[https://networkisolationconfigs.blob.core.windows.net/config/config-azure-sdk.zip]
+##[DEBUG] NetworkIsolationTracer: Name=[AzureBlobNetworkIsolationConfigurationClient.DownloadAndExtractAsync], Start=[12/15/2026 15:07:41.7748683], Duration=[00:00:00.4516838], SpanId=[921ee47b33e0cb7f], ParentSpanId=[5a67a799e1584090], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: BlobSizeBytes=[904800]
+##[INFO] Attempting to load configuration. Root=[/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies], Namespace=[azure-sdk/public/Azure%2Fautorest/1387]
+##[DEBUG] '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies' contains 1 policy files.
+##[DEBUG] Reading '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/NetIso.Shared.json'...
+##[DEBUG] PolicyConfig '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies' defines 265 endpoint(s): { 1ES PT Endpoint, 1MRP Endpoints, Ad Servers and Trackers, adf.azure.com, afd-m365gating-prod-ddftfwgneraqedg6.b02.azurefd.net, Agency Plugins, Agency Storage Accounts, AgentSupportingAPI, aka.ms, Akamai Reverse Lookup, All Crates domains, All GoLang domains, All Maven domains, All Microsoft, All NPM domains, All Nuget domains, All PyPi domains, All Yarn domains, anaconda.com, anaconda.org, apclitelem.azurewebsites.net, api.azureml.ms, api.esrp.microsoft.com, api.githubcopilot.com, ApiScan Domains, apiview.dev, Aria Endpoints, arrowprod.azurewebsites.net, Artifact ControlPlane Endpoints, asmconfigfiles-prod.azure-api.net, Astral Download Endpoints, Aurora Endpoints, AutoSign Endpoints, azcomponentdetection.blob.core.windows.net, Azure DSTS Endpoints, Azure Functions CDN Endpoints, Azure Internal Endpoints, Azure IP Address, Azure Kubernetes Clusters, Azure Kubernetes Configuration Endpoints, Azure Logic Endpoints, Azure Managed Grafana Endpoints, azure-sdk api-review endpoints, azure-sdk turborepo, AzureActiveDirectory, AzureActiveDirectory Domains, AzureAppConfig, AzureAppService, AzureAttestation, AzureCLI Extensions Endpoints, AzureCloud, AzureContainerRegistry, AzureCosmosDB, AzureDataLake, AzureDevOps, AzureEventGrid, AzureEventHub, AzureFrontDoor.FirstParty, AzureFrontDoor.FrontEnd, AzureKeyVault, AzureMonitor, AzureMonitor Additional Endpoints, AzurePortal, AzureResourceManager, AzureResourceManager Domains, AzureServiceBus, AzureSql, AzureStorage, badssl.com, Bicep endpoints, bicepev2prod Endpoints, bigben endpoints, Bing Web Search Endpoints, Branch Classification Endpoint, build.intlservices.microsoft.com, catalogapi endpoints, cdn.oneget.org, CFS Endpoints, CfsClean2 Endpoints, CFSClean3 Endpoints, change-manager Endpoints, CIFx Endpoints, Cirrus Endpoints, ClearlyDefined, CloudTest Endpoints, CodeQL Endpoints, CoMET Endpoints, contoso.com, corext.blob.core.windows.net, cpc-sre Endpoints, CRLEndpoint, cv4sight endpoints, Cypress Download, Debian Package Endpoints, definitionupdates.microsoft.com, devdiv esrp endpoints, displaycatalog.mp.microsoft.com, dist.nuget.org, dl.google.com, Docker Hub Endpoints, Docker Infrastructure Endpoints, DotNet Endpoints, download.docker.com, download.sysinternals.com, DTV3BuildTriggerTask Endpoints, DynamicsCrm Endpoints, ECS Endpoints, edge development, endoflife.date, Enghub publishing endpoints, ES365 Storage Accounts, ESRP Release Storage Accounts, ESRP Storage Endpoints, ESRP Telemetry Endpoints, ESRP Time Stamp Servers, EV2 Endpoints, Even More Maven domains, Example Endpoints, EzFunc Endpoints, falcon-mgmt Endpoints, FastlyCDNIPs, Fedora Package Endpoints, fileaffordance.azurewebsites.net, FPGA compiler license server, func-securitydetection websites, gbldservices endpoints, get.helm.sh, GitHub Domains, GitHub Proxima Endpoints, GitHub.actions, GitHub.api, GitHub.git, GitHub.web, go.microsoft.com, Google, Google DNS IPs, Google Download Endpoints, Google Infrastructure Endpoints, Google OAuth2 Certs Endpoint, Google Reverse Lookup, Google Update Endpoints, Google Web Search Endpoints, GoogleSource Endpoints, GoogleStorage, goproxy.devpackages.microsoft.io, GSM Endpoints, Guardian Endpoints, GVFS Proxies, Hashicorp Download Endpoints, Hera Endpoints, HTTP Test Endpoints, IC3 Endpoints, ICM Endpoints, Incident Automation Endpoints, insights-collector.eu01.nr-data.net, IP Address Endpoints, Java Metadata Endpoints, Key Management System Endpoints, Kubernetes Tools Endpoints, Kusto Endpoints, Legacy Office CDN Endpoints, LightsOutVerdictAPI, Link-local addresses, Local IP ranges, localhost, magnetar endpoints, Malicious Domains, Malicious Endpoints, maven.apache.org, mcp.bluebird-ai.net, mcp.dev.azure.com, MicroBuildPlugin Endpoints, Microsoft, Microsoft Documentation, Microsoft Internal, Microsoft Marketing, Microsoft UHF Endpoint, MicrosoftDefenderForEndpoint, Mirror Endpoints, More Maven domains, More Mirror Endpoints, Mozilla Portal, MozillaTelemetry, msasg lego endpoints, msasg osdinfra endpoints, msazure safefly endpoints, msbench Endpoints, MsEdge Endpoints, msmobilecenter safefly endpoints, MSN Endpoints, msperfanalyzer endpoints, networkisolationconfigs.blob.core.windows.net, nodejs.org, NuGet Query Endpoints, O365-BuildInfo Endpoints, ObjectStore Endpoints, Office Endpoints, OneBranch Endpoints, onebranch.pipeline.dss endpoints, OneCDN Read Endpoints, OneCDN Write Endpoints, oneclient.sfx.ms, onedrive saferolloutservice endpoints, OneDsCollector, onefuzz endpoints, oneservice-test endpoints, OpenSuse Package Endpoints, packages.microsoft.com, Pacman Endpoints, Playwright endpoints, PoliCheck Endpoints, Power App Endpoints, PowerShell Gallery Endpoints, Private IP ranges, pypi.nvidia.com, PyTorch Download Endpoints, RedHat Package Endpoints, redirectionapi, RestrictedR1 Blocked Endpoints, RestrictedR1 Extra Endpoints, RiftJumper Endpoints, RubyGems Endpoints, SafeFly Endpoints, sarifingestor.azurewebsites.net, SBoM endpoints, sbomstorage.microsoft-int.com, ScmKudu Endpoints, services.gradle.org, Shield Schedule Endpoint, Skype Token Endpoints, Smartscreen Endpoints, SourceDepot Endpoints, Sovereign Cloud Endpoints, Sphinx Docs Endpoints, Spotlight Endpoints, static-assets.1escs.microsoft-int.com, static.rust-lang.org, storybook.js.org, surfacebuildservices.microsoft.com, SWA Deployment Endpoints, Symweb Endpoints, Terraform Registry Endpoints, torusazuregraph-prod.azure-api.net, TouchdownBuildTask Endpoints, Trivy Update Endpoints, Ubuntu Package Endpoints, Validation Framework Endpoints, validations.cloudsim.msft.net, vcpkg.storage.devpackages.microsoft.io, Vercel Telemetry Endpoints, Visual Studio Endpoints, vseng-sprlookup Endpoints, VstsBuildHelper Endpoints, vuln.go.dev, Vulnerability DB Endpoints, Watson Endpoints, wdcp.microsoft.com, wdg gvfs endpoints, web.azuresynapse.net, Windows Update Endpoints, wsd-awe endpoints, Xandr Endpoints, Xandr Package Endpoints, XBox Auth Endpoints, XBoxServices Endpoints }defines 270 rule(s)rules: { Deny: insights-collector.eu01.nr-data.net, Global: 1ESGPTRunTask, Global: 1MRP, Global: ADO agent, Global: ADO Bluebird, Global: ADO MCP, Global: aka.ms, Global: Allow access to arrowprod.azurewebsites.net, Global: Allow access to AzureFrontDoor FirstParty, Global: Allow access to fileaffordance.azurewebsites.net, Global: Allow access to link-local addresses, Global: Allow All, Global: Allow api.clearlydefined.io, Global: Allow ApiScan Domains, Global: Allow APIScanCmd.exe to access AzureSQL, Global: Allow azcomponentdetection.blob.core.windows.net, Global: Allow Azure IP Address, Global: Allow download.docker.com, Global: Allow func-securitydetection websites, Global: Allow Google Download Sites, Global: Allow Gradle Download Site, Global: Allow Helm Download Site, Global: Allow Kubernetes Tools, Global: Allow Maven Download Site, Global: Allow Node Tool Download Site, Global: Allow NuGet Queries, Global: Allow NuGet Tool Download Site, Global: Allow NVIDIA Python Package Site, Global: Allow oneclient.sfx.ms, Global: Allow Rust Download Site, Global: Allow sarifingestor.azurewebsites.net, Global: Allow sbomstorage.microsoft-int.com, Global: Allow surfacebuildservices.microsoft.com, Global: apclitelem, Global: api.azureml.ms, Global: apiview, Global: Artifact ControlPlane, Global: Aurora, Global: AzSecPack, Global: Azure Functions CDN, Global: Azure Internal, Global: Azure Kubernetes Configuration, Global: Azure Logic, Global: Azure Managed Grafana, Global: Azure Synapse Portal, Global: azure-sdk api-review, Global: azure-sdk turborepo, Global: AzureActiveDirectory, Global: AzureActiveDirectory Domains, Global: AzureAttestation, Global: AzureCLI Extensions, Global: azurecsi cv4sight, Global: AzureDataFactory Portal, Global: AzureKeyVault, Global: AzureMonitor, Global: AzureMonitor Additional Endpoints, Global: AzureResourceManager Domains, Global: badssl.com, Global: Bicep, Global: bicepev2prod, Global: bigben, Global: Block Malicious Domains, Global: Block Malicious IPs, Global: Branch Classification, Global: catalogapi, Global: CatalogExtraction, Global: CFS, Global: CIFx, Global: CloudBuild Rust, Global: CloudTest, Global: CloudTest.Worker.exe, Global: CodeQL, Global: CoMET, Global: ContainerSecuritySbom, Global: Contoso, Global: CoreXT, Global: CRL, OCSP and CTL, Global: Defender, Global: devdiv esrp, Global: devdiv msbench, Global: devdiv vseng-sprlookup, Global: Dialtone, Global: Docker Infrastructure, Global: DotNet, Global: ECS, Global: edge development, Global: endoflife.date, Global: Enghub Publishing, Global: ES365 Storage Accounts, Global: ESRP, Global: ESRP Storage, Global: EsrpClient can access AzureEventHub, Global: EsrpClient can access AzureStorage, Global: EV2, Global: Example, Global: EzFunc, Global: FastFetch, Global: FPGA compiler license server, Global: gbldservices, Global: GenericBuildRunner, Global: GitHub Proxima, Global: Go Vulnerability DB, Global: go.microsoft.com, Global: Google Infrastructure, Global: Google OAuth2 Certs, Global: goproxy.devpackages.microsoft.io, Global: GSM, Global: GVFS Hosted Pools, Global: HTTP Tests, Global: IC3, Global: ICM, Global: Incident Automation, Global: IP Address Reporters, Global: Key Management System, Global: Local IPs, Global: Localhost, Global: MicroBuildPlugins, Global: Microsoft, Global: microsoft cpc-sre, Global: Microsoft Documentation, Global: Microsoft Internal, Global: Microsoft Marketing, Global: Microsoft Store Display Catalog, Global: Microsoft UHF, Global: microsoft wdg gvfs, Global: Microsoft.Guardian.Cli, Global: Mozilla Infrastructure, Global: msasg falcon-mgmt, Global: msasg lego, Global: msasg magnetar, Global: msasg ObjectStore, Global: msasg oneservice-test, Global: msasg osdinfra, Global: msazure change-manager, Global: msazure cirrus, Global: msazure cloudsim, Global: msazure riftjumper, Global: msazure safefly, Global: MsEdge, Global: msftdevices autosign, Global: msmobilecenter safefly, Global: msperfanalyzer, Global: Network Isolation Tools, Global: O365-BuildInfo, Global: OneBranch, Global: onebranch.pipeline.dss, Global: OneCDN, Global: onedrive saferolloutservice, Global: OneDsCollector, Global: onefuzz, Global: oneget, Global: packages.microsoft.com, Global: PackageSync, Global: Pacman, Global: Playwright, Global: PoliCheck, Global: Power Platform, Global: PowerShell PackageSync, Global: Private IPs, Global: Quickbuild, Global: SafeFly, Global: SBoM Manifest, Global: Shield Schedule, Global: Signing Tools, Global: Skype AutoOnboardHeraBuildTask, Global: Skype prepare-deployment, Global: Skype Tokens, Global: Smartscreen, Global: Source Cache, Global: SourceDepot, Global: Sovereign Cloud, Global: Spotlight, Global: symweb, Global: sysinternals, Global: TdbCaller, Global: Terrapin, Global: TouchdownBuildTask, Global: Validation Framework, Global: Visual Studio, Global: VstsBuildHelper, Global: VstsDropDownload, Global: Vulnerability DBs, Global: Watson, Global: Windows Update, Global: wsd-awe, Global: xandr, Global: XBox Auth, Ignore: Ad Servers and Trackers, Ignore: Akamai Reverse Lookup, Ignore: Google Reverse Lookup, Ignore: Google Update, Ignore: Mozilla Telemetry, Ignore: MSN, Ignore: nr-data Telemetry, Ignore: RestrictedR1 Blocks, Ignore: Trivy Update Check, Ignore: Vercel Telemetry, Shared: Agency ASA, Shared: Agency Plugins, Shared: Agency Storage, Shared: All Microsoft, Shared: All NPM domains, Shared: Allow artifacttool.exe to access AzureStorage, Shared: Allow drop.exe to access AzureStorage, Shared: Anaconda, Shared: AnacondaOrg, Shared: Astral, Shared: AzureAppConfig, Shared: AzureAppService, Shared: AzureCloud, Shared: AzureContainerRegistry, Shared: AzureCosmosDB, Shared: AzureEventHub, Shared: AzureFrontDoor.FrontEnd, Shared: AzureKubernetes, Shared: AzureResourceManager, Shared: AzureServiceBus, Shared: AzureSql, Shared: AzureStorage, Shared: Bicep Build, Shared: Bing Web Search Endpoints, Shared: CfsClean2, Shared: CFSClean3, Shared: Crates, Shared: CratesClean, Shared: Debian Packages, Shared: Docker Hub, Shared: Download Cypress, Shared: DynamicsCrm, Shared: Fedora Packages, Shared: GitHub Copilot API, Shared: GitHub Domains, Shared: GitHub.api, Shared: GitHub.git, Shared: GitHub.Web, Shared: GoLang, Shared: Google Web Search Endpoints, Shared: GoogleSource, Shared: GoogleStorage, Shared: Gvfs Prefetch, Shared: Hashicorp Tools, Shared: Java Metadata, Shared: Kusto, Shared: LightsOut Verdict API, Shared: Maven, Shared: MavenClean, Shared: NpmClean, Shared: NuGet, Shared: NugetClean, Shared: Office, Shared: OpenSuse Packages, Shared: PowerShell Gallery, Shared: PyPi, Shared: PypiClean, Shared: PyTorch Tools, Shared: RedHat Packages, Shared: RestrictedR1 Extras, Shared: RubyGems, Shared: ScmKudu, Shared: SourceDepot, Shared: Sphinx Docs, Shared: Storybook, Shared: SwaDeployment, Shared: Terraform Registry, Shared: Ubuntu Packages, Shared: Vcpkg external artifacts, Shared: Xandr Packages, Shared: XBoxServices, Shared: Yarn, Shared: YarnClean }defines 105 policy(s): { 1ESGPTRunTask, 1ESSecretScanning, Agency, Anaconda, AnacondaOrg, APIScan, ArtifactDropDownload, AssetRetention, Astral, AzureActiveDirectory, AzureAppConfig, AzureCLI2, AzureContainerRegistry, AzureCosmosDB, AzureEventHub, AzureFrontDoor.FrontEnd, AzureKeyVault, AzureKubernetes, AzureResourceManager, AzureServiceBus, AzureSql, AzureStorage, Bad, Bicep, Bogons, CFSClean, CFSClean2, CFSClean3, CodeQL, CompassAssessment, ComponentGovernanceComponentDetection, ContainerSecuritySbom, Crates, Cypress, DefaultDeny, DenyInsightsCollector, DockerHub, DockerTool, DotNetTool, DropValidatorTask, DynamicsCrm, ESRP, EsrpSigningExe, GitHub, GitHubProxima, GoLang, GoLangProxy, Good, GoogleOAuth2Certs, GoogleSource, GoogleStorage, GoogleTools, GoTool, GradleTool, HashicorpTools, HelmTool, KubernetesTool, Kusto, LinuxDistroRepos, ManifestGeneratorTask, Maven, MavenTool, MicroBuildPlugins, MigrationCandidate, Monitored.Unrestricted, NodeTool, Npm, NuGet, NuGetTool, NvidiaTool, Office, Okay, OneDriveTool, Permissive, PermissiveCFSClean, PermissiveCFSClean2, PermissiveCFSClean3, Playwright, PoliCheck, PowerShellGallery, Preferred, PyPi, PyTorchTools, RestrictedR1, RubyGems, RustTool, ScmKudu, Shared: AzureCloud Policy, Shared: GVFS Policy, Shared: Private Network Policy, Shared: Vcpkg Policy, SkypeTasks, SourceDepot, Storybook, StrongDefaultDeny, SurfaceToolMonitor, SwaDeployment, TerraformRegistry, Test-Monitored.Unrestricted, TouchdownBuildTask, UniversalPackages, WebSearch, XandrPackages, XBoxServices, Yarn }defines DefaultPolicy as 'Permissive'
+##[DEBUG] '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk' contains 0 policy files.
+##[DEBUG] Directory '/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk/public' does not exist. Returning config for Namespace=[azure-sdk]
+##[INFO] Attempting to load PipelinePolicyMapConfig. Root=[/tmp/NetworkIsolation/NetworkIsolationConfigs/Policies], Namespace=[azure-sdk/public/Azure%2Fautorest/1387]
+##[DEBUG] /tmp/NetworkIsolation/NetworkIsolationConfigs/Policies/azure-sdk/policymap.json: Found 2998 pipelines.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationConfigs.Create], Start=[12/15/2026 15:07:42.2355834], Duration=[00:00:00.2408297], SpanId=[42f63578c19f0191], ParentSpanId=[5a67a799e1584090], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[DEBUG] Successfully downloaded configs. Metadata=[NIConfigMetadata { RepositoryUri = https://<EMAIL>/mseng/Domino/_git/NetworkIsolationConfigs, CommitId = ef1f0814b32acf6856156259767d957702fcb373, Version = V2 }]
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.GetConfigsAsync], Start=[12/15/2026 15:07:41.7690212], Duration=[00:00:00.7088334], SpanId=[5a67a799e1584090], ParentSpanId=[42aeaa81e7c398b5], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ResolveFeatureFlags], Start=[12/15/2026 15:07:42.4782245], Duration=[00:00:00.0008597], SpanId=[a3848924c4b547b8], ParentSpanId=[42aeaa81e7c398b5], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[DEBUG] Feature flags: {"TestFeatureFlag":false,"EnableFinestLogging":false,"SkipNetworkIsolation":false,"PrintDnsConfigurationBeforeSkipping":false,"UseNativeFunctionsToStartListener":true,"UseWindowsDnsServerManagerV2":false,"SkipDnsCacheFlushBeforeConfigure":false,"ForceAuditModeIfUsingOneBranchTemplate":false,"ForcePermissivePolicy":false,"IgnorePipelinePolicies":false,"RunInLinux":true,"SetUpHttpProxy":true,"SetUpHttpProxyInLinux":true,"SetUpWinInetProxyInContainers":true,"SetLinuxHttpProxyEnvironmentVariable":true,"SetAgentProxyVariableCaseAliases":true,"SetLinuxRequestsCaBundleEnvironmentVariable":false,"SetWindowsRequestsCaBundleEnvironmentVariable":false,"SetUpLinuxHttpProxySudoers":true,"SetWindowsHttpProxyEnvironmentVariable":true,"RestrictHttpProxyCaToTlsServerAuth":true,"SetNodeUseEnvProxy":false,"SetUvNativeTls":false,"SetJavaUseWindowsRootTrustStore":true,"SetJavaUseLinuxProxy":true,"UseHttpProxyContainerGatewayWindows":true,"UseHttpProxyContainerGatewayLinux":true,"RestrictProxyAllowRulesToPort":true,"ExcludePreExistingProcessesFromAudit":true,"SkipRedundantComplianceTesting":true,"SkipAllowedDomainsInTrackers":true}
+##[DEBUG] Setting pipeline environment variable '1ESNI_CONFIG_PATH' to '/tmp/NetworkIsolation'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.GetPolicyConfig], Start=[12/15/2026 15:07:42.4883574], Duration=[00:00:00.0000695], SpanId=[16aafedc535e9007], ParentSpanId=[42aeaa81e7c398b5], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[DEBUG] Selected policies. Policies=[(Permissive:PipelineArguments), (CFSClean:PipelineArguments), (CFSClean2:PerPipelineRequiredConfig), (CFSClean3:PerPipelineRequiredConfig)]
+##[DEBUG] NetworkIsolationTracer: Name=[PolicySelector.SelectPoliciesAsync], Start=[12/15/2026 15:07:42.4962457], Duration=[00:00:00.0187900], SpanId=[7e5f0f850c616cf6], ParentSpanId=[42aeaa81e7c398b5], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ValidatePoliciesAndAddDescriptionSummaryAsync], Start=[12/15/2026 15:07:42.5152842], Duration=[00:00:00.0038974], SpanId=[2d6582a9ed9c2e84], ParentSpanId=[42aeaa81e7c398b5], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[DEBUG] Initial remote DNS configuration: {"$type":"linux","ResolvConfig":{"DnsServers":["127.0.0.53"],"SearchDomains":["<HOST>.cloudapp.net"],"SortList":[],"OptionsRaw":"edns0 trust-ad"},"SystemdResolvedConfig":{"DNS":[],"FallbackDNS":[],"Domains":[],"LLMNR":null,"MulticastDNS":null,"DNSSEC":null,"DNSOverTLS":null,"Cache":null,"CacheFromLocalhost":null,"DNSStubListener":null,"RefuseRecordTypes":[],"DNSStubListenerExtra":[],"ReadEtcHosts":null,"ResolveUnicastSingleLabel":null,"StaleRetentionSec":null},"DhcpServers":["168.63.129.16"]}
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.SetupDnsProxyConfigAsync], Start=[12/15/2026 15:07:42.5194409], Duration=[00:00:00.0256097], SpanId=[7b8f107af2d7ca0e], ParentSpanId=[42aeaa81e7c398b5], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[INFO] HTTP proxy config resolved: enabled groups = [GitHub, GitHub2, All Nuget domains, All NPM domains, All Yarn domains, All PyPi domains, All Maven domains, All Crates domains, Playwright, GoogleApis, Go Dependencies, LinuxDistroRepos, MicrosoftPackages, PowerShell Gallery Endpoints, Terraform Registry Endpoints, ClientGoogleDomains], environment variables = [], proxy bypass entries = [169.254.169.254, .visualstudio.com, .mps.skype.net, .pubsub.teams.core.dev.microsoft, .pubsub.communications.core.dev.microsoft, .microsoft.engineering, www.pythontest.net, example.com, login.microsoftonline.com, management.azure.com, .blob.core.windows.net, .vstmrblob.vsassets.io, .cloudtest.microsoft.com, .teams.microsoft.com, .vsblob.vsassets.io, .pkgs.visualstudio.com, .vault.azure.net, storage.live-int.com, application.insights, .msftconnecttest.com, .vsblob.visualstudio.com, login.onmicrosoft.com, opsprod.azurefd.net, pkgs.dev.azure.com, .monitor.core.windows.net, .binginternal.com, .file.core.windows.net, .microsoft-falcon.net, .queue.core.windows.net, .powerapps.com, .windows.net, .powerbi.com, .bing.com, .msauth.net, .office.net, .msn.com, .gvt1.com, .trafficmanager.net, mtalk.google.com, .dev.azure.com, .azureedge.net, www.google.com]
+##[INFO] Launching the ETW listener process: "/mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/EtwNetworkEventListener" --buildId "7184782" --userNames cloudtest,_apt --configRootPath "/tmp/NetworkIsolation/NetworkIsolationConfigs" --policyConfigFilePath "/tmp/NetworkIsolation/NetworkIsolationPolicyConfig.json" --enforcedStages "All" --policies "Permissive,CFSClean,CFSClean2,CFSClean3" --requiredPolicies "CFSClean2,CFSClean3,CFSClean" --userSpecifiedPolicies "Permissive,CFSClean" --suggestedPolicies "Permissive" --environment HostedPools --additionalEnvVariablesFilePath "/tmp/NetworkIsolation/EtwListenerEnvironmentVariables.json" --useUpdatingRuleList true --startingStage Build --enableSettingFirewallRules true --dnsProxyConfigPath "/tmp/NetworkIsolation/DnsConfig.json" --httpProxySettingsPath "/tmp/NetworkIsolation/HttpProxySettings.json" --useHttpProxyContainerGateway true --restrictProxyAllowRulesToPort true --excludePreExistingProcessesFromAudit true --logDir "/tmp/NetworkIsolation/Logs" --skipRedundantComplianceTesting true --skipAllowedDomainsInTrackers true
+##[DEBUG] Waiting for service to signal readiness with a timeout of [00:00:30].
+##[DEBUG] Requesting heartbeat from service.
+##[DEBUG] Service is running and responsive. Duration=[00:00:14.9551670]
+##[DEBUG] Network Event Listener started.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationServiceLauncher.LaunchAndWaitForReadinessAsync], Start=[12/15/2026 15:07:42.5473316], Duration=[00:00:15.0029123], SpanId=[c5bbf0b04d66eb12], ParentSpanId=[42aeaa81e7c398b5], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[DEBUG] Setting pipeline environment variable 'AGENT_ENABLE_PROXY_VARIABLE_CASE_ALIASES' to 'true'.
+##[DEBUG] Setting pipeline environment variable 'HTTPS_PROXY' to 'http://<IP>:18080'.
+##[DEBUG] Setting pipeline environment variable 'NO_PROXY' to 'localhost,127.0.0.1,<IP>,169.254.169.254,.visualstudio.com,.mps.skype.net,.pubsub.teams.core.dev.microsoft,.pubsub.communications.core.dev.microsoft,.microsoft.engineering,www.pythontest.net,example.com,login.microsoftonline.com,management.azure.com,.blob.core.windows.net,.vstmrblob.vsassets.io,.cloudtest.microsoft.com,.teams.microsoft.com,.vsblob.vsassets.io,.pkgs.visualstudio.com,.vault.azure.net,storage.live-int.com,application.insights,.msftconnecttest.com,.vsblob.visualstudio.com,login.onmicrosoft.com,opsprod.azurefd.net,pkgs.dev.azure.com,.monitor.core.windows.net,.binginternal.com,.file.core.windows.net,.microsoft-falcon.net,.queue.core.windows.net,.powerapps.com,.windows.net,.powerbi.com,.bing.com,.msauth.net,.office.net,.msn.com,.gvt1.com,.trafficmanager.net,mtalk.google.com,.dev.azure.com,.azureedge.net,www.google.com'.
+##[DEBUG] Setting pipeline environment variable 'NODE_EXTRA_CA_CERTS' to '/NI/HttpProxyRootCa-7184782.pem'.
+##[DEBUG] Setting pipeline environment variable 'http_proxy' to 'http://<IP>:18080'.
+##[DEBUG] Setting pipeline environment variable 'JAVA_TOOL_OPTIONS' to '-Djavax.net.ssl.trustStore=/etc/1es-network-isolation/proxy-cacerts.jks -Djavax.net.ssl.trustStoreType=JKS -Djavax.net.ssl.trustStorePassword=<SECRET> -Dhttps.proxyHost=<IP> -Dhttps.proxyPort=18080 -Dhttp.nonProxyHosts=localhost|127.0.0.1|<IP>|169.254.169.254|visualstudio.com|*.visualstudio.com|mps.skype.net|*.mps.skype.net|pubsub.teams.core.dev.microsoft|*.pubsub.teams.core.dev.microsoft|pubsub.communications.core.dev.microsoft|*.pubsub.communications.core.dev.microsoft|microsoft.engineering|*.microsoft.engineering|www.pythontest.net|example.com|login.microsoftonline.com|management.azure.com|blob.core.windows.net|*.blob.core.windows.net|vstmrblob.vsassets.io|*.vstmrblob.vsassets.io|cloudtest.microsoft.com|*.cloudtest.microsoft.com|teams.microsoft.com|*.teams.microsoft.com|vsblob.vsassets.io|*.vsblob.vsassets.io|pkgs.visualstudio.com|*.pkgs.visualstudio.com|vault.azure.net|*.vault.azure.net|storage.live-int.com|application.insights|msftconnecttest.com|*.msftconnecttest.com|vsblob.visualstudio.com|*.vsblob.visualstudio.com|login.onmicrosoft.com|opsprod.azurefd.net|pkgs.dev.azure.com|monitor.core.windows.net|*.monitor.core.windows.net|binginternal.com|*.binginternal.com|file.core.windows.net|*.file.core.windows.net|microsoft-falcon.net|*.microsoft-falcon.net|queue.core.windows.net|*.queue.core.windows.net|powerapps.com|*.powerapps.com|windows.net|*.windows.net|powerbi.com|*.powerbi.com|bing.com|*.bing.com|msauth.net|*.msauth.net|office.net|*.office.net|msn.com|*.msn.com|gvt1.com|*.gvt1.com|trafficmanager.net|*.trafficmanager.net|mtalk.google.com|dev.azure.com|*.dev.azure.com|azureedge.net|*.azureedge.net|www.google.com'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.EnforceAsync], Start=[12/15/2026 15:07:41.7670124], Duration=[00:00:15.7963601], SpanId=[42aeaa81e7c398b5], ParentSpanId=[0000000000000000], TraceId=[e92b4daad5c5c2230c6cd5cf41a6e310], AdditionalInfo: 
+##[INFO] Successfully completed 'Enforce' command.
+##[endgroup]
+##[section]AppliedPolicies=[Permissive, CFSClean, CFSClean2, CFSClean3]
+##[group]Policy Details
+UserSpecifiedPolicies=[CFSClean, Permissive]
+SuggestedPolicies=[Permissive]
+RequiredPolicies=[CFSClean, CFSClean2, CFSClean3]
+Policy=[Permissive] Source=[PipelineArguments] Description=[The least secure policy. Only blocks well established malicious endpoints and allows all other connections to the internet. Teams should refrain from using this policy.]
+Policy=[CFSClean] Source=[PipelineArguments] Description=[Blocks largest public package feeds]
+Policy=[CFSClean2] Source=[PerPipelineRequiredConfig] Description=[Blocks DockerHub, AI models, code hosting sites, mirror sites, and additional package feeds]
+Policy=[CFSClean3] Source=[PerPipelineRequiredConfig] Description=[Blocks Terraform registry, public Linux package sites, and additional code hosting and mirror sites]
+##[endgroup]
+##[command]Using HTTP proxy. Contact <EMAIL> if your connections cannot be proxied.
+##[section]Finishing: 🔒 Start Network Isolation
+##[section]Starting: Download packages(.tgz)
+==============================================================================
+Task         : Download pipeline artifact
+Description  : Download a named artifact from a pipeline to a local path
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/download-pipeline-artifact
+==============================================================================
+Download from the specified build: #7184782
+Download artifact to: /mnt/vss/_work/1/packages
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 147cca18-6c08-4fd2-a5a6-f57d31b17fab
+Hashtype: Dedup1024K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session 147cca18-6c08-4fd2-a5a6-f57d31b17fab
+Minimatch patterns: [**]
+Filtered 21 files from the Minimatch filters supplied.
+Downloaded 0.0 MB out of 9.1 MB (0%).
+Downloaded 9.1 MB out of 9.1 MB (100%).
+
+Download statistics:
+Total Content: 9.1 MB
+Physical Content Downloaded: 9.1 MB
+Compression Saved: 0.0 MB
+Local Caching Saved: 0.0 MB
+Chunks Downloaded: 27
+Nodes Downloaded: 0
+
+Download completed.
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 147cca18-6c08-4fd2-a5a6-f57d31b17fab
+Downloading artifact finished.
+##[section]Finishing: Download packages(.tgz)
+##[section]Starting: Find packages path
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/cce7ee70-4253-401f-83f9-ddde31c29837.sh
+Found core package /mnt/vss/_work/1/packages/autorest-core-3.10.9.tgz
+Found modelerfour package /mnt/vss/_work/1/packages/autorest-modelerfour-4.27.3.tgz
+
+##[section]Finishing: Find packages path
+##[section]Starting: Install Node.js
+==============================================================================
+Task         : Use Node.js ecosystem
+Description  : Set up a Node.js environment and add it to the PATH, additionally providing proxy support
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: node 24.22.3 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/node/24.22.3/x64/bin
+##[section]Finishing: Install Node.js
+##[section]Starting: Use Python 3.11
+==============================================================================
+Task         : Use Python version
+Description  : Use the specified version of Python from the tool cache, optionally adding it to the PATH
+Version      : 0.284.1
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/tool/use-python-version
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: Python 3.11.18 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/Python/3.11.18/x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/Python/3.11.18/x64/bin
+##[section]Finishing: Use Python 3.11
+##[section]Starting: Create .npmrc
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/e1a1047c-e9f7-4f3a-acdd-c018436d01d3.ps1'
+Creating .npmrc file /home/cloudtest/.npmrc for registry https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
+
+##[section]Finishing: Create .npmrc
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Adding authentication to the .npmrc file at /home/cloudtest/.npmrc
+Adding credentials for a local registry
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: Install npm
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+npm install -g npm
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/0125d5d3-fdfc-4966-84ea-0e7bba539b20.sh
+
+removed 8 packages, and changed 77 packages in 24s
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+##[section]Finishing: Install npm
+##[section]Starting: Install pnpm
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/232c4582-8698-463a-ad92-55c281a94dfb.ps1'
+
+added 1 package in 2s
+
+##[section]Finishing: Install pnpm
+##[section]Starting: Install and build
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/e4a51fd0-f2ca-4b34-8c15-f404748e860d.sh
+Scope: all 23 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +951
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 951, reused 0, downloaded 58, added 58
+Progress: resolved 951, reused 0, downloaded 196, added 196
+Progress: resolved 951, reused 0, downloaded 368, added 368
+Progress: resolved 951, reused 0, downloaded 526, added 527
+Progress: resolved 951, reused 0, downloaded 648, added 648
+Progress: resolved 951, reused 0, downloaded 787, added 789
+Progress: resolved 951, reused 0, downloaded 938, added 940
+Progress: resolved 951, reused 0, downloaded 949, added 951, done
+.../node_modules/tree-sitter install$ node-gyp-build
+.../node_modules/tree-sitter install: Done
+.../node_modules/tree-sitter-javascript install$ node-gyp-build
+.../node_modules/tree-sitter-python install$ node-gyp-build
+.../node_modules/tree-sitter-javascript install: Done
+.../node_modules/tree-sitter-python install: Done
+.../node_modules/tree-sitter-typescript install$ node-gyp-build
+.../node_modules/tree-sitter-typescript install: Done
+
+devDependencies:
++ @chronus/chronus 1.3.1
++ @chronus/github 1.0.6
++ prettier 3.5.3
++ typescript 5.8.3
+
+packages/apps/autorest preinstall$ node ./.scripts/preinstall-check
+packages/apps/autorest preinstall: Done
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: yarn@1.22.17.                                       │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 9.2s using pnpm v10.34.1
+
+> @autorest/monorepo@0.0.0 build /mnt/vss/_work/1/s
+> pnpm -r run build
+
+Scope: 22 of 23 workspace projects
+packages/libs/autorest-schemas build$ echo 'No Build'
+packages/libs/codegen build$ tsc -p tsconfig.build.json
+packages/libs/json build$ tsc -p tsconfig.build.json
+packages/libs/jsonschema build$ tsc -p tsconfig.build.json
+packages/libs/autorest-schemas build: No Build
+packages/libs/autorest-schemas build: Done
+packages/libs/system-requirements build$ tsc -p tsconfig.build.json
+packages/libs/jsonschema build: Done
+packages/libs/yaml build$ tsc -p tsconfig.build.json
+packages/libs/json build: Done
+packages/libs/system-requirements build: Done
+packages/libs/codegen build: Done
+packages/libs/yaml build: Done
+packages/libs/codemodel build$ tsc -p tsconfig.build.json
+packages/libs/datastore build$ tsc -p tsconfig.build.json
+packages/libs/extension build$ npm run -s before-build && tsc -p tsconfig.build.json
+packages/libs/extension-base build$ tsc -p tsconfig.build.json
+packages/libs/extension-base build: Done
+packages/libs/openapi build$ tsc -p tsconfig.build.json
+packages/libs/codemodel build: Done
+packages/libs/extension build: Done
+packages/libs/datastore build: Done
+packages/libs/openapi build: Done
+packages/libs/deduplication build$ tsc -p tsconfig.build.json
+packages/libs/common build$ tsc -p tsconfig.build.json
+packages/libs/deduplication build: Done
+packages/libs/common build: Done
+packages/testing/test-utils build$ tsc -p tsconfig.build.json
+packages/testing/test-utils build: Done
+packages/extensions/modelerfour build$ tsc -p tsconfig.build.json
+packages/libs/configuration build$ tsc -p tsconfig.build.json
+packages/libs/oai2-to-oai3 build$ tsc -p tsconfig.build.json
+packages/libs/oai2-to-oai3 build: Done
+packages/libs/configuration build: Done
+packages/extensions/modelerfour build: Done
+packages/extensions/core build$ tsc -p tsconfig.build.json
+packages/extensions/core build: Done
+packages/apps/autorest build$ tsc -p tsconfig.build.json
+packages/apps/autorest build: Done
+packages/extensions/openapi-to-typespec build$ tsc -p tsconfig.build.json
+packages/testing/test-public-packages build$ tsc -p tsconfig.build.json
+packages/tools/compare build$ tsc -p tsconfig.build.json
+packages/testing/test-public-packages build: Done
+packages/tools/compare build: Done
+packages/extensions/openapi-to-typespec build: Done
+
+##[section]Finishing: Install and build
+##[section]Starting: Install autorest-compare
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/e84ae8f6-1263-4cb8-bbac-ed2d8b230e1c.sh
+Linking autorest-compare
+npm warn using --force Recommended protections disabled.
+
+added 1 package, and audited 3 packages in 245ms
+
+found 0 vulnerabilities
+Linking autorest
+npm warn using --force Recommended protections disabled.
+
+added 1 package, and audited 3 packages in 248ms
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package had install scripts blocked because they are not covered by allowScripts:
+npm warn install-scripts   autorest@3.8.0 (preinstall: node ./.scripts/preinstall-check)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+##[section]Finishing: Install autorest-compare
+##[section]Starting: Install dependencies
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/9309922b-051b-4675-b351-51b383de711a.sh
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated glob@8.1.0: Glob versions prior to v9 are no longer supported
+
+added 226 packages, and audited 227 packages in 17s
+
+66 packages are looking for funding
+  run `npm fund` for details
+
+2 vulnerabilities (1 moderate, 1 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+Autorest TestServer Version
+@autorest/regression-test@3.0.0 /mnt/vss/_work/1/s/regression-tests
+└─┬ @microsoft.azure/autorest.testserver@3.3.51
+  └─┬ @microsoft.azure/autorest.testserver@3.3.51 -> ./node_modules/@microsoft.azure/autorest.testserver
+    └── @microsoft.azure/autorest.testserver@3.3.51 deduped -> ./node_modules/@microsoft.azure/autorest.testserver
+
+
+##[section]Finishing: Install dependencies
+##[section]Starting: Pip Authenticate to feed
+==============================================================================
+Task         : Python pip authenticate
+Description  : Authentication task for the pip client used for installing Python distributions
+Version      : 1.282.5
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/pip-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Successfully added auth for 1 internal feeds and 0 external endpoint.
+##[section]Finishing: Pip Authenticate to feed
+##[section]Starting: Regression Test - @autorest/python
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+autorest-compare --compare:./regression-tests/regression-compare.yaml --language:python
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/78fe26f4-8e6c-47f5-9b5c-02c057b2b6fb.sh
+
+# Language Generator: python
+
+Initializing autorest for language python
+Completed autorest initialization for language python
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/additionalProperties.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/azure-parameter-grouping.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/azure-report.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/azure-resource-x.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/azure-resource.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/azure-special-properties.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-array.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-boolean.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-boolean.quirks.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-byte.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-complex.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-date.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-datetime-rfc1123.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-datetime.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-duration.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-dictionary.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-file.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-formdata-urlencoded.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-formdata.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-integer.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-number.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-number.quirks.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-string.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/body-string.quirks.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/complex-model.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/custom-baseUrl.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/custom-baseUrl-more-options.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/custom-baseUrl-paging.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/extensible-enums-swagger.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/head-exceptions.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/head.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/header.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/httpInfrastructure.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/httpInfrastructure.quirks.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/lro.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/media_types.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/model-flattening.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/multiapi-v1.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/multiapi-v2.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/multiapi-v3.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/object-type.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/paging.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/parameter-flattening.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/report.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/required-optional.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/storage.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/subscriptionId-apiVersion.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/url-multi-collectionFormat.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/url.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/validation.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/xml-service.json
+Comparing output for spec: /mnt/vss/_work/1/s/regression-tests/node_modules/@microsoft.azure/autorest.testserver/swagger/xms-error-responses.json
+
+##[section]Finishing: Regression Test - @autorest/python
+##[section]Starting: Regression Test - @autorest/typescript
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+autorest-compare --compare:./regression-tests/regression-compare.yaml --language:typescript
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/bd4757f6-c4ee-41e1-8bf0-ec5948ea8176.sh
+
+# Language Generator: typescript
+
+Initializing autorest for language typescript
+
+An error occurred during execution:
+
+ Error: AutoRest (3.6.2) exited with non-zero code:
+
+⚠️ AutoRest is deprecated and will be retired on July 1, 2026. Please migrate to TypeSpec: https://typespec.io — details: https://github.com/Azure/autorest/issues/5175
+(node:27810) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Yarn log:
+{"type":"warning","data":"package.json: No license field"}
+{"type":"info","data":"No lockfile found."}
+{"type":"step","data":{"message":"Resolving packages","current":1,"total":4}}
+{"type":"warning","data":"https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/ > @azure/core-http@1.2.6: This package is no longer supported. Please migrate to use @azure/core-rest-pipeline"}
+{"type":"step","data":{"message":"Fetching packages","current":2,"total":4}}
+{"type":"info","data":"There appears to be trouble with your network connection. Retrying..."}
+{"type":"error","data":"An unexpected error occurred: \"https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/form-data/-/form-data-3.0.6.tgz: Request failed \\\"401 Unauthorized\\\"\"."}
+{"type":"info","data":"If you think this is a bug, please open a bug report with the information provided in \"/mnt/vss/_work/1/s/.autorest/@autorest_typescript@6.0.0-rc.1/yarn-error.log\"."}
+{"type":"info","data":"Visit https://yarnpkg.com/en/docs/cli/add for documentation about this command."}
+
+  Error: Package '@autorest/typescript' - '6.0.0-rc.1' failed to install:
+  Failed to install package 'https://pkgs.dev.azure.com/azure-sdk/public/packaging/azure-sdk-for-js/npm/registry/@autorest/typescript/-/typescript-6.0.0-rc.1.tgz' -- Error: Process Failed.Error: Failed to install package 'https://pkgs.dev.azure.com/azure-sdk/public/packaging/azure-sdk-for-js/npm/registry/@autorest/typescript/-/typescript-6.0.0-rc.1.tgz' -- Error: Process Failed.
+    at Yarn.install (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/node_modules/@autorest/core/dist/src_lib_autorest-corets.js:17853:19)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at ExtensionManager.installPackage (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/node_modules/@autorest/core/dist/src_lib_autorest-corets.js:17186:13)
+    at ConfigurationLoader.resolveExtension (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/node_modules/@autorest/core/dist/src_lib_autorest-corets.js:12874:35)
+    at ConfigurationLoader.load (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/node_modules/@autorest/core/dist/src_lib_autorest-corets.js:12767:43)
+    at AutorestContextLoader.createView (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/node_modules/@autorest/core/dist/src_lib_autorest-corets.js:441:40)
+    at AutoRest.RegenerateView (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/node_modules/@autorest/core/dist/src_lib_autorest-corets.js:82:30)
+    at currentMain (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/nodemodules/@autorest/core/dist/app.js:148:21)
+    at mainImpl (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/nodemodules/@autorest/core/dist/app.js:341:16)
+    at main (/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/nodemodules/@autorest/core/dist/app.js:367:20)
+
+
+Command Output:
+
+AutoRest code generation utility [cli version: 3.8.0; node: v24.22.3]
+(C) 2018 Microsoft Corporation.
+https://aka.ms/autorest
+info    | AutoRest core version selected from configuration: 3.6.2.
+info    |    Loading AutoRest core      '/mnt/vss/work/1/s/.autorest/@autorest_core@3.6.2/nodemodules/@autorest/core/dist' (3.6.2)
+info    |    Installing AutoRest extension '@autorest/typescript' (6.0.0-rc.1)
+--------------------------------------------------
+--------------------------------------------------
+fatal   | Failed to install extension '@autorest/typescript' (6.0.0-rc.1)
+
+    at ChildProcess.<anonymous> (/mnt/vss/_work/1/s/packages/tools/compare/src/runner.ts:136:11)
+    at ChildProcess.emit (node:events:514:28)
+    at Process.ChildProcess._handle.onexit (node:internal/child_process:324:12)
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Regression Test - @autorest/typescript
+##[section]Starting: 1ES PT Post-UserSteps (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+Scripts folder already exists and is not empty, using existing scripts
+[command]/opt/1espt/python/.venv/bin/python /opt/hostedtoolcache/1espt/scripts/one_es_pt_post_user_steps/one_es_pt_post_user_steps.py --job_type build --os linux
+##[group]run tools
+[INFO] Running tools for hook: postUserSteps, OS: linux
+[DEBUG] No tools configuration provided
+[INFO] No tools configured to run for hook 'postUserSteps'
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Post-UserSteps (1ES PT)
+##[section]Starting: 🔒 Stop Network Isolation
+==============================================================================
+Task         : 1ES Network Isolation (linux-x64)
+Description  : Audits or Enforces disallowed network connections during the current run.
+Version      : 1.0.203
+Author       : CloudBuild
+Help         : https://aka.ms/1es/netiso
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Setting NETWORK_ISOLATION_TASK_VERSION to version: 1.0.203
+Setting EnableFixedDropLocation to true
+Setting UPACK_ENABLEFIXEDARTIFACTTOOLLOCATION to true
+Setting execute permissions on all files...
+Running 'sudo' with arguments: -E SYSTEM_COLLECTIONURI=https://dev.azure.com/azure-sdk/ SYSTEM_TEAMPROJECT=public BUILD_REPOSITORY_NAME=Azure/autorest BUILD_BUILDID=7184782 SYSTEM_DEFINITIONID=1387 ONEES_PT_ADO_RING=ring2 /mnt/vss/_work/_tasks/1ESNetworkIsolation-linux-x64_a6986ddd-d4d7-43e8-834f-646fe0e1970b/1.0.203/NetworkIsolationExe Stop
+##[group]Running Network Isolation Tool
+##[INFO] Setting up telemetry with buildId=[7184782]
+##[INFO] Executing 'Stop' command.
+##[DEBUG] Requesting heartbeat from service.
+##[DEBUG] Clearing pipeline environment variable 'HTTPS_PROXY'.
+##[DEBUG] Clearing pipeline environment variable 'NO_PROXY'.
+##[DEBUG] Clearing pipeline environment variable 'NODE_EXTRA_CA_CERTS'.
+##[DEBUG] Clearing pipeline environment variable 'http_proxy'.
+##[DEBUG] Clearing pipeline environment variable 'JAVA_TOOL_OPTIONS'.
+##[DEBUG] Clearing pipeline environment variable '1ESNI_CONFIG_PATH'.
+##[DEBUG] Clearing pipeline environment variable 'AGENT_ENABLE_PROXY_VARIABLE_CASE_ALIASES'.
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.ClearPipelineEnvVarsAsync], Start=[12/15/2026 15:21:22.4038826], Duration=[00:00:00.0738198], SpanId=[bdc2e984d840754d], ParentSpanId=[2e002c5808bcad09], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+##[DEBUG] Requesting shutdown of service process.
+##[DEBUG] Requesting service shutdown.
+##[DEBUG] NetworkIsolationTracer: Name=[GrpcServiceLifetimeClient.TryRequestShutdownAsync], Start=[12/15/2026 15:21:22.4863752], Duration=[00:00:01.1805891], SpanId=[bee104180ae3494d], ParentSpanId=[2e002c5808bcad09], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+NetworkIsolationRuns telemetry emission attempt confirmed.
+##[DEBUG] NetworkIsolationTracer: Name=[LinuxFirewallManager.UnconfigureFirewallAsync], Start=[12/15/2026 15:21:23.7844894], Duration=[00:00:00.0018056], SpanId=[3500944369de768b], ParentSpanId=[2e002c5808bcad09], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+##[INFO] eBPF map successful updates by current process: Allowlist=[0], Denylist=[0], BlockedUsers=[0], Processes=[185].
+##[INFO] eBPF ring buffer reservation failures=[0].
+##[DEBUG] Restoring DNS config from: /tmp/NetworkIsolation/InitialDnsConfig.json
+##[DEBUG] Writing resolved.conf: [[Resolve]\n]
+##[DEBUG] Restarting systemd-resolved...
+##[DEBUG] NetworkIsolationTracer: Name=[LinuxDnsServerManager.ConfigureAsync], Start=[12/15/2026 15:21:23.9940371], Duration=[00:00:00.1085998], SpanId=[505b48c7eac70533], ParentSpanId=[9b33532099e99f8a], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.RestoreDnsConfigurationAsync], Start=[12/15/2026 15:21:23.9620033], Duration=[00:00:00.1459193], SpanId=[9b33532099e99f8a], ParentSpanId=[2e002c5808bcad09], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+##[DEBUG] Removed 0 NI proxy root CA certificate(s).
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.CleanupHttpProxyTrustStoreAsync], Start=[12/15/2026 15:21:24.1082463], Duration=[00:00:00.0057491], SpanId=[594bc7c8fca0b5e9], ParentSpanId=[2e002c5808bcad09], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.CleanupHttpProxyCertificateFile], Start=[12/15/2026 15:21:24.1141462], Duration=[00:00:00.0006692], SpanId=[848e4739a157fad5], ParentSpanId=[2e002c5808bcad09], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.WriteToConsole], Start=[12/15/2026 15:21:24.1149746], Duration=[00:00:00.0277439], SpanId=[7da20f24e7c2388f], ParentSpanId=[2e002c5808bcad09], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+##[DEBUG] NetworkIsolationTracer: Name=[NetworkIsolationTool.StopAsync], Start=[12/15/2026 15:21:22.3691165], Duration=[00:00:01.7743878], SpanId=[2e002c5808bcad09], ParentSpanId=[0000000000000000], TraceId=[c697a364e40c674bcc10fac0585caebc], AdditionalInfo: 
+##[INFO] Successfully completed 'Stop' command.
+##[endgroup]
+
+--------------------
+Blocked connections:
+--------------------
+No blocked connections were recorded.
+
+--------------------------------
+Policy violations (not blocked):
+--------------------------------
+Policy: CFSClean - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: CFSClean2 - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: CFSClean3 - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+Policy: Default Deny - Policy required for SFI compliance. Status = [ COMPLIANT ]
+
+##[section]Finishing: 🔒 Stop Network Isolation
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+##[section]Starting: 1ES PT Post-Job (1ES PT)
+==============================================================================
+Task         : 1ES PT Run Task
+Description  : Generic task for running powershell and python scripts of 1ES Pipeline Templates. For any issues, please reach out to our support channels at https://aka.ms/1esptdocs
+Version      : 4.0.250
+Author       : 1ES Pipeline Templates
+Help         : Takes executables and arguments as inputs
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+connectedServiceName input value: (not set)
+Scripts folder already exists and is not empty, using existing scripts
+[command]/opt/1espt/python/.venv/bin/python /opt/hostedtoolcache/1espt/scripts/one_es_pt_post_job/one_es_pt_post_job.py --job_type build --os linux
+##[group]stop golang proxy module
+Golang credential provider was not started by this job, skipping stop logic.
+##[endgroup]
+
+##[group]run tools
+[INFO] Running tools for hook: postJob, OS: linux
+[DEBUG] No tools configuration provided
+[INFO] No tools configured to run for hook 'postJob'
+##[endgroup]
+
+
+##[section]Finishing: 1ES PT Post-Job (1ES PT)
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Reverted changes made to /home/cloudtest/.npmrc.
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: Checkout Azure/autorest@refs/pull/5235/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: Azure/autorest (GitHub)
+##[section]Finishing: Checkout Azure/autorest@refs/pull/5235/merge to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 12 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Node 24.x

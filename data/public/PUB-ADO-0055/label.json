@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0055",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/evtgen-feedstock",
+  "job_name": "linux linux_ppc64le_",
+  "failed_step": "Run docker build",
+  "log_sha256": "5f1fb09c67b9fbfe50f2ac25537bbd54de9181cb448870d1f88bc5c4eb47a1ac",
+  "log_line_count": 786,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651011",
+  "commit_sha": "3ae60182e5dab38e80e440fe27eb0190aad4b468"
+ },
+ "category": "CONFIG",
+ "subcategory": "pool_or_demand",
+ "root_cause": "The ppc64le job pulls a build image that has no linux/amd64 manifest, i.e. the image/platform pairing in the CI config is wrong for this runner.",
+ "suggested_fix": "Rerender so the ppc64le job uses emulation/the correct image, or set the right docker platform.",
+ "evidence": [
+  {
+   "line_start": 763,
+   "line_end": 763,
+   "role": "cause",
+   "text": "Error response from daemon: no matching manifest for linux/amd64 in the manifest list entries: no match for platform in manifest: not found"
+  },
+  {
+   "line_start": 765,
+   "line_end": 765,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "AGENT"
+ ]
+}

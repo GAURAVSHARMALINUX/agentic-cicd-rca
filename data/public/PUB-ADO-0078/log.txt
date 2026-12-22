@@ -1,0 +1,1164 @@
+##[section]Starting: Controls (API 30) Border,BoxView,Brush,Button
+##[section]Starting: Initialize job
+Agent name: 'MAUI-DNCENG 19'
+Agent machine name: '47e35020c000005'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D8s_v5
+Image: 1ESPT-Ubuntu24.04
+Image Version: 183.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 20.245.172.253
+Interactive Mode: True
+Request Id: 68821ee7-4ed1-4532-adcf-06c5f95eb65a
+Pool Name: MAUI-DNCENG
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CodeQL3000Init (0.1.456)
+Downloading task: PowerShell (2.284.0)
+Downloading task: DownloadPipelineArtifact (2.284.0)
+Downloading task: Bash (3.285.0)
+Downloading task: UseDotNet (2.281.2)
+Downloading task: CmdLine (2.283.0)
+Downloading task: UseNode (1.284.0)
+Downloading task: Cache (2.282.1)
+Downloading task: PublishTestResults (2.284.0)
+Downloading task: PublishBuildArtifacts (1.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Downloading task: CodeQL3000Finalize (0.1.456)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout dotnet/maui@main to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/maui (GitHub)
+##[command]git version
+git version 2.43.0
+##[command]git lfs version
+git-lfs/3.4.1 (GitHub; linux amd64; go 1.22.2)
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/dotnet/maui
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/maui.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +71804e8ebad06ab15a3eb87b7658001f36f1cbb8:refs/remotes/origin/71804e8ebad06ab15a3eb87b7658001f36f1cbb8
+remote: Enumerating objects: 27485, done.        
+remote: Counting objects:   0% (1/27485)        
+remote: Counting objects:   1% (275/27485)        
+remote: Counting objects:   2% (550/27485)        
+remote: Counting objects:   3% (825/27485)        
+remote: Counting objects:   4% (1100/27485)        
+remote: Counting objects:   5% (1375/27485)        
+remote: Counting objects:   6% (1650/27485)        
+remote: Counting objects:   7% (1924/27485)        
+remote: Counting objects:   8% (2199/27485)        
+remote: Counting objects:   9% (2474/27485)        
+remote: Counting objects:  10% (2749/27485)        
+remote: Counting objects:  11% (3024/27485)        
+remote: Counting objects:  12% (3299/27485)        
+remote: Counting objects:  13% (3574/27485)        
+remote: Counting objects:  14% (3848/27485)        
+remote: Counting objects:  15% (4123/27485)        
+remote: Counting objects:  16% (4398/27485)        
+remote: Counting objects:  17% (4673/27485)        
+remote: Counting objects:  18% (4948/27485)        
+remote: Counting objects:  19% (5223/27485)        
+remote: Counting objects:  20% (5497/27485)        
+remote: Counting objects:  21% (5772/27485)        
+remote: Counting objects:  22% (6047/27485)        
+remote: Counting objects:  23% (6322/27485)        
+remote: Counting objects:  24% (6597/27485)        
+remote: Counting objects:  25% (6872/27485)        
+remote: Counting objects:  26% (7147/27485)        
+remote: Counting objects:  27% (7421/27485)        
+remote: Counting objects:  28% (7696/27485)        
+remote: Counting objects:  29% (7971/27485)        
+remote: Counting objects:  30% (8246/27485)        
+remote: Counting objects:  31% (8521/27485)        
+remote: Counting objects:  32% (8796/27485)        
+remote: Counting objects:  33% (9071/27485)        
+remote: Counting objects:  34% (9345/27485)        
+remote: Counting objects:  35% (9620/27485)        
+remote: Counting objects:  36% (9895/27485)        
+remote: Counting objects:  37% (10170/27485)        
+remote: Counting objects:  38% (10445/27485)        
+remote: Counting objects:  39% (10720/27485)        
+remote: Counting objects:  40% (10994/27485)        
+remote: Counting objects:  41% (11269/27485)        
+remote: Counting objects:  42% (11544/27485)        
+remote: Counting objects:  43% (11819/27485)        
+remote: Counting objects:  44% (12094/27485)        
+remote: Counting objects:  45% (12369/27485)        
+remote: Counting objects:  46% (12644/27485)        
+remote: Counting objects:  47% (12918/27485)        
+remote: Counting objects:  48% (13193/27485)        
+remote: Counting objects:  49% (13468/27485)        
+remote: Counting objects:  50% (13743/27485)        
+remote: Counting objects:  51% (14018/27485)        
+remote: Counting objects:  52% (14293/27485)        
+remote: Counting objects:  53% (14568/27485)        
+remote: Counting objects:  54% (14842/27485)        
+remote: Counting objects:  55% (15117/27485)        
+remote: Counting objects:  56% (15392/27485)        
+remote: Counting objects:  57% (15667/27485)        
+remote: Counting objects:  58% (15942/27485)        
+remote: Counting objects:  59% (16217/27485)        
+remote: Counting objects:  60% (16491/27485)        
+remote: Counting objects:  61% (16766/27485)        
+remote: Counting objects:  62% (17041/27485)        
+remote: Counting objects:  63% (17316/27485)        
+remote: Counting objects:  64% (17591/27485)        
+remote: Counting objects:  65% (17866/27485)        
+remote: Counting objects:  66% (18141/27485)        
+remote: Counting objects:  67% (18415/27485)        
+remote: Counting objects:  68% (18690/27485)        
+remote: Counting objects:  69% (18965/27485)        
+remote: Counting objects:  70% (19240/27485)        
+remote: Counting objects:  71% (19515/27485)        
+remote: Counting objects:  72% (19790/27485)        
+remote: Counting objects:  73% (20065/27485)        
+remote: Counting objects:  74% (20339/27485)        
+remote: Counting objects:  75% (20614/27485)        
+remote: Counting objects:  76% (20889/27485)        
+remote: Counting objects:  77% (21164/27485)        
+remote: Counting objects:  78% (21439/27485)        
+remote: Counting objects:  79% (21714/27485)        
+remote: Counting objects:  80% (21988/27485)        
+remote: Counting objects:  81% (22263/27485)        
+remote: Counting objects:  82% (22538/27485)        
+remote: Counting objects:  83% (22813/27485)        
+remote: Counting objects:  84% (23088/27485)        
+remote: Counting objects:  85% (23363/27485)        
+remote: Counting objects:  86% (23638/27485)        
+remote: Counting objects:  87% (23912/27485)        
+remote: Counting objects:  88% (24187/27485)        
+remote: Counting objects:  89% (24462/27485)        
+remote: Counting objects:  90% (24737/27485)        
+remote: Counting objects:  91% (25012/27485)        
+remote: Counting objects:  92% (25287/27485)        
+remote: Counting objects:  93% (25562/27485)        
+remote: Counting objects:  94% (25836/27485)        
+remote: Counting objects:  95% (26111/27485)        
+remote: Counting objects:  96% (26386/27485)        
+remote: Counting objects:  97% (26661/27485)        
+remote: Counting objects:  98% (26936/27485)        
+remote: Counting objects:  99% (27211/27485)        
+remote: Counting objects: 100% (27485/27485)        
+remote: Counting objects: 100% (27485/27485), done.        
+remote: Compressing objects:   0% (1/23008)        
+remote: Compressing objects:   1% (231/23008)        
+remote: Compressing objects:   2% (461/23008)        
+remote: Compressing objects:   3% (691/23008)        
+remote: Compressing objects:   4% (921/23008)        
+remote: Compressing objects:   5% (1151/23008)        
+remote: Compressing objects:   6% (1381/23008)        
+remote: Compressing objects:   7% (1611/23008)        
+remote: Compressing objects:   8% (1841/23008)        
+remote: Compressing objects:   9% (2071/23008)        
+remote: Compressing objects:  10% (2301/23008)        
+remote: Compressing objects:  11% (2531/23008)        
+remote: Compressing objects:  12% (2761/23008)        
+remote: Compressing objects:  13% (2992/23008)        
+remote: Compressing objects:  14% (3222/23008)        
+remote: Compressing objects:  15% (3452/23008)        
+remote: Compressing objects:  16% (3682/23008)        
+remote: Compressing objects:  17% (3912/23008)        
+remote: Compressing objects:  18% (4142/23008)        
+remote: Compressing objects:  19% (4372/23008)        
+remote: Compressing objects:  20% (4602/23008)        
+remote: Compressing objects:  21% (4832/23008)        
+remote: Compressing objects:  22% (5062/23008)        
+remote: Compressing objects:  23% (5292/23008)        
+remote: Compressing objects:  24% (5522/23008)        
+remote: Compressing objects:  25% (5752/23008)        
+remote: Compressing objects:  26% (5983/23008)        
+remote: Compressing objects:  27% (6213/23008)        
+remote: Compressing objects:  28% (6443/23008)        
+remote: Compressing objects:  28% (6531/23008)        
+remote: Compressing objects:  29% (6673/23008)        
+remote: Compressing objects:  30% (6903/23008)        
+remote: Compressing objects:  31% (7133/23008)        
+remote: Compressing objects:  32% (7363/23008)        
+remote: Compressing objects:  33% (7593/23008)        
+remote: Compressing objects:  34% (7823/23008)        
+remote: Compressing objects:  35% (8053/23008)        
+remote: Compressing objects:  36% (8283/23008)        
+remote: Compressing objects:  37% (8513/23008)        
+remote: Compressing objects:  38% (8744/23008)        
+remote: Compressing objects:  39% (8974/23008)        
+remote: Compressing objects:  40% (9204/23008)        
+remote: Compressing objects:  41% (9434/23008)        
+remote: Compressing objects:  42% (9664/23008)        
+remote: Compressing objects:  43% (9894/23008)        
+remote: Compressing objects:  44% (10124/23008)        
+remote: Compressing objects:  45% (10354/23008)        
+remote: Compressing objects:  46% (10584/23008)        
+remote: Compressing objects:  47% (10814/23008)        
+remote: Compressing objects:  48% (11044/23008)        
+remote: Compressing objects:  49% (11274/23008)        
+remote: Compressing objects:  50% (11504/23008)        
+remote: Compressing objects:  51% (11735/23008)        
+remote: Compressing objects:  52% (11965/23008)        
+remote: Compressing objects:  53% (12195/23008)        
+remote: Compressing objects:  54% (12425/23008)        
+remote: Compressing objects:  55% (12655/23008)        
+remote: Compressing objects:  56% (12885/23008)        
+remote: Compressing objects:  57% (13115/23008)        
+remote: Compressing objects:  58% (13345/23008)        
+remote: Compressing objects:  59% (13575/23008)        
+remote: Compressing objects:  60% (13805/23008)        
+remote: Compressing objects:  61% (14035/23008)        
+remote: Compressing objects:  61% (14044/23008)        
+remote: Compressing objects:  62% (14265/23008)        
+remote: Compressing objects:  63% (14496/23008)        
+remote: Compressing objects:  64% (14726/23008)        
+remote: Compressing objects:  65% (14956/23008)        
+remote: Compressing objects:  66% (15186/23008)        
+remote: Compressing objects:  67% (15416/23008)        
+remote: Compressing objects:  68% (15646/23008)        
+remote: Compressing objects:  69% (15876/23008)        
+remote: Compressing objects:  70% (16106/23008)        
+remote: Compressing objects:  71% (16336/23008)        
+remote: Compressing objects:  72% (16566/23008)        
+remote: Compressing objects:  73% (16796/23008)        
+remote: Compressing objects:  74% (17026/23008)        
+remote: Compressing objects:  75% (17256/23008)        
+remote: Compressing objects:  76% (17487/23008)        
+remote: Compressing objects:  77% (17717/23008)        
+remote: Compressing objects:  78% (17947/23008)        
+remote: Compressing objects:  79% (18177/23008)        
+remote: Compressing objects:  80% (18407/23008)        
+remote: Compressing objects:  81% (18637/23008)        
+remote: Compressing objects:  82% (18867/23008)        
+remote: Compressing objects:  83% (19097/23008)        
+remote: Compressing objects:  84% (19327/23008)        
+remote: Compressing objects:  85% (19557/23008)        
+remote: Compressing objects:  86% (19787/23008)        
+remote: Compressing objects:  87% (20017/23008)        
+remote: Compressing objects:  88% (20248/23008)        
+remote: Compressing objects:  89% (20478/23008)        
+remote: Compressing objects:  90% (20708/23008)        
+remote: Compressing objects:  91% (20938/23008)        
+remote: Compressing objects:  92% (21168/23008)        
+remote: Compressing objects:  93% (21398/23008)        
+remote: Compressing objects:  94% (21628/23008)        
+remote: Compressing objects:  95% (21858/23008)        
+remote: Compressing objects:  96% (22088/23008)        
+remote: Compressing objects:  97% (22318/23008)        
+remote: Compressing objects:  98% (22548/23008)        
+remote: Compressing objects:  99% (22778/23008)        
+remote: Compressing objects: 100% (23008/23008)        
+remote: Compressing objects: 100% (23008/23008), done.        
+Receiving objects:   0% (1/27485)
+Receiving objects:   1% (275/27485)
+Receiving objects:   2% (550/27485)
+Receiving objects:   3% (825/27485)
+Receiving objects:   4% (1100/27485)
+Receiving objects:   5% (1375/27485)
+Receiving objects:   6% (1650/27485)
+Receiving objects:   7% (1924/27485)
+Receiving objects:   8% (2199/27485)
+Receiving objects:   9% (2474/27485)
+Receiving objects:  10% (2749/27485)
+Receiving objects:  11% (3024/27485)
+Receiving objects:  12% (3299/27485)
+Receiving objects:  13% (3574/27485)
+Receiving objects:  14% (3848/27485)
+Receiving objects:  15% (4123/27485)
+Receiving objects:  16% (4398/27485)
+Receiving objects:  17% (4673/27485)
+Receiving objects:  18% (4948/27485)
+Receiving objects:  19% (5223/27485)
+Receiving objects:  20% (5497/27485)
+Receiving objects:  21% (5772/27485)
+Receiving objects:  22% (6047/27485)
+Receiving objects:  23% (6322/27485), 22.73 MiB | 45.45 MiB/s
+Receiving objects:  23% (6568/27485), 49.76 MiB | 49.75 MiB/s
+Receiving objects:  24% (6597/27485), 78.46 MiB | 52.31 MiB/s
+Receiving objects:  25% (6872/27485), 78.46 MiB | 52.31 MiB/s
+Receiving objects:  26% (7147/27485), 78.46 MiB | 52.31 MiB/s
+Receiving objects:  27% (7421/27485), 78.46 MiB | 52.31 MiB/s
+Receiving objects:  28% (7696/27485), 78.46 MiB | 52.31 MiB/s
+Receiving objects:  28% (7699/27485), 111.64 MiB | 55.82 MiB/s
+Receiving objects:  29% (7971/27485), 111.64 MiB | 55.82 MiB/s
+Receiving objects:  30% (8246/27485), 140.47 MiB | 56.21 MiB/s
+Receiving objects:  30% (8249/27485), 159.18 MiB | 53.08 MiB/s
+Receiving objects:  31% (8521/27485), 159.18 MiB | 53.08 MiB/s
+Receiving objects:  32% (8796/27485), 178.75 MiB | 51.08 MiB/s
+Receiving objects:  32% (8877/27485), 199.39 MiB | 49.74 MiB/s
+Receiving objects:  33% (9071/27485), 199.39 MiB | 49.74 MiB/s
+Receiving objects:  34% (9345/27485), 199.39 MiB | 49.74 MiB/s
+Receiving objects:  35% (9620/27485), 220.50 MiB | 48.86 MiB/s
+Receiving objects:  35% (9746/27485), 220.50 MiB | 48.86 MiB/s
+Receiving objects:  36% (9895/27485), 241.98 MiB | 48.50 MiB/s
+Receiving objects:  37% (10170/27485), 263.75 MiB | 47.34 MiB/s
+Receiving objects:  37% (10328/27485), 263.75 MiB | 47.34 MiB/s
+Receiving objects:  38% (10445/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  39% (10720/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  40% (10994/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  41% (11269/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  42% (11544/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  43% (11819/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  44% (12094/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  45% (12369/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  46% (12644/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  47% (12918/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  48% (13193/27485), 285.31 MiB | 45.76 MiB/s
+Receiving objects:  49% (13468/27485), 305.27 MiB | 42.37 MiB/s
+Receiving objects:  50% (13743/27485), 305.27 MiB | 42.37 MiB/s
+Receiving objects:  51% (14018/27485), 305.27 MiB | 42.37 MiB/s
+Receiving objects:  51% (14088/27485), 305.27 MiB | 42.37 MiB/s
+Receiving objects:  52% (14293/27485), 331.26 MiB | 41.74 MiB/s
+Receiving objects:  53% (14568/27485), 331.26 MiB | 41.74 MiB/s
+Receiving objects:  54% (14842/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  55% (15117/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  56% (15392/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  57% (15667/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  58% (15942/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  59% (16217/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  60% (16491/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  61% (16766/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  62% (17041/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  63% (17316/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  63% (17522/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  64% (17591/27485), 353.37 MiB | 42.48 MiB/s
+Receiving objects:  65% (17866/27485), 376.04 MiB | 43.09 MiB/s
+Receiving objects:  66% (18141/27485), 376.04 MiB | 43.09 MiB/s
+Receiving objects:  67% (18415/27485), 376.04 MiB | 43.09 MiB/s
+Receiving objects:  68% (18690/27485), 398.79 MiB | 43.56 MiB/s
+Receiving objects:  68% (18781/27485), 398.79 MiB | 43.56 MiB/s
+Receiving objects:  69% (18965/27485), 421.63 MiB | 43.89 MiB/s
+Receiving objects:  70% (19240/27485), 444.31 MiB | 44.23 MiB/s
+Receiving objects:  71% (19515/27485), 444.31 MiB | 44.23 MiB/s
+Receiving objects:  71% (19523/27485), 444.31 MiB | 44.23 MiB/s
+Receiving objects:  72% (19790/27485), 466.42 MiB | 44.31 MiB/s
+Receiving objects:  73% (20065/27485), 488.67 MiB | 44.46 MiB/s
+Receiving objects:  73% (20078/27485), 488.67 MiB | 44.46 MiB/s
+Receiving objects:  74% (20339/27485), 511.27 MiB | 45.53 MiB/s
+Receiving objects:  74% (20610/27485), 533.85 MiB | 44.78 MiB/s
+Receiving objects:  75% (20614/27485), 533.85 MiB | 44.78 MiB/s
+Receiving objects:  76% (20889/27485), 555.93 MiB | 44.77 MiB/s
+Receiving objects:  77% (21164/27485), 555.93 MiB | 44.77 MiB/s
+Receiving objects:  77% (21406/27485), 578.18 MiB | 44.75 MiB/s
+Receiving objects:  78% (21439/27485), 578.18 MiB | 44.75 MiB/s
+Receiving objects:  79% (21714/27485), 600.96 MiB | 44.85 MiB/s
+Receiving objects:  80% (21988/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  81% (22263/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  82% (22538/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  83% (22813/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  84% (23088/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  85% (23363/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  86% (23638/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  87% (23912/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  88% (24187/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  89% (24462/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  90% (24737/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  91% (25012/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  92% (25287/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  93% (25562/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  94% (25836/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  95% (26111/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  96% (26386/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  97% (26661/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  98% (26936/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects:  99% (27211/27485), 623.82 MiB | 44.93 MiB/s
+remote: Total 27485 (delta 4855), reused 19015 (delta 3787), pack-reused 0 (from 0)        
+Receiving objects: 100% (27485/27485), 623.82 MiB | 44.93 MiB/s
+Receiving objects: 100% (27485/27485), 636.89 MiB | 45.67 MiB/s, done.
+Resolving deltas:   0% (0/4855)
+Resolving deltas:   1% (49/4855)
+Resolving deltas:   2% (98/4855)
+Resolving deltas:   3% (146/4855)
+Resolving deltas:   4% (195/4855)
+Resolving deltas:   5% (243/4855)
+Resolving deltas:   6% (292/4855)
+Resolving deltas:   7% (341/4855)
+Resolving deltas:   8% (389/4855)
+Resolving deltas:   9% (437/4855)
+Resolving deltas:  10% (486/4855)
+Resolving deltas:  11% (535/4855)
+Resolving deltas:  12% (583/4855)
+Resolving deltas:  13% (632/4855)
+Resolving deltas:  14% (680/4855)
+Resolving deltas:  15% (729/4855)
+Resolving deltas:  16% (777/4855)
+Resolving deltas:  17% (826/4855)
+Resolving deltas:  18% (874/4855)
+Resolving deltas:  19% (923/4855)
+Resolving deltas:  20% (971/4855)
+Resolving deltas:  21% (1020/4855)
+Resolving deltas:  22% (1069/4855)
+Resolving deltas:  23% (1117/4855)
+Resolving deltas:  24% (1166/4855)
+Resolving deltas:  25% (1214/4855)
+Resolving deltas:  26% (1263/4855)
+Resolving deltas:  27% (1311/4855)
+Resolving deltas:  28% (1360/4855)
+Resolving deltas:  29% (1408/4855)
+Resolving deltas:  30% (1457/4855)
+Resolving deltas:  31% (1506/4855)
+Resolving deltas:  32% (1554/4855)
+Resolving deltas:  33% (1603/4855)
+Resolving deltas:  34% (1651/4855)
+Resolving deltas:  35% (1700/4855)
+Resolving deltas:  36% (1748/4855)
+Resolving deltas:  37% (1797/4855)
+Resolving deltas:  38% (1845/4855)
+Resolving deltas:  39% (1894/4855)
+Resolving deltas:  40% (1942/4855)
+Resolving deltas:  41% (1992/4855)
+Resolving deltas:  42% (2040/4855)
+Resolving deltas:  43% (2088/4855)
+Resolving deltas:  44% (2137/4855)
+Resolving deltas:  45% (2186/4855)
+Resolving deltas:  46% (2234/4855)
+Resolving deltas:  47% (2282/4855)
+Resolving deltas:  48% (2331/4855)
+Resolving deltas:  49% (2380/4855)
+Resolving deltas:  50% (2428/4855)
+Resolving deltas:  51% (2477/4855)
+Resolving deltas:  52% (2525/4855)
+Resolving deltas:  53% (2574/4855)
+Resolving deltas:  54% (2624/4855)
+Resolving deltas:  55% (2671/4855)
+Resolving deltas:  56% (2719/4855)
+Resolving deltas:  57% (2768/4855)
+Resolving deltas:  58% (2816/4855)
+Resolving deltas:  59% (2865/4855)
+Resolving deltas:  60% (2913/4855)
+Resolving deltas:  61% (2962/4855)
+Resolving deltas:  62% (3011/4855)
+Resolving deltas:  63% (3061/4855)
+Resolving deltas:  64% (3108/4855)
+Resolving deltas:  65% (3156/4855)
+Resolving deltas:  66% (3205/4855)
+Resolving deltas:  67% (3254/4855)
+Resolving deltas:  68% (3302/4855)
+Resolving deltas:  69% (3351/4855)
+Resolving deltas:  70% (3399/4855)
+Resolving deltas:  71% (3449/4855)
+Resolving deltas:  72% (3496/4855)
+Resolving deltas:  73% (3545/4855)
+Resolving deltas:  74% (3593/4855)
+Resolving deltas:  75% (3642/4855)
+Resolving deltas:  76% (3690/4855)
+Resolving deltas:  77% (3739/4855)
+Resolving deltas:  78% (3787/4855)
+Resolving deltas:  79% (3836/4855)
+Resolving deltas:  80% (3884/4855)
+Resolving deltas:  81% (3934/4855)
+Resolving deltas:  82% (3983/4855)
+Resolving deltas:  83% (4030/4855)
+Resolving deltas:  84% (4079/4855)
+Resolving deltas:  85% (4127/4855)
+Resolving deltas:  86% (4176/4855)
+Resolving deltas:  87% (4224/4855)
+Resolving deltas:  88% (4273/4855)
+Resolving deltas:  89% (4321/4855)
+Resolving deltas:  90% (4370/4855)
+Resolving deltas:  91% (4419/4855)
+Resolving deltas:  92% (4467/4855)
+Resolving deltas:  93% (4516/4855)
+Resolving deltas:  94% (4564/4855)
+Resolving deltas:  95% (4613/4855)
+Resolving deltas:  96% (4663/4855)
+Resolving deltas:  97% (4710/4855)
+Resolving deltas:  98% (4758/4855)
+Resolving deltas:  99% (4807/4855)
+Resolving deltas: 100% (4855/4855)
+Resolving deltas: 100% (4855/4855), done.
+From https://github.com/dotnet/maui
+ * [new ref]           <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +71804e8ebad06ab15a3eb87b7658001f36f1cbb8
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/dotnet/maui
+ * branch              71804e8ebad06ab15a3eb87b7658001f36f1cbb8 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/origin/71804e8ebad06ab15a3eb87b7658001f36f1cbb8
+Updating files:  19% (5318/26666)
+Updating files:  20% (5334/26666)
+Updating files:  21% (5600/26666)
+Updating files:  22% (5867/26666)
+Updating files:  23% (6134/26666)
+Updating files:  24% (6400/26666)
+Updating files:  25% (6667/26666)
+Updating files:  25% (6813/26666)
+Updating files:  26% (6934/26666)
+Updating files:  27% (7200/26666)
+Updating files:  28% (7467/26666)
+Updating files:  29% (7734/26666)
+Updating files:  30% (8000/26666)
+Updating files:  31% (8267/26666)
+Updating files:  32% (8534/26666)
+Updating files:  32% (8687/26666)
+Updating files:  33% (8800/26666)
+Updating files:  34% (9067/26666)
+Updating files:  35% (9334/26666)
+Updating files:  36% (9600/26666)
+Updating files:  37% (9867/26666)
+Updating files:  38% (10134/26666)
+Updating files:  39% (10400/26666)
+Updating files:  40% (10667/26666)
+Updating files:  41% (10934/26666)
+Updating files:  42% (11200/26666)
+Updating files:  43% (11467/26666)
+Updating files:  44% (11734/26666)
+Updating files:  44% (11869/26666)
+Updating files:  45% (12000/26666)
+Updating files:  46% (12267/26666)
+Updating files:  47% (12534/26666)
+Updating files:  48% (12800/26666)
+Updating files:  49% (13067/26666)
+Updating files:  50% (13333/26666)
+Updating files:  51% (13600/26666)
+Updating files:  52% (13867/26666)
+Updating files:  53% (14133/26666)
+Updating files:  54% (14400/26666)
+Updating files:  55% (14667/26666)
+Updating files:  56% (14933/26666)
+Updating files:  57% (15200/26666)
+Updating files:  58% (15467/26666)
+Updating files:  59% (15733/26666)
+Updating files:  60% (16000/26666)
+Updating files:  61% (16267/26666)
+Updating files:  62% (16533/26666)
+Updating files:  63% (16800/26666)
+Updating files:  64% (17067/26666)
+Updating files:  65% (17333/26666)
+Updating files:  66% (17600/26666)
+Updating files:  67% (17867/26666)
+Updating files:  67% (17913/26666)
+Updating files:  68% (18133/26666)
+Updating files:  69% (18400/26666)
+Updating files:  70% (18667/26666)
+Updating files:  71% (18933/26666)
+Updating files:  72% (19200/26666)
+Updating files:  73% (19467/26666)
+Updating files:  74% (19733/26666)
+Updating files:  75% (20000/26666)
+Updating files:  76% (20267/26666)
+Updating files:  76% (20350/26666)
+Updating files:  77% (20533/26666)
+Updating files:  78% (20800/26666)
+Updating files:  79% (21067/26666)
+Updating files:  80% (21333/26666)
+Updating files:  81% (21600/26666)
+Updating files:  82% (21867/26666)
+Updating files:  83% (22133/26666)
+Updating files:  84% (22400/26666)
+Updating files:  85% (22667/26666)
+Updating files:  86% (22933/26666)
+Updating files:  87% (23200/26666)
+Updating files:  88% (23467/26666)
+Updating files:  89% (23733/26666)
+Updating files:  90% (24000/26666)
+Updating files:  91% (24267/26666)
+Updating files:  92% (24533/26666)
+Updating files:  93% (24800/26666)
+Updating files:  94% (25067/26666)
+Updating files:  95% (25333/26666)
+Updating files:  96% (25600/26666)
+Updating files:  97% (25867/26666)
+Updating files:  98% (26133/26666)
+Updating files:  99% (26400/26666)
+Updating files: 100% (26666/26666)
+Updating files: 100% (26666/26666), done.
+Note: switching to 'refs/remotes/origin/71804e8ebad06ab15a3eb87b7658001f36f1cbb8'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 71804e8e [Testing] Correct two impossible ItemTapped device-test expectations (#42106)
+##[section]Finishing: Checkout dotnet/maui@main to s
+##[section]Starting: Initialize CodeQL (auto-injected)
+==============================================================================
+Task         : CodeQL 3000 Init
+Description  : Initilizes CodeQL before the code build task.
+Version      : 0.1.456
+Author       : Microsoft Corporation
+Help         : [CodeQL 3000 Extension WiKi](https://aka.ms/codeql3000)
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[verbose]Creating folder: /mnt/vss/_work/_temp/codeql3000
+##[verbose]Created folder: /mnt/vss/_work/_temp/codeql3000
+##[verbose]Task environment in: /mnt/vss/_work/_temp/codeql3000
+##[verbose]Creating folder: d
+##[verbose]Created folder: /mnt/vss/_work/_temp/codeql3000/d
+====================================================
+= Session Id: ea0f9997-5c70-403e-99d4-a2e46aa2d538 =
+=                                                  =
+= For support, please visit CodeQL Support System  =
+=          [33mhttps://aka.ms/codeqlsupport [0m           =
+=                                                  =
+=    [33mDo not use AI to generate CodeQL settings [0m    =
+=  See the documentation at https://aka.ms/codeql  =
+=                                                  =
+====================================================
+Configuration:
+Cadence = 72
+CLIVersion = 2.27.3
+Enabled = false
+LogLevel = 4
+QuerySuite = sdl-required
+Repository:
+Real: https://github.com/dotnet/maui
+Reported: https://github.com/dotnet/maui
+Provider: GitHub
+##[verbose]Environment:
+##[verbose]databaseFolder = "/mnt/vss/_work/_temp/codeql3000/d"
+##[verbose]sessionId = "ea0f9997-5c70-403e-99d4-a2e46aa2d538"
+##[verbose]metadata = {}
+##[verbose]identifierKeys = []
+##[verbose]Jobs:
+##[verbose]buildSource = "CodeQL3000_AutoInjected"
+##[verbose]/usr/bin/df exit code: 0  output:
+ Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G   13G   64G  17% /
+tmpfs            17G     0   17G   0% /dev/shm
+tmpfs           6.8G  1.2M  6.8G   1% /run
+tmpfs           5.3M     0  5.3M   0% /run/lock
+efivarfs        135M   32k  135M   1% /sys/firmware/efi/efivars
+/dev/sda16      924M   89M  771M  11% /boot
+/dev/sda15      110M  6.4M  103M   6% /boot/efi
+
+##[verbose]runningEnvironment= {"Platform":"Linux","Release":"7.0.0-1020-azure","Architecture":"x64","TotalMemory":33644109824,"FreeMemory":30677446656,"Disk":"/","DiskSize":"77G","DiskFree":"64G","EnoughSpace":true,"WinContainer":"false"}
+##[verbose]Looking for project config file /mnt/vss/_work/1/s/CodeQL.yml
+##[verbose]Looking for project config file /mnt/vss/_work/1/s/CodeQL.yml
+##[verbose]Looking for project config file /mnt/vss/_work/1/s/.CodeQL.yml
+##[verbose]Looking for project config file /mnt/vss/_work/1/s/.CodeQL.yml
+##[verbose]Looking for project config file /mnt/vss/_work/1/s/lgtm.yml
+##[verbose]Looking for project config file /mnt/vss/_work/1/s/lgtm.yml
+##[verbose]Looking for project config file /mnt/vss/_work/1/s/.lgtm.yml
+##[verbose]Looking for project config file /mnt/vss/_work/1/s/.lgtm.yml
+Identifying languages in the repository.
+##[verbose]csharp: Supported. Artifacts: code: 10694, ignored: 18
+##[verbose]powershell: Supported. Artifacts: code: 209, ignored: 0
+##[verbose]actions: Supported. Artifacts: code: 59, ignored: 0
+##[verbose]java: Supported. Artifacts: code: 35, ignored: 0
+##[verbose]javascript: Supported. Artifacts: code: 15, ignored: 0
+##[verbose]python: Supported. Artifacts: code: 13, ignored: 0
+##[verbose]ruby: Supported. Artifacts: code: 3, ignored: 0
+##[verbose]swift: Supported. Artifacts: code: 2, ignored: 0
+Extension not enabled, exiting...
+To enable in native ADO pipelines, set variable `Codeql.Enabled: true`. See https://aka.ms/codeql3000
+To enable in OneBranch pipelines, set `parameters.globalsdl.codeql.compiled.enabled`. See https://aka.ms/codeql3000-onebranch
+To enable in 1ESPT pipelines, set `parameters.sdl.codeql.compiled.enabled`. See https://aka.ms/codeql3000-1espt
+Additional configuration may be needed if there are multiple pipelines/stages/jobs. See https://aka.ms/codeql3000-faq#there-are-multiple-projects-in-my-repository-how-do-we-onboard
+##[section]Finishing: Initialize CodeQL (auto-injected)
+Skipping step due to condition evaluation.
+Evaluating: and(eq(variables['Agent.JobStatus'], 'SucceededWithIssues'), eq(variables['Build.Repository.Provider'], 'GitHub'))
+Expanded: and(eq('Succeeded', 'SucceededWithIssues'), eq(variables['Build.Repository.Provider'], 'GitHub'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(ne('android', 'windows'), eq('CoreCLR', 'Mono'), eq('false', 'false'))
+Expanded: and(ne('android', 'windows'), eq('CoreCLR', 'Mono'), eq('false', 'false'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(ne('android', 'windows'), eq('CoreCLR', 'Mono'), eq('false', 'true'))
+Expanded: and(ne('android', 'windows'), eq('CoreCLR', 'Mono'), eq('false', 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(ne('android', 'windows'), eq('CoreCLR', 'NativeAOT'))
+Expanded: and(ne('android', 'windows'), eq('CoreCLR', 'NativeAOT'))
+Result: False
+
+##[section]Starting: DownloadPipelineArtifact
+==============================================================================
+Task         : Download Pipeline Artifacts
+Description  : Download build and pipeline artifacts
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/download-pipeline-artifact
+==============================================================================
+Download from the specified build: #1741126
+Download artifact to: /mnt/vss/_work/1
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 2d68fe78-f802-4ed9-83c5-5a848c75e7b3
+Hashtype: Dedup64K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session 2d68fe78-f802-4ed9-83c5-5a848c75e7b3
+Minimatch patterns: [**]
+Filtered 539 files from the Minimatch filters supplied.
+Downloaded 0.0 MB out of 294.0 MB (0%).
+Downloaded 294.0 MB out of 294.0 MB (100%).
+
+Download statistics:
+Total Content: 294.0 MB
+Physical Content Downloaded: 224.1 MB
+Compression Saved: 69.9 MB
+Local Caching Saved: 0.0 MB
+Chunks Downloaded: 4,116
+Nodes Downloaded: 6
+
+Download completed.
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 2d68fe78-f802-4ed9-83c5-5a848c75e7b3
+Downloading artifact finished.
+##[section]Finishing: DownloadPipelineArtifact
+Skipping step due to condition evaluation.
+Evaluating: and(ne('android', 'windows'), eq('CoreCLR', 'CoreCLR'), eq('false', 'true'))
+Expanded: and(ne('android', 'windows'), eq('CoreCLR', 'CoreCLR'), eq('false', 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(eq('android', 'windows'), eq('false', 'false'))
+Expanded: and(eq('android', 'windows'), eq('false', 'false'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(eq('android', 'windows'), eq('false', 'true'))
+Expanded: and(eq('android', 'windows'), eq('false', 'true'))
+Result: False
+
+##[section]Starting: Enable KVM
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash /mnt/vss/_work/_temp/ae9eb91b-c059-4a85-86e4-23ce3c579fc9.sh
+KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+
+##[section]Finishing: Enable KVM
+##[section]Starting: Install Android emulator dependencies
+==============================================================================
+Task         : Bash
+Description  : Run a Bash script on macOS, Linux, or Windows
+Version      : 3.285.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/bash
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash /mnt/vss/_work/_temp/67c25883-b349-45f2-9db4-f207fa6d01df.sh
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble InRelease
+Hit:6 https://packages.microsoft.com/repos/azurecore noble InRelease
+Hit:7 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease
+Reading package lists...
+W: https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod/dists/noble/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+W: https://packages.microsoft.com/repos/azurecore/dists/noble/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 15128 (unattended-upgr)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+
+##[error]Bash exited with code '100'.
+##[warning]RetryHelper encountered task failure, will retry (attempt #: 1 out of 2) after 1000 ms
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash /mnt/vss/_work/_temp/6d14eda3-d564-4455-bd51-92ad43e34614.sh
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble InRelease
+Hit:6 https://packages.microsoft.com/repos/azurecore noble InRelease
+Hit:7 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease
+Reading package lists...
+W: https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod/dists/noble/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+W: https://packages.microsoft.com/repos/azurecore/dists/noble/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 15128 (unattended-upgr)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+
+##[error]Bash exited with code '100'.
+##[warning]RetryHelper encountered task failure, will retry (attempt #: 2 out of 2) after 4000 ms
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash /mnt/vss/_work/_temp/e4abb985-08a9-491a-b7bd-e279f8c72ba7.sh
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble InRelease
+Hit:6 https://packages.microsoft.com/repos/azurecore noble InRelease
+Hit:7 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease
+Reading package lists...
+W: https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod/dists/noble/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+W: https://packages.microsoft.com/repos/azurecore/dists/noble/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 15128 (unattended-upgr)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?
+
+##[error]Bash exited with code '100'.
+##[section]Finishing: Install Android emulator dependencies
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: eq(variables['Agent.OS'], 'Darwin')
+Expanded: eq('Linux', 'Darwin')
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['Agent.OS'], 'Windows_NT'))
+Expanded: and(False, eq(variables['Agent.OS'], 'Windows_NT'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['Agent.OS'], 'Linux'))
+Expanded: and(False, eq(variables['Agent.OS'], 'Linux'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['Agent.OS'], 'Linux'))
+Expanded: and(False, eq(variables['Agent.OS'], 'Linux'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+##[section]Starting: Restore Chrome apt feed after legacy JDK provisioning
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/950eb2fa-266b-4e47-aa8c-f3d9b33b4948.ps1'
+
+##[section]Finishing: Restore Chrome apt feed after legacy JDK provisioning
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+##[section]Starting: prepare Gradle cache variables (Linux/macOS)
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/e003d548-38db-4c6a-a407-bc9c56443935.sh
+
+##[section]Finishing: prepare Gradle cache variables (Linux/macOS)
+Skipping step due to condition evaluation.
+Evaluating: eq(variables['Agent.OS'], 'Windows_NT')
+Expanded: eq('Linux', 'Windows_NT')
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[section]Starting: install Gradle init script (Linux/macOS)
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+cp "/mnt/vss/_work/1/s/eng/init.gradle" "/home/cloudtest/.gradle/init.gradle"
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/cd18f4eb-a75d-4cdb-9b0a-f38959986f6c.sh
+
+##[section]Finishing: install Gradle init script (Linux/macOS)
+Skipping step due to condition evaluation.
+Evaluating: eq(variables['Agent.OS'], 'Windows_NT')
+Expanded: eq('Linux', 'Windows_NT')
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(ne('android', 'windows'), ne('android', 'android'))
+Expanded: and(ne('android', 'windows'), ne('android', 'android'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: eq('android', 'windows')
+Expanded: eq('android', 'windows')
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: False
+Result: False
+
+##[section]Starting: Publish the android_ui_tests_controls_30 test results
+==============================================================================
+Task         : Publish Test Results
+Description  : Publish test results to Azure Pipelines
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/test/publish-test-results
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[warning]No test result files matching '[ '/mnt/vss/_work/1/a/test-results/*.trx' ]' were found.
+##[section]Finishing: Publish the android_ui_tests_controls_30 test results
+##[section]Starting: publish artifacts
+==============================================================================
+Task         : Publish build artifacts
+Description  : Publish build artifacts to Azure Pipelines or a Windows file share
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-build-artifacts
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[warning]Directory '/mnt/vss/_work/1/a' is empty. Nothing will be added to build artifact 'drop-android_ui_tests_coreclr-Job2-1'.
+##[section]Finishing: publish artifacts
+##[section]Starting: Check for Android snapshot diffs
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/34392be2-c29a-4dfe-a3b0-5d03fa42e57f.ps1'
+Checking for Android snapshot diffs at: /mnt/vss/_work/1/a/Controls.TestCases.Shared.Tests/snapshots-diff
+❌ No Android snapshots-diff directory found at: /mnt/vss/_work/1/a/Controls.TestCases.Shared.Tests/snapshots-diff
+
+##[section]Finishing: Check for Android snapshot diffs
+Skipping step due to condition evaluation.
+Evaluating: eq(variables['CheckAndroidSnapshots.snapshotsExist'], 'true')
+Expanded: eq('false', 'true')
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Finalize CodeQL (auto-injected)
+==============================================================================
+Task         : CodeQL 3000 Finalize
+Description  : Finalize CodeQL database after the code build task.
+Version      : 0.1.456
+Author       : Microsoft Corporation
+Help         : [CodeQL 3000 Extension WiKi](https://aka.ms/codeql3000)
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[verbose]Creating folder: /mnt/vss/_work/_temp/codeql3000
+##[verbose]Folder already exists: /mnt/vss/_work/_temp/codeql3000
+##[verbose]Task environment in: /mnt/vss/_work/_temp/codeql3000
+##[verbose]Creating folder: d
+##[verbose]Folder already exists: /mnt/vss/_work/_temp/codeql3000/d
+====================================================
+= Session Id: 768f2d31-0e04-4f21-bd77-2f2d5b74d812 =
+=                                                  =
+= For support, please visit CodeQL Support System  =
+=          [33mhttps://aka.ms/codeqlsupport [0m           =
+=                                                  =
+=    [33mDo not use AI to generate CodeQL settings [0m    =
+=  See the documentation at https://aka.ms/codeql  =
+=                                                  =
+====================================================
+Configuration:
+Cadence = 72
+CLIVersion = 2.27.3
+Enabled = false
+LogLevel = 4
+QuerySuite = sdl-required
+Repository:
+Real: https://github.com/dotnet/maui
+Reported: https://github.com/dotnet/maui
+Provider: GitHub
+##[verbose]Environment:
+##[verbose]databaseFolder = "/mnt/vss/_work/_temp/codeql3000/d"
+##[verbose]sessionId = "768f2d31-0e04-4f21-bd77-2f2d5b74d812"
+##[verbose]metadata = {}
+##[verbose]identifierKeys = []
+##[verbose]Jobs:
+##[verbose]buildSource = "CodeQL3000_AutoInjected"
+##[verbose]/usr/bin/df exit code: 0  output:
+ Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G   14G   64G  18% /
+tmpfs            17G     0   17G   0% /dev/shm
+tmpfs           6.8G  1.2M  6.8G   1% /run
+tmpfs           5.3M     0  5.3M   0% /run/lock
+efivarfs        135M   32k  135M   1% /sys/firmware/efi/efivars
+/dev/sda16      924M   89M  771M  11% /boot
+/dev/sda15      110M  6.4M  103M   6% /boot/efi
+
+##[verbose]runningEnvironment= {"Platform":"Linux","Release":"7.0.0-1020-azure","Architecture":"x64","TotalMemory":33644109824,"FreeMemory":30874390528,"Disk":"/","DiskSize":"77G","DiskFree":"64G","EnoughSpace":true,"WinContainer":"false"}
+================================================================================
+CodeQL Init task ended without creating database, exiting...
+This is an informational message, not an error.
+Check the pipeline logs for CodeQL Init task for more details.
+================================================================================
+##[section]Finishing: Finalize CodeQL (auto-injected)
+##[section]Starting: cache Gradle downloads
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: cache Gradle downloads
+##[section]Starting: Checkout dotnet/maui@main to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/maui (GitHub)
+##[section]Finishing: Checkout dotnet/maui@main to s
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Controls (API 30) Border,BoxView,Brush,Button

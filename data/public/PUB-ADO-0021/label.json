@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0021",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-java",
+  "job_name": "Analyze",
+  "failed_step": "Verify versions in POM files",
+  "log_sha256": "87bd3f0e01ebce2a439c0fac6e372e5b899c29880dcf07bbc208eacd7b70a750",
+  "log_line_count": 2458,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7204709",
+  "commit_sha": "ac0b3798fb900b81e780e34b08af3169a015fc2b"
+ },
+ "category": "CODE",
+ "subcategory": "lint_or_static_check",
+ "root_cause": "A new POM is missing the required x-version-update tags, so the version verification gate fails.",
+ "suggested_fix": "Add the {x-version-update;...} tags to the project and parent version lines of the new POM.",
+ "evidence": [
+  {
+   "line_start": 2031,
+   "line_end": 2031,
+   "role": "cause",
+   "text": "Error: Missing project/version update tag. The tag should be <!-- {x-version-update;com.azure:azure-poc;current} -->"
+  },
+  {
+   "line_start": 2036,
+   "line_end": 2036,
+   "role": "symptom",
+   "text": "##[error]PowerShell exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

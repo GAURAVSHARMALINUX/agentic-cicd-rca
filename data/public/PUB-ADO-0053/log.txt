@@ -1,0 +1,860 @@
+##[section]Starting: linux linux_ppc64le_hdf52python3.13.____cp313
+##[section]Starting: Initialize job
+Agent name: 'Azure Pipelines 14'
+Agent machine name: 'runnervmee2he'
+Current agent version: '5.282.0'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {d1027f79-c92c-48d4-a751-ad1b1dd2a2d3}
+Region: eastus
+Cloud: Azure
+##[endgroup]
+##[group]_internal_runner_telemetry
+ProcessLifetimeId: 962cf378-934b-4267-8b85-0b3df8941338
+Azure Region: eastus
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261214.36.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+##[endgroup]
+Current image version: '20261214.36.1'
+Agent running as: 'runner'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout conda-forge/hdf5plugin-feedstock@refs/pull/90/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: conda-forge/hdf5plugin-feedstock (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/home/runner/work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/1/s/.git/
+##[command]git remote add origin https://github.com/conda-forge/hdf5plugin-feedstock
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/conda-forge/hdf5plugin-feedstock.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/90/merge:refs/remotes/pull/90/merge
+remote: Enumerating objects: 2698, done.        
+remote: Counting objects:   0% (1/1071)        
+remote: Counting objects:   1% (11/1071)        
+remote: Counting objects:   2% (22/1071)        
+remote: Counting objects:   3% (33/1071)        
+remote: Counting objects:   4% (43/1071)        
+remote: Counting objects:   5% (54/1071)        
+remote: Counting objects:   6% (65/1071)        
+remote: Counting objects:   7% (75/1071)        
+remote: Counting objects:   8% (86/1071)        
+remote: Counting objects:   9% (97/1071)        
+remote: Counting objects:  10% (108/1071)        
+remote: Counting objects:  11% (118/1071)        
+remote: Counting objects:  12% (129/1071)        
+remote: Counting objects:  13% (140/1071)        
+remote: Counting objects:  14% (150/1071)        
+remote: Counting objects:  15% (161/1071)        
+remote: Counting objects:  16% (172/1071)        
+remote: Counting objects:  17% (183/1071)        
+remote: Counting objects:  18% (193/1071)        
+remote: Counting objects:  19% (204/1071)        
+remote: Counting objects:  20% (215/1071)        
+remote: Counting objects:  21% (225/1071)        
+remote: Counting objects:  22% (236/1071)        
+remote: Counting objects:  23% (247/1071)        
+remote: Counting objects:  24% (258/1071)        
+remote: Counting objects:  25% (268/1071)        
+remote: Counting objects:  26% (279/1071)        
+remote: Counting objects:  27% (290/1071)        
+remote: Counting objects:  28% (300/1071)        
+remote: Counting objects:  29% (311/1071)        
+remote: Counting objects:  30% (322/1071)        
+remote: Counting objects:  31% (333/1071)        
+remote: Counting objects:  32% (343/1071)        
+remote: Counting objects:  33% (354/1071)        
+remote: Counting objects:  34% (365/1071)        
+remote: Counting objects:  35% (375/1071)        
+remote: Counting objects:  36% (386/1071)        
+remote: Counting objects:  37% (397/1071)        
+remote: Counting objects:  38% (407/1071)        
+remote: Counting objects:  39% (418/1071)        
+remote: Counting objects:  40% (429/1071)        
+remote: Counting objects:  41% (440/1071)        
+remote: Counting objects:  42% (450/1071)        
+remote: Counting objects:  43% (461/1071)        
+remote: Counting objects:  44% (472/1071)        
+remote: Counting objects:  45% (482/1071)        
+remote: Counting objects:  46% (493/1071)        
+remote: Counting objects:  47% (504/1071)        
+remote: Counting objects:  48% (515/1071)        
+remote: Counting objects:  49% (525/1071)        
+remote: Counting objects:  50% (536/1071)        
+remote: Counting objects:  51% (547/1071)        
+remote: Counting objects:  52% (557/1071)        
+remote: Counting objects:  53% (568/1071)        
+remote: Counting objects:  54% (579/1071)        
+remote: Counting objects:  55% (590/1071)        
+remote: Counting objects:  56% (600/1071)        
+remote: Counting objects:  57% (611/1071)        
+remote: Counting objects:  58% (622/1071)        
+remote: Counting objects:  59% (632/1071)        
+remote: Counting objects:  60% (643/1071)        
+remote: Counting objects:  61% (654/1071)        
+remote: Counting objects:  62% (665/1071)        
+remote: Counting objects:  63% (675/1071)        
+remote: Counting objects:  64% (686/1071)        
+remote: Counting objects:  65% (697/1071)        
+remote: Counting objects:  66% (707/1071)        
+remote: Counting objects:  67% (718/1071)        
+remote: Counting objects:  68% (729/1071)        
+remote: Counting objects:  69% (739/1071)        
+remote: Counting objects:  70% (750/1071)        
+remote: Counting objects:  71% (761/1071)        
+remote: Counting objects:  72% (772/1071)        
+remote: Counting objects:  73% (782/1071)        
+remote: Counting objects:  74% (793/1071)        
+remote: Counting objects:  75% (804/1071)        
+remote: Counting objects:  76% (814/1071)        
+remote: Counting objects:  77% (825/1071)        
+remote: Counting objects:  78% (836/1071)        
+remote: Counting objects:  79% (847/1071)        
+remote: Counting objects:  80% (857/1071)        
+remote: Counting objects:  81% (868/1071)        
+remote: Counting objects:  82% (879/1071)        
+remote: Counting objects:  83% (889/1071)        
+remote: Counting objects:  84% (900/1071)        
+remote: Counting objects:  85% (911/1071)        
+remote: Counting objects:  86% (922/1071)        
+remote: Counting objects:  87% (932/1071)        
+remote: Counting objects:  88% (943/1071)        
+remote: Counting objects:  89% (954/1071)        
+remote: Counting objects:  90% (964/1071)        
+remote: Counting objects:  91% (975/1071)        
+remote: Counting objects:  92% (986/1071)        
+remote: Counting objects:  93% (997/1071)        
+remote: Counting objects:  94% (1007/1071)        
+remote: Counting objects:  95% (1018/1071)        
+remote: Counting objects:  96% (1029/1071)        
+remote: Counting objects:  97% (1039/1071)        
+remote: Counting objects:  98% (1050/1071)        
+remote: Counting objects:  99% (1061/1071)        
+remote: Counting objects: 100% (1071/1071)        
+remote: Counting objects: 100% (1071/1071), done.        
+remote: Compressing objects:   0% (1/158)        
+remote: Compressing objects:   1% (2/158)        
+remote: Compressing objects:   2% (4/158)        
+remote: Compressing objects:   3% (5/158)        
+remote: Compressing objects:   4% (7/158)        
+remote: Compressing objects:   5% (8/158)        
+remote: Compressing objects:   6% (10/158)        
+remote: Compressing objects:   7% (12/158)        
+remote: Compressing objects:   8% (13/158)        
+remote: Compressing objects:   9% (15/158)        
+remote: Compressing objects:  10% (16/158)        
+remote: Compressing objects:  11% (18/158)        
+remote: Compressing objects:  12% (19/158)        
+remote: Compressing objects:  13% (21/158)        
+remote: Compressing objects:  14% (23/158)        
+remote: Compressing objects:  15% (24/158)        
+remote: Compressing objects:  16% (26/158)        
+remote: Compressing objects:  17% (27/158)        
+remote: Compressing objects:  18% (29/158)        
+remote: Compressing objects:  19% (31/158)        
+remote: Compressing objects:  20% (32/158)        
+remote: Compressing objects:  21% (34/158)        
+remote: Compressing objects:  22% (35/158)        
+remote: Compressing objects:  23% (37/158)        
+remote: Compressing objects:  24% (38/158)        
+remote: Compressing objects:  25% (40/158)        
+remote: Compressing objects:  26% (42/158)        
+remote: Compressing objects:  27% (43/158)        
+remote: Compressing objects:  28% (45/158)        
+remote: Compressing objects:  29% (46/158)        
+remote: Compressing objects:  30% (48/158)        
+remote: Compressing objects:  31% (49/158)        
+remote: Compressing objects:  32% (51/158)        
+remote: Compressing objects:  33% (53/158)        
+remote: Compressing objects:  34% (54/158)        
+remote: Compressing objects:  35% (56/158)        
+remote: Compressing objects:  36% (57/158)        
+remote: Compressing objects:  37% (59/158)        
+remote: Compressing objects:  38% (61/158)        
+remote: Compressing objects:  39% (62/158)        
+remote: Compressing objects:  40% (64/158)        
+remote: Compressing objects:  41% (65/158)        
+remote: Compressing objects:  42% (67/158)        
+remote: Compressing objects:  43% (68/158)        
+remote: Compressing objects:  44% (70/158)        
+remote: Compressing objects:  45% (72/158)        
+remote: Compressing objects:  46% (73/158)        
+remote: Compressing objects:  47% (75/158)        
+remote: Compressing objects:  48% (76/158)        
+remote: Compressing objects:  49% (78/158)        
+remote: Compressing objects:  50% (79/158)        
+remote: Compressing objects:  51% (81/158)        
+remote: Compressing objects:  52% (83/158)        
+remote: Compressing objects:  53% (84/158)        
+remote: Compressing objects:  54% (86/158)        
+remote: Compressing objects:  55% (87/158)        
+remote: Compressing objects:  56% (89/158)        
+remote: Compressing objects:  57% (91/158)        
+remote: Compressing objects:  58% (92/158)        
+remote: Compressing objects:  59% (94/158)        
+remote: Compressing objects:  60% (95/158)        
+remote: Compressing objects:  61% (97/158)        
+remote: Compressing objects:  62% (98/158)        
+remote: Compressing objects:  63% (100/158)        
+remote: Compressing objects:  64% (102/158)        
+remote: Compressing objects:  65% (103/158)        
+remote: Compressing objects:  66% (105/158)        
+remote: Compressing objects:  67% (106/158)        
+remote: Compressing objects:  68% (108/158)        
+remote: Compressing objects:  69% (110/158)        
+remote: Compressing objects:  70% (111/158)        
+remote: Compressing objects:  71% (113/158)        
+remote: Compressing objects:  72% (114/158)        
+remote: Compressing objects:  73% (116/158)        
+remote: Compressing objects:  74% (117/158)        
+remote: Compressing objects:  75% (119/158)        
+remote: Compressing objects:  76% (121/158)        
+remote: Compressing objects:  77% (122/158)        
+remote: Compressing objects:  78% (124/158)        
+remote: Compressing objects:  79% (125/158)        
+remote: Compressing objects:  80% (127/158)        
+remote: Compressing objects:  81% (128/158)        
+remote: Compressing objects:  82% (130/158)        
+remote: Compressing objects:  83% (132/158)        
+remote: Compressing objects:  84% (133/158)        
+remote: Compressing objects:  85% (135/158)        
+remote: Compressing objects:  86% (136/158)        
+remote: Compressing objects:  87% (138/158)        
+remote: Compressing objects:  88% (140/158)        
+remote: Compressing objects:  89% (141/158)        
+remote: Compressing objects:  90% (143/158)        
+remote: Compressing objects:  91% (144/158)        
+remote: Compressing objects:  92% (146/158)        
+remote: Compressing objects:  93% (147/158)        
+remote: Compressing objects:  94% (149/158)        
+remote: Compressing objects:  95% (151/158)        
+remote: Compressing objects:  96% (152/158)        
+remote: Compressing objects:  97% (154/158)        
+remote: Compressing objects:  98% (155/158)        
+remote: Compressing objects:  99% (157/158)        
+remote: Compressing objects: 100% (158/158)        
+remote: Compressing objects: 100% (158/158), done.        
+Receiving objects:   0% (1/2698)
+Receiving objects:   1% (27/2698)
+Receiving objects:   2% (54/2698)
+Receiving objects:   3% (81/2698)
+Receiving objects:   4% (108/2698)
+Receiving objects:   5% (135/2698)
+Receiving objects:   6% (162/2698)
+Receiving objects:   7% (189/2698)
+Receiving objects:   8% (216/2698)
+Receiving objects:   9% (243/2698)
+Receiving objects:  10% (270/2698)
+Receiving objects:  11% (297/2698)
+Receiving objects:  12% (324/2698)
+Receiving objects:  13% (351/2698)
+Receiving objects:  14% (378/2698)
+Receiving objects:  15% (405/2698)
+Receiving objects:  16% (432/2698)
+Receiving objects:  17% (459/2698)
+Receiving objects:  18% (486/2698)
+Receiving objects:  19% (513/2698)
+Receiving objects:  20% (540/2698)
+Receiving objects:  21% (567/2698)
+Receiving objects:  22% (594/2698)
+Receiving objects:  23% (621/2698)
+Receiving objects:  24% (648/2698)
+Receiving objects:  25% (675/2698)
+Receiving objects:  26% (702/2698)
+Receiving objects:  27% (729/2698)
+Receiving objects:  28% (756/2698)
+Receiving objects:  29% (783/2698)
+Receiving objects:  30% (810/2698)
+Receiving objects:  31% (837/2698)
+Receiving objects:  32% (864/2698)
+Receiving objects:  33% (891/2698)
+Receiving objects:  34% (918/2698)
+Receiving objects:  35% (945/2698)
+Receiving objects:  36% (972/2698)
+Receiving objects:  37% (999/2698)
+Receiving objects:  38% (1026/2698)
+Receiving objects:  39% (1053/2698)
+Receiving objects:  40% (1080/2698)
+Receiving objects:  41% (1107/2698)
+Receiving objects:  42% (1134/2698)
+Receiving objects:  43% (1161/2698)
+Receiving objects:  44% (1188/2698)
+Receiving objects:  45% (1215/2698)
+Receiving objects:  46% (1242/2698)
+Receiving objects:  47% (1269/2698)
+Receiving objects:  48% (1296/2698)
+Receiving objects:  49% (1323/2698)
+Receiving objects:  50% (1349/2698)
+Receiving objects:  51% (1376/2698)
+Receiving objects:  52% (1403/2698)
+Receiving objects:  53% (1430/2698)
+Receiving objects:  54% (1457/2698)
+Receiving objects:  55% (1484/2698)
+Receiving objects:  56% (1511/2698)
+Receiving objects:  57% (1538/2698)
+Receiving objects:  58% (1565/2698)
+Receiving objects:  59% (1592/2698)
+Receiving objects:  60% (1619/2698)
+Receiving objects:  61% (1646/2698)
+Receiving objects:  62% (1673/2698)
+Receiving objects:  63% (1700/2698)
+Receiving objects:  64% (1727/2698)
+Receiving objects:  65% (1754/2698)
+Receiving objects:  66% (1781/2698)
+Receiving objects:  67% (1808/2698)
+Receiving objects:  68% (1835/2698)
+Receiving objects:  69% (1862/2698)
+Receiving objects:  70% (1889/2698)
+Receiving objects:  71% (1916/2698)
+Receiving objects:  72% (1943/2698)
+Receiving objects:  73% (1970/2698)
+Receiving objects:  74% (1997/2698)
+Receiving objects:  75% (2024/2698)
+Receiving objects:  76% (2051/2698)
+Receiving objects:  77% (2078/2698)
+Receiving objects:  78% (2105/2698)
+Receiving objects:  79% (2132/2698)
+Receiving objects:  80% (2159/2698)
+Receiving objects:  81% (2186/2698)
+Receiving objects:  82% (2213/2698)
+Receiving objects:  83% (2240/2698)
+Receiving objects:  84% (2267/2698)
+Receiving objects:  85% (2294/2698)
+Receiving objects:  86% (2321/2698)
+Receiving objects:  87% (2348/2698)
+Receiving objects:  88% (2375/2698)
+Receiving objects:  89% (2402/2698)
+Receiving objects:  90% (2429/2698)
+Receiving objects:  91% (2456/2698)
+Receiving objects:  92% (2483/2698)
+Receiving objects:  93% (2510/2698)
+Receiving objects:  94% (2537/2698)
+Receiving objects:  95% (2564/2698)
+remote: Total 2698 (delta 977), reused 946 (delta 909), pack-reused 1627 (from 1)        
+Receiving objects:  96% (2591/2698)
+Receiving objects:  97% (2618/2698)
+Receiving objects:  98% (2645/2698)
+Receiving objects:  99% (2672/2698)
+Receiving objects: 100% (2698/2698)
+Receiving objects: 100% (2698/2698), 311.12 KiB | 7.41 MiB/s, done.
+Resolving deltas:   0% (0/2350)
+Resolving deltas:   1% (24/2350)
+Resolving deltas:   2% (47/2350)
+Resolving deltas:   3% (71/2350)
+Resolving deltas:   4% (94/2350)
+Resolving deltas:   5% (118/2350)
+Resolving deltas:   6% (141/2350)
+Resolving deltas:   7% (165/2350)
+Resolving deltas:   8% (188/2350)
+Resolving deltas:   9% (212/2350)
+Resolving deltas:  10% (235/2350)
+Resolving deltas:  11% (259/2350)
+Resolving deltas:  12% (282/2350)
+Resolving deltas:  13% (306/2350)
+Resolving deltas:  14% (329/2350)
+Resolving deltas:  15% (353/2350)
+Resolving deltas:  16% (376/2350)
+Resolving deltas:  17% (400/2350)
+Resolving deltas:  18% (423/2350)
+Resolving deltas:  19% (447/2350)
+Resolving deltas:  20% (470/2350)
+Resolving deltas:  21% (494/2350)
+Resolving deltas:  22% (517/2350)
+Resolving deltas:  23% (541/2350)
+Resolving deltas:  24% (564/2350)
+Resolving deltas:  25% (588/2350)
+Resolving deltas:  26% (611/2350)
+Resolving deltas:  27% (635/2350)
+Resolving deltas:  28% (658/2350)
+Resolving deltas:  29% (682/2350)
+Resolving deltas:  30% (705/2350)
+Resolving deltas:  31% (729/2350)
+Resolving deltas:  32% (752/2350)
+Resolving deltas:  33% (776/2350)
+Resolving deltas:  34% (799/2350)
+Resolving deltas:  35% (823/2350)
+Resolving deltas:  36% (846/2350)
+Resolving deltas:  37% (870/2350)
+Resolving deltas:  38% (893/2350)
+Resolving deltas:  39% (917/2350)
+Resolving deltas:  40% (940/2350)
+Resolving deltas:  41% (964/2350)
+Resolving deltas:  42% (987/2350)
+Resolving deltas:  43% (1011/2350)
+Resolving deltas:  44% (1034/2350)
+Resolving deltas:  45% (1058/2350)
+Resolving deltas:  46% (1081/2350)
+Resolving deltas:  47% (1105/2350)
+Resolving deltas:  48% (1128/2350)
+Resolving deltas:  49% (1152/2350)
+Resolving deltas:  50% (1175/2350)
+Resolving deltas:  51% (1199/2350)
+Resolving deltas:  52% (1222/2350)
+Resolving deltas:  53% (1246/2350)
+Resolving deltas:  54% (1269/2350)
+Resolving deltas:  55% (1293/2350)
+Resolving deltas:  56% (1316/2350)
+Resolving deltas:  57% (1340/2350)
+Resolving deltas:  58% (1363/2350)
+Resolving deltas:  59% (1387/2350)
+Resolving deltas:  60% (1410/2350)
+Resolving deltas:  61% (1434/2350)
+Resolving deltas:  62% (1457/2350)
+Resolving deltas:  63% (1481/2350)
+Resolving deltas:  64% (1504/2350)
+Resolving deltas:  65% (1528/2350)
+Resolving deltas:  66% (1551/2350)
+Resolving deltas:  67% (1575/2350)
+Resolving deltas:  68% (1598/2350)
+Resolving deltas:  69% (1622/2350)
+Resolving deltas:  70% (1645/2350)
+Resolving deltas:  71% (1669/2350)
+Resolving deltas:  72% (1692/2350)
+Resolving deltas:  73% (1716/2350)
+Resolving deltas:  74% (1739/2350)
+Resolving deltas:  75% (1763/2350)
+Resolving deltas:  76% (1786/2350)
+Resolving deltas:  77% (1810/2350)
+Resolving deltas:  78% (1833/2350)
+Resolving deltas:  79% (1857/2350)
+Resolving deltas:  80% (1880/2350)
+Resolving deltas:  81% (1904/2350)
+Resolving deltas:  82% (1927/2350)
+Resolving deltas:  83% (1951/2350)
+Resolving deltas:  84% (1974/2350)
+Resolving deltas:  85% (1998/2350)
+Resolving deltas:  86% (2021/2350)
+Resolving deltas:  87% (2045/2350)
+Resolving deltas:  88% (2068/2350)
+Resolving deltas:  89% (2092/2350)
+Resolving deltas:  90% (2115/2350)
+Resolving deltas:  91% (2139/2350)
+Resolving deltas:  92% (2162/2350)
+Resolving deltas:  93% (2186/2350)
+Resolving deltas:  94% (2209/2350)
+Resolving deltas:  95% (2233/2350)
+Resolving deltas:  96% (2256/2350)
+Resolving deltas:  97% (2280/2350)
+Resolving deltas:  98% (2303/2350)
+Resolving deltas:  99% (2327/2350)
+Resolving deltas: 100% (2350/2350)
+Resolving deltas: 100% (2350/2350), done.
+From https://github.com/conda-forge/hdf5plugin-feedstock
+ * [new branch]      <REF>               -> <REF>
+ * [new ref]         <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +c4509072cd2d02c5e5d8b41fe9497657e066b271
+From https://github.com/conda-forge/hdf5plugin-feedstock
+ * branch            c4509072cd2d02c5e5d8b41fe9497657e066b271 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/pull/90/merge
+Note: switching to 'refs/remotes/pull/90/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at c450907 Merge 603cf9950606ada2a0f295bd0f71a4073c185b05 into 6bf45d8788c1d7a6b2534785d90d889cb5b66ce5
+##[section]Finishing: Checkout conda-forge/hdf5plugin-feedstock@refs/pull/90/merge to s
+##[section]Starting: Configure binfmt_misc
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/ccd083c4-a61b-4791-9472-2012eada0dba.sh
+Unable to find image 'multiarch/qemu-user-static:register' locally
+register: Pulling from multiarch/qemu-user-static
+0657daef200b: Pulling fs layer
+205dae5015e7: Pulling fs layer
+816739e52091: Pulling fs layer
+30abb83a18eb: Pulling fs layer
+30abb83a18eb: Download complete
+0657daef200b: Download complete
+205dae5015e7: Download complete
+816739e52091: Download complete
+30abb83a18eb: Pull complete
+0657daef200b: Pull complete
+205dae5015e7: Pull complete
+816739e52091: Pull complete
+Digest: sha256:f654e8c1dda9d99f6ec95db08c5019d8bed9a9f4170c21350ea86692712304ef
+Status: Downloaded newer image for multiarch/qemu-user-static:register
+Setting /usr/bin/qemu-alpha-static as binfmt interpreter for alpha
+Setting /usr/bin/qemu-arm-static as binfmt interpreter for arm
+Setting /usr/bin/qemu-armeb-static as binfmt interpreter for armeb
+Setting /usr/bin/qemu-sparc-static as binfmt interpreter for sparc
+Setting /usr/bin/qemu-sparc32plus-static as binfmt interpreter for sparc32plus
+Setting /usr/bin/qemu-sparc64-static as binfmt interpreter for sparc64
+Setting /usr/bin/qemu-ppc-static as binfmt interpreter for ppc
+Setting /usr/bin/qemu-ppc64-static as binfmt interpreter for ppc64
+Setting /usr/bin/qemu-ppc64le-static as binfmt interpreter for ppc64le
+Setting /usr/bin/qemu-m68k-static as binfmt interpreter for m68k
+Setting /usr/bin/qemu-mips-static as binfmt interpreter for mips
+Setting /usr/bin/qemu-mipsel-static as binfmt interpreter for mipsel
+Setting /usr/bin/qemu-mipsn32-static as binfmt interpreter for mipsn32
+Setting /usr/bin/qemu-mipsn32el-static as binfmt interpreter for mipsn32el
+Setting /usr/bin/qemu-mips64-static as binfmt interpreter for mips64
+Setting /usr/bin/qemu-mips64el-static as binfmt interpreter for mips64el
+Setting /usr/bin/qemu-sh4-static as binfmt interpreter for sh4
+Setting /usr/bin/qemu-sh4eb-static as binfmt interpreter for sh4eb
+Setting /usr/bin/qemu-s390x-static as binfmt interpreter for s390x
+Setting /usr/bin/qemu-aarch64-static as binfmt interpreter for aarch64
+Setting /usr/bin/qemu-aarch64_be-static as binfmt interpreter for aarch64_be
+Setting /usr/bin/qemu-hppa-static as binfmt interpreter for hppa
+Setting /usr/bin/qemu-riscv32-static as binfmt interpreter for riscv32
+Setting /usr/bin/qemu-riscv64-static as binfmt interpreter for riscv64
+Setting /usr/bin/qemu-xtensa-static as binfmt interpreter for xtensa
+Setting /usr/bin/qemu-xtensaeb-static as binfmt interpreter for xtensaeb
+Setting /usr/bin/qemu-microblaze-static as binfmt interpreter for microblaze
+Setting /usr/bin/qemu-microblazeel-static as binfmt interpreter for microblazeel
+Setting /usr/bin/qemu-or1k-static as binfmt interpreter for or1k
+Setting /usr/bin/qemu-hexagon-static as binfmt interpreter for hexagon
+llvm-20-runtime.binfmt
+llvm-21-runtime.binfmt
+llvm-22-runtime.binfmt
+python3.14
+qemu-aarch64
+qemu-aarch64_be
+qemu-alpha
+qemu-arm
+qemu-armeb
+qemu-hexagon
+qemu-hppa
+qemu-m68k
+qemu-microblaze
+qemu-microblazeel
+qemu-mips
+qemu-mips64
+qemu-mips64el
+qemu-mipsel
+qemu-mipsn32
+qemu-mipsn32el
+qemu-or1k
+qemu-ppc
+qemu-ppc64
+qemu-ppc64le
+qemu-riscv32
+qemu-riscv64
+qemu-s390x
+qemu-sh4
+qemu-sh4eb
+qemu-sparc
+qemu-sparc32plus
+qemu-sparc64
+qemu-xtensa
+qemu-xtensaeb
+register
+status
+
+##[section]Finishing: Configure binfmt_misc
+##[section]Starting: Run docker build
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/543a6c0a-cb72-49d7-bc9c-da7b83b8401a.sh
+##[group]Configure Docker
++ DOCKER_EXECUTABLE=docker
++++ dirname .scripts/run_docker_build.sh
+++ cd .scripts
+++ pwd
++ THISDIR=/home/runner/work/1/s/.scripts
+++ basename /home/runner/work/1/s/.scripts
++ PROVIDER_DIR=.scripts
++++ dirname .scripts/run_docker_build.sh
+++ cd .scripts/..
+++ pwd
++ FEEDSTOCK_ROOT=/home/runner/work/1/s
++ RECIPE_ROOT=/home/runner/work/1/s/recipe
++ '[' -z hdf5plugin-feedstock ']'
++ [[ c4509072cd2d02c5e5d8b41fe9497657e066b271 == '' ]]
++ docker info
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 7
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 4c315d1b6e22360ebab31214e9e4302f503988df
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1024-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 2
+ Total Memory: 7.746GiB
+ Name: runnervmee2he
+ ID: 3d8763d9-c6e9-43a7-a15e-f93fc45e1dc5
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+++ id -u
++ export HOST_USER_ID=1001
++ HOST_USER_ID=1001
++ hash docker-machine
++ ARTIFACTS=/home/runner/work/1/s/build_artifacts
++ '[' -z linux_ppc64le_hdf52python3.13.____cp313 ']'
++ '[' -z quay.io/condaforge/linux-anvil-ppc64le:alma10 ']'
++ '[' -z '' ']'
+++ grep '^DOCKER_PLATFORM:$' -A 1
+++ cat .ci_support/linux_ppc64le_hdf52python3.13.____cp313.yaml
+++ cut -b 3-
+++ tail -n 1
++ DOCKER_PLATFORM=linux/ppc64le
++ mkdir -p /home/runner/work/1/s/build_artifacts
++ DONE_CANARY=/home/runner/work/1/s/build_artifacts/conda-forge-build-done-linux_ppc64le_hdf52python3.13.____cp313
++ rm -f /home/runner/work/1/s/build_artifacts/conda-forge-build-done-linux_ppc64le_hdf52python3.13.____cp313
++ DOCKER_RUN_ARGS=
++ '[' -z azure ']'
++ VOLUME_SUFFIX=,z
++ '[' docker = podman ']'
++ [[ -n '' ]]
+##[endgroup]
+##[group]Start Docker
++ export UPLOAD_PACKAGES=True
++ UPLOAD_PACKAGES=True
++ export IS_PR_BUILD=True
++ IS_PR_BUILD=True
++ docker pull --platform linux/ppc64le quay.io/condaforge/linux-anvil-ppc64le:alma10
+alma10: Pulling from condaforge/linux-anvil-ppc64le
+b948b296d6fd: Pulling fs layer
+7fe731626bcd: Pulling fs layer
+894a2e2918a9: Pulling fs layer
+9360febfef5e: Pulling fs layer
+3c464579fb0f: Pulling fs layer
+8b779d54d21f: Pulling fs layer
+c224be752626: Pulling fs layer
+cec4bfa2d0ff: Pulling fs layer
+39212f89edaf: Pulling fs layer
+fdfddfbc9bcf: Pulling fs layer
+2774565bcc0b: Pulling fs layer
+b6cf73969370: Pulling fs layer
+4b19f61ac24d: Pulling fs layer
+98c1bae8b189: Pulling fs layer
+f37c3f981279: Pulling fs layer
+6fdc5a41ca98: Pulling fs layer
+f3f9ac984549: Pulling fs layer
+94bd8608800f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+ec36fc0eb2c2: Pulling fs layer
+5c3e9d811115: Pulling fs layer
+4f4fb700ef54: Already exists
+b948b296d6fd: Download complete
+cec4bfa2d0ff: Download complete
+f3f9ac984549: Download complete
+3c464579fb0f: Download complete
+b6cf73969370: Download complete
+94bd8608800f: Download complete
+894a2e2918a9: Download complete
+f37c3f981279: Download complete
+ec36fc0eb2c2: Download complete
+5c3e9d811115: Download complete
+7fe731626bcd: Download complete
+2774565bcc0b: Download complete
+9360febfef5e: Download complete
+c224be752626: Download complete
+8b779d54d21f: Download complete
+4b19f61ac24d: Download complete
+39212f89edaf: Download complete
+6fdc5a41ca98: Download complete
+fdfddfbc9bcf: Download complete
+ec36fc0eb2c2: Pull complete
+7fe731626bcd: Pull complete
+6fdc5a41ca98: Pull complete
+9360febfef5e: Pull complete
+c224be752626: Pull complete
+2774565bcc0b: Pull complete
+39212f89edaf: Pull complete
+94bd8608800f: Pull complete
+4b19f61ac24d: Pull complete
+4f4fb700ef54: Pull complete
+f3f9ac984549: Pull complete
+3c464579fb0f: Pull complete
+894a2e2918a9: Pull complete
+5c3e9d811115: Pull complete
+cec4bfa2d0ff: Pull complete
+8b779d54d21f: Pull complete
+fdfddfbc9bcf: Pull complete
+b6cf73969370: Pull complete
+98c1bae8b189: Download complete
+f37c3f981279: Pull complete
+98c1bae8b189: Pull complete
+b948b296d6fd: Pull complete
+failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://cdn01.quay.io/quayio-production-s3/sha256/e6/e6fe4528e4dcfc8f366fe9204f9ed6e978ff2a9737bfffacf7691f28ab35c415?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=<SECRET>%2F20261219%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261219T152514Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Signature=8c1d86a69a0546e4e0a866cbab2fc29dfde983d33fcbb6347b9807783f3f6e5a&region=us-east-1&namespace=condaforge&repo_name=linux-anvil-ppc64le&akamai_signature=exp=1797694814~hmac=6d93da256c376e6a27dba18a11aeff56f53fab88f054f7a8b7d1f72d63fc32c9": EOF
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Run docker build
+##[section]Starting: Checkout conda-forge/hdf5plugin-feedstock@refs/pull/90/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: conda-forge/hdf5plugin-feedstock (GitHub)
+##[section]Finishing: Checkout conda-forge/hdf5plugin-feedstock@refs/pull/90/merge to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 2 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: linux linux_ppc64le_hdf52python3.13.____cp313

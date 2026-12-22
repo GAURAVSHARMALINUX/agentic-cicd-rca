@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0072",
+ "source": "public_ado",
+ "run": {
+  "project": "NuGet/NuGet.Client",
+  "job_name": "Source Build",
+  "failed_step": "Checkout NuGet/NuGet.Client@darc-release/7.9.x-fdc7b3a4-87f9-4577-85ea-7b63207ea3b5 to s",
+  "log_sha256": "9ce4b5a4fef2c52e155919d5933d52fca4f9da02b7e18cd05a2bb05217307f75",
+  "log_line_count": 154,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739502",
+  "commit_sha": "784fb94e17f422f3856a377cfb7863c74e66b736"
+ },
+ "category": "CREDENTIALS",
+ "subcategory": "service_connection",
+ "root_cause": "Checkout of a darc release branch asks for a GitHub username, so the service-connection credentials were missing or not accepted.",
+ "suggested_fix": "Check the GitHub service connection / OAuth grant for the NuGet.Client pipeline.",
+ "evidence": [
+  {
+   "line_start": 123,
+   "line_end": 123,
+   "role": "cause",
+   "text": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+  },
+  {
+   "line_start": 130,
+   "line_end": 130,
+   "role": "symptom",
+   "text": "##[error]Git fetch failed with exit code: 128"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

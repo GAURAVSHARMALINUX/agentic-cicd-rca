@@ -1,0 +1,764 @@
+##[section]Starting: Job
+##[section]Starting: Initialize job
+Agent name: 'azsdk-pool 553'
+Agent machine name: 'acf3dcc7c000000'
+Current agent version: '5.282.0'
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]1ES Hosted Pool
+SKU: Standard_D4ads_v5
+Image: ubuntu-24.04
+Image Version: 77.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.88, 172.185.1.163
+Interactive Mode: False
+Request Id: 9f50daa4-b629-4eac-91ff-dd906772903c
+Pool Name: azsdk-pool
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Current image version: '20261129.29.1'
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: 1ESHostedPoolValidation (1.0.33117097)
+Downloading task: PowerShell (2.284.0)
+Downloading task: UseNode (1.284.0)
+Downloading task: npmAuthenticate (0.283.3)
+Downloading task: UsePythonVersion (0.284.1)
+Downloading task: CmdLine (2.283.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: EnableEOLNodeVersionPolicy = true Source: $(AGENT_RESTRICT_EOL_NODE_VERSIONS) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Agent Pool Validation
+==============================================================================
+Task         : 1ES Hosted Pool Validation
+Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+Version      : 1.0.33117097
+Author       : 1ES Resource Management
+Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Agent Pool Validation
+##[section]Starting: Create Run Time Variables
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/0eda6c65-7e56-46eb-ae9f-2a565345b75b.ps1'
+SpecRepoOwner variable set to: Azure
+SpecRepoName variable set to: azure-rest-api-specs
+SpecRepoDirectory variable set to: /mnt/vss/_work/1/s/azure-rest-api-specs
+SdkRepoOwner variable set to: Azure
+SdkRepoName variable set to: azure-sdk-for-rust
+SdkRepoDirectory variable set to: /mnt/vss/_work/1/s/azure-sdk-for-rust
+Will use commitish for SDK repo checkout: 'main'
+
+##[section]Finishing: Create Run Time Variables
+Skipping step due to condition evaluation.
+Evaluating: False
+Result: False
+
+##[section]Starting: Sparse checkout repositories
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/5bfedf7a-9482-4c2f-abfc-3abee4470d4e.ps1'
+Repository Azure/azure-rest-api-specs is being initialized in /mnt/vss/_work/1/s/azure-rest-api-specs
+==> git clone --no-checkout --filter=tree:0 https://github.com/Azure/azure-rest-api-specs .
+Cloning into '.'...
+==> git config gc.auto 0
+==> git sparse-checkout init
+git sparse-checkout add '/*' '!sdk/**/test-recordings/*' '!sdk/**/recordings/*' '!sdk/**/SessionRecords/*' '!sdk/**/session-records/*'
+Set sparse checkout paths to:
+/*
+!/*/
+/eng
+/.config
+/*
+!sdk/**/test-recordings/*
+!sdk/**/recordings/*
+!sdk/**/SessionRecords/*
+!sdk/**/session-records/*
+==> git -c advice.detachedHead=false checkout 036d9541e6f4fbab44a9a93ee6dcd10fd641d208
+HEAD is now at 036d9541e6 Merge 4e7975b9505a39074d4786ced05e30f131f2bbc6 into 32702149e983ba474397dc5e5f5db719bff3a7d0
+Repository Azure/azure-sdk-for-rust is being initialized in /mnt/vss/_work/1/s/azure-sdk-for-rust
+==> git clone --no-checkout --filter=tree:0 https://github.com/Azure/azure-sdk-for-rust .
+Cloning into '.'...
+==> git config gc.auto 0
+==> git sparse-checkout init
+git sparse-checkout add '/*' '!sdk/**/test-recordings/*' '!sdk/**/recordings/*' '!sdk/**/SessionRecords/*' '!sdk/**/session-records/*'
+Set sparse checkout paths to:
+/*
+!/*/
+/eng
+/.config
+/*
+!sdk/**/test-recordings/*
+!sdk/**/recordings/*
+!sdk/**/SessionRecords/*
+!sdk/**/session-records/*
+==> git -c advice.detachedHead=false checkout main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+##[section]Finishing: Sparse checkout repositories
+##[section]Starting: Install Node.js
+==============================================================================
+Task         : Use Node.js ecosystem
+Description  : Set up a Node.js environment and add it to the PATH, additionally providing proxy support
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: node 24.22.3 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/node/24.22.3/x64/bin
+##[section]Finishing: Install Node.js
+##[section]Starting: Create .npmrc
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/a5c77ad4-c960-41d4-9731-2b42b91a4593.ps1'
+Creating .npmrc file /mnt/vss/_work/_temp/gen-sdk/.npmrc for registry https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
+Creating folder /mnt/vss/_work/_temp/gen-sdk
+
+##[section]Finishing: Create .npmrc
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Adding authentication to the .npmrc file at /mnt/vss/_work/_temp/gen-sdk/.npmrc
+Adding credentials for a local registry
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: UsePythonVersion
+==============================================================================
+Task         : Use Python version
+Description  : Use the specified version of Python from the tool cache, optionally adding it to the PATH
+Version      : 0.284.1
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/tool/use-python-version
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: Python 3.13.18 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/Python/3.13.18/x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/Python/3.13.18/x64/bin
+##[section]Finishing: UsePythonVersion
+##[section]Starting: Install Azure SDK Tools CLI
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/c77b952b-f52e-4cdc-9563-d56de158e97f.ps1'
+Attempting to find latest version for package 'azsdk'
+Found the latest version of azsdk 0.6.61 from azuresdkartifacts/public-azsdk-cli
+Installing 'azsdk' '0.6.61' to '/tmp/azsdk-install-afc2d16c-b94c-4a36-ac8b-89a81021e9e4' from https://azuresdkartifacts.blob.core.windows.net/public-azsdk-cli/azsdk_0.6.61/Azure.Sdk.Tools.Cli-standalone-linux-x64.tar.gz
+Executable azsdk is installed at /mnt/vss/_work/_temp/azsdk
+[33;1mWARNING: To add the tool to PATH for new shell sessions, re-run with -UpdatePathInProfile to modify the shell profile file.[0m
+Set AZSDK variable to: /mnt/vss/_work/_temp/azsdk
+
+##[section]Finishing: Install Azure SDK Tools CLI
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), not(contains(variables['SdkRepoName'], 'rust')), ne(variables['Build.Reason'], 'PullRequest'))
+Expanded: and(True, not(contains('azure-sdk-for-rust', 'rust')), ne(variables['Build.Reason'], 'PullRequest'))
+Result: False
+
+##[section]Starting: Generate SDK
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/92cd44c6-8f49-4795-8b96-dd1d31b59383.sh
+Configurations:  spec PR: https://github.com/Azure/azure-rest-api-specs/pull/48257 and CommitSHA: '4e7975b9505a39074d4786ced05e30f131f2bbc6' in SpecRepo: 'https://github.com/Azure/azure-rest-api-specs'
+##[group]Run pnpm install
+
+> install-pnpm
+> node ./eng/scripts/install-pnpm.mts
+
+Running: npm install -g pnpm@12.26.0
+
+added 2 packages in 7s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   pnpm@12.26.0 (preinstall: node install.js; postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+Installed pnpm@12.26.0. Next: run `pnpm install` from the repo root.
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /mnt/vss/.pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Downloading @oxlint-tsgolint/linux-x64@7.0.2009: 7.99 MB/7.99 MB, done
+Downloading @rolldown/binding-linux-x64-gnu@1.3.4: 9.44 MB/9.44 MB, done
+Downloading @typescript/typescript-linux-x64@7.0.2: 9.66 MB/9.66 MB, done
+Downloading @oxlint/binding-linux-x64-gnu@1.97.0: 7.06 MB/7.06 MB, done
+Progress: resolved 656, reused 0, downloaded 506, added 507
+Downloading @github/copilot-sdk-linux-x64@1.0.34: 83.78 MB/83.78 MB, done
+Downloading @github/copilot-linux-x64@1.0.124: 179.64 MB/179.64 MB, done
+Progress: resolved 656, reused 0, downloaded 652, added 656, done
+Packages: +656 (100% downloaded)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
+✓ Lockfile passes supply-chain policies
+✓ 1 dependency was built: autorest@3.8.0
+· Lockfile is up to date, resolution step is skipped
+
+Done in 4.9s using pnpm v12.26.0
+##[endgroup]
+Arguments passed to the script: --scp /mnt/vss/_work/1/s/azure-rest-api-specs --sdp /mnt/vss/_work/1/s/azure-sdk-for-rust --wf /mnt/vss/_work/1/s --lang azure-sdk-for-rust --commit 4e7975b9505a39074d4786ced05e30f131f2bbc6 --spec-repo-url https://github.com/Azure/azure-rest-api-specs --pr-number 48257
+Current working directory: /mnt/vss/_work/1/s/azure-rest-api-specs
+Changed files in the PR: 243
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/NetworkSecurityPerimeter.tsp
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/Vault.tsp
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/client.tsp
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/DeletedManagedHsm_Get.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/DeletedManagedHsm_List.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/DeletedManagedHsm_Purge.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_CreateOrUpdate.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_Delete.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_Get.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_ListByResourceGroup.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_ListBySubscription.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_ListPrivateEndpointConnectionsByResource.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_ListRegionsByResource.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_Update.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_checkMhsmNameAvailability.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_deletePrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_getPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_listPrivateLinkResources.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/ManagedHsm_putPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/checkVaultNameAvailability.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/createKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/createSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/createVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/createVaultWithCrossTenantAccessProtection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/createVaultWithNetworkAcls.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/deletePrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/deleteVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/getDeletedVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/getKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/getKeyVersion.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/getNetworkSecurityPerimeterConfiguration.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/getPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/getSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/getVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listDeletedVaults.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listKeyVersions.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listKeys.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listNetworkSecurityPerimeterConfigurations.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listOperations.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listPrivateLinkResources.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listSecrets.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listVaultByResourceGroup.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/listVaultBySubscription.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/managedHsmCreateKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/managedHsmGetKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/managedHsmGetKeyVersion.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/managedHsmListKeyVersions.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/managedHsmListKeys.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/purgeDeletedVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/putPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/reconcileNetworkSecurityPerimeter.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/updateAccessPoliciesAdd.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/updateSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/updateVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2026-12-01/updateVaultWithCrossTenantAccessProtection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/DeletedManagedHsm_Get.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/DeletedManagedHsm_List.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/DeletedManagedHsm_Purge.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_CreateOrUpdate.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_Delete.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_Get.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_ListByResourceGroup.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_ListBySubscription.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_ListPrivateEndpointConnectionsByResource.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_ListRegionsByResource.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_Update.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_checkMhsmNameAvailability.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_deletePrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_getPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_listPrivateLinkResources.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/ManagedHsm_putPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/checkVaultNameAvailability.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/createKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/createSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/createVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/createVaultWithCrossTenantAccessProtection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/createVaultWithIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/createVaultWithNetworkAcls.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/createVaultWithProtectionKeyWrapping.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/createVaultWithoutIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/deletePrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/deleteVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/getDeletedVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/getKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/getKeyVersion.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/getNetworkSecurityPerimeterConfiguration.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/getPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/getSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/getVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listDeletedVaults.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listKeyVersions.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listKeys.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listNetworkSecurityPerimeterConfigurations.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listOperations.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listPrivateLinkResources.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listSecrets.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listVaultByResourceGroup.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/listVaultBySubscription.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/managedHsmCreateKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/managedHsmGetKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/managedHsmGetKeyVersion.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/managedHsmListKeyVersions.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/managedHsmListKeys.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/purgeDeletedVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/putPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/reconcileNetworkSecurityPerimeter.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/removeVaultWithIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/updateAccessPoliciesAdd.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/updateSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/updateVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/updateVaultPreservingIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/updateVaultRemoveIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/updateVaultWithCrossTenantAccessProtection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/updateVaultWithIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/examples/2027-01-01-preview/updateVaultWithProtectionKeyWrapping.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/main.tsp
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/models.tsp
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/DeletedManagedHsm_Get.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/DeletedManagedHsm_List.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/DeletedManagedHsm_Purge.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_CreateOrUpdate.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_Delete.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_Get.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_ListByResourceGroup.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_ListBySubscription.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_ListPrivateEndpointConnectionsByResource.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_ListRegionsByResource.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_Update.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_checkMhsmNameAvailability.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_deletePrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_getPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_listPrivateLinkResources.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/ManagedHsm_putPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/checkVaultNameAvailability.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/createKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/createSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/createVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/createVaultWithCrossTenantAccessProtection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/createVaultWithIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/createVaultWithNetworkAcls.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/createVaultWithProtectionKeyWrapping.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/createVaultWithoutIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/deletePrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/deleteVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/getDeletedVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/getKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/getKeyVersion.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/getNetworkSecurityPerimeterConfiguration.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/getPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/getSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/getVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listDeletedVaults.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listKeyVersions.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listKeys.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listNetworkSecurityPerimeterConfigurations.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listOperations.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listPrivateLinkResources.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listSecrets.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listVaultByResourceGroup.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/listVaultBySubscription.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/managedHsmCreateKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/managedHsmGetKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/managedHsmGetKeyVersion.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/managedHsmListKeyVersions.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/managedHsmListKeys.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/purgeDeletedVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/putPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/reconcileNetworkSecurityPerimeter.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/removeVaultWithIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/updateAccessPoliciesAdd.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/updateSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/updateVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/updateVaultPreservingIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/updateVaultRemoveIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/updateVaultWithCrossTenantAccessProtection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/updateVaultWithIdentity.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/examples/updateVaultWithProtectionKeyWrapping.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/preview/2027-01-01-preview/openapi.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/readme.md
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/sdk-suppressions.yaml
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/service.yaml
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/DeletedManagedHsm_Get.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/DeletedManagedHsm_List.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/DeletedManagedHsm_Purge.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_CreateOrUpdate.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_Delete.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_Get.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_ListByResourceGroup.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_ListBySubscription.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_ListPrivateEndpointConnectionsByResource.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_ListRegionsByResource.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_Update.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_checkMhsmNameAvailability.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_deletePrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_getPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_listPrivateLinkResources.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/ManagedHsm_putPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/checkVaultNameAvailability.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/createKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/createSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/createVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/createVaultWithCrossTenantAccessProtection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/createVaultWithNetworkAcls.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/deletePrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/deleteVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/getDeletedVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/getKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/getKeyVersion.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/getNetworkSecurityPerimeterConfiguration.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/getPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/getSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/getVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listDeletedVaults.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listKeyVersions.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listKeys.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listNetworkSecurityPerimeterConfigurations.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listOperations.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listPrivateLinkResources.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listSecrets.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listVaultByResourceGroup.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/listVaultBySubscription.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/managedHsmCreateKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/managedHsmGetKey.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/managedHsmGetKeyVersion.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/managedHsmListKeyVersions.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/managedHsmListKeys.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/purgeDeletedVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/putPrivateEndpointConnection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/reconcileNetworkSecurityPerimeter.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/updateAccessPoliciesAdd.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/updateSecret.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/updateVault.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/examples/updateVaultWithCrossTenantAccessProtection.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/stable/2026-12-01/openapi.json
+	specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/tspconfig.yaml
+Related readme.md and typespec project list:
+Found 1 specs with the new folder structure
+		 tspconfig: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/tspconfig.yaml, readme: specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/readme.md
+Installing Rust toolchain from SDK repo
+##[group]Generating SDK from specification/keyvault
+Successfully reset git repo at /mnt/vss/_work/1/s/azure-sdk-for-rust
+No SDK repo branch override found for azure-sdk-for-rust; using 'main'.
+Checking emitter configuration for azure-sdk-for-rust
+Language emitter enabled for azure-sdk-for-rust: @azure-tools/typespec-rust (package: azure_resourcemanager_keyvault)
+Installing tsp-client dependencies at /mnt/vss/_work/1/s/azure-sdk-for-rust/eng/common/tsp-client
+Running: /mnt/vss/_work/_temp/azsdk pkg generate -r /mnt/vss/_work/1/s/azure-sdk-for-rust -t /mnt/vss/_work/1/s/azure-rest-api-specs/specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault/tspconfig.yaml --output json
+[npm-tsp-client] [33m'output-dir' option is ignored when 'emitter-output-dir' is specified in emitter options.[39m
+[npm-tsp-client] (node:18369) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+[npm-tsp-client] (Use `node --trace-deprecation ...` to show where the warning was created)
+[npm-tsp-client] npm error code E404
+[npm-tsp-client] npm error 404 Not Found - GET https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/js-tokens/-/js-tokens-10.0.3.tgz - Cannot find the file js-tokens-10.0.3.tgz in package 'js-tokens 10.0.3' in feed 'azure-sdk-for-js'
+[npm-tsp-client] npm error 404
+[npm-tsp-client] npm error 404  The requested resource 'js-tokens@https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/js-tokens/-/js-tokens-10.0.3.tgz' could not be found or you do not have permission to access it.
+[npm-tsp-client] npm error 404
+[npm-tsp-client] npm error 404 Note that you can also install from a
+[npm-tsp-client] npm error 404 tarball, folder, http url, or git url.
+[npm-tsp-client] npm error A complete log of this run can be found in: /home/cloudtest/.npm/_logs/2026-12-21T11_02_08_074Z-debug-0.log
+[npm-tsp-client] init
+[npm-tsp-client] 
+[npm-tsp-client] Initialize the SDK project folder from a tspconfig.yaml
+[npm-tsp-client] 
+[npm-tsp-client] Options:
+[npm-tsp-client]   -d, --debug                      Enable debug logging                [boolean]
+[npm-tsp-client]   -o, --output-dir                 Specify an alternate output directory for the
+[npm-tsp-client]                                    generated files.      [string] [default: "."]
+[npm-tsp-client]   -y, --no-prompt                  Skip any interactive prompts.       [boolean]
+[npm-tsp-client]       --help                       Show help                           [boolean]
+[npm-tsp-client]   -c, --tsp-config                 Path to tspconfig.yaml    [string] [required]
+[npm-tsp-client]       --skip-sync-and-generate     Skip syncing and generating the TypeSpec
+[npm-tsp-client]                                    project                             [boolean]
+[npm-tsp-client]       --local-spec-repo            Path to local repository with the TypeSpec
+[npm-tsp-client]                                    project                              [string]
+[npm-tsp-client]       --save-inputs                Don't clean up the temp directory after
+[npm-tsp-client]                                    generation                          [boolean]
+[npm-tsp-client]       --emitter-options            The options to pass to the emitter   [string]
+[npm-tsp-client]       --commit                     Commit hash to be used               [string]
+[npm-tsp-client]       --repo                       Repository where the project is defined
+[npm-tsp-client]                                                                         [string]
+[npm-tsp-client]       --skip-install               Skip installing dependencies        [boolean]
+[npm-tsp-client]       --emitter-package-json-path  Alternate path for emitter-package.json file
+[npm-tsp-client]                                                                         [string]
+[npm-tsp-client]       --trace                      Enable tracing during compile         [array]
+[npm-tsp-client]       --update-if-exists           Update the library if it exists, keeping
+[npm-tsp-client]                                    extra tsp-location.yaml data
+[npm-tsp-client]                                                       [boolean] [default: false]
+[npm-tsp-client]   -v, --version                    Show version number                 [boolean]
+[npm-tsp-client] 
+[npm-tsp-client] Error: npm ci failed exited with code 1
+[npm-tsp-client]     at ChildProcess.<anonymous> (file:///mnt/vss/_work/1/s/azure-sdk-for-rust/eng/common/tsp-client/node_modules/@azure-tools/typespec-client-generator-cli/dist/npm.js:54:24)
+[npm-tsp-client]     at ChildProcess.wrapper (node:events:639:12)
+[npm-tsp-client]     at ChildProcess.emit (node:events:514:28)
+[npm-tsp-client]     at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+{
+  "result": "failed",
+  "language": "Rust",
+  "package_name": "",
+  "package_display_name": null,
+  "version": null,
+  "package_type": "Unknown",
+  "typespec_project": "specification/keyvault/resource-manager/Microsoft.KeyVault/KeyVault",
+  "sdk_repo": "azure-sdk-for-rust",
+  "response_errors": [
+    "Failed to generate TypeSpec client, see details in the logs.\n\u001B[33m\u0027output-dir\u0027 option is ignored when \u0027emitter-output-dir\u0027 is specified in emitter options.\u001B[39m\n\u001B[94mUsing output directory \u0027/mnt/vss/_work/1/s/azure-sdk-for-rust\u0027\u001B[39m\n\u001B[94m\u001B[39m\n\u001B[94m888                                      888 d8b                   888    \u001B[39m\n\u001B[94m888                                      888 Y8P                   888    \u001B[39m\n\u001B[94m888                                      888                       888    \u001B[39m\n\u001B[94m888888 .d8888b  88888b.          .d8888b 888 888  .d88b.  88888b.  888888 \u001B[39m\n\u001B[94m888    88K      888 \u002288b        d88P\u0022    888 888 d8P  Y8b 888 \u002288b 888    \u001B[39m\n\u001B[94m888    \u0022Y8888b. 888  888 888888 888      888 888 88888888 888  888 888    \u001B[39m\n\u001B[94mY88b.       X88 888 d88P        Y88b.    888 888 Y8b.     888  888 Y88b.  \u001B[39m\n\u001B[94m \u0022Y888  88888P\u0027 88888P\u0022          \u0022Y8888P 888 888  \u0022Y8888  888  888  \u0022Y888 \u001B[39m\n\u001B[94m                888                                                       \u001B[39m\n\u001B[94m                888                                                       \u001B[39m\n\u001B[94m                888                                                       \u001B[39m\n\u001B[94m\u001B[39m\n\u001B[94m0.33.1\u001B[39m\n\u001B[94mFound emitter package @azure-tools/typespec-rust@0.43.0\u001B[39m\n\u001B[94mThe resolved package directory path is /mnt/vss/_work/1/s/azure-sdk-for-rust/sdk/keyvault/azure_resourcemanager_keyvault\u001B[39m\n\u001B[94mNOTE: A path to a local spec was provided, will generate based off of local files...\u001B[39m\n\u001B[94mLocal spec repo root is /mnt/vss/_work/1/s/azure-rest-api-specs\u001B[39m\n\u001B[94mFound emitter package @azure-tools/typespec-rust@0.43.0\u001B[39m\n\u001B[94mSkipping creation of tsp-client-metadata.yaml file.\u001B[39m\n\u001B[94mInstalling dependencies from npm...\u001B[39m\n(node:18369) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use \u0060node --trace-deprecation ...\u0060 to show where the warning was created)\nnpm error code E404\nnpm error 404 Not Found - GET https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/js-tokens/-/js-tokens-10.0.3.tgz - Cannot find the file js-tokens-10.0.3.tgz in package \u0027js-tokens 10.0.3\u0027 in feed \u0027azure-sdk-for-js\u0027\nnpm error 404\nnpm error 404  The requested resource \u0027js-tokens@https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/js-tokens/-/js-tokens-10.0.3.tgz\u0027 could not be found or you do not have permission to access it.\nnpm error 404\nnpm error 404 Note that you can also install from a\nnpm error 404 tarball, folder, http url, or git url.\nnpm error A complete log of this run can be found in: /home/cloudtest/.npm/_logs/2026-12-21T11_02_08_074Z-debug-0.log\ninit\n\nInitialize the SDK project folder from a tspconfig.yaml\n\nOptions:\n  -d, --debug                      Enable debug logging                [boolean]\n  -o, --output-dir                 Specify an alternate output directory for the\n                                   generated files.      [string] [default: \u0022.\u0022]\n  -y, --no-prompt                  Skip any interactive prompts.       [boolean]\n      --help                       Show help                           [boolean]\n  -c, --tsp-config                 Path to tspconfig.yaml    [string] [required]\n      --skip-sync-and-generate     Skip syncing and generating the TypeSpec\n                                   project                             [boolean]\n      --local-spec-repo            Path to local repository with the TypeSpec\n                                   project                              [string]\n      --save-inputs                Don\u0027t clean up the temp directory after\n                                   generation                          [boolean]\n      --emitter-options            The options to pass to the emitter   [string]\n      --commit                     Commit hash to be used               [string]\n      --repo                       Repository where the project is defined\n                                                                        [string]\n      --skip-install               Skip installing dependencies        [boolean]\n      --emitter-package-json-path  Alternate path for emitter-package.json file\n                                                                        [string]\n      --trace                      Enable tracing during compile         [array]\n      --update-if-exists           Update the library if it exists, keeping\n                                   extra tsp-location.yaml data\n                                                      [boolean] [default: false]\n  -v, --version                    Show version number                 [boolean]\n\nError: npm ci failed exited with code 1\n    at ChildProcess.\u003Canonymous\u003E (file:///mnt/vss/_work/1/s/azure-sdk-for-rust/eng/common/tsp-client/node_modules/@azure-tools/typespec-client-generator-cli/dist/npm.js:54:24)\n    at ChildProcess.wrapper (node:events:639:12)\n    at ChildProcess.emit (node:events:514:28)\n    at ChildProcess._handle.onexit (node:internal/child_process:324:12)"
+  ],
+  "next_steps": [
+    "Check the running logs for details about the error",
+    "Resolve the issue",
+    "Re-run the tool",
+    "Run verify setup tool if the issue is environment related"
+  ],
+  "operation_status": "Failed",
+  "support_channel": "If you need any assistance, please reach out to the AzSDK Agent team via the Teams channel: https://teams.microsoft.com/l/channel/19%3A6d2c19322c254a80bcc521675134da03%40thread.skype/AzSDK%20Tools%20Agent?groupId=3e17dcb0-4257-4a30-b843-77f47f1d4121\u0026tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47"
+}
+Error running azsdk pkg generate: Error: Process '/mnt/vss/_work/_temp/azsdk' exited with code 1. Output: 
+    at ChildProcess.<anonymous> (file:///mnt/vss/_work/1/s/azure-rest-api-specs/eng/tools/spec-gen-sdk-runner/src/utils.ts:299:16)
+    at ChildProcess.emit (node:events:514:28)
+    at maybeClose (node:internal/child_process:1172:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:335:5)
+Runner command execution result:failed
+##[endgroup]
+
+##[section]Finishing: Generate SDK
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(succeededOrFailed(), ne(variables['SpecGenSdkArtifactName'], '')))
+Expanded: and(False, and(succeededOrFailed(), ne(variables['SpecGenSdkArtifactName'], '')))
+Result: False
+
+##[section]Starting: Publish failed $(SpecGenSdkArtifactName) Artifacts
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: spec-gen-sdk-artifact-FailedAttempt1
+Uploading pipeline artifact from /mnt/vss/_work/1/s/out/spec-gen-sdk-artifact for build #7206578
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 3d70da31-3890-4603-abf6-7298cc32bcc8
+Hashtype: Dedup1024K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session 3d70da31-3890-4603-abf6-7298cc32bcc8
+1 files processed.
+Processed 1 files from /mnt/vss/_work/1/s/out/spec-gen-sdk-artifact successfully.
+Uploaded 423 out of 423 bytes
+Content upload is done!
+
+Content upload statistics:
+Total Content: 0.7 KB
+Physical Content Uploaded: 0.4 KB
+Logical Content Uploaded: 0.4 KB
+Compression Saved: 15.0 bytes
+Deduplication Saved: 0.2 KB
+Number of Chunks Uploaded: 2
+Total Number of Chunks: 3
+
+Associated artifact 33985391 with build 7206578
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 3d70da31-3890-4603-abf6-7298cc32bcc8
+Uploading pipeline artifact finished.
+##[section]Finishing: Publish failed $(SpecGenSdkArtifactName) Artifacts
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(succeededOrFailed(), ne(variables['StagedArtifactsFolder'], '')))
+Expanded: and(False, and(succeededOrFailed(), ne(variables['StagedArtifactsFolder'], '')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(failed(), and(succeededOrFailed(), ne(variables['StagedArtifactsFolder'], '')))
+Expanded: and(True, and(True, ne('', '')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['HasAPIViewArtifact'], 'true'))
+Expanded: and(False, eq(variables['HasAPIViewArtifact'], 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), succeededOrFailed())
+Expanded: and(False, succeededOrFailed())
+Result: False
+
+##[section]Starting: Publish failed spec-gen-sdk-logs Artifacts
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: spec-gen-sdk-logs-FailedAttempt1
+Uploading pipeline artifact from /mnt/vss/_work/1/s/out/logs for build #7206578
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 8e5e19a9-b869-4c78-bcb0-33285676deb4
+Hashtype: Dedup1024K
+DedupManifestArtifactClient will correlate http requests with X-TFS-Session 8e5e19a9-b869-4c78-bcb0-33285676deb4
+Processed 0 files from /mnt/vss/_work/1/s/out/logs successfully.
+Uploaded 0 out of 61 bytes
+Content upload is done!
+
+Content upload statistics:
+Total Content: 61.0 bytes
+Physical Content Uploaded: 0.0 bytes
+Logical Content Uploaded: 0.0 bytes
+Compression Saved: 0.0 bytes
+Deduplication Saved: 61.0 bytes
+Number of Chunks Uploaded: 0
+Total Number of Chunks: 1
+
+Associated artifact 33985393 with build 7206578
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 8e5e19a9-b869-4c78-bcb0-33285676deb4
+Uploading pipeline artifact finished.
+##[section]Finishing: Publish failed spec-gen-sdk-logs Artifacts
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Reverted changes made to /mnt/vss/_work/_temp/gen-sdk/.npmrc.
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: Checkout
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 11 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Job

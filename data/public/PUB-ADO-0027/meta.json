@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0027",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-net",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "branded - http-client-csharp-mgmt - ci",
+ "build_id": 7189236,
+ "job_name": "Test All",
+ "failed_step": "Sparse checkout Azure/azure-sdk-for-net",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7189236",
+ "commit_sha": "d86d6fb440215a7a28a6386d562e85b3ca0b49b7",
+ "finished_at": "2026-12-16T08:30:09.9440546Z",
+ "agent_os": "linux",
+ "log_sha256": "99ef83e5f0338b024fd739ac8ffeb6c03e35f9d9e4e11229b999e2df4b1abcc0",
+ "log_line_count": 783,
+ "issues": [
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9006"
+}

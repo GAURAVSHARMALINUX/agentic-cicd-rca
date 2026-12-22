@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0066",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "microsoft/go-images",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "microsoft-go-images",
+ "build_id": 1731893,
+ "job_name": "Test",
+ "failed_step": "GoTool",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1731893",
+ "commit_sha": "e1f8014f62f8103dc4ba800f04da5113b416f2a4",
+ "finished_at": "2026-12-17T18:19:36.2708237Z",
+ "agent_os": "linux",
+ "log_sha256": "5233995f17d916ae07b4b1cc39038b81b291a53e023873789330c1a50df7e073",
+ "log_line_count": 692,
+ "issues": [
+  "Error: Failed to download Go releases metadata: "
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9114"
+}

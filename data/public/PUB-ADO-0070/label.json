@@ -1,0 +1,42 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0070",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/runtime",
+  "job_name": "SuperPMI tpdiff linux x64",
+  "failed_step": "Copying superpmi.log of all partitions",
+  "log_sha256": "d82aa491e2eb4e06d41b7daa43731e60ac39455ed24fa05592e15f8b64f8f3b7",
+  "log_line_count": 3490,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742655",
+  "commit_sha": "047247166ccc54f6b0f29eda5f6507d2a7a49f11"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "The copy task's SourceFolder artifacts/helixresults does not exist (an earlier step produced no results), so the step fails.",
+ "suggested_fix": "Make the copy step conditional on the folder existing, and look at the earlier SuperPMI step.",
+ "evidence": [
+  {
+   "line_start": 3332,
+   "line_end": 3332,
+   "role": "cause",
+   "text": "##[error]Error: Not found SourceFolder: /mnt/vss/_work/1/s/artifacts/helixresults/"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

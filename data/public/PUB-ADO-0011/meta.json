@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0011",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "runtime-libraries-coreclr outerloop",
+ "build_id": 1742387,
+ "job_name": "Monitor Helix Jobs",
+ "failed_step": "Monitor Helix Jobs",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742387",
+ "commit_sha": "c3264fc697b83ca874bec7cb97b321e99ca612ae",
+ "finished_at": "2026-12-21T15:31:47.130641Z",
+ "agent_os": "linux",
+ "log_sha256": "5d25e9fd1cec5786cad072c2333873482c80cda97c8d671529efea653967ab98",
+ "log_line_count": 1118,
+ "issues": [
+  "Work item 'System.Text.Json.Tests' in job 'windows-x64 Release NET481 - windows.11.amd64.client.open.svc (08dbc0fe-f374-4530-b8fa-7d865c6ce819)' failed (Finished, exit code -3).",
+  "Work item 'System.Text.Json.Tests' in job 'windows-x86 Release NET481 - windows.10.amd64.client.open.svc (3c103810-8b3e-40c6-ae3b-ce262934c253)' failed (Finished, exit code -3).",
+  "Work item 'System.Text.Json.Tests' in job 'linux-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (2f5caccb-d10c-4f1a-9179-a5beab5526ee)' failed (Finished, exit code 137).",
+  "Work item 'System.Runtime.Tests' in job 'linux_musl-arm64 Release CoreCLR_Release - azurelinux.4.arm64.open (ac2c9f1c-14f5-4b50-ba2e-571cbde974d6)' failed (Finished, exit code 137).",
+  "Work item 'System.Text.Json.Tests' in job 'linux_musl-x64 Release CoreCLR_Release - azurelinux.4.amd64.open (f620a585-8f6f-4254-802b-dde6edf34f32)' failed (Finished, exit code 137)."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9015"
+}

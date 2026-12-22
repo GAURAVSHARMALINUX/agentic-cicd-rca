@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0019",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "microsoft/typespec",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "typespec - ci",
+ "build_id": 7204215,
+ "job_name": "Test_linux_24",
+ "failed_step": "Run test script",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7204215",
+ "commit_sha": "35baab5ca7a81681ef29070c0ed95da639a575e6",
+ "finished_at": "2026-12-19T06:24:32.9384773Z",
+ "agent_os": "linux",
+ "log_sha256": "8bc5d3fabf9779f862737e22c3a7cfadef4425199487bd60a025be6657abd36e",
+ "log_line_count": 5862,
+ "issues": [
+  "PowerShell exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0028"
+}

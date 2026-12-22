@@ -1,0 +1,1863 @@
+##[section]Starting: linux linux_64_
+##[section]Starting: Initialize job
+Agent name: 'Azure Pipelines 5'
+Agent machine name: 'runnervm5g69j'
+Current agent version: '5.282.0'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {55aabf6e-8162-4cbf-b416-3ecc36ce94f4}
+Region: eastus2
+Cloud: Azure
+##[endgroup]
+##[group]_internal_runner_telemetry
+ProcessLifetimeId: 78c23863-e207-465f-8619-2a34914694c4
+Azure Region: eastus2
+##[endgroup]
+##[group]Operating System
+Ubuntu
+26.04.1
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-26.04
+Version: 20261129.15.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+##[endgroup]
+Current image version: '20261129.15.1'
+Agent running as: 'runner'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Checkout conda-forge/pytest-regressions-feedstock@refs/pull/38/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: conda-forge/pytest-regressions-feedstock (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/home/runner/work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/1/s/.git/
+##[command]git remote add origin https://github.com/conda-forge/pytest-regressions-feedstock
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/conda-forge/pytest-regressions-feedstock.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +refs/heads/*:refs/remotes/origin/* +refs/pull/38/merge:refs/remotes/pull/38/merge
+remote: Enumerating objects: 551, done.        
+remote: Counting objects:   0% (1/149)        
+remote: Counting objects:   1% (2/149)        
+remote: Counting objects:   2% (3/149)        
+remote: Counting objects:   3% (5/149)        
+remote: Counting objects:   4% (6/149)        
+remote: Counting objects:   5% (8/149)        
+remote: Counting objects:   6% (9/149)        
+remote: Counting objects:   7% (11/149)        
+remote: Counting objects:   8% (12/149)        
+remote: Counting objects:   9% (14/149)        
+remote: Counting objects:  10% (15/149)        
+remote: Counting objects:  11% (17/149)        
+remote: Counting objects:  12% (18/149)        
+remote: Counting objects:  13% (20/149)        
+remote: Counting objects:  14% (21/149)        
+remote: Counting objects:  15% (23/149)        
+remote: Counting objects:  16% (24/149)        
+remote: Counting objects:  17% (26/149)        
+remote: Counting objects:  18% (27/149)        
+remote: Counting objects:  19% (29/149)        
+remote: Counting objects:  20% (30/149)        
+remote: Counting objects:  21% (32/149)        
+remote: Counting objects:  22% (33/149)        
+remote: Counting objects:  23% (35/149)        
+remote: Counting objects:  24% (36/149)        
+remote: Counting objects:  25% (38/149)        
+remote: Counting objects:  26% (39/149)        
+remote: Counting objects:  27% (41/149)        
+remote: Counting objects:  28% (42/149)        
+remote: Counting objects:  29% (44/149)        
+remote: Counting objects:  30% (45/149)        
+remote: Counting objects:  31% (47/149)        
+remote: Counting objects:  32% (48/149)        
+remote: Counting objects:  33% (50/149)        
+remote: Counting objects:  34% (51/149)        
+remote: Counting objects:  35% (53/149)        
+remote: Counting objects:  36% (54/149)        
+remote: Counting objects:  37% (56/149)        
+remote: Counting objects:  38% (57/149)        
+remote: Counting objects:  39% (59/149)        
+remote: Counting objects:  40% (60/149)        
+remote: Counting objects:  41% (62/149)        
+remote: Counting objects:  42% (63/149)        
+remote: Counting objects:  43% (65/149)        
+remote: Counting objects:  44% (66/149)        
+remote: Counting objects:  45% (68/149)        
+remote: Counting objects:  46% (69/149)        
+remote: Counting objects:  47% (71/149)        
+remote: Counting objects:  48% (72/149)        
+remote: Counting objects:  49% (74/149)        
+remote: Counting objects:  50% (75/149)        
+remote: Counting objects:  51% (76/149)        
+remote: Counting objects:  52% (78/149)        
+remote: Counting objects:  53% (79/149)        
+remote: Counting objects:  54% (81/149)        
+remote: Counting objects:  55% (82/149)        
+remote: Counting objects:  56% (84/149)        
+remote: Counting objects:  57% (85/149)        
+remote: Counting objects:  58% (87/149)        
+remote: Counting objects:  59% (88/149)        
+remote: Counting objects:  60% (90/149)        
+remote: Counting objects:  61% (91/149)        
+remote: Counting objects:  62% (93/149)        
+remote: Counting objects:  63% (94/149)        
+remote: Counting objects:  64% (96/149)        
+remote: Counting objects:  65% (97/149)        
+remote: Counting objects:  66% (99/149)        
+remote: Counting objects:  67% (100/149)        
+remote: Counting objects:  68% (102/149)        
+remote: Counting objects:  69% (103/149)        
+remote: Counting objects:  70% (105/149)        
+remote: Counting objects:  71% (106/149)        
+remote: Counting objects:  72% (108/149)        
+remote: Counting objects:  73% (109/149)        
+remote: Counting objects:  74% (111/149)        
+remote: Counting objects:  75% (112/149)        
+remote: Counting objects:  76% (114/149)        
+remote: Counting objects:  77% (115/149)        
+remote: Counting objects:  78% (117/149)        
+remote: Counting objects:  79% (118/149)        
+remote: Counting objects:  80% (120/149)        
+remote: Counting objects:  81% (121/149)        
+remote: Counting objects:  82% (123/149)        
+remote: Counting objects:  83% (124/149)        
+remote: Counting objects:  84% (126/149)        
+remote: Counting objects:  85% (127/149)        
+remote: Counting objects:  86% (129/149)        
+remote: Counting objects:  87% (130/149)        
+remote: Counting objects:  88% (132/149)        
+remote: Counting objects:  89% (133/149)        
+remote: Counting objects:  90% (135/149)        
+remote: Counting objects:  91% (136/149)        
+remote: Counting objects:  92% (138/149)        
+remote: Counting objects:  93% (139/149)        
+remote: Counting objects:  94% (141/149)        
+remote: Counting objects:  95% (142/149)        
+remote: Counting objects:  96% (144/149)        
+remote: Counting objects:  97% (145/149)        
+remote: Counting objects:  98% (147/149)        
+remote: Counting objects:  99% (148/149)        
+remote: Counting objects: 100% (149/149)        
+remote: Counting objects: 100% (149/149), done.        
+remote: Compressing objects:   1% (1/91)        
+remote: Compressing objects:   2% (2/91)        
+remote: Compressing objects:   3% (3/91)        
+remote: Compressing objects:   4% (4/91)        
+remote: Compressing objects:   5% (5/91)        
+remote: Compressing objects:   6% (6/91)        
+remote: Compressing objects:   7% (7/91)        
+remote: Compressing objects:   8% (8/91)        
+remote: Compressing objects:   9% (9/91)        
+remote: Compressing objects:  10% (10/91)        
+remote: Compressing objects:  12% (11/91)        
+remote: Compressing objects:  13% (12/91)        
+remote: Compressing objects:  14% (13/91)        
+remote: Compressing objects:  15% (14/91)        
+remote: Compressing objects:  16% (15/91)        
+remote: Compressing objects:  17% (16/91)        
+remote: Compressing objects:  18% (17/91)        
+remote: Compressing objects:  19% (18/91)        
+remote: Compressing objects:  20% (19/91)        
+remote: Compressing objects:  21% (20/91)        
+remote: Compressing objects:  23% (21/91)        
+remote: Compressing objects:  24% (22/91)        
+remote: Compressing objects:  25% (23/91)        
+remote: Compressing objects:  26% (24/91)        
+remote: Compressing objects:  27% (25/91)        
+remote: Compressing objects:  28% (26/91)        
+remote: Compressing objects:  29% (27/91)        
+remote: Compressing objects:  30% (28/91)        
+remote: Compressing objects:  31% (29/91)        
+remote: Compressing objects:  32% (30/91)        
+remote: Compressing objects:  34% (31/91)        
+remote: Compressing objects:  35% (32/91)        
+remote: Compressing objects:  36% (33/91)        
+remote: Compressing objects:  37% (34/91)        
+remote: Compressing objects:  38% (35/91)        
+remote: Compressing objects:  39% (36/91)        
+remote: Compressing objects:  40% (37/91)        
+remote: Compressing objects:  41% (38/91)        
+remote: Compressing objects:  42% (39/91)        
+remote: Compressing objects:  43% (40/91)        
+remote: Compressing objects:  45% (41/91)        
+remote: Compressing objects:  46% (42/91)        
+remote: Compressing objects:  47% (43/91)        
+remote: Compressing objects:  48% (44/91)        
+remote: Compressing objects:  49% (45/91)        
+remote: Compressing objects:  50% (46/91)        
+remote: Compressing objects:  51% (47/91)        
+remote: Compressing objects:  52% (48/91)        
+remote: Compressing objects:  53% (49/91)        
+remote: Compressing objects:  54% (50/91)        
+remote: Compressing objects:  56% (51/91)        
+remote: Compressing objects:  57% (52/91)        
+remote: Compressing objects:  58% (53/91)        
+remote: Compressing objects:  59% (54/91)        
+remote: Compressing objects:  60% (55/91)        
+remote: Compressing objects:  61% (56/91)        
+remote: Compressing objects:  62% (57/91)        
+remote: Compressing objects:  63% (58/91)        
+remote: Compressing objects:  64% (59/91)        
+remote: Compressing objects:  65% (60/91)        
+remote: Compressing objects:  67% (61/91)        
+remote: Compressing objects:  68% (62/91)        
+remote: Compressing objects:  69% (63/91)        
+remote: Compressing objects:  70% (64/91)        
+remote: Compressing objects:  71% (65/91)        
+remote: Compressing objects:  72% (66/91)        
+remote: Compressing objects:  73% (67/91)        
+remote: Compressing objects:  74% (68/91)        
+remote: Compressing objects:  75% (69/91)        
+remote: Compressing objects:  76% (70/91)        
+remote: Compressing objects:  78% (71/91)        
+remote: Compressing objects:  79% (72/91)        
+remote: Compressing objects:  80% (73/91)        
+remote: Compressing objects:  81% (74/91)        
+remote: Compressing objects:  82% (75/91)        
+remote: Compressing objects:  83% (76/91)        
+remote: Compressing objects:  84% (77/91)        
+remote: Compressing objects:  85% (78/91)        
+remote: Compressing objects:  86% (79/91)        
+remote: Compressing objects:  87% (80/91)        
+remote: Compressing objects:  89% (81/91)        
+remote: Compressing objects:  90% (82/91)        
+remote: Compressing objects:  91% (83/91)        
+remote: Compressing objects:  92% (84/91)        
+remote: Compressing objects:  93% (85/91)        
+remote: Compressing objects:  94% (86/91)        
+remote: Compressing objects:  95% (87/91)        
+remote: Compressing objects:  96% (88/91)        
+remote: Compressing objects:  97% (89/91)        
+remote: Compressing objects:  98% (90/91)        
+remote: Compressing objects: 100% (91/91)        
+remote: Compressing objects: 100% (91/91), done.        
+Receiving objects:   0% (1/551)
+Receiving objects:   1% (6/551)
+Receiving objects:   2% (12/551)
+Receiving objects:   3% (17/551)
+Receiving objects:   4% (23/551)
+Receiving objects:   5% (28/551)
+Receiving objects:   6% (34/551)
+Receiving objects:   7% (39/551)
+Receiving objects:   8% (45/551)
+Receiving objects:   9% (50/551)
+Receiving objects:  10% (56/551)
+Receiving objects:  11% (61/551)
+Receiving objects:  12% (67/551)
+Receiving objects:  13% (72/551)
+Receiving objects:  14% (78/551)
+Receiving objects:  15% (83/551)
+Receiving objects:  16% (89/551)
+Receiving objects:  17% (94/551)
+Receiving objects:  18% (100/551)
+Receiving objects:  19% (105/551)
+Receiving objects:  20% (111/551)
+Receiving objects:  21% (116/551)
+Receiving objects:  22% (122/551)
+Receiving objects:  23% (127/551)
+Receiving objects:  24% (133/551)
+Receiving objects:  25% (138/551)
+Receiving objects:  26% (144/551)
+Receiving objects:  27% (149/551)
+Receiving objects:  28% (155/551)
+Receiving objects:  29% (160/551)
+Receiving objects:  30% (166/551)
+Receiving objects:  31% (171/551)
+Receiving objects:  32% (177/551)
+Receiving objects:  33% (182/551)
+Receiving objects:  34% (188/551)
+Receiving objects:  35% (193/551)
+Receiving objects:  36% (199/551)
+Receiving objects:  37% (204/551)
+Receiving objects:  38% (210/551)
+Receiving objects:  39% (215/551)
+Receiving objects:  40% (221/551)
+Receiving objects:  41% (226/551)
+Receiving objects:  42% (232/551)
+Receiving objects:  43% (237/551)
+Receiving objects:  44% (243/551)
+Receiving objects:  45% (248/551)
+Receiving objects:  46% (254/551)
+Receiving objects:  47% (259/551)
+Receiving objects:  48% (265/551)
+Receiving objects:  49% (270/551)
+Receiving objects:  50% (276/551)
+Receiving objects:  51% (282/551)
+Receiving objects:  52% (287/551)
+Receiving objects:  53% (293/551)
+Receiving objects:  54% (298/551)
+Receiving objects:  55% (304/551)
+Receiving objects:  56% (309/551)
+Receiving objects:  57% (315/551)
+Receiving objects:  58% (320/551)
+Receiving objects:  59% (326/551)
+Receiving objects:  60% (331/551)
+Receiving objects:  61% (337/551)
+Receiving objects:  62% (342/551)
+Receiving objects:  63% (348/551)
+Receiving objects:  64% (353/551)
+Receiving objects:  65% (359/551)
+Receiving objects:  66% (364/551)
+Receiving objects:  67% (370/551)
+Receiving objects:  68% (375/551)
+Receiving objects:  69% (381/551)
+Receiving objects:  70% (386/551)
+Receiving objects:  71% (392/551)
+Receiving objects:  72% (397/551)
+Receiving objects:  73% (403/551)
+Receiving objects:  74% (408/551)
+Receiving objects:  75% (414/551)
+Receiving objects:  76% (419/551)
+Receiving objects:  77% (425/551)
+Receiving objects:  78% (430/551)
+Receiving objects:  79% (436/551)
+Receiving objects:  80% (441/551)
+remote: Total 551 (delta 79), reused 100 (delta 56), pack-reused 402 (from 1)        
+Receiving objects:  81% (447/551)
+Receiving objects:  82% (452/551)
+Receiving objects:  83% (458/551)
+Receiving objects:  84% (463/551)
+Receiving objects:  85% (469/551)
+Receiving objects:  86% (474/551)
+Receiving objects:  87% (480/551)
+Receiving objects:  88% (485/551)
+Receiving objects:  89% (491/551)
+Receiving objects:  90% (496/551)
+Receiving objects:  91% (502/551)
+Receiving objects:  92% (507/551)
+Receiving objects:  93% (513/551)
+Receiving objects:  94% (518/551)
+Receiving objects:  95% (524/551)
+Receiving objects:  96% (529/551)
+Receiving objects:  97% (535/551)
+Receiving objects:  98% (540/551)
+Receiving objects:  99% (546/551)
+Receiving objects: 100% (551/551)
+Receiving objects: 100% (551/551), 114.70 KiB | 3.28 MiB/s, done.
+Resolving deltas:   0% (0/292)
+Resolving deltas:   1% (3/292)
+Resolving deltas:   2% (6/292)
+Resolving deltas:   3% (9/292)
+Resolving deltas:   4% (12/292)
+Resolving deltas:   5% (15/292)
+Resolving deltas:   6% (18/292)
+Resolving deltas:   7% (21/292)
+Resolving deltas:   8% (24/292)
+Resolving deltas:   9% (27/292)
+Resolving deltas:  10% (30/292)
+Resolving deltas:  11% (33/292)
+Resolving deltas:  12% (36/292)
+Resolving deltas:  13% (38/292)
+Resolving deltas:  14% (41/292)
+Resolving deltas:  15% (44/292)
+Resolving deltas:  16% (47/292)
+Resolving deltas:  17% (50/292)
+Resolving deltas:  18% (53/292)
+Resolving deltas:  19% (56/292)
+Resolving deltas:  20% (59/292)
+Resolving deltas:  21% (62/292)
+Resolving deltas:  22% (65/292)
+Resolving deltas:  23% (68/292)
+Resolving deltas:  24% (71/292)
+Resolving deltas:  25% (73/292)
+Resolving deltas:  26% (76/292)
+Resolving deltas:  27% (79/292)
+Resolving deltas:  28% (82/292)
+Resolving deltas:  29% (85/292)
+Resolving deltas:  30% (88/292)
+Resolving deltas:  31% (91/292)
+Resolving deltas:  32% (94/292)
+Resolving deltas:  33% (97/292)
+Resolving deltas:  34% (100/292)
+Resolving deltas:  35% (103/292)
+Resolving deltas:  36% (106/292)
+Resolving deltas:  37% (109/292)
+Resolving deltas:  38% (111/292)
+Resolving deltas:  39% (114/292)
+Resolving deltas:  40% (117/292)
+Resolving deltas:  41% (120/292)
+Resolving deltas:  42% (123/292)
+Resolving deltas:  43% (126/292)
+Resolving deltas:  44% (129/292)
+Resolving deltas:  45% (132/292)
+Resolving deltas:  46% (135/292)
+Resolving deltas:  47% (138/292)
+Resolving deltas:  48% (141/292)
+Resolving deltas:  49% (144/292)
+Resolving deltas:  50% (146/292)
+Resolving deltas:  51% (149/292)
+Resolving deltas:  52% (152/292)
+Resolving deltas:  53% (155/292)
+Resolving deltas:  54% (158/292)
+Resolving deltas:  55% (161/292)
+Resolving deltas:  56% (164/292)
+Resolving deltas:  57% (167/292)
+Resolving deltas:  58% (170/292)
+Resolving deltas:  59% (173/292)
+Resolving deltas:  60% (176/292)
+Resolving deltas:  61% (179/292)
+Resolving deltas:  62% (182/292)
+Resolving deltas:  63% (184/292)
+Resolving deltas:  64% (187/292)
+Resolving deltas:  65% (190/292)
+Resolving deltas:  66% (193/292)
+Resolving deltas:  67% (196/292)
+Resolving deltas:  68% (199/292)
+Resolving deltas:  69% (202/292)
+Resolving deltas:  70% (205/292)
+Resolving deltas:  71% (208/292)
+Resolving deltas:  72% (211/292)
+Resolving deltas:  73% (214/292)
+Resolving deltas:  74% (217/292)
+Resolving deltas:  75% (219/292)
+Resolving deltas:  76% (222/292)
+Resolving deltas:  77% (225/292)
+Resolving deltas:  78% (228/292)
+Resolving deltas:  79% (231/292)
+Resolving deltas:  80% (234/292)
+Resolving deltas:  81% (237/292)
+Resolving deltas:  82% (240/292)
+Resolving deltas:  83% (243/292)
+Resolving deltas:  84% (246/292)
+Resolving deltas:  85% (249/292)
+Resolving deltas:  86% (252/292)
+Resolving deltas:  87% (255/292)
+Resolving deltas:  88% (257/292)
+Resolving deltas:  89% (260/292)
+Resolving deltas:  90% (263/292)
+Resolving deltas:  91% (266/292)
+Resolving deltas:  92% (269/292)
+Resolving deltas:  93% (272/292)
+Resolving deltas:  94% (275/292)
+Resolving deltas:  95% (278/292)
+Resolving deltas:  96% (281/292)
+Resolving deltas:  97% (284/292)
+Resolving deltas:  98% (287/292)
+Resolving deltas:  99% (290/292)
+Resolving deltas: 100% (292/292)
+Resolving deltas: 100% (292/292), done.
+From https://github.com/conda-forge/pytest-regressions-feedstock
+ * [new branch]      <REF>               -> <REF>
+ * [new ref]         <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --tags --prune --prune-tags --progress --no-recurse-submodules origin   +568303bff0958fc84afcc22418f4fad65b564fd3
+From https://github.com/conda-forge/pytest-regressions-feedstock
+ * branch            568303bff0958fc84afcc22418f4fad65b564fd3 -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/pull/38/merge
+Note: switching to 'refs/remotes/pull/38/merge'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 568303b Merge ce56b43655fcf6bcb0e48bd6e8e2a1fc9b074b83 into caac8e79283c75b4d857d1d10464f557f6038a02
+##[section]Finishing: Checkout conda-forge/pytest-regressions-feedstock@refs/pull/38/merge to s
+Skipping step due to condition evaluation.
+Evaluating: not(startsWith(variables['CONFIG'], 'linux_64'))
+Expanded: not(startsWith('linux_64_', 'linux_64'))
+Result: False
+
+##[section]Starting: Run docker build
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /home/runner/work/_temp/a98c024c-a05d-46bc-8b7c-8021b85210f0.sh
+##[group]Configure Docker
++ DOCKER_EXECUTABLE=docker
++++ dirname .scripts/run_docker_build.sh
+++ cd .scripts
+++ pwd
++ THISDIR=/home/runner/work/1/s/.scripts
+++ basename /home/runner/work/1/s/.scripts
++ PROVIDER_DIR=.scripts
++++ dirname .scripts/run_docker_build.sh
+++ cd .scripts/..
+++ pwd
++ FEEDSTOCK_ROOT=/home/runner/work/1/s
++ RECIPE_ROOT=/home/runner/work/1/s/recipe
++ '[' -z pytest-regressions-feedstock ']'
++ [[ 568303bff0958fc84afcc22418f4fad65b564fd3 == '' ]]
++ docker info
+Client: Docker Engine - Community
+ Version:    29.4.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.1.3
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 6
+ Server Version: 29.4.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 7.0.0-1020-azure
+ Operating System: Ubuntu 26.04.1 LTS
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 2
+ Total Memory: 7.746GiB
+ Name: runnervm5g69j
+ ID: 5e6d5f43-d65b-4607-ab1a-5e3524e9d4fe
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Username: githubactions
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+++ id -u
++ export HOST_USER_ID=1001
++ HOST_USER_ID=1001
++ hash docker-machine
++ ARTIFACTS=/home/runner/work/1/s/build_artifacts
++ '[' -z linux_64_ ']'
++ '[' -z quay.io/condaforge/linux-anvil-x86_64:alma10 ']'
++ '[' -z '' ']'
+++ cat .ci_support/linux_64_.yaml
+++ grep '^DOCKER_PLATFORM:$' -A 1
+++ tail -n 1
+++ cut -b 3-
++ DOCKER_PLATFORM=linux/amd64
++ mkdir -p /home/runner/work/1/s/build_artifacts
++ DONE_CANARY=/home/runner/work/1/s/build_artifacts/conda-forge-build-done-linux_64_
++ rm -f /home/runner/work/1/s/build_artifacts/conda-forge-build-done-linux_64_
++ DOCKER_RUN_ARGS=
++ '[' -z azure ']'
++ VOLUME_SUFFIX=,z
++ '[' docker = podman ']'
++ [[ -n '' ]]
+##[endgroup]
+##[group]Start Docker
++ export UPLOAD_PACKAGES=True
++ UPLOAD_PACKAGES=True
++ export IS_PR_BUILD=True
++ IS_PR_BUILD=True
++ docker pull --platform linux/amd64 quay.io/condaforge/linux-anvil-x86_64:alma10
+alma10: Pulling from condaforge/linux-anvil-x86_64
+f7eb2ddfe716: Pulling fs layer
+ab33400c34d5: Pulling fs layer
+e55db7f233c0: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+75529cae35d7: Pulling fs layer
+fc739582a623: Pulling fs layer
+7e50372d88fe: Pulling fs layer
+87e88e7599f6: Pulling fs layer
+fd37d5605da4: Pulling fs layer
+b34f659da022: Pulling fs layer
+5ba11896f548: Pulling fs layer
+2bad8f8973bd: Pulling fs layer
+797572059821: Pulling fs layer
+18674399f7f7: Pulling fs layer
+1801b65a431d: Pulling fs layer
+f1ec9d7a5c96: Pulling fs layer
+45b0fec7c6d4: Pulling fs layer
+10a8ddec4a1d: Pulling fs layer
+70f38c71e6db: Pulling fs layer
+0ab06526f3db: Pulling fs layer
+fb52f42e48d2: Pulling fs layer
+e1c6d287f268: Download complete
+4f4fb700ef54: Already exists
+fb52f42e48d2: Download complete
+7e50372d88fe: Download complete
+ab33400c34d5: Download complete
+5ba11896f548: Download complete
+18674399f7f7: Download complete
+70f38c71e6db: Download complete
+0ab06526f3db: Download complete
+87e88e7599f6: Download complete
+1801b65a431d: Download complete
+b34f659da022: Download complete
+2bad8f8973bd: Download complete
+fc739582a623: Download complete
+797572059821: Download complete
+e55db7f233c0: Download complete
+75529cae35d7: Download complete
+fd37d5605da4: Download complete
+45b0fec7c6d4: Download complete
+10a8ddec4a1d: Download complete
+f7eb2ddfe716: Download complete
+ab33400c34d5: Pull complete
+f7eb2ddfe716: Pull complete
+e55db7f233c0: Pull complete
+fc739582a623: Pull complete
+75529cae35d7: Pull complete
+87e88e7599f6: Pull complete
+fd37d5605da4: Pull complete
+b34f659da022: Pull complete
+2bad8f8973bd: Pull complete
+797572059821: Pull complete
+4f4fb700ef54: Pull complete
+7e50372d88fe: Pull complete
+5ba11896f548: Pull complete
+18674399f7f7: Pull complete
+10a8ddec4a1d: Pull complete
+fb52f42e48d2: Pull complete
+f1ec9d7a5c96: Download complete
+45b0fec7c6d4: Pull complete
+1801b65a431d: Pull complete
+70f38c71e6db: Pull complete
+0ab06526f3db: Pull complete
+f1ec9d7a5c96: Pull complete
+Digest: sha256:fa724df1596b573a340640a379d83598b8cd6624fed8622f54e4fc974fa538b6
+Status: Downloaded newer image for quay.io/condaforge/linux-anvil-x86_64:alma10
+quay.io/condaforge/linux-anvil-x86_64:alma10
++ docker run -v /home/runner/work/1/s/recipe:/home/conda/recipe_root:rw,z,delegated -v /home/runner/work/1/s:/home/conda/feedstock_root:rw,z,delegated -e BUILD_OUTPUT_ID -e BUILD_WITH_CONDA_DEBUG -e CI -e CONFIG -e CPU_COUNT -e FEEDSTOCK_NAME -e GIT_BRANCH -e GITHUB_ACTIONS -e HOST_USER_ID -e IS_PR_BUILD -e RATTLER_BUILD_COLOR -e RATTLER_BUILD_ENABLE_GITHUB_INTEGRATION -e UPLOAD_ON_BRANCH -e UPLOAD_PACKAGES -e flow_run_id -e remote_url -e sha -e BINSTAR_TOKEN -e FEEDSTOCK_TOKEN -e STAGING_BINSTAR_TOKEN quay.io/condaforge/linux-anvil-x86_64:alma10 bash /home/conda/feedstock_root/.scripts/build_steps.sh
+bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+bash: no job control in this shell
+useradd: warning: the home directory /home/conda already exists.
+useradd: Not copying any file from skel directory into it.
++ export FEEDSTOCK_ROOT=/home/conda/feedstock_root
++ FEEDSTOCK_ROOT=/home/conda/feedstock_root
+++ cd /home/conda/feedstock_root
+++ pwd
++ FEEDSTOCK_ROOT=/home/conda/feedstock_root
++ source /home/conda/feedstock_root/.scripts/logging_utils.sh
+##[endgroup]
+##[group]Configuring build environment
++ MINIFORGE_HOME=/opt/conda
++ export PYTHONUNBUFFERED=1
++ PYTHONUNBUFFERED=1
++ export RECIPE_ROOT=/home/conda/recipe_root
++ RECIPE_ROOT=/home/conda/recipe_root
+++ cd /home/conda/recipe_root
+++ pwd
++ RECIPE_ROOT=/home/conda/recipe_root
++ export CI_SUPPORT=/home/conda/feedstock_root/.ci_support
++ CI_SUPPORT=/home/conda/feedstock_root/.ci_support
++ export CONFIG_FILE=/home/conda/feedstock_root/.ci_support/linux_64_.yaml
++ CONFIG_FILE=/home/conda/feedstock_root/.ci_support/linux_64_.yaml
++ export PIXI_CACHE_DIR=/opt/conda
++ PIXI_CACHE_DIR=/opt/conda
++ export RATTLER_CACHE_DIR=/home/conda/feedstock_root/build_artifacts/pkg_cache
++ RATTLER_CACHE_DIR=/home/conda/feedstock_root/build_artifacts/pkg_cache
++ cat
+##[endgroup]
+##[group]Provisioning base env with micromamba
++ MAMBA_ROOT_PREFIX=/home/conda/.conda
++ MICROMAMBA_EXE=micromamba
++ echo Creating environment
+Creating environment
+++ date +%Y-%m-%d-%H-%M-%S
++ mv /opt/conda/conda-meta/history /opt/conda/conda-meta/history.2026-12-15-11-42-47
++ echo
++ micromamba install --yes --root-prefix /home/conda/.conda --prefix /opt/conda --override-channels --channel conda-forge --strict-channel-priority pip python=3.14 conda-build conda-forge-ci-setup=4 'conda-build>=26.3'
+Fetch Shard Index for conda-forge/linux-64                                                      ⧖ Starting
+Fetch Shard Index for conda-forge/linux-64                                                ✔ Done (0.1 sec)
+Fetch Shard Index for conda-forge/noarch                                                        ⧖ Starting
+Fetch Shard Index for conda-forge/noarch                                                  ✔ Done (0.1 sec)
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+Fetching and Parsing Packages' Shards                                                    ✔ Done (17.7 sec)
+
+Pinned packages:
+
+  - su-exec==0.2
+
+Pinned packages:
+
+  - tini==0.19.0
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (0.3 sec)
+
+Transaction
+
+  Prefix: /opt/conda
+
+  Updating specs:
+
+   - pip
+   - python=3.14
+   - conda-build
+   - conda-forge-ci-setup=4
+   - conda-build>=26.3
+
+
+  Package                         Version  Build            Channel          Size
+───────────────────────────────────────────────────────────────────────────────────
+  Install:
+───────────────────────────────────────────────────────────────────────────────────
+
+  + cloudpickle                     3.1.3  pyh5ded981_0     conda-forge      28kB
+  + conda-env                       2.6.0  1                conda-forge       2kB
+  + conda-forge-ci-setup           4.35.0  py314hdafbbf9_0  conda-forge      88kB
+  + conda-forge-metadata        2026.12.4  pyh5ded981_0     conda-forge      23kB
+  + conda-oci-mirror                0.4.0  pyh5ded981_0     conda-forge      58kB
+  + curl                           8.24.0  h4c5f8ca_0       conda-forge     199kB
+  + joblib                          1.6.0  pyhcf101f3_0     conda-forge     229kB
+  + jq                              1.8.2  h280c20c_1       conda-forge     317kB
+  + libsodium                      1.0.22  hebe6cf0_3       conda-forge     271kB
+  + nvidia-virtual-packages         0.3.0  pyh5ded981_0     conda-forge      22kB
+  + oniguruma                      6.9.10  hebe6cf0_1       conda-forge     281kB
+  + oras-py                        0.2.43  pyhd8ed1ab_0     conda-forge      64kB
+  + pygithub                       2.11.0  pyhd8ed1ab_0     conda-forge     197kB
+  + pynacl                          1.6.2  py311h2d59bce_6  conda-forge       2MB
+  + rattler-build                  0.81.0  hf01adef_1       conda-forge      23MB
+  + rattler-build-conda-compat     1.4.24  pyh5ded981_0     conda-forge      63kB
+  + shyaml                          0.6.2  pyhd3deb0d_0     conda-forge      22kB
+  + six                            1.17.0  pyhe01879c_1     conda-forge      18kB
+  + zstandard                      0.26.0  py314hfe1a184_0  conda-forge     475kB
+
+  Summary:
+
+  Install: 19 packages
+
+  Total download: 27MB
+
+───────────────────────────────────────────────────────────────────────────────────
+
+
+warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+
+Transaction starting
+Linking curl-8.24.0-h4c5f8ca_0
+Linking rattler-build-0.81.0-hf01adef_1
+Linking zstandard-0.26.0-py314hfe1a184_0
+Linking libsodium-1.0.22-hebe6cf0_3
+Linking oniguruma-6.9.10-hebe6cf0_1
+Linking jq-1.8.2-h280c20c_1
+Linking conda-env-2.6.0-1
+Linking shyaml-0.6.2-pyhd3deb0d_0
+Linking nvidia-virtual-packages-0.3.0-pyh5ded981_0
+Linking cloudpickle-3.1.3-pyh5ded981_0
+Linking oras-py-0.2.43-pyhd8ed1ab_0
+Linking six-1.17.0-pyhe01879c_1
+Linking joblib-1.6.0-pyhcf101f3_0
+Linking conda-oci-mirror-0.4.0-pyh5ded981_0
+Linking conda-forge-metadata-2026.12.4-pyh5ded981_0
+Linking pynacl-1.6.2-py311h2d59bce_6
+Linking pygithub-2.11.0-pyhd8ed1ab_0
+Linking rattler-build-conda-compat-1.4.24-pyh5ded981_0
+Linking conda-forge-ci-setup-4.35.0-py314hdafbbf9_0
+
+Transaction finished
+
+##[endgroup]
+##[group]Configuring conda
++ export CONDA_LIBMAMBA_SOLVER_NO_CHANNELS_FROM_INSTALLED=1
++ CONDA_LIBMAMBA_SOLVER_NO_CHANNELS_FROM_INSTALLED=1
++ echo Setting up configuration
+Setting up configuration
++ setup_conda_rc /home/conda/feedstock_root /home/conda/recipe_root /home/conda/feedstock_root/.ci_support/linux_64_.yaml
+Running build setup
++ echo Running build setup
++ source run_conda_forge_build_setup
+++ export PYTHONUNBUFFERED=1
+++ PYTHONUNBUFFERED=1
+++ conda config --env --set show_channel_urls true
+++ conda config --env --set auto_update_conda false
+++ conda config --env --set add_pip_as_python_dependency false
+++ conda config --env --append aggressive_update_packages ca-certificates
+++ conda config --env --remove-key aggressive_update_packages
+++ conda config --env --append aggressive_update_packages ca-certificates
+++ conda config --env --append aggressive_update_packages certifi
+++ export CONDA_BLD_PATH=/home/conda/feedstock_root/build_artifacts
+++ CONDA_BLD_PATH=/home/conda/feedstock_root/build_artifacts
+++ set +u
+++ case "$CI" in
+++ export CPU_COUNT=2
+++ CPU_COUNT=2
++++ cat /home/conda/feedstock_root/conda-forge.yml
++++ shyaml get-value channel_priority strict
+++ conda config --env --set channel_priority strict
+++ '[' '!' -z linux_64_ ']'
+++ '[' '!' -z azure ']'
+++ echo ''
+++ echo CI:
+++ echo '- azure'
+++ echo ''
+++ set -u
+++ mkdir -p /opt/conda/etc/conda/activate.d
+++ echo 'export CONDA_BLD_PATH='\''/home/conda/feedstock_root/build_artifacts'\'''
+++ '[' -n 2 ']'
+++ echo 'export CPU_COUNT='\''2'\'''
+++ echo 'export PYTHONUNBUFFERED='\''1'\'''
++++ cat /home/conda/feedstock_root/.ci_support/linux_64_.yaml
++++ shyaml get-value cuda_compiler_version.0 None
+++ CUDA_VERSION=None
+++ [[ None != \N\o\n\e ]]
+++++ dirname /opt/conda/bin/run_conda_forge_build_setup
++++ cd /opt/conda/bin
++++ pwd
+++ SCRIPT_DIR=/opt/conda/bin
+++ source /opt/conda/bin/cross_compile_support.sh
++++++ dirname /opt/conda/bin/cross_compile_support.sh
+++++ cd /opt/conda/bin
+++++ pwd
++++ SCRIPT_DIR=/opt/conda/bin
+++++ conda info --json
+++++ jq -r .platform
++++ BUILD_PLATFORM=linux-64
++++ '[' -f /home/conda/feedstock_root/.ci_support/linux_64_.yaml ']'
+++++ cat /home/conda/feedstock_root/.ci_support/linux_64_.yaml
+++++ shyaml get-value host_platform.0 None
++++ HOST_PLATFORM=None
+++++ cat /home/conda/feedstock_root/.ci_support/linux_64_.yaml
+++++ shyaml get-value target_platform.0 None
++++ TARGET_PLATFORM=None
+++++ cat /home/conda/feedstock_root/.ci_support/linux_64_.yaml
+++++ shyaml get-value cuda_compiler_version.0 None
++++ CUDA_COMPILER_VERSION=None
+++++ cat /home/conda/feedstock_root/.ci_support/linux_64_.yaml
+++++ shyaml get-value microarch_level.0 1
++++ MICROARCH_LEVEL_NEEDED=1
++++ '[' None = None ']'
++++ '[' None = None ']'
++++ TARGET_PLATFORM=linux-64
++++ HOST_PLATFORM=linux-64
+++++ conda info --json
+++++ jq -r '.virtual_pkgs[] | select(.[0] == "__glibc")[1]'
++++ DOCKER_GLIBC_VERSION=2.39
++++ GLIBC_VERSION=2.39
++++ CUDA_COMPILER_VERSION=None
++++ [[ linux-64 != \l\i\n\u\x\-\6\4 ]]
++++ [[ linux-64 == \l\i\n\u\x\-\6\4 ]]
++++ [[ 1 == \4 ]]
+++ '[' -f /home/conda/feedstock_root/.ci_support/linux_64_.yaml ']'
++++ cat /home/conda/feedstock_root/.ci_support/linux_64_.yaml
++++ shyaml get-value target_platform.0 unset
+++ tgt=unset
++++ cat /home/conda/feedstock_root/.ci_support/linux_64_.yaml
++++ shyaml get-value cross_target_platform.0 unset
+++ cross_tgt=unset
+++ [[ unset == osx-* ]]
+++ [[ unset == osx-* ]]
+++ '[' '!' -z linux_64_ ']'
+++ cat /home/conda/feedstock_root/.ci_support/linux_64_.yaml
+DOCKER_PLATFORM:
+- linux/amd64
+channel_sources:
+- conda-forge
+channel_targets:
+- conda-forge main
+docker_image:
+- quay.io/condaforge/linux-anvil-x86_64:alma10
+numpy:
+- '2'
+python_min:
+- '3.11'
+
+CI:
+- azure
+
+++ conda info
+
+     active environment : base
+    active env location : /opt/conda
+            shell level : 1
+       user config file : /home/conda/.condarc
+ populated config files : /opt/conda/.condarc
+                          /opt/conda/condarc.d/anaconda-auth.yml
+                          /home/conda/.condarc
+          conda version : 26.11.0
+    conda-build version : 26.11.0
+         python version : 3.14.11.final.0
+                 solver : libmamba
+       virtual packages : __archspec=1=zen2
+                          __conda=26.11.0=0
+                          __glibc=2.39=0
+                          __linux=7.0.0=0
+                          __unix=0=0
+       base environment : /opt/conda  (writable)
+      conda av data dir : /opt/conda/etc/conda
+  conda av metadata url : None
+           channel URLs : https://conda.anaconda.org/conda-forge/linux-64
+                          https://conda.anaconda.org/conda-forge/noarch
+          package cache : /home/conda/feedstock_root/build_artifacts/pkg_cache
+                          /opt/conda/pkgs
+          notices cache : /home/conda/.cache/conda/notices
+       envs directories : /opt/conda/envs
+                          /home/conda/.conda/envs
+    temporary directory : /tmp
+               platform : linux-64
+             user-agent : conda/26.11.0 requests/2.34.2 CPython/3.14.11 Linux/7.0.0-1020-azure almalinux/10.3 glibc/2.39 solver/libmamba conda-libmamba-solver/26.10.1 libmambapy/2.10.0
+                UID:GID : 1001:1001
+             netrc file : None
+           offline mode : False
+
+++ conda config --env --show-sources
+==> /opt/conda/.condarc <==
+add_pip_as_python_dependency: False
+auto_update_conda: False
+aggressive_update_packages:
+  - ca-certificates
+  - certifi
+channel_priority: strict
+channels:
+  - conda-forge
+show_channel_urls: True
+conda_build:
+  pkg_format: 2
+  zstd_compression_level: 19
+
+==> /opt/conda/condarc.d/anaconda-auth.yml <==
+channel_settings:
+  - channel: https://repo.anaconda.cloud/*
+    auth: anaconda-auth
+
+==> /home/conda/.condarc <==
+pkgs_dirs:
+  - /home/conda/feedstock_root/build_artifacts/pkg_cache
+  - /opt/conda/pkgs
+solver: libmamba
+conda-build:
+  root-dir: /home/conda/feedstock_root/build_artifacts
+
+==> envvars <==
+allow_softlinks: False
+bld_path: /home/conda/feedstock_root/build_artifacts
+
+++ conda list --show-channel-urls
+# packages in environment at /opt/conda:
+#
+# Name                                      Version          Build                 Channel
+_openmp_mutex                               4.5              20_gnu                conda-forge
+_python_abi3_support                        1.0              hd8ed1ab_3            conda-forge
+anaconda-auth                               0.15.3           pyhd8ed1ab_0          conda-forge
+anaconda-cli-base                           0.9.1            pyhc364b38_0          conda-forge
+anaconda-client                             1.16.0           pyh5ded981_1          conda-forge
+anaconda-opentelemetry                      1.3.0            pyh5ded981_0          conda-forge
+annotated-doc                               0.0.7            pyh5ded981_0          conda-forge
+annotated-types                             0.8.0            pyhd8ed1ab_0          conda-forge
+anyio                                       4.16.0           pyh5ded981_1          conda-forge
+archspec                                    0.2.9            pyh5ded981_0          conda-forge
+attrs                                       26.1.0           pyhcf101f3_0          conda-forge
+backoff                                     2.2.1            pyhd8ed1ab_1          conda-forge
+backports                                   1.0              pyhd8ed1ab_5          conda-forge
+backports.tarfile                           1.2.0            pyhcf101f3_2          conda-forge
+backports.zstd                              1.9.0            py314h723298c_0       conda-forge
+beautifulsoup4                              4.15.0           pyha770c72_0          conda-forge
+boltons                                     26.2.0           pyhd8ed1ab_0          conda-forge
+bzip2                                       1.0.8            hda65f42_10           conda-forge
+c-ares                                      1.34.9           hebe6cf0_0            conda-forge
+ca-certificates                             2026.11.20       hbd8a1cb_0            conda-forge
+cached-property                             2.0.1            pyhcf101f3_0          conda-forge
+cached_property                             2.0.1            pyhcf101f3_0          conda-forge
+certifi                                     2026.11.20       pyhd8ed1ab_0          conda-forge
+cffi                                        2.1.1            py314h8d76f0c_4       conda-forge
+chardet                                     7.7.0            py314h93e9acf_2       conda-forge
+charset-normalizer                          3.5.3            h1114479_0            conda-forge
+click                                       8.4.1            pyhc90fa1f_0          conda-forge
+cloudpickle                                 3.1.3            pyh5ded981_0          conda-forge
+colorama                                    0.4.6            pyhd8ed1ab_1          conda-forge
+conda                                       26.11.0          py314h9e666f3_0       conda-forge
+conda-build                                 26.11.0          pyh62a8a7d_0          conda-forge
+conda-env                                   2.6.0            1                     conda-forge
+conda-forge-ci-setup                        4.35.0           py314hdafbbf9_0       conda-forge
+conda-forge-metadata                        2026.12.4        pyh5ded981_0          conda-forge
+conda-index                                 0.13.0           pyh5ded981_0          conda-forge
+conda-launchers                             24.7.1           74da2fe_gcc_5         conda-forge
+conda-libmamba-solver                       26.10.1          pyh5ded981_0          conda-forge
+conda-lockfiles                             0.2.2            pyhd8ed1ab_0          conda-forge
+conda-oci-mirror                            0.4.0            pyh5ded981_0          conda-forge
+conda-package-handling                      2.6.0            pyh5ded981_0          conda-forge
+conda-package-streaming                     0.13.0           pyhd8ed1ab_0          conda-forge
+conda-pycosat-solver                        26.10.0          pyh5ded981_0          conda-forge
+conda-pypi                                  0.13.0           pyh5ded981_1          conda-forge
+conda-rattler-solver                        26.11.0          pyh5ded981_1          conda-forge
+conda-self                                  0.4.0            pyhd8ed1ab_0          conda-forge
+cpp-expected                                1.3.1            h171cf75_1            conda-forge
+cpython                                     3.14.11          py314hd8ed1ab_100     conda-forge
+cryptography                                51.0.1           py311hc91d8b8_0       conda-forge
+curl                                        8.24.0           h4c5f8ca_0            conda-forge
+dbus                                        1.16.2           he8c428d_2            conda-forge
+defusedxml                                  0.7.1            pyhd8ed1ab_0          conda-forge
+deprecated                                  3.0.1            pyhc364b38_0          conda-forge
+distro                                      1.9.0            pyhd8ed1ab_1          conda-forge
+evalidate                                   2.2.0            pyh5ded981_0          conda-forge
+filelock                                    4.6.0            pyh5ded981_0          conda-forge
+fmt                                         12.1.0           h76c4fd7_1            conda-forge
+frozendict                                  2.5.1            pyhb5810a6_0          conda-forge
+git                                         2.56.1           pl5440hd619e0c_1      conda-forge
+googleapis-common-protos                    1.76.0           pyh5ded981_0          conda-forge
+grpcio                                      1.85.4           py314hd2c4ba3_1       conda-forge
+h11                                         0.16.0           pyhcf101f3_1          conda-forge
+h2                                          4.4.1            pyhcf101f3_0          conda-forge
+hpack                                       4.2.0            pyhd8ed1ab_0          conda-forge
+httpcore                                    1.0.9            pyh29332c3_0          conda-forge
+httpcore2                                   2.12.0           pyhcf101f3_1          conda-forge
+httpx                                       0.29.0           pyhd8ed1ab_0          conda-forge
+httpx2                                      2.12.0           pyhe5d96d1_1          conda-forge
+hyperframe                                  6.1.0            pyhd8ed1ab_0          conda-forge
+icu                                         79.1             py314hb486520_0       conda-forge
+idna                                        3.22             pyh5ded981_0          conda-forge
+importlib-metadata                          8.7.1            pyhcf101f3_0          conda-forge
+importlib_resources                         7.1.0            pyhd8ed1ab_0          conda-forge
+jaraco.classes                              3.4.0            pyhcf101f3_3          conda-forge
+jaraco.context                              6.1.2            pyhcf101f3_0          conda-forge
+jaraco.functools                            4.6.0            pyhcf101f3_0          conda-forge
+jeepney                                     0.9.0            pyhd8ed1ab_0          conda-forge
+jinja2                                      3.1.6            pyhcf101f3_1          conda-forge
+joblib                                      1.6.0            pyhcf101f3_0          conda-forge
+jq                                          1.8.2            h280c20c_1            conda-forge
+jsonschema                                  4.26.0           pyhcf101f3_1          conda-forge
+jsonschema-specifications                   2025.9.1         pyhcf101f3_0          conda-forge
+jupyter_core                                5.9.1            pyhc90fa1f_0          conda-forge
+keyring                                     25.7.0           pyha804496_0          conda-forge
+keyutils                                    1.6.3            h7cc23a3_1            conda-forge
+krb5                                        1.22.3           hcdfc7bb_1            conda-forge
+lcms2                                       2.20             h9073bf1_0            conda-forge
+ld_impl_linux-64                            2.46.1           bootstrap_ha15bf96_3  conda-forge
+lerc                                        4.3.0            he78707d_0            conda-forge
+libabseil                                   20260817.0       cxx17_hbb87c76_2      conda-forge
+libarchive                                  3.8.11           gpl_h5d826a5_102      conda-forge
+libcap                                      2.78             h084b8d7_1            conda-forge
+libcurl                                     8.24.0           h4c5f8ca_0            conda-forge
+libdeflate                                  1.27             h3e2fecd_0            conda-forge
+libedit                                     3.1.20260512     pl5321h373387f_0      conda-forge
+libev                                       4.33             h280c20c_3            conda-forge
+libexpat                                    2.11.0           hd2095e1_0            conda-forge
+libffi                                      3.7.0            h81df57d_1            conda-forge
+libfreetype                                 2.15.0           ha770c72_0            conda-forge
+libfreetype6                                2.15.0           h5e6c136_0            conda-forge
+libgcc                                      16.2.0           ha9f2e26_8            conda-forge
+libglib                                     2.90.2           hb382ddc_0            conda-forge
+libgomp                                     16.2.0           he0feb66_8            conda-forge
+libgrpc                                     1.85.4           hcdf7605_1            conda-forge
+libiconv                                    1.18             h0cb94f2_3            conda-forge
+libjpeg-turbo                               3.2.1            h7cc23a3_0            conda-forge
+liblief                                     1.0.0            h45ba95f_7            conda-forge
+liblzma                                     5.8.5            h7cc23a3_0            conda-forge
+libmamba                                    2.10.0           py314h9ca175b_5       conda-forge
+libmamba-spdlog                             2.10.0           hfcf0a2f_5            conda-forge
+libmambapy                                  2.10.0           py314hcc354c1_5       conda-forge
+libmpdec                                    4.0.0            hb03c661_2            conda-forge
+libmsgpack-c                                6.1.0            h54a6638_7            conda-forge
+libnghttp2                                  1.71.0           hc5e5977_1            conda-forge
+libpng                                      1.6.59           h922cc85_0            conda-forge
+libprotobuf                                 7.35.1           h8a00109_4            conda-forge
+libpsl                                      0.23.1           h7fe8442_4            conda-forge
+libpython                                   3.14.11          hd51c5da_100_cp314    conda-forge
+libre2-11                                   2026.12.08       h02ca46f_0            conda-forge
+libsodium                                   1.0.22           hebe6cf0_3            conda-forge
+libsolv                                     0.7.41           h72ddc62_0            conda-forge
+libsqlite                                   3.55.0           hf739112_0            conda-forge
+libssh2                                     1.11.1           h1814cea_3            conda-forge
+libstdcxx                                   16.2.0           h934c35e_8            conda-forge
+libsystemd                                  262.2            h26e0ef7_2            conda-forge
+libsystemd0                                 262.2            h26e0ef7_2            conda-forge
+libtiff                                     4.7.2            h57b6509_4            conda-forge
+libuuid                                     2.42.4           hcfc3c73_1            conda-forge
+libwebp-base                                1.6.0            hd42ef1d_1            conda-forge
+libxcb                                      1.17.0           hb83e432_3            conda-forge
+libxcrypt                                   4.4.38           h280c20c_0            conda-forge
+libxml2                                     2.15.4           he62e462_2            conda-forge
+libxml2-16                                  2.15.4           h8e18bcb_2            conda-forge
+libzlib                                     1.3.2            hc0fcb76_4            conda-forge
+lz4-c                                       1.11.1           hee9eb32_0            conda-forge
+lzo                                         2.10             hebe6cf0_1003         conda-forge
+mamba                                       2.10.0           h2b099e9_5            conda-forge
+markdown-it-py                              4.3.0            pyhd8ed1ab_0          conda-forge
+markupsafe                                  3.0.4            py314h93e9acf_5       conda-forge
+mbedtls                                     4.0.0            hecca717_0            conda-forge
+mdurl                                       0.1.2            pyhd8ed1ab_1          conda-forge
+menuinst                                    2.5.2            pyhba3e0a1_4          conda-forge
+more-itertools                              11.2.1           pyh5ded981_0          conda-forge
+msgpack-python                              1.2.4            py314h5383ef5_1       conda-forge
+nbformat                                    5.11.1           pyhcf101f3_0          conda-forge
+ncurses                                     6.6              hdb14827_1            conda-forge
+nlohmann_json-abi                           3.12.0           h0f90c79_2            conda-forge
+nvidia-virtual-packages                     0.3.0            pyh5ded981_0          conda-forge
+oniguruma                                   6.9.10           hebe6cf0_1            conda-forge
+openjpeg                                    2.5.4            heb1ab33_2            conda-forge
+openssl                                     3.6.5            h781a0a9_0            conda-forge
+opentelemetry-api                           1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-exporter-otlp-proto-common    1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-exporter-otlp-proto-grpc      1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-exporter-otlp-proto-http      1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-proto                         1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-sdk                           1.43.0           pyhd8ed1ab_0          conda-forge
+opentelemetry-semantic-conventions          0.64b0           pyhd8ed1ab_0          conda-forge
+oras-py                                     0.2.43           pyhd8ed1ab_0          conda-forge
+packaging                                   26.4             pyhc364b38_0          conda-forge
+patch                                       2.8              h280c20c_1003         conda-forge
+patchelf                                    0.19.3           hee9eb32_0            conda-forge
+pcre2                                       10.49            h8b3dc9c_0            conda-forge
+perl                                        5.44.0           1_h7cc23a3_perl5      conda-forge
+pillow                                      13.0.0           py314h50bfbbb_1       conda-forge
+pip                                         26.3.1           pyh145f28c_0          conda-forge
+pixi                                        0.87.0           hb5a6893_0            conda-forge
+pkce                                        1.0.3            pyhd8ed1ab_1          conda-forge
+pkginfo                                     2.0              pyh5ded981_0          conda-forge
+platformdirs                                4.15.0           pyh5ded981_0          conda-forge
+pluggy                                      1.7.0            pyh5ded981_0          conda-forge
+protobuf                                    7.35.1           py314hfa59ddd_7       conda-forge
+psutil                                      7.2.2            py314hfe1a184_4       conda-forge
+pthread-stubs                               0.4              h7cc23a3_1004         conda-forge
+py-lief                                     1.0.0            py314h75552d6_7       conda-forge
+py-rattler                                  0.28.1           py311hc91d8b8_0       conda-forge
+py-rattler-build                            0.81.0           py311h30674b1_0       conda-forge
+pybind11-abi                                11               hc364b38_1            conda-forge
+pycosat                                     0.6.6            py314h89acca1_6       conda-forge
+pycparser                                   3.12             pyh5ded981_1          conda-forge
+pydantic                                    2.14.4           pyh5ded981_0          conda-forge
+pydantic-core                               2.50.5           py314h7e8cd81_0       conda-forge
+pydantic-settings                           2.16.4           pyh5ded981_0          conda-forge
+pygithub                                    2.11.0           pyhd8ed1ab_0          conda-forge
+pygments                                    2.21.0           pyhcf101f3_0          conda-forge
+pyjwt                                       2.15.1           pyh5ded981_0          conda-forge
+pynacl                                      1.6.2            py311h2d59bce_6       conda-forge
+pyproject_hooks                             1.3.3            pyhd8ed1ab_0          conda-forge
+python                                      3.14.11          heae1dce_100_cp314    conda-forge
+python-build                                1.6.1            pyhc364b38_0          conda-forge
+python-dateutil                             4.0.0            pyh5ded981_0          conda-forge
+python-dotenv                               1.2.4            pyh5ded981_0          conda-forge
+python-fastjsonschema                       2.22.3           pyh5ded981_0          conda-forge
+python-gil                                  3.14.11          h4df99d1_100          conda-forge
+python-installer                            1.1.0            pyhe730653_0          conda-forge
+python-libarchive-c                         5.3              pyhe01879c_1          conda-forge
+python-tzdata                               2026.6           pyh5ded981_0          conda-forge
+python_abi                                  3.14             9_cp314               conda-forge
+pytz                                        2026.6           pyh5ded981_0          conda-forge
+pyyaml                                      6.0.4            py314h93e9acf_0       conda-forge
+rattler-build                               0.81.0           hf01adef_1            conda-forge
+rattler-build-conda-compat                  1.4.24           pyh5ded981_0          conda-forge
+re2                                         2026.12.08       hbf548d4_0            conda-forge
+readchar                                    4.2.2            pyhcf101f3_0          conda-forge
+readline                                    8.3              h45f7bd0_2            conda-forge
+referencing                                 0.37.0           pyhcf101f3_0          conda-forge
+reproc                                      14.2.8.post0     hee9eb32_0            conda-forge
+reproc-cpp                                  14.2.8.post0     h1c70be6_0            conda-forge
+requests                                    2.34.2           pyhcf101f3_0          conda-forge
+requests-toolbelt                           1.0.0            pyhd8ed1ab_1          conda-forge
+rich                                        15.0.0           pyhcf101f3_0          conda-forge
+ripgrep                                     16.0.0           hf19af3b_0            conda-forge
+rpds-py                                     2026.9.1         py314h7e8cd81_1       conda-forge
+ruamel.yaml                                 0.19.1           pyhcf101f3_0          conda-forge
+ruamel.yaml.clib                            0.2.15           py314hfe1a184_6       conda-forge
+secretstorage                               3.5.0            pyhc9edb4d_3          conda-forge
+semver                                      3.2.1            pyh5ded981_0          conda-forge
+setuptools                                  84.2.1           pyhe730653_0          conda-forge
+shellingham                                 1.5.4            pyhd8ed1ab_2          conda-forge
+shyaml                                      0.6.2            pyhd3deb0d_0          conda-forge
+simdjson                                    5.3.0            h4dbf13b_0            conda-forge
+six                                         1.17.0           pyhe01879c_1          conda-forge
+sniffio                                     1.3.1            pyhd8ed1ab_2          conda-forge
+soupsieve                                   4.1.5            pyhd8ed1ab_0          conda-forge
+spdlog                                      1.17.0           hb6aa676_2            conda-forge
+su-exec                                     0.2              h7cc23a3_1004         conda-forge
+tini                                        0.19.0           h280c20c_2            conda-forge
+tk                                          8.6.13           noxft_h1df4ec4_4      conda-forge
+tomli                                       2.5.0            pyh5ded981_0          conda-forge
+tomli-w                                     1.2.0            pyhd8ed1ab_0          conda-forge
+tomlkit                                     0.15.3           pyh5ded981_0          conda-forge
+tqdm                                        4.70.1           pyhfa0c392_0          conda-forge
+traitlets                                   5.16.1           pyhcf101f3_0          conda-forge
+truststore                                  0.10.5           pyh5ded981_0          conda-forge
+typer                                       0.29.3           pyh5ded981_0          conda-forge
+typing-extensions                           4.16.0           h69aa097_0            conda-forge
+typing-inspection                           0.4.5            pyh5ded981_0          conda-forge
+typing_extensions                           4.16.0           pyhcf101f3_0          conda-forge
+tzdata                                      2026e            h5d301ff_0            conda-forge
+unearth                                     0.19.0           pyhd8ed1ab_0          conda-forge
+urllib3                                     2.8.1            pyh5ded981_0          conda-forge
+wrapt                                       2.5.2            py314hfe1a184_0       conda-forge
+xorg-libxau                                 1.0.12           h7cc23a3_2            conda-forge
+xorg-libxdmcp                               1.1.5            h7cc23a3_2            conda-forge
+yaml                                        0.2.7            hebe6cf0_0            conda-forge
+yaml-cpp                                    0.8.0            h54a6638_1            conda-forge
+zipp                                        4.1.2            pyh5ded981_0          conda-forge
+zlib-ng                                     2.3.3            hce19668_1            conda-forge
+zstandard                                   0.26.0           py314hfe1a184_0       conda-forge
+zstd                                        1.6.0            h5c3369b_0            conda-forge
++ source /etc/os-release
+++ NAME=AlmaLinux
+++ VERSION='10.3 (Mauve Lion)'
+++ RELEASE_TYPE=stable
+++ ID=almalinux
+++ ID_LIKE='rhel centos fedora'
+++ VERSION_ID=10.3
+++ PLATFORM_ID=platform:el10
+++ PRETTY_NAME='AlmaLinux 10.3 (Mauve Lion)'
+++ ANSI_COLOR='0;34'
+++ LOGO=fedora-logo-icon
+++ CPE_NAME=cpe:/o:almalinux:almalinux:10.3
+++ HOME_URL=https://almalinux.org/
+++ DOCUMENTATION_URL=https://wiki.almalinux.org/
+++ VENDOR_NAME=AlmaLinux
+++ VENDOR_URL=https://almalinux.org/
+++ BUG_REPORT_URL=https://bugs.almalinux.org/
+++ ALMALINUX_MANTISBT_PROJECT=AlmaLinux-10
+++ ALMALINUX_MANTISBT_PROJECT_VERSION=10.3
+++ REDHAT_SUPPORT_PRODUCT=AlmaLinux
+++ REDHAT_SUPPORT_PRODUCT_VERSION=10.3
+++ SUPPORT_END=2035-06-01
++ MAJOR_VERSION_ID=10
++ [[ almalinux == \a\l\m\a\l\i\n\u\x ]]
++ [[ 10 -ge 10 ]]
++ /usr/bin/sudo -n yum install -y almalinux-release-devel
+AlmaLinux 10 - AppStream                         15 MB/s | 3.0 MB     00:00    
+AlmaLinux 10 - BaseOS                            53 MB/s |  13 MB     00:00    
+AlmaLinux 10 - CRB                              5.0 MB/s | 795 kB     00:00    
+AlmaLinux 10 - Extras                           155 kB/s |  16 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package                       Architecture Version          Repository    Size
+================================================================================
+Installing:
+ almalinux-release-devel       x86_64       10-1.el10        extras       7.4 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total download size: 7.4 k
+Installed size: 1.0 k
+Downloading Packages:
+almalinux-release-devel-10-1.el10.x86_64.rpm    322 kB/s | 7.4 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                            66 kB/s | 7.4 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : almalinux-release-devel-10-1.el10.x86_64               1/1 
+
+Installed:
+  almalinux-release-devel-10-1.el10.x86_64                                      
+
+Complete!
++ ulimit -n 1024
++ /usr/bin/sudo -n yum install -y xorg-x11-server-Xorg
+AlmaLinux 10 - Devel                            2.8 MB/s | 479 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package                  Arch     Version                    Repository   Size
+================================================================================
+Installing:
+ xorg-x11-server-Xorg     x86_64   1.20.14-36.el10            devel       1.4 M
+Installing dependencies:
+ freetype                 x86_64   2.13.2-8.el10              baseos      412 k
+ graphite2                x86_64   1.3.14-17.el10             baseos       95 k
+ harfbuzz                 x86_64   8.4.0-6.el10               baseos      1.0 M
+ hwdata                   noarch   0.379-10.10.el10           baseos      1.7 M
+ libX11                   x86_64   1.8.13-1.el10_3.1          appstream   651 k
+ libX11-common            noarch   1.8.13-1.el10_3.1          appstream   187 k
+ libX11-xcb               x86_64   1.8.13-1.el10_3.1          appstream    10 k
+ libXau                   x86_64   1.0.11-8.el10              appstream    32 k
+ libXdmcp                 x86_64   1.1.4-5.el10               appstream    36 k
+ libXext                  x86_64   1.3.6-3.el10               appstream    39 k
+ libXfont2                x86_64   2.0.6-7.el10               appstream   147 k
+ libXxf86vm               x86_64   1.1.5-8.el10               appstream    18 k
+ libbrotli                x86_64   1.1.0-8.el10_2.1           baseos      343 k
+ libdrm                   x86_64   2.4.128-1.el10             baseos      160 k
+ libedit                  x86_64   3.1-52.20230828cvs.el10    baseos      105 k
+ libepoxy                 x86_64   1.5.10-10.el10             appstream   223 k
+ libevdev                 x86_64   1.13.1-6.el10              appstream    38 k
+ libfontenc               x86_64   1.1.7-5.el10_3.1           appstream    31 k
+ libglvnd                 x86_64   1:1.7.0-7.el10             appstream   114 k
+ libglvnd-egl             x86_64   1:1.7.0-7.el10             appstream    36 k
+ libglvnd-glx             x86_64   1:1.7.0-7.el10             appstream   132 k
+ libgudev                 x86_64   238-7.el10                 baseos       35 k
+ libinput                 x86_64   1.30.1-2.el10_2            appstream   245 k
+ libpciaccess             x86_64   0.16-16.el10               baseos       27 k
+ libpng                   x86_64   2:1.6.40-11.el10_2.1       baseos      120 k
+ libwacom                 x86_64   2.14.0-4.el10_1            appstream    46 k
+ libwacom-data            noarch   2.14.0-4.el10_1            appstream   196 k
+ libwayland-client        x86_64   1.25.0-1.el10              appstream    35 k
+ libxcb                   x86_64   1.17.0-3.el10              appstream   238 k
+ libxkbfile               x86_64   1.1.3-3.el10               appstream    92 k
+ libxshmfence             x86_64   1.3.2-5.el10               appstream    12 k
+ llvm-filesystem          x86_64   22.1.8-1.el10.alma.1       appstream   7.5 k
+ llvm-libs                x86_64   22.1.8-1.el10.alma.1       appstream    30 M
+ mesa-dri-drivers         x86_64   26.1.1-2.el10.alma.3       appstream    11 M
+ mesa-filesystem          x86_64   26.1.1-2.el10.alma.3       appstream    11 k
+ mesa-libEGL              x86_64   26.1.1-2.el10.alma.3       appstream   136 k
+ mesa-libGL               x86_64   26.1.1-2.el10.alma.3       appstream   135 k
+ mesa-libgbm              x86_64   26.1.1-2.el10.alma.3       appstream    17 k
+ mtdev                    x86_64   1.1.6-10.el10              appstream    21 k
+ pixman                   x86_64   0.43.4-2.el10              appstream   285 k
+ spirv-tools-libs         x86_64   2026.1-1.el10              appstream   1.7 M
+ xkbcomp                  x86_64   1.4.7-3.el10               appstream   100 k
+ xkeyboard-config         noarch   2.41-3.el10                appstream   998 k
+ xorg-x11-drv-libinput    x86_64   1.4.0-3.el10               devel        49 k
+ xorg-x11-server-common   x86_64   1.20.14-36.el10            devel        35 k
+
+Transaction Summary
+================================================================================
+Install  46 Packages
+
+Total download size: 52 M
+Installed size: 210 M
+Downloading Packages:
+(1/46): libX11-xcb-1.8.13-1.el10_3.1.x86_64.rpm 727 kB/s |  10 kB     00:00    
+(2/46): libXau-1.0.11-8.el10.x86_64.rpm         2.6 MB/s |  32 kB     00:00    
+(3/46): libX11-common-1.8.13-1.el10_3.1.noarch. 5.7 MB/s | 187 kB     00:00    
+(4/46): libXdmcp-1.1.4-5.el10.x86_64.rpm        5.4 MB/s |  36 kB     00:00    
+(5/46): libXext-1.3.6-3.el10.x86_64.rpm         5.8 MB/s |  39 kB     00:00    
+(6/46): libX11-1.8.13-1.el10_3.1.x86_64.rpm      14 MB/s | 651 kB     00:00    
+(7/46): libXxf86vm-1.1.5-8.el10.x86_64.rpm      2.7 MB/s |  18 kB     00:00    
+(8/46): libXfont2-2.0.6-7.el10.x86_64.rpm        11 MB/s | 147 kB     00:00    
+(9/46): libepoxy-1.5.10-10.el10.x86_64.rpm       28 MB/s | 223 kB     00:00    
+(10/46): libevdev-1.13.1-6.el10.x86_64.rpm      4.9 MB/s |  38 kB     00:00    
+(11/46): libfontenc-1.1.7-5.el10_3.1.x86_64.rpm 4.1 MB/s |  31 kB     00:00    
+(12/46): libglvnd-1.7.0-7.el10.x86_64.rpm        16 MB/s | 114 kB     00:00    
+(13/46): libglvnd-egl-1.7.0-7.el10.x86_64.rpm   5.3 MB/s |  36 kB     00:00    
+(14/46): libglvnd-glx-1.7.0-7.el10.x86_64.rpm    18 MB/s | 132 kB     00:00    
+(15/46): libinput-1.30.1-2.el10_2.x86_64.rpm     32 MB/s | 245 kB     00:00    
+(16/46): libwacom-2.14.0-4.el10_1.x86_64.rpm    6.3 MB/s |  46 kB     00:00    
+(17/46): libwacom-data-2.14.0-4.el10_1.noarch.r  25 MB/s | 196 kB     00:00    
+(18/46): libwayland-client-1.25.0-1.el10.x86_64 4.3 MB/s |  35 kB     00:00    
+(19/46): libxkbfile-1.1.3-3.el10.x86_64.rpm      13 MB/s |  92 kB     00:00    
+(20/46): libxcb-1.17.0-3.el10.x86_64.rpm         17 MB/s | 238 kB     00:00    
+(21/46): libxshmfence-1.3.2-5.el10.x86_64.rpm   1.5 MB/s |  12 kB     00:00    
+(22/46): llvm-filesystem-22.1.8-1.el10.alma.1.x 983 kB/s | 7.5 kB     00:00    
+(23/46): mesa-filesystem-26.1.1-2.el10.alma.3.x 1.6 MB/s |  11 kB     00:00    
+(24/46): mesa-libEGL-26.1.1-2.el10.alma.3.x86_6  19 MB/s | 136 kB     00:00    
+(25/46): mesa-libGL-26.1.1-2.el10.alma.3.x86_64  13 MB/s | 135 kB     00:00    
+(26/46): mesa-libgbm-26.1.1-2.el10.alma.3.x86_6 1.9 MB/s |  17 kB     00:00    
+(27/46): mtdev-1.1.6-10.el10.x86_64.rpm         2.4 MB/s |  21 kB     00:00    
+(28/46): pixman-0.43.4-2.el10.x86_64.rpm         26 MB/s | 285 kB     00:00    
+(29/46): mesa-dri-drivers-26.1.1-2.el10.alma.3. 131 MB/s |  11 MB     00:00    
+(30/46): spirv-tools-libs-2026.1-1.el10.x86_64.  49 MB/s | 1.7 MB     00:00    
+(31/46): xkbcomp-1.4.7-3.el10.x86_64.rpm         12 MB/s | 100 kB     00:00    
+(32/46): freetype-2.13.2-8.el10.x86_64.rpm       38 MB/s | 412 kB     00:00    
+(33/46): xkeyboard-config-2.41-3.el10.noarch.rp  61 MB/s | 998 kB     00:00    
+(34/46): graphite2-1.3.14-17.el10.x86_64.rpm    9.9 MB/s |  95 kB     00:00    
+(35/46): harfbuzz-8.4.0-6.el10.x86_64.rpm        82 MB/s | 1.0 MB     00:00    
+(36/46): hwdata-0.379-10.10.el10.noarch.rpm     107 MB/s | 1.7 MB     00:00    
+(37/46): libbrotli-1.1.0-8.el10_2.1.x86_64.rpm   27 MB/s | 343 kB     00:00    
+(38/46): libdrm-2.4.128-1.el10.x86_64.rpm        21 MB/s | 160 kB     00:00    
+(39/46): libedit-3.1-52.20230828cvs.el10.x86_64  13 MB/s | 105 kB     00:00    
+(40/46): libgudev-238-7.el10.x86_64.rpm         5.2 MB/s |  35 kB     00:00    
+(41/46): llvm-libs-22.1.8-1.el10.alma.1.x86_64. 149 MB/s |  30 MB     00:00    
+(42/46): libpciaccess-0.16-16.el10.x86_64.rpm   489 kB/s |  27 kB     00:00    
+(43/46): libpng-1.6.40-11.el10_2.1.x86_64.rpm   2.3 MB/s | 120 kB     00:00    
+(44/46): xorg-x11-drv-libinput-1.4.0-3.el10.x86 546 kB/s |  49 kB     00:00    
+(45/46): xorg-x11-server-Xorg-1.20.14-36.el10.x  11 MB/s | 1.4 MB     00:00    
+(46/46): xorg-x11-server-common-1.20.14-36.el10 227 kB/s |  35 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                            83 MB/s |  52 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : xkeyboard-config-2.41-3.el10.noarch                   1/46 
+  Installing       : pixman-0.43.4-2.el10.x86_64                           2/46 
+  Installing       : libxshmfence-1.3.2-5.el10.x86_64                      3/46 
+  Installing       : libglvnd-1:1.7.0-7.el10.x86_64                        4/46 
+  Installing       : libevdev-1.13.1-6.el10.x86_64                         5/46 
+  Installing       : libXau-1.0.11-8.el10.x86_64                           6/46 
+  Installing       : libxcb-1.17.0-3.el10.x86_64                           7/46 
+  Installing       : libX11-xcb-1.8.13-1.el10_3.1.x86_64                   8/46 
+  Installing       : libpng-2:1.6.40-11.el10_2.1.x86_64                    9/46 
+  Installing       : libgudev-238-7.el10.x86_64                           10/46 
+  Installing       : libedit-3.1-52.20230828cvs.el10.x86_64               11/46 
+  Installing       : libbrotli-1.1.0-8.el10_2.1.x86_64                    12/46 
+  Installing       : hwdata-0.379-10.10.el10.noarch                       13/46 
+  Installing       : libpciaccess-0.16-16.el10.x86_64                     14/46 
+  Installing       : libdrm-2.4.128-1.el10.x86_64                         15/46 
+  Installing       : graphite2-1.3.14-17.el10.x86_64                      16/46 
+  Installing       : harfbuzz-8.4.0-6.el10.x86_64                         17/46 
+  Installing       : freetype-2.13.2-8.el10.x86_64                        18/46 
+  Installing       : spirv-tools-libs-2026.1-1.el10.x86_64                19/46 
+  Installing       : mtdev-1.1.6-10.el10.x86_64                           20/46 
+  Installing       : mesa-filesystem-26.1.1-2.el10.alma.3.x86_64          21/46 
+  Installing       : llvm-filesystem-22.1.8-1.el10.alma.1.x86_64          22/46 
+  Installing       : llvm-libs-22.1.8-1.el10.alma.1.x86_64                23/46 
+  Installing       : mesa-libgbm-26.1.1-2.el10.alma.3.x86_64              24/46 
+  Installing       : mesa-dri-drivers-26.1.1-2.el10.alma.3.x86_64         25/46 
+  Installing       : libwayland-client-1.25.0-1.el10.x86_64               26/46 
+  Installing       : libwacom-data-2.14.0-4.el10_1.noarch                 27/46 
+  Installing       : libwacom-2.14.0-4.el10_1.x86_64                      28/46 
+  Installing       : libinput-1.30.1-2.el10_2.x86_64                      29/46 
+  Running scriptlet: libinput-1.30.1-2.el10_2.x86_64                      29/46 
+  Installing       : libfontenc-1.1.7-5.el10_3.1.x86_64                   30/46 
+  Installing       : libXfont2-2.0.6-7.el10.x86_64                        31/46 
+  Installing       : libepoxy-1.5.10-10.el10.x86_64                       32/46 
+  Installing       : libXdmcp-1.1.4-5.el10.x86_64                         33/46 
+  Installing       : libX11-common-1.8.13-1.el10_3.1.noarch               34/46 
+  Installing       : libX11-1.8.13-1.el10_3.1.x86_64                      35/46 
+  Installing       : libXext-1.3.6-3.el10.x86_64                          36/46 
+  Installing       : libXxf86vm-1.1.5-8.el10.x86_64                       37/46 
+  Installing       : libglvnd-glx-1:1.7.0-7.el10.x86_64                   38/46 
+  Installing       : mesa-libGL-26.1.1-2.el10.alma.3.x86_64               39/46 
+  Installing       : libxkbfile-1.1.3-3.el10.x86_64                       40/46 
+  Installing       : xkbcomp-1.4.7-3.el10.x86_64                          41/46 
+  Installing       : xorg-x11-server-common-1.20.14-36.el10.x86_64        42/46 
+  Installing       : libglvnd-egl-1:1.7.0-7.el10.x86_64                   43/46 
+  Installing       : mesa-libEGL-26.1.1-2.el10.alma.3.x86_64              44/46 
+  Installing       : xorg-x11-drv-libinput-1.4.0-3.el10.x86_64            45/46 
+  Installing       : xorg-x11-server-Xorg-1.20.14-36.el10.x86_64          46/46 
+  Running scriptlet: xorg-x11-server-Xorg-1.20.14-36.el10.x86_64          46/46 
+
+Installed:
+  freetype-2.13.2-8.el10.x86_64                                                 
+  graphite2-1.3.14-17.el10.x86_64                                               
+  harfbuzz-8.4.0-6.el10.x86_64                                                  
+  hwdata-0.379-10.10.el10.noarch                                                
+  libX11-1.8.13-1.el10_3.1.x86_64                                               
+  libX11-common-1.8.13-1.el10_3.1.noarch                                        
+  libX11-xcb-1.8.13-1.el10_3.1.x86_64                                           
+  libXau-1.0.11-8.el10.x86_64                                                   
+  libXdmcp-1.1.4-5.el10.x86_64                                                  
+  libXext-1.3.6-3.el10.x86_64                                                   
+  libXfont2-2.0.6-7.el10.x86_64                                                 
+  libXxf86vm-1.1.5-8.el10.x86_64                                                
+  libbrotli-1.1.0-8.el10_2.1.x86_64                                             
+  libdrm-2.4.128-1.el10.x86_64                                                  
+  libedit-3.1-52.20230828cvs.el10.x86_64                                        
+  libepoxy-1.5.10-10.el10.x86_64                                                
+  libevdev-1.13.1-6.el10.x86_64                                                 
+  libfontenc-1.1.7-5.el10_3.1.x86_64                                            
+  libglvnd-1:1.7.0-7.el10.x86_64                                                
+  libglvnd-egl-1:1.7.0-7.el10.x86_64                                            
+  libglvnd-glx-1:1.7.0-7.el10.x86_64                                            
+  libgudev-238-7.el10.x86_64                                                    
+  libinput-1.30.1-2.el10_2.x86_64                                               
+  libpciaccess-0.16-16.el10.x86_64                                              
+  libpng-2:1.6.40-11.el10_2.1.x86_64                                            
+  libwacom-2.14.0-4.el10_1.x86_64                                               
+  libwacom-data-2.14.0-4.el10_1.noarch                                          
+  libwayland-client-1.25.0-1.el10.x86_64                                        
+  libxcb-1.17.0-3.el10.x86_64                                                   
+  libxkbfile-1.1.3-3.el10.x86_64                                                
+  libxshmfence-1.3.2-5.el10.x86_64                                              
+  llvm-filesystem-22.1.8-1.el10.alma.1.x86_64                                   
+  llvm-libs-22.1.8-1.el10.alma.1.x86_64                                         
+  mesa-dri-drivers-26.1.1-2.el10.alma.3.x86_64                                  
+  mesa-filesystem-26.1.1-2.el10.alma.3.x86_64                                   
+  mesa-libEGL-26.1.1-2.el10.alma.3.x86_64                                       
+  mesa-libGL-26.1.1-2.el10.alma.3.x86_64                                        
+  mesa-libgbm-26.1.1-2.el10.alma.3.x86_64                                       
+  mtdev-1.1.6-10.el10.x86_64                                                    
+  pixman-0.43.4-2.el10.x86_64                                                   
+  spirv-tools-libs-2026.1-1.el10.x86_64                                         
+  xkbcomp-1.4.7-3.el10.x86_64                                                   
+  xkeyboard-config-2.41-3.el10.noarch                                           
+  xorg-x11-drv-libinput-1.4.0-3.el10.x86_64                                     
+  xorg-x11-server-Xorg-1.20.14-36.el10.x86_64                                   
+  xorg-x11-server-common-1.20.14-36.el10.x86_64                                 
+
+Complete!
+##[endgroup]
+Copying feedstock license
++ [[ -f /home/conda/feedstock_root/LICENSE.txt ]]
++ echo Copying feedstock license
++ cp /home/conda/feedstock_root/LICENSE.txt /home/conda/recipe_root/recipe-scripts-license.txt
+Building recipe
++ [[ 0 == 1 ]]
++ echo Building recipe
++ CONDA_SUBDIR=linux-64
++ conda-build /home/conda/recipe_root -m /home/conda/feedstock_root/.ci_support/linux_64_.yaml --suppress-variables --clobber-file /home/conda/feedstock_root/.ci_support/clobber_linux_64_.yaml --extra-meta flow_run_id=azure_20261215.3.1 remote_url=*** sha=568303bff0958fc84afcc22418f4fad65b564fd3
+Adding in variants from internal_defaults
+Adding in variants from /home/conda/feedstock_root/.ci_support/linux_64_.yaml
+WARNING: Number of parsed outputs does not match detected raw metadata blocks. Identified output block may be wrong! If you are using Jinja conditionals to include or exclude outputs, consider using `skip: true  # [condition]` instead.
+Attempting to finalize metadata for pytest-regressions
+Reloading output folder: ...working... done
+Getting pinned dependencies: ...working... done
+Reloading output folder: ...working... done
+Getting pinned dependencies: ...working... done
+BUILD START: ['pytest-regressions-3.0.0-pyhc455866_0.conda']
+Reloading output folder: ...working... done
+Solving environment (_h_env): ...working... done
+
+## Package Plan ##
+
+  environment location: /home/conda/feedstock_root/build_artifacts/pytest-regressions_1797335013393/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl
+
+
+The following NEW packages will be INSTALLED:
+
+    _openmp_mutex:     4.5-20_gnu                  conda-forge
+    bzip2:             1.0.8-hda65f42_10           conda-forge
+    ca-certificates:   2026.11.20-hbd8a1cb_0       conda-forge
+    ld_impl_linux-64:  2.46.1-default_hbd61a6d_103 conda-forge
+    libexpat:          2.11.0-hd2095e1_0           conda-forge
+    libffi:            3.7.0-h81df57d_1            conda-forge
+    libgcc:            16.2.0-ha9f2e26_8           conda-forge
+    libgomp:           16.2.0-he0feb66_8           conda-forge
+    liblzma:           5.8.5-h7cc23a3_0            conda-forge
+    libnsl:            2.0.1-hb9d3cd8_1            conda-forge
+    libsqlite:         3.55.0-h0737f62_100         conda-forge
+    libuuid:           2.42.4-hcfc3c73_1           conda-forge
+    libxcrypt:         4.4.38-h280c20c_0           conda-forge
+    libzlib:           1.3.2-hc0fcb76_4            conda-forge
+    ncurses:           6.6-hdb14827_1              conda-forge
+    openssl:           3.6.5-h781a0a9_0            conda-forge
+    packaging:         26.4-pyhc364b38_0           conda-forge
+    pip:               26.2.1-pyh8b19718_0         conda-forge
+    python:            3.10.22-h267e890_0_cpython  conda-forge
+    readline:          8.3-h45f7bd0_2              conda-forge
+    setuptools:        84.0.0-pyh332efcf_0         conda-forge
+    setuptools-scm:    10.2.1-pyhcf101f3_0         conda-forge
+    setuptools_scm:    10.2.1-hea71cf2_0           conda-forge
+    tk:                8.6.13-noxft_h1df4ec4_4     conda-forge
+    tomli:             2.4.1-pyhcf101f3_0          conda-forge
+    typing_extensions: 4.16.0-pyhcf101f3_0         conda-forge
+    tzdata:            2026e-h5d301ff_0            conda-forge
+    vcs_versioning:    2.3.1-pyhcf101f3_0          conda-forge
+    wheel:             0.48.0-pyhd8ed1ab_0         conda-forge
+    zstd:              1.5.7-hb78ec9c_7            conda-forge
+
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... WARNING:conda.conda_pypi.main:
+  Did you know? You can install many PyPI packages with conda
+  using conda-pypi. Get started:
+    https://bit.ly/4xXYt0B
+
+done
+Reloading output folder: ...working... done
+Solving environment (_test_env): ...working... done
+Source cache directory is: /home/conda/feedstock_root/build_artifacts/src_cache
+Downloading source to cache: pytest_regressions-3.0.0_c831742322.tar.gz
+Downloading https://pypi.org/packages/source/p/pytest-regressions/pytest_regressions-3.0.0.tar.gz
+Success
+Extracting download
+
+Rendered as:
+```yaml
+package:
+  name: pytest-regressions
+  version: 3.0.0
+source:
+  url: https://pypi.org/packages/source/p/pytest-regressions/pytest_regressions-3.0.0.tar.gz
+  sha256: c831742322990eb3f9a7bc7e68699dd0892fe1af819d80e9d398ca1b468c62ff
+build:
+  noarch: python
+  number: '0'
+  script: /home/conda/feedstock_root/build_artifacts/pytest-regressions_1797335013393/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl/bin/python
+    -m pip install . --no-deps -vv
+requirements:
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.11.20 hbd8a1cb_0
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_103
+    - libexpat 2.11.0 hd2095e1_0
+    - libffi 3.7.0 h81df57d_1
+    - libgcc 16.2.0 ha9f2e26_8
+    - libgomp 16.2.0 he0feb66_8
+    - liblzma 5.8.5 h7cc23a3_0
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libsqlite 3.55.0 h0737f62_100
+    - libuuid 2.42.4 hcfc3c73_1
+    - libxcrypt 4.4.38 h280c20c_0
+    - libzlib 1.3.2 hc0fcb76_4
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.6.5 h781a0a9_0
+    - packaging 26.4 pyhc364b38_0
+    - pip 26.2.1 pyh8b19718_0
+    - python 3.10.22 h267e890_0_cpython
+    - readline 8.3 h45f7bd0_2
+    - setuptools 84.0.0 pyh332efcf_0
+    - setuptools-scm 10.2.1 pyhcf101f3_0
+    - setuptools_scm 10.2.1 hea71cf2_0
+    - tk 8.6.13 noxft_h1df4ec4_4
+    - tomli 2.4.1 pyhcf101f3_0
+    - typing_extensions 4.16.0 pyhcf101f3_0
+    - tzdata 2026e h5d301ff_0
+    - vcs_versioning 2.3.1 pyhcf101f3_0
+    - wheel 0.48.0 pyhd8ed1ab_0
+    - zstd 1.5.7 hb78ec9c_7
+  run:
+    - pytest >=6.2.0
+    - pytest-datadir >=1.7.0
+    - python >=3.10
+    - pyyaml
+test:
+  requires:
+    - pillow
+    - pandas
+    - python 3.10.*
+    - numpy
+    - matplotlib-base
+  source_files:
+    - tests
+  imports:
+    - pytest_regressions
+  commands:
+    - pytest tests
+about:
+  home: https://github.com/ESSS/pytest-regressions
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Easy to use fixtures to write regression tests.
+  description: Easy to use fixtures to write regression tests.
+extra:
+  recipe-maintainers:
+    - alexandrebbruno
+    - igortg
+    - nicoddemus
+    - tadeu
+  final: true
+  copy_test_source_files: true
+```
+
+source tree in: /home/conda/feedstock_root/build_artifacts/pytest-regressions_1797335013393/work
+export PREFIX=/home/conda/feedstock_root/build_artifacts/pytest-regressions_1797335013393/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl
+export BUILD_PREFIX=/home/conda/feedstock_root/build_artifacts/pytest-regressions_1797335013393/_build_env
+export SRC_DIR=/home/conda/feedstock_root/build_artifacts/pytest-regressions_1797335013393/work
+Using pip 26.2.1 from $PREFIX/lib/python3.10/site-packages/pip (python 3.10)
+Non-user install because user site-packages disabled
+Ignoring indexes: https://pypi.org/simple
+Created temporary directory: /tmp/pip-build-tracker-h0maj1kr
+Initialized build tracking at /tmp/pip-build-tracker-h0maj1kr
+Created build tracker: /tmp/pip-build-tracker-h0maj1kr
+Entered build tracker: /tmp/pip-build-tracker-h0maj1kr
+Created temporary directory: /tmp/pip-install-l1q3sd64
+Created temporary directory: /tmp/pip-ephem-wheel-cache-ynqyfmej
+Processing ./.
+  Added file://$SRC_DIR to build tracker '/tmp/pip-build-tracker-h0maj1kr'
+  Created temporary directory: /tmp/pip-modern-metadata-s65wkg8w
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  running dist_info
+  creating /tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info
+  writing /tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info/PKG-INFO
+  writing dependency_links to /tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info/dependency_links.txt
+  writing entry points to /tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info/entry_points.txt
+  writing requirements to /tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info/requires.txt
+  writing top-level names to /tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info/top_level.txt
+  writing manifest file '/tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info/SOURCES.txt'
+  reading manifest file '/tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info/SOURCES.txt'
+  adding license file 'LICENSE'
+  writing manifest file '/tmp/pip-modern-metadata-s65wkg8w/pytest_regressions.egg-info/SOURCES.txt'
+  creating '/tmp/pip-modern-metadata-s65wkg8w/pytest_regressions-3.0.0.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+  Source in ./. has version 3.0.0, which satisfies requirement pytest-regressions==3.0.0 from file://$SRC_DIR
+  Removed pytest-regressions==3.0.0 from file://$SRC_DIR from build tracker '/tmp/pip-build-tracker-h0maj1kr'
+INFO: pip is looking at multiple versions of pytest-regressions to determine which version is compatible with other requirements. This could take a while.
+Will try a different candidate, due to conflict:
+    pytest-regressions 3.0.0 depends on Python >=3.11
+ERROR: Package 'pytest-regressions' requires a different Python: 3.10.22 not in '>=3.11'
+Exception information:
+Traceback (most recent call last):
+  File "$PREFIX/lib/python3.10/site-packages/pip/_internal/resolution/resolvelib/resolver.py", line 103, in resolve
+    result = self._result = resolver.resolve(
+  File "$PREFIX/lib/python3.10/site-packages/pip/_vendor/resolvelib/resolvers/resolution.py", line 601, in resolve
+    state = resolution.resolve(requirements, max_rounds=max_rounds)
+  File "$PREFIX/lib/python3.10/site-packages/pip/_vendor/resolvelib/resolvers/resolution.py", line 542, in resolve
+    raise ResolutionImpossible(self.state.backtrack_causes)
+pip._vendor.resolvelib.resolvers.exceptions.ResolutionImpossible: [RequirementInformation(requirement=RequiresPythonRequirement('>=3.11'), parent=LinkCandidate('file://$SRC_DIR'))]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "$PREFIX/lib/python3.10/site-packages/pip/_internal/cli/base_command.py", line 109, in _run_wrapper
+    status = _inner_run()
+  File "$PREFIX/lib/python3.10/site-packages/pip/_internal/cli/base_command.py", line 102, in _inner_run
+    return self.run(options, args)
+  File "$PREFIX/lib/python3.10/site-packages/pip/_internal/cli/req_command.py", line 106, in wrapper
+    return func(self, options, args)
+  File "$PREFIX/lib/python3.10/site-packages/pip/_internal/commands/install.py", line 478, in run
+    requirement_set = resolver.resolve(
+  File "$PREFIX/lib/python3.10/site-packages/pip/_internal/resolution/resolvelib/resolver.py", line 112, in resolve
+    raise error from e
+pip._internal.exceptions.UnsupportedPythonVersion: Package 'pytest-regressions' requires a different Python: 3.10.22 not in '>=3.11'
+Removed build tracker: '/tmp/pip-build-tracker-h0maj1kr'
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.14/site-packages/conda_build/build.py", line 2583, in build
+    utils.check_call_env(
+    ~~~~~~~~~~~~~~~~~~~~^
+        cmd,
+        ^^^^
+    ...<3 lines>...
+        stats=build_stats,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/conda/lib/python3.14/site-packages/conda_build/utils.py", line 413, in check_call_env
+    return _func_defaulting_env_to_os_environ("call", *popenargs, **kwargs)
+  File "/opt/conda/lib/python3.14/site-packages/conda_build/utils.py", line 389, in _func_defaulting_env_to_os_environ
+    raise subprocess.CalledProcessError(proc.returncode, _args)
+subprocess.CalledProcessError: Command '['/bin/bash', '-o', 'errexit', '/home/conda/feedstock_root/build_artifacts/pytest-regressions_1797335013393/work/conda_build.sh']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/conda/bin/conda-build", line 10, in <module>
+    sys.exit(execute())
+             ~~~~~~~^^
+  File "/opt/conda/lib/python3.14/site-packages/conda_build/cli/main_build.py", line 662, in execute
+    api.build(
+    ~~~~~~~~~^
+        parsed.recipe,
+        ^^^^^^^^^^^^^^
+    ...<7 lines>...
+        cache_dir=parsed.cache_dir,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/conda/lib/python3.14/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/opt/conda/lib/python3.14/site-packages/conda_build/api.py", line 244, in build
+    return build_tree(
+        recipes,
+    ...<7 lines>...
+        variants=variants,
+    )
+  File "/opt/conda/lib/python3.14/site-packages/conda_build/build.py", line 3687, in build_tree
+    packages_from_this = build(
+        metadata,
+    ...<5 lines>...
+        notest=notest,
+    )
+  File "/opt/conda/lib/python3.14/site-packages/conda_build/build.py", line 2591, in build
+    raise BuildScriptException(str(exc), caused_by=exc) from exc
+conda_build.exceptions.BuildScriptException: Command '['/bin/bash', '-o', 'errexit', '/home/conda/feedstock_root/build_artifacts/pytest-regressions_1797335013393/work/conda_build.sh']' returned non-zero exit status 1.
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Run docker build
+##[section]Starting: Checkout conda-forge/pytest-regressions-feedstock@refs/pull/38/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: conda-forge/pytest-regressions-feedstock (GitHub)
+##[section]Finishing: Checkout conda-forge/pytest-regressions-feedstock@refs/pull/38/merge to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: PythonTestResultParser : ExpectingTestResults: transitioned to state ExpectingFailedResults at line 1681
+TestResultLogParser: Waiting for log plugin to finish, pending process 13 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: linux linux_64_

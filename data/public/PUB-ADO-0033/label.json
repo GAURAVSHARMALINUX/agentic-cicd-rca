@@ -1,0 +1,51 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0033",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/pytest-regressions-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "a13c228af820270c43f4ff59b0b381870753463d559eae1bbac4151603f14740",
+  "log_line_count": 1863,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1648470",
+  "commit_sha": "568303bff0958fc84afcc22418f4fad65b564fd3"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "version_conflict",
+ "root_cause": "pytest-regressions now requires Python >=3.11, but the noarch build still runs with Python 3.10, so pip refuses to install it.",
+ "suggested_fix": "Raise python_min in the recipe to 3.11.",
+ "evidence": [
+  {
+   "line_start": 1764,
+   "line_end": 1764,
+   "role": "cause",
+   "text": "ERROR: Package 'pytest-regressions' requires a different Python: 3.10.22 not in '>=3.11'"
+  },
+  {
+   "line_start": 1841,
+   "line_end": 1841,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "CONFIG"
+ ]
+}

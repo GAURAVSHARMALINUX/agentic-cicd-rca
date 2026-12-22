@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0078",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/maui",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "maui-pr-uitests",
+ "build_id": 1741126,
+ "job_name": "Controls (API 30) Border,BoxView,Brush,Button",
+ "failed_step": "Install Android emulator dependencies",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1741126",
+ "commit_sha": "71804e8ebad06ab15a3eb87b7658001f36f1cbb8",
+ "finished_at": "2026-12-20T06:59:27.5552983Z",
+ "agent_os": "linux",
+ "log_sha256": "3f4ed095f16f8a2630c25a95cf96dd9300e5ba39f0be8b15af34bbc84791ed47",
+ "log_line_count": 1164,
+ "issues": [
+  "Bash exited with code '100'.",
+  "RetryHelper encountered task failure, will retry (attempt #: 1 out of 2) after 1000 ms",
+  "Bash exited with code '100'.",
+  "RetryHelper encountered task failure, will retry (attempt #: 2 out of 2) after 4000 ms",
+  "Bash exited with code '100'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9016"
+}

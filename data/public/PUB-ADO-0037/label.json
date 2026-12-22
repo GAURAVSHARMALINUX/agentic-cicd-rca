@@ -1,0 +1,52 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0037",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-java",
+  "job_name": "Analyze",
+  "failed_step": "Build and Run SpotBugs, Checkstyle, and RevApi",
+  "log_sha256": "8614769b12cd8d0daa81cd7d855d34a7b150a3c22ecc828c45cbf21809eaf35c",
+  "log_line_count": 2832,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7196731",
+  "commit_sha": "d33ad5ddbdb0a1528802b057d46e6ea133f2eb2b"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "mirror_unavailable",
+ "root_cause": "Maven cannot read the artifact descriptor for maven-shared-utils from the feed, so SpotBugs fails; the same commit passed on rerun, so the feed was briefly unavailable.",
+ "suggested_fix": "Rerun; if it repeats, check the Azure Artifacts upstream for maven-shared-utils 3.3.4.",
+ "evidence": [
+  {
+   "line_start": 2383,
+   "line_end": 2383,
+   "role": "cause",
+   "text": "[ERROR] \tFailed to read artifact descriptor for org.apache.maven.shared:maven-shared-utils:jar:3.3.4"
+  },
+  {
+   "line_start": 2397,
+   "line_end": 2397,
+   "role": "symptom",
+   "text": "##[error]Build failed."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7196731 (job 'Analyze' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ },
+ "secondary_categories": [
+  "FLAKY"
+ ]
+}

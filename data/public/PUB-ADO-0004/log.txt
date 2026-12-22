@@ -1,0 +1,355 @@
+##[section]Starting: Job
+##[section]Starting: Initialize job
+Agent name: 'azsdk-pool 210'
+Agent machine name: '3a84ceebc00000F'
+Current agent version: '5.282.0'
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]1ES Hosted Pool
+SKU: Standard_D4ads_v5
+Image: ubuntu-24.04
+Image Version: 77.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.88, 172.185.1.163
+Interactive Mode: False
+Request Id: f40b2c93-3537-48a8-84ea-414b0ecaf6d8
+Pool Name: azsdk-pool
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Current image version: '20261129.29.1'
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: 1ESHostedPoolValidation (1.0.33117097)
+Downloading task: PowerShell (2.284.0)
+Downloading task: UseNode (1.284.0)
+Downloading task: npmAuthenticate (0.283.3)
+Downloading task: UsePythonVersion (0.284.1)
+Downloading task: CmdLine (2.283.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: EnableEOLNodeVersionPolicy = true Source: $(AGENT_RESTRICT_EOL_NODE_VERSIONS) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Agent Pool Validation
+==============================================================================
+Task         : 1ES Hosted Pool Validation
+Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+Version      : 1.0.33117097
+Author       : 1ES Resource Management
+Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Agent Pool Validation
+##[section]Starting: Create Run Time Variables
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/4e6a4bed-c181-4654-a4c6-9bdcff82e74e.ps1'
+SpecRepoOwner variable set to: Azure
+SpecRepoName variable set to: azure-rest-api-specs
+SpecRepoDirectory variable set to: /mnt/vss/_work/1/s/azure-rest-api-specs
+SdkRepoOwner variable set to: Azure
+SdkRepoName variable set to: azure-sdk-for-net
+SdkRepoDirectory variable set to: /mnt/vss/_work/1/s/azure-sdk-for-net
+Will use commitish for SDK repo checkout: 'main'
+
+##[section]Finishing: Create Run Time Variables
+Skipping step due to condition evaluation.
+Evaluating: False
+Result: False
+
+##[section]Starting: Sparse checkout repositories
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/18f07c99-2ef0-42d3-88b5-4d02e151e408.ps1'
+Repository Azure/azure-rest-api-specs is being initialized in /mnt/vss/_work/1/s/azure-rest-api-specs
+==> git clone --no-checkout --filter=tree:0 https://github.com/Azure/azure-rest-api-specs .
+Cloning into '.'...
+==> git config gc.auto 0
+==> git sparse-checkout init
+git sparse-checkout add '/*' '!sdk/**/test-recordings/*' '!sdk/**/recordings/*' '!sdk/**/SessionRecords/*' '!sdk/**/session-records/*'
+Set sparse checkout paths to:
+/*
+!/*/
+/eng
+/.config
+/*
+!sdk/**/test-recordings/*
+!sdk/**/recordings/*
+!sdk/**/SessionRecords/*
+!sdk/**/session-records/*
+==> git -c advice.detachedHead=false checkout 7cf7f4709e555712d53eeffc9cf45bfe7a62efb4
+HEAD is now at 7cf7f4709e Merge 7142a51c4a4b8fc7e5a9105f29049b249a9a87b8 into 60c282578590572a6cd7989fbe91f7bb5ef3dbe3
+Repository Azure/azure-sdk-for-net is being initialized in /mnt/vss/_work/1/s/azure-sdk-for-net
+==> git clone --no-checkout --filter=tree:0 https://github.com/Azure/azure-sdk-for-net .
+Cloning into '.'...
+==> git config gc.auto 0
+==> git sparse-checkout init
+git sparse-checkout add '/*' '!sdk/**/test-recordings/*' '!sdk/**/recordings/*' '!sdk/**/SessionRecords/*' '!sdk/**/session-records/*'
+Set sparse checkout paths to:
+/*
+!/*/
+/eng
+/.config
+/*
+!sdk/**/test-recordings/*
+!sdk/**/recordings/*
+!sdk/**/SessionRecords/*
+!sdk/**/session-records/*
+==> git -c advice.detachedHead=false checkout main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+##[section]Finishing: Sparse checkout repositories
+##[section]Starting: Install Node.js
+==============================================================================
+Task         : Use Node.js ecosystem
+Description  : Set up a Node.js environment and add it to the PATH, additionally providing proxy support
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: node 24.22.3 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/node/24.22.3/x64/bin
+##[section]Finishing: Install Node.js
+##[section]Starting: Create .npmrc
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/2a642a85-7be9-4760-95e8-1cabc5bfa5c5.ps1'
+Creating .npmrc file /mnt/vss/_work/_temp/gen-sdk/.npmrc for registry https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
+Creating folder /mnt/vss/_work/_temp/gen-sdk
+
+##[section]Finishing: Create .npmrc
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Adding authentication to the .npmrc file at /mnt/vss/_work/_temp/gen-sdk/.npmrc
+Adding credentials for a local registry
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: UsePythonVersion
+==============================================================================
+Task         : Use Python version
+Description  : Use the specified version of Python from the tool cache, optionally adding it to the PATH
+Version      : 0.284.1
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/tool/use-python-version
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Found tool in cache: Python 3.13.18 x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/Python/3.13.18/x64
+Prepending PATH environment variable with directory: /opt/hostedtoolcache/Python/3.13.18/x64/bin
+##[section]Finishing: UsePythonVersion
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), contains(variables['SdkRepoName'], 'rust'))
+Expanded: and(True, contains('azure-sdk-for-net', 'rust'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), not(contains(variables['SdkRepoName'], 'rust')), ne(variables['Build.Reason'], 'PullRequest'))
+Expanded: and(True, not(contains('azure-sdk-for-net', 'rust')), ne('PullRequest', 'PullRequest'))
+Result: False
+
+##[section]Starting: Generate SDK
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/bash --noprofile --norc /mnt/vss/_work/_temp/bd208cd5-075d-4eb9-91a1-dc88c9f50955.sh
+Configurations:  spec PR: https://github.com/Azure/azure-rest-api-specs/pull/49187 and CommitSHA: '7142a51c4a4b8fc7e5a9105f29049b249a9a87b8' in SpecRepo: 'https://github.com/Azure/azure-rest-api-specs'
+##[group]Run pnpm install
+
+> install-pnpm
+> node ./eng/scripts/install-pnpm.mts
+
+Running: npm install -g pnpm@12.6.0
+
+added 2 packages in 7s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   pnpm@12.6.0 (preinstall: node install.js; postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=pnpm` to allow these scripts once, or `npm config set allow-scripts=pnpm --location=user` to allow them for all global installs.
+Installed pnpm@12.6.0. Next: run `pnpm install` from the repo root.
+Scope: all 25 workspace projects
+Error: ERR_PNPM_LOCKFILE_CONFIG_MISMATCH
+
+  × installing dependencies
+  ╰─▶ Cannot proceed with the frozen installation. The current "overrides"
+      configuration doesn't match the value found in the lockfile
+  help: Update your lockfile using "pnpm install --no-frozen-lockfile"
+
+
+##[error]Bash exited with code '1'.
+##[section]Finishing: Generate SDK
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(succeededOrFailed(), ne(variables['SpecGenSdkArtifactName'], '')))
+Expanded: and(False, and(succeededOrFailed(), ne(variables['SpecGenSdkArtifactName'], '')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(failed(), and(succeededOrFailed(), ne(variables['SpecGenSdkArtifactName'], '')))
+Expanded: and(True, and(True, ne(Null, '')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), and(succeededOrFailed(), ne(variables['StagedArtifactsFolder'], '')))
+Expanded: and(False, and(succeededOrFailed(), ne(variables['StagedArtifactsFolder'], '')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(failed(), and(succeededOrFailed(), ne(variables['StagedArtifactsFolder'], '')))
+Expanded: and(True, and(True, ne(Null, '')))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['HasAPIViewArtifact'], 'true'))
+Expanded: and(False, eq(variables['HasAPIViewArtifact'], 'true'))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), succeededOrFailed())
+Expanded: and(False, succeededOrFailed())
+Result: False
+
+##[section]Starting: Publish failed spec-gen-sdk-logs Artifacts
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: spec-gen-sdk-logs-FailedAttempt1
+##[error]Path does not exist: /mnt/vss/_work/1/s/out/logs
+##[section]Finishing: Publish failed spec-gen-sdk-logs Artifacts
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Authenticate .npmrc
+==============================================================================
+Task         : npm authenticate (for task runners)
+Description  : Don't use this task if you're also using the npm task. Provides npm credentials to an .npmrc file in your repository for the scope of the build. This enables npm task runners like gulp and Grunt to authenticate with private registries.
+Version      : 0.283.3
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/package/npm-authenticate
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Reverted changes made to /mnt/vss/_work/_temp/gen-sdk/.npmrc.
+##[section]Finishing: Authenticate .npmrc
+##[section]Starting: Checkout
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 1 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Job

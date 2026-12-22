@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0089",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/Scaffolding",
+  "job_name": "Linux release_configuration",
+  "failed_step": "Build",
+  "log_sha256": "2d2cbedc47fd983eb659d9c49235e67b1aa65f7c3641ec55a7e67848a7dcfeb7",
+  "log_line_count": 1008,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1742475",
+  "commit_sha": "206dc0113a6ccbb060921cbf3f98603de8e2a422"
+ },
+ "category": "CODE",
+ "subcategory": "compile_error",
+ "root_cause": "The project ends up with two FrameworkReference items for the same framework, so the SDK raises NETSDK1087 and the build fails.",
+ "suggested_fix": "Remove the duplicate FrameworkReference from the project or the imported props.",
+ "evidence": [
+  {
+   "line_start": 907,
+   "line_end": 907,
+   "role": "cause",
+   "text": "/mnt/vss/_work/1/s/.dotnet/sdk/11.0.100-rc.3.26522.148/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets(95,5): error NETSDK1087: Multiple FrameworkReference items for 'Microsoft.AspNetCore.App' were included in the project. [/mnt/vss/_work/1/s/test/Scaffolding/VS.Web.CG.Mvc.Test/VS.Web.CG.Mvc.Tests.csproj::TargetFramework=net11.0]"
+  },
+  {
+   "line_start": 910,
+   "line_end": 910,
+   "role": "symptom",
+   "text": "Build FAILED."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

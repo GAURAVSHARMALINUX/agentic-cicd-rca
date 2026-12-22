@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0024",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/aspnetcore",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "aspnetcore-components-e2e",
+ "build_id": 1727445,
+ "job_name": "Test: Blazor E2E tests on Linux (CoreCLR)",
+ "failed_step": "Run E2E tests (CoreCLR)",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1727445",
+ "commit_sha": "fec8c59e6868974fcbf8d9fb04257aff4884275b",
+ "finished_at": "2026-12-14T12:16:15.2293413Z",
+ "agent_os": "linux",
+ "log_sha256": "1563a6159e4c14218f7f1ba197476b44a4cfbac1afaacf3b1925d6a22f26bae6",
+ "log_line_count": 2446,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9102"
+}

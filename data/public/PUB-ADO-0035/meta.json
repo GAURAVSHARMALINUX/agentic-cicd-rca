@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0035",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/astropy-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "astropy-feedstock",
+ "build_id": 1640338,
+ "job_name": "linux linux_64_python3.11.____cpython",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1640338",
+ "commit_sha": "7a113eb467c99220bcf877bfb01e0ce347fa286b",
+ "finished_at": "2026-12-04T15:45:54.7935009Z",
+ "agent_os": "linux",
+ "log_sha256": "91caa7ae8076469dc6a91fd415b20ba70b3f51c8f6bd852cc09594bea9fe947c",
+ "log_line_count": 9424,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0078"
+}

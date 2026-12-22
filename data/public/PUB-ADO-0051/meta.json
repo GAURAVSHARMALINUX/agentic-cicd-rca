@@ -1,0 +1,25 @@
+{
+ "run_id": "PUB-ADO-0051",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/schist-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "schist-feedstock",
+ "build_id": 1645150,
+ "job_name": "linux linux_64_",
+ "failed_step": "Checkout conda-forge/schist-feedstock@refs/pull/43/merge to s",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1645150",
+ "commit_sha": "cae311f44d37c3b26f3be4019069fa87336a20e2",
+ "finished_at": "2026-12-11T08:12:11.9521752Z",
+ "agent_os": "linux",
+ "log_sha256": "983900bc4464bc0c0f27b0086f22a5484e02fc6393bb83bd1b66405e726172da",
+ "log_line_count": 159,
+ "issues": [
+  "Git fetch failed with exit code 128, back off 9.097 seconds before retry.",
+  "Git fetch failed with exit code 128, back off 8.265 seconds before retry.",
+  "Git fetch failed with exit code: 128"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0055"
+}

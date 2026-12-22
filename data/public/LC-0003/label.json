@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "LC-0003",
+ "source": "logchunks",
+ "run": {
+  "project": "LightTable/LightTable",
+  "job_name": "travis-ci job",
+  "failed_step": "(unknown)",
+  "log_sha256": "bc0fff9fee38ff4a9479e08d7841cda15cccec6aeb2c055324c62eff45aaa014",
+  "log_line_count": 553,
+  "agent_os": "linux",
+  "run_url": "https://zenodo.org/records/3632351"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "The CI config runs install-jdk.sh, but the script in the repo is not executable, so the step fails with Permission denied.",
+ "suggested_fix": "Run it via 'bash install-jdk.sh' or commit it with the executable bit (git update-index --chmod=+x).",
+ "evidence": [
+  {
+   "line_start": 542,
+   "line_end": 542,
+   "role": "cause",
+   "text": "/home/travis/.travis/functions: line 104: /home/travis/build/LightTable/LightTable/install-jdk.sh: Permission denied"
+  },
+  {
+   "line_start": 553,
+   "line_end": 553,
+   "role": "symptom",
+   "text": "Done. Your build exited with 1."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement",
+  "reference": "LogChunks chunk for build 557187552"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

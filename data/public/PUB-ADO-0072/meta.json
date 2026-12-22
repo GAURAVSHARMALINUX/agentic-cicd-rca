@@ -1,0 +1,25 @@
+{
+ "run_id": "PUB-ADO-0072",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "NuGet/NuGet.Client",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "NuGet.Client CI",
+ "build_id": 1739502,
+ "job_name": "Source Build",
+ "failed_step": "Checkout NuGet/NuGet.Client@darc-release/7.9.x-fdc7b3a4-87f9-4577-85ea-7b63207ea3b5 to s",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739502",
+ "commit_sha": "784fb94e17f422f3856a377cfb7863c74e66b736",
+ "finished_at": "2026-12-18T23:27:00.9948985Z",
+ "agent_os": "linux",
+ "log_sha256": "9ce4b5a4fef2c52e155919d5933d52fca4f9da02b7e18cd05a2bb05217307f75",
+ "log_line_count": 154,
+ "issues": [
+  "Git fetch failed with exit code 128, back off 1.949 seconds before retry.",
+  "Git fetch failed with exit code 128, back off 4.988 seconds before retry.",
+  "Git fetch failed with exit code: 128"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9001"
+}

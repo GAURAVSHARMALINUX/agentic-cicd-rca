@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0075",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-sdk-for-python",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "python - codeowners-linter - ci",
+ "build_id": 7207232,
+ "job_name": "Run",
+ "failed_step": "Lint CODEOWNERS and filter using baseline",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7207232",
+ "commit_sha": "e89daffef46805b93087e8b0ebf5d8406da83304",
+ "finished_at": "2026-12-21T15:06:15.8075329Z",
+ "agent_os": "linux",
+ "log_sha256": "ae6722bcc0df2f3caac4f79ab163c1f4e2c85a53a463e40be6973cf689e2aa9e",
+ "log_line_count": 9288,
+ "issues": [
+  "There are linter errors. Please visit https://aka.ms/azsdk/codeownersLinterErrors for guidance on how to handle them.",
+  ".github/CODEOWNERS(53,1): error : Error(s) on line 53\r\nSource Line: /sdk/ai/azure-ai-projects/    @dargilco @glharper @howieleung @kingernupur @nick863 @trangevi @bobogogo1990 @Azure/ai-foundry-devex\r\n  -bobogogo1990 is an invalid user. Ensure the user exists, is public member of Azure and has write",
+  ".github/CODEOWNERS(73,1): error : Error(s) on line 73\r\nSource Line: /sdk/batch/    @cRui861 @dpwatrous @jingjlii @JJJessieWang @wanghoppe @wiboris @lilinvictorms @iwang2 @xingwu1\r\n  -JJJessieWang is an invalid user. Ensure the user exists, is public member of Azure and has write permissions.",
+  ".github/CODEOWNERS(134,1): error : Error(s) on line 134\r\nSource Line: /sdk/communication/**/_shared/    @AikoBB @Azure/acs-identity-sdk @maximrytych-ms @mjafferi-msft\r\n  -maximrytych-ms is an invalid user. Ensure the user exists, is public member of Azure and has write permissions.",
+  ".github/CODEOWNERS(138,1): error : Error(s) on line 138\r\nSource Line: /sdk/communication/azure-communication-email/    @yogeshmo\r\n  -yogeshmo is an invalid user. Ensure the user exists, is public member of Azure and has write permissions."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0001"
+}

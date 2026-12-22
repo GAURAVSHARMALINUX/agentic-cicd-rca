@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0073",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/maui",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "maui-pr-devicetests",
+ "build_id": 1740264,
+ "job_name": "Android API 33 blazorwebview coreclr",
+ "failed_step": "Install Android emulator dependencies",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1740264",
+ "commit_sha": "b302ce5b33aa8a86deed31947f763dd546181793",
+ "finished_at": "2026-12-19T11:58:56.5126367Z",
+ "agent_os": "linux",
+ "log_sha256": "966a5203e416ef8e7060f73b32f6387c4c56d367f8f8522a4dbc85efc57aa1f4",
+ "log_line_count": 1590,
+ "issues": [
+  "Bash exited with code '100'.",
+  "RetryHelper encountered task failure, will retry (attempt #: 1 out of 2) after 1000 ms",
+  "Bash exited with code '100'.",
+  "RetryHelper encountered task failure, will retry (attempt #: 2 out of 2) after 4000 ms",
+  "Bash exited with code '100'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9017"
+}

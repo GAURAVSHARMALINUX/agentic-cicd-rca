@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0007",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-rest-api-specs",
+  "job_name": "Job",
+  "failed_step": "Generate SDK",
+  "log_sha256": "012d1617cfbb4ff99a2e07a5214ba5f4e0f591ccdae8e4e1c98aeb557f6df942",
+  "log_line_count": 18163,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7200579",
+  "commit_sha": "033f5f78bdc9c7c70f7c9d968c9534668c7bd879"
+ },
+ "category": "CREDENTIALS",
+ "subcategory": "token_expired",
+ "root_cause": "SDK generation for JS fails after the tooling reports 'Invalid or unauthorized token' and a ChainedTokenCredential authentication failure, so no SDK output is produced.",
+ "suggested_fix": "Renew the credential / federated service connection used by the SDK validation pipeline.",
+ "evidence": [
+  {
+   "line_start": 778,
+   "line_end": 778,
+   "role": "cause",
+   "text": "08:35:06.784 \u001b[4m\u001b[33mcmderr\u001b[39m\u001b[24m \t[automation_init.sh]  WARNING  failed to contact remote cache: unable to parse 'Invalid or unauthorized token.' as JSON: expected value at line 1 column 1"
+  },
+  {
+   "line_start": 4615,
+   "line_end": 4615,
+   "role": "context",
+   "text": "11:48:33.457 \u001b[4m\u001b[32mcmdout\u001b[39m\u001b[24m \t[automation_generate.sh] \u001b[22m\u001b[39mFailed to delete resource group testsmrg-js-sched: ChainedTokenCredential authentication failed."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

@@ -1,0 +1,2212 @@
+##[section]Starting: Test: Blazor E2E tests on Linux (client and WebAssembly)
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 270'
+Agent machine name: 'e1621931c000000'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.3
+Interactive Mode: True
+Request Id: bad81219-0f30-48a6-82d3-66dab51b6e1e
+Pool Name: NetCore-Public
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33023597
+Network Isolation Policy: None
+##[endgroup]
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: CmdLine (2.283.0)
+Downloading task: UseNode (1.284.0)
+Downloading task: Cache (2.282.1)
+Downloading task: PublishTestResults (2.283.0)
+Downloading task: PublishBuildArtifacts (1.283.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621210.2)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Initialize containers
+DockerActionRetries variable value: True
+##[command]/bin/docker version --format '{{.Server.APIVersion}}'
+'1.44'
+Docker daemon API version: '1.44'
+##[command]/bin/docker version --format '{{.Client.APIVersion}}'
+'1.44'
+Docker client API version: '1.44'
+##[command]/bin/docker ps --all --quiet --no-trunc --filter "label=4984f8"
+##[command]/bin/docker network prune --force --filter "label=4984f8"
+Pulling container image: mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-build-aot-test-chrome-amd64
+DockerActionRetries variable value: True
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-build-aot-test-chrome-amd64
+azurelinux-4.0-net12.0-build-aot-test-chrome-amd64: Pulling from dotnet-buildtools/prereqs
+079e61b19e65: Pulling fs layer
+1a4e501fd5a4: Pulling fs layer
+e63f5283ffe8: Pulling fs layer
+101676235dd7: Pulling fs layer
+8f125ea510cf: Pulling fs layer
+38d3cf392e29: Pulling fs layer
+87920de86a46: Pulling fs layer
+101676235dd7: Waiting
+8f125ea510cf: Waiting
+38d3cf392e29: Waiting
+87920de86a46: Waiting
+079e61b19e65: Verifying Checksum
+079e61b19e65: Download complete
+101676235dd7: Verifying Checksum
+101676235dd7: Download complete
+8f125ea510cf: Verifying Checksum
+8f125ea510cf: Download complete
+e63f5283ffe8: Verifying Checksum
+e63f5283ffe8: Download complete
+38d3cf392e29: Verifying Checksum
+38d3cf392e29: Download complete
+1a4e501fd5a4: Verifying Checksum
+1a4e501fd5a4: Download complete
+079e61b19e65: Pull complete
+87920de86a46: Verifying Checksum
+87920de86a46: Download complete
+1a4e501fd5a4: Pull complete
+e63f5283ffe8: Pull complete
+101676235dd7: Pull complete
+8f125ea510cf: Pull complete
+38d3cf392e29: Pull complete
+87920de86a46: Pull complete
+Digest: sha256:318007358e26830de4e71adc2c1300886053871af5562166eade5280032d24af
+Status: Downloaded newer image for mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-build-aot-test-chrome-amd64
+mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-build-aot-test-chrome-amd64
+Final exit code for Docker pull: 0
+##[command]/bin/docker info -f "{{range .Plugins.Network}}{{println .}}{{end}}"
+bridge
+host
+ipvlan
+macvlan
+null
+overlay
+##[command]/bin/docker network create --label 4984f8 vsts_network_608836a273db4776a4a115fc872c77a1
+c868068c7ee7abfc65c759b92e918cf82c2e114146f7c109ac33889a2689b4dd
+##[command]/bin/docker inspect --format="{{index .Config.Labels \"com.azure.dev.pipelines.agent.handler.node.path\"}}" mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-build-aot-test-chrome-amd64
+Creating Docker container...
+##[command]/bin/docker create --name 016df76ab6364c4f80cebbd5fa1ffe65_mcrmicrosoftcomdotnetbuildtoolsprereqsazurelinux40net120buildaottestchromeamd64_3d2237 --label 4984f8 --network vsts_network_608836a273db4776a4a115fc872c77a1  -v "/mnt/vss/_work/1":"/__w/1" -v "/mnt/vss/_work/_temp":"/__w/_temp" -v "/mnt/vss/_work/_tasks":"/__w/_tasks" -v "/mnt/vss/_work/_tool":"/__t" -v "/usr/local/vss-agent/5.282.0/externals":"/__a/externals":ro -v "/mnt/vss/_work/.taskkey":"/__w/.taskkey" mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-4.0-net12.0-build-aot-test-chrome-amd64 bash -c "sleep infinity"
+e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a
+Starting Docker container...
+DockerActionRetries variable value: True
+##[command]/bin/docker start e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a
+e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a
+Final exit code for Docker start: 0
+Container started successfully
+##[command]/bin/docker ps --all --filter id=e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a Up Less than a second
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a bash -c "/__a/externals/node24/bin/node --version"
+[Container] Selected Node version: Node24 (Strategy: Node24Strategy)
+Container node selection: Node24 - Node24 available in container via UseNode24ToStartContainer knob
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a sh -c "command -v bash"
+##[command]whoami 
+cloudtest
+##[command]id -u cloudtest
+2001
+##[command]id -g cloudtest
+2001
+##[command]id -gn cloudtest
+cloudtest
+Try to create a user with UID '2001' inside the container.
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a bash -c "getent passwd 2001 | cut -d: -f1 "
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a bash -c "if [[ -e '/etc/alpine-release' ]]; then echo 'Alpine-based image detected.'; fi"
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a useradd -m -u 2001 cloudtest_azpcontainer
+Grant user 'cloudtest_azpcontainer' SUDO privilege and allow it run any command without authentication.
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a groupadd azure_pipelines_sudo
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a usermod -a -G azure_pipelines_sudo cloudtest_azpcontainer
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a su -c "echo '%azure_pipelines_sudo ALL=(ALL:ALL) NOPASSWD:ALL' >> /etc/sudoers"
+##[command]/bin/docker exec  e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a bash -c "/__a/externals/node24/bin/node -v"
+Container startup completed successfully
+##[section]Finishing: Initialize containers
+##[section]Starting: Checkout dotnet/aspnetcore@refs/pull/70953/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: dotnet/aspnetcore (GitHub)
+##[command]git version
+git version 2.45.4
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+##[command]git remote add origin https://github.com/dotnet/aspnetcore
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/dotnet/aspnetcore.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +4c7e83f8f13eea627ce0b2148877adbf3b5892df:refs/remotes/origin/4c7e83f8f13eea627ce0b2148877adbf3b5892df
+remote: Enumerating objects: 19568, done.        
+remote: Counting objects:   0% (1/19568)        
+remote: Counting objects:   1% (196/19568)        
+remote: Counting objects:   2% (392/19568)        
+remote: Counting objects:   3% (588/19568)        
+remote: Counting objects:   4% (783/19568)        
+remote: Counting objects:   5% (979/19568)        
+remote: Counting objects:   6% (1175/19568)        
+remote: Counting objects:   7% (1370/19568)        
+remote: Counting objects:   8% (1566/19568)        
+remote: Counting objects:   9% (1762/19568)        
+remote: Counting objects:  10% (1957/19568)        
+remote: Counting objects:  11% (2153/19568)        
+remote: Counting objects:  12% (2349/19568)        
+remote: Counting objects:  13% (2544/19568)        
+remote: Counting objects:  14% (2740/19568)        
+remote: Counting objects:  15% (2936/19568)        
+remote: Counting objects:  16% (3131/19568)        
+remote: Counting objects:  17% (3327/19568)        
+remote: Counting objects:  18% (3523/19568)        
+remote: Counting objects:  19% (3718/19568)        
+remote: Counting objects:  20% (3914/19568)        
+remote: Counting objects:  21% (4110/19568)        
+remote: Counting objects:  22% (4305/19568)        
+remote: Counting objects:  23% (4501/19568)        
+remote: Counting objects:  24% (4697/19568)        
+remote: Counting objects:  25% (4892/19568)        
+remote: Counting objects:  26% (5088/19568)        
+remote: Counting objects:  27% (5284/19568)        
+remote: Counting objects:  28% (5480/19568)        
+remote: Counting objects:  29% (5675/19568)        
+remote: Counting objects:  30% (5871/19568)        
+remote: Counting objects:  31% (6067/19568)        
+remote: Counting objects:  32% (6262/19568)        
+remote: Counting objects:  33% (6458/19568)        
+remote: Counting objects:  34% (6654/19568)        
+remote: Counting objects:  35% (6849/19568)        
+remote: Counting objects:  36% (7045/19568)        
+remote: Counting objects:  37% (7241/19568)        
+remote: Counting objects:  38% (7436/19568)        
+remote: Counting objects:  39% (7632/19568)        
+remote: Counting objects:  40% (7828/19568)        
+remote: Counting objects:  41% (8023/19568)        
+remote: Counting objects:  42% (8219/19568)        
+remote: Counting objects:  43% (8415/19568)        
+remote: Counting objects:  44% (8610/19568)        
+remote: Counting objects:  45% (8806/19568)        
+remote: Counting objects:  46% (9002/19568)        
+remote: Counting objects:  47% (9197/19568)        
+remote: Counting objects:  48% (9393/19568)        
+remote: Counting objects:  49% (9589/19568)        
+remote: Counting objects:  50% (9784/19568)        
+remote: Counting objects:  51% (9980/19568)        
+remote: Counting objects:  52% (10176/19568)        
+remote: Counting objects:  53% (10372/19568)        
+remote: Counting objects:  54% (10567/19568)        
+remote: Counting objects:  55% (10763/19568)        
+remote: Counting objects:  56% (10959/19568)        
+remote: Counting objects:  57% (11154/19568)        
+remote: Counting objects:  58% (11350/19568)        
+remote: Counting objects:  59% (11546/19568)        
+remote: Counting objects:  60% (11741/19568)        
+remote: Counting objects:  61% (11937/19568)        
+remote: Counting objects:  62% (12133/19568)        
+remote: Counting objects:  63% (12328/19568)        
+remote: Counting objects:  64% (12524/19568)        
+remote: Counting objects:  65% (12720/19568)        
+remote: Counting objects:  66% (12915/19568)        
+remote: Counting objects:  67% (13111/19568)        
+remote: Counting objects:  68% (13307/19568)        
+remote: Counting objects:  69% (13502/19568)        
+remote: Counting objects:  70% (13698/19568)        
+remote: Counting objects:  71% (13894/19568)        
+remote: Counting objects:  72% (14089/19568)        
+remote: Counting objects:  73% (14285/19568)        
+remote: Counting objects:  74% (14481/19568)        
+remote: Counting objects:  75% (14676/19568)        
+remote: Counting objects:  76% (14872/19568)        
+remote: Counting objects:  77% (15068/19568)        
+remote: Counting objects:  78% (15264/19568)        
+remote: Counting objects:  79% (15459/19568)        
+remote: Counting objects:  80% (15655/19568)        
+remote: Counting objects:  81% (15851/19568)        
+remote: Counting objects:  82% (16046/19568)        
+remote: Counting objects:  83% (16242/19568)        
+remote: Counting objects:  84% (16438/19568)        
+remote: Counting objects:  85% (16633/19568)        
+remote: Counting objects:  86% (16829/19568)        
+remote: Counting objects:  87% (17025/19568)        
+remote: Counting objects:  88% (17220/19568)        
+remote: Counting objects:  89% (17416/19568)        
+remote: Counting objects:  90% (17612/19568)        
+remote: Counting objects:  91% (17807/19568)        
+remote: Counting objects:  92% (18003/19568)        
+remote: Counting objects:  93% (18199/19568)        
+remote: Counting objects:  94% (18394/19568)        
+remote: Counting objects:  95% (18590/19568)        
+remote: Counting objects:  96% (18786/19568)        
+remote: Counting objects:  97% (18981/19568)        
+remote: Counting objects:  98% (19177/19568)        
+remote: Counting objects:  99% (19373/19568)        
+remote: Counting objects: 100% (19568/19568)        
+remote: Counting objects: 100% (19568/19568), done.        
+remote: Compressing objects:   0% (1/14823)        
+remote: Compressing objects:   1% (149/14823)        
+remote: Compressing objects:   2% (297/14823)        
+remote: Compressing objects:   3% (445/14823)        
+remote: Compressing objects:   4% (593/14823)        
+remote: Compressing objects:   5% (742/14823)        
+remote: Compressing objects:   6% (890/14823)        
+remote: Compressing objects:   7% (1038/14823)        
+remote: Compressing objects:   8% (1186/14823)        
+remote: Compressing objects:   9% (1335/14823)        
+remote: Compressing objects:  10% (1483/14823)        
+remote: Compressing objects:  11% (1631/14823)        
+remote: Compressing objects:  12% (1779/14823)        
+remote: Compressing objects:  13% (1927/14823)        
+remote: Compressing objects:  14% (2076/14823)        
+remote: Compressing objects:  15% (2224/14823)        
+remote: Compressing objects:  16% (2372/14823)        
+remote: Compressing objects:  17% (2520/14823)        
+remote: Compressing objects:  18% (2669/14823)        
+remote: Compressing objects:  19% (2817/14823)        
+remote: Compressing objects:  20% (2965/14823)        
+remote: Compressing objects:  21% (3113/14823)        
+remote: Compressing objects:  22% (3262/14823)        
+remote: Compressing objects:  23% (3410/14823)        
+remote: Compressing objects:  24% (3558/14823)        
+remote: Compressing objects:  25% (3706/14823)        
+remote: Compressing objects:  26% (3854/14823)        
+remote: Compressing objects:  27% (4003/14823)        
+remote: Compressing objects:  27% (4143/14823)        
+remote: Compressing objects:  28% (4151/14823)        
+remote: Compressing objects:  29% (4299/14823)        
+remote: Compressing objects:  30% (4447/14823)        
+remote: Compressing objects:  31% (4596/14823)        
+remote: Compressing objects:  32% (4744/14823)        
+remote: Compressing objects:  33% (4892/14823)        
+remote: Compressing objects:  34% (5040/14823)        
+remote: Compressing objects:  35% (5189/14823)        
+remote: Compressing objects:  36% (5337/14823)        
+remote: Compressing objects:  37% (5485/14823)        
+remote: Compressing objects:  38% (5633/14823)        
+remote: Compressing objects:  39% (5781/14823)        
+remote: Compressing objects:  40% (5930/14823)        
+remote: Compressing objects:  41% (6078/14823)        
+remote: Compressing objects:  42% (6226/14823)        
+remote: Compressing objects:  43% (6374/14823)        
+remote: Compressing objects:  44% (6523/14823)        
+remote: Compressing objects:  45% (6671/14823)        
+remote: Compressing objects:  46% (6819/14823)        
+remote: Compressing objects:  47% (6967/14823)        
+remote: Compressing objects:  48% (7116/14823)        
+remote: Compressing objects:  49% (7264/14823)        
+remote: Compressing objects:  50% (7412/14823)        
+remote: Compressing objects:  51% (7560/14823)        
+remote: Compressing objects:  52% (7708/14823)        
+remote: Compressing objects:  53% (7857/14823)        
+remote: Compressing objects:  54% (8005/14823)        
+remote: Compressing objects:  55% (8153/14823)        
+remote: Compressing objects:  56% (8301/14823)        
+remote: Compressing objects:  57% (8450/14823)        
+remote: Compressing objects:  58% (8598/14823)        
+remote: Compressing objects:  59% (8746/14823)        
+remote: Compressing objects:  60% (8894/14823)        
+remote: Compressing objects:  61% (9043/14823)        
+remote: Compressing objects:  62% (9191/14823)        
+remote: Compressing objects:  62% (9228/14823)        
+remote: Compressing objects:  63% (9339/14823)        
+remote: Compressing objects:  64% (9487/14823)        
+remote: Compressing objects:  65% (9635/14823)        
+remote: Compressing objects:  66% (9784/14823)        
+remote: Compressing objects:  67% (9932/14823)        
+remote: Compressing objects:  68% (10080/14823)        
+remote: Compressing objects:  69% (10228/14823)        
+remote: Compressing objects:  70% (10377/14823)        
+remote: Compressing objects:  71% (10525/14823)        
+remote: Compressing objects:  72% (10673/14823)        
+remote: Compressing objects:  73% (10821/14823)        
+remote: Compressing objects:  74% (10970/14823)        
+remote: Compressing objects:  75% (11118/14823)        
+remote: Compressing objects:  76% (11266/14823)        
+remote: Compressing objects:  77% (11414/14823)        
+remote: Compressing objects:  78% (11562/14823)        
+remote: Compressing objects:  79% (11711/14823)        
+remote: Compressing objects:  80% (11859/14823)        
+remote: Compressing objects:  81% (12007/14823)        
+remote: Compressing objects:  82% (12155/14823)        
+remote: Compressing objects:  83% (12304/14823)        
+remote: Compressing objects:  84% (12452/14823)        
+remote: Compressing objects:  85% (12600/14823)        
+remote: Compressing objects:  86% (12748/14823)        
+remote: Compressing objects:  87% (12897/14823)        
+remote: Compressing objects:  88% (13045/14823)        
+remote: Compressing objects:  89% (13193/14823)        
+remote: Compressing objects:  90% (13341/14823)        
+remote: Compressing objects:  91% (13489/14823)        
+remote: Compressing objects:  92% (13638/14823)        
+remote: Compressing objects:  93% (13786/14823)        
+remote: Compressing objects:  94% (13934/14823)        
+remote: Compressing objects:  95% (14082/14823)        
+remote: Compressing objects:  96% (14231/14823)        
+remote: Compressing objects:  97% (14379/14823)        
+remote: Compressing objects:  98% (14527/14823)        
+remote: Compressing objects:  99% (14675/14823)        
+remote: Compressing objects: 100% (14823/14823)        
+remote: Compressing objects: 100% (14823/14823), done.        
+Receiving objects:   0% (1/19568)
+Receiving objects:   1% (196/19568)
+Receiving objects:   2% (392/19568)
+Receiving objects:   3% (588/19568)
+Receiving objects:   4% (783/19568)
+Receiving objects:   5% (979/19568)
+Receiving objects:   6% (1175/19568)
+Receiving objects:   7% (1370/19568)
+Receiving objects:   8% (1566/19568)
+Receiving objects:   9% (1762/19568)
+Receiving objects:  10% (1957/19568)
+Receiving objects:  11% (2153/19568)
+Receiving objects:  12% (2349/19568)
+Receiving objects:  13% (2544/19568)
+Receiving objects:  14% (2740/19568)
+Receiving objects:  15% (2936/19568)
+Receiving objects:  16% (3131/19568)
+Receiving objects:  17% (3327/19568)
+Receiving objects:  18% (3523/19568)
+Receiving objects:  19% (3718/19568)
+Receiving objects:  20% (3914/19568)
+Receiving objects:  21% (4110/19568)
+Receiving objects:  22% (4305/19568)
+Receiving objects:  23% (4501/19568)
+Receiving objects:  24% (4697/19568)
+Receiving objects:  25% (4892/19568)
+Receiving objects:  26% (5088/19568)
+Receiving objects:  27% (5284/19568)
+Receiving objects:  28% (5480/19568)
+Receiving objects:  29% (5675/19568)
+Receiving objects:  30% (5871/19568)
+Receiving objects:  31% (6067/19568)
+Receiving objects:  32% (6262/19568)
+Receiving objects:  33% (6458/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  34% (6654/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  35% (6849/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  36% (7045/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  37% (7241/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  38% (7436/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  39% (7632/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  40% (7828/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  41% (8023/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  42% (8219/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  43% (8415/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  44% (8610/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  45% (8806/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  46% (9002/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  47% (9197/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  48% (9393/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  49% (9589/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  50% (9784/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  51% (9980/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  52% (10176/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  53% (10372/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  54% (10567/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  55% (10763/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  56% (10959/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  57% (11154/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  58% (11350/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  59% (11546/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  60% (11741/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  60% (11828/19568), 7.39 MiB | 14.71 MiB/s
+Receiving objects:  61% (11937/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  62% (12133/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  63% (12328/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  64% (12524/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  65% (12720/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  66% (12915/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  67% (13111/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  68% (13307/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  69% (13502/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  70% (13698/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  71% (13894/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  72% (14089/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  73% (14285/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  74% (14481/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  75% (14676/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  76% (14872/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  77% (15068/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  78% (15264/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  79% (15459/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  80% (15655/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  81% (15851/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  82% (16046/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  83% (16242/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  84% (16438/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  85% (16633/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  86% (16829/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  87% (17025/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  88% (17220/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  89% (17416/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  90% (17612/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  91% (17807/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  92% (18003/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  93% (18199/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  94% (18394/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  95% (18590/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  96% (18786/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  97% (18981/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  98% (19177/19568), 13.68 MiB | 13.65 MiB/s
+Receiving objects:  99% (19373/19568), 13.68 MiB | 13.65 MiB/s
+remote: Total 19568 (delta 5484), reused 10184 (delta 3880), pack-reused 0 (from 0)        
+Receiving objects: 100% (19568/19568), 19.74 MiB | 13.14 MiB/s
+Receiving objects: 100% (19568/19568), 19.82 MiB | 12.82 MiB/s, done.
+Resolving deltas:   0% (0/5484)
+Resolving deltas:   1% (55/5484)
+Resolving deltas:   2% (110/5484)
+Resolving deltas:   3% (165/5484)
+Resolving deltas:   4% (220/5484)
+Resolving deltas:   5% (275/5484)
+Resolving deltas:   6% (330/5484)
+Resolving deltas:   7% (384/5484)
+Resolving deltas:   8% (439/5484)
+Resolving deltas:   9% (494/5484)
+Resolving deltas:  10% (549/5484)
+Resolving deltas:  11% (604/5484)
+Resolving deltas:  12% (659/5484)
+Resolving deltas:  13% (713/5484)
+Resolving deltas:  14% (768/5484)
+Resolving deltas:  15% (823/5484)
+Resolving deltas:  16% (878/5484)
+Resolving deltas:  17% (933/5484)
+Resolving deltas:  18% (988/5484)
+Resolving deltas:  19% (1042/5484)
+Resolving deltas:  20% (1097/5484)
+Resolving deltas:  21% (1152/5484)
+Resolving deltas:  22% (1207/5484)
+Resolving deltas:  23% (1262/5484)
+Resolving deltas:  24% (1317/5484)
+Resolving deltas:  25% (1371/5484)
+Resolving deltas:  26% (1426/5484)
+Resolving deltas:  27% (1481/5484)
+Resolving deltas:  28% (1536/5484)
+Resolving deltas:  29% (1591/5484)
+Resolving deltas:  30% (1647/5484)
+Resolving deltas:  31% (1701/5484)
+Resolving deltas:  32% (1755/5484)
+Resolving deltas:  33% (1811/5484)
+Resolving deltas:  34% (1865/5484)
+Resolving deltas:  35% (1920/5484)
+Resolving deltas:  36% (1977/5484)
+Resolving deltas:  37% (2030/5484)
+Resolving deltas:  38% (2084/5484)
+Resolving deltas:  39% (2139/5484)
+Resolving deltas:  40% (2194/5484)
+Resolving deltas:  41% (2249/5484)
+Resolving deltas:  42% (2305/5484)
+Resolving deltas:  43% (2359/5484)
+Resolving deltas:  44% (2413/5484)
+Resolving deltas:  45% (2468/5484)
+Resolving deltas:  46% (2523/5484)
+Resolving deltas:  47% (2578/5484)
+Resolving deltas:  48% (2633/5484)
+Resolving deltas:  49% (2688/5484)
+Resolving deltas:  50% (2742/5484)
+Resolving deltas:  51% (2797/5484)
+Resolving deltas:  52% (2852/5484)
+Resolving deltas:  53% (2907/5484)
+Resolving deltas:  54% (2962/5484)
+Resolving deltas:  55% (3017/5484)
+Resolving deltas:  56% (3073/5484)
+Resolving deltas:  57% (3126/5484)
+Resolving deltas:  58% (3181/5484)
+Resolving deltas:  59% (3236/5484)
+Resolving deltas:  60% (3291/5484)
+Resolving deltas:  61% (3346/5484)
+Resolving deltas:  62% (3401/5484)
+Resolving deltas:  63% (3455/5484)
+Resolving deltas:  64% (3510/5484)
+Resolving deltas:  65% (3565/5484)
+Resolving deltas:  66% (3620/5484)
+Resolving deltas:  67% (3675/5484)
+Resolving deltas:  68% (3730/5484)
+Resolving deltas:  69% (3784/5484)
+Resolving deltas:  70% (3840/5484)
+Resolving deltas:  71% (3894/5484)
+Resolving deltas:  72% (3949/5484)
+Resolving deltas:  73% (4004/5484)
+Resolving deltas:  74% (4059/5484)
+Resolving deltas:  75% (4113/5484)
+Resolving deltas:  76% (4168/5484)
+Resolving deltas:  77% (4224/5484)
+Resolving deltas:  78% (4279/5484)
+Resolving deltas:  79% (4333/5484)
+Resolving deltas:  80% (4389/5484)
+Resolving deltas:  81% (4443/5484)
+Resolving deltas:  82% (4497/5484)
+Resolving deltas:  83% (4553/5484)
+Resolving deltas:  84% (4607/5484)
+Resolving deltas:  85% (4662/5484)
+Resolving deltas:  86% (4717/5484)
+Resolving deltas:  87% (4772/5484)
+Resolving deltas:  88% (4827/5484)
+Resolving deltas:  89% (4881/5484)
+Resolving deltas:  90% (4937/5484)
+Resolving deltas:  91% (4991/5484)
+Resolving deltas:  92% (5046/5484)
+Resolving deltas:  93% (5101/5484)
+Resolving deltas:  94% (5155/5484)
+Resolving deltas:  95% (5210/5484)
+Resolving deltas:  96% (5265/5484)
+Resolving deltas:  97% (5320/5484)
+Resolving deltas:  98% (5375/5484)
+Resolving deltas:  99% (5430/5484)
+Resolving deltas: 100% (5484/5484)
+Resolving deltas: 100% (5484/5484), done.
+From https://github.com/dotnet/aspnetcore
+ * [new ref]           <REF> -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin --depth=1  +4c7e83f8f13eea627ce0b2148877adbf3b5892df
+remote: Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)        
+From https://github.com/dotnet/aspnetcore
+ * branch              4c7e83f8f13eea627ce0b2148877adbf3b5892df -> FETCH_HEAD
+##[command]git checkout --progress --force refs/remotes/origin/4c7e83f8f13eea627ce0b2148877adbf3b5892df
+Updating files:  79% (14189/17856)
+Updating files:  80% (14285/17856)
+Updating files:  81% (14464/17856)
+Updating files:  82% (14642/17856)
+Updating files:  83% (14821/17856)
+Updating files:  84% (15000/17856)
+Updating files:  85% (15178/17856)
+Updating files:  86% (15357/17856)
+Updating files:  87% (15535/17856)
+Updating files:  88% (15714/17856)
+Updating files:  89% (15892/17856)
+Updating files:  90% (16071/17856)
+Updating files:  91% (16249/17856)
+Updating files:  92% (16428/17856)
+Updating files:  93% (16607/17856)
+Updating files:  94% (16785/17856)
+Updating files:  95% (16964/17856)
+Updating files:  96% (17142/17856)
+Updating files:  97% (17321/17856)
+Updating files:  98% (17499/17856)
+Updating files:  99% (17678/17856)
+Updating files: 100% (17856/17856)
+Updating files: 100% (17856/17856), done.
+Note: switching to 'refs/remotes/origin/4c7e83f8f13eea627ce0b2148877adbf3b5892df'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 4c7e83f8 Merge d660749a63cfac923fe9ba6c269abc2380669e74 into 048b60aee22ff151519b963270eaded2021f5e4f
+##[command]git submodule sync
+##[command]git --config-env=http.https://github.com.extraheader=env_var_http.https://github.com.extraheader submodule update --init --force --depth=1
+Submodule 'src/submodules/MessagePack-CSharp' (https://github.com/aspnet/MessagePack-CSharp.git) registered for path 'src/submodules/MessagePack-CSharp'
+Submodule 'src/submodules/googletest' (https://github.com/google/googletest) registered for path 'src/submodules/googletest'
+Cloning into '/mnt/vss/_work/1/s/src/submodules/MessagePack-CSharp'...
+Cloning into '/mnt/vss/_work/1/s/src/submodules/googletest'...
+Submodule path 'src/submodules/MessagePack-CSharp': checked out '8dafb0f4ad0045ccdefdf9baf30eda05392caee2'
+Submodule path 'src/submodules/googletest': checked out 'fcf5529f043a9f445af921815a8013577a69ed75'
+##[section]Finishing: Checkout dotnet/aspnetcore@refs/pull/70953/merge to s
+##[section]Starting: Disk size
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+df -h
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/dec565b3-7390-415f-9732-4563fc2e2139.sh
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         252G  7.9G  234G   4% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+/dev/sdb1        98G  419M   93G   1% /__t
+/dev/sda3       252G  7.9G  234G   4% /__a/externals
+tmpfs           4.0K     0  4.0K   0% /proc/acpi
+
+##[section]Finishing: Disk size
+##[section]Starting: Install Node 26.11.1
+==============================================================================
+Task         : Use Node.js ecosystem
+Description  : Set up a Node.js environment and add it to the PATH, additionally providing proxy support
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Aquiring Node called
+Retry count on download fails: 5 Retry delay: 1000ms
+Downloading: https://nodejs.org/dist/v26.11.1/node-v26.11.1-linux-x64.tar.gz
+Extracting archive
+[command]/usr/sbin/tar xC /__w/_temp/1a55791c-86c8-458f-b3e5-e48788ed2d1b -f /__w/_temp/75ab88d2-c33e-444d-b2f0-6b44f0dabafa
+
+Caching tool: node 26.11.1 x64
+Prepending PATH environment variable with directory: /__t/node/26.11.1/x64/bin
+##[section]Finishing: Install Node 26.11.1
+##[section]Starting: Cache node_modules
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+Resolving key:
+ - "node_modules"                       [string]
+ - "node26.11.1"                        [string]
+ - "Linux"                              [string]
+ - /__w/1/s/package-lock.json           [file] --> FBCEC4BE1419FDB34BD606267AB77BDB8FAC5E462E9066A7E577B63D03735A14
+Resolved to: "node_modules"|"node26.11.1"|"Linux"|L3Kq9/oiQZplpCpNP5cUbd/yRzB44Yl/A46VVkHxVPk=
+Resolving restore key:
+ - "node_modules" [string]
+ - "node26.11.1"  [string]
+ - "Linux"        [string]
+Resolved to: "node_modules"|"node26.11.1"|"Linux"|**
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 6ff8ffe5-a492-4535-8ba7-d6b476730023
+Getting a pipeline cache artifact with one of the following fingerprints:
+Fingerprint: `"node_modules"|"node26.11.1"|"Linux"|L3Kq9/oiQZplpCpNP5cUbd/yRzB44Yl/A46VVkHxVPk=`
+Fingerprint: `"node_modules"|"node26.11.1"|"Linux"|**`
+There is a cache hit: `"node_modules"|"node26.11.1"|"Linux"|L3Kq9/oiQZplpCpNP5cUbd/yRzB44Yl/A46VVkHxVPk=`
+Used scope: 87;cbb18261-c48f-4abb-8651-8cdcb5474649;refs/heads/main;dotnet/aspnetcore
+Missed on the following scopes: 87;cbb18261-c48f-4abb-8651-8cdcb5474649;refs/heads/brennanconroy-signalr-hub-method-name-attribute;dotnet/aspnetcore
+Entry found at fingerprint: `"node_modules"|"node26.11.1"|"Linux"|L3Kq9/oiQZplpCpNP5cUbd/yRzB44Yl/A46VVkHxVPk=`
+Retrieving entry from domain: `0`
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 6ff8ffe5-a492-4535-8ba7-d6b476730023
+Hashtype: Dedup64K
+Expected size to be downloaded: 269.4 MB
+Downloaded 0.0 MB out of 269.4 MB (0%).
+Downloaded 235.1 MB out of 269.4 MB (87%).
+Downloaded 274.6 MB out of 269.4 MB (102%).
+
+Download statistics:
+Total Content: 274.6 MB
+Physical Content Downloaded: 69.8 MB
+Compression Saved: 193.3 MB
+Local Caching Saved: 11.6 MB
+Chunks Downloaded: 3,000
+Nodes Downloaded: 7
+
+Process exit code: 0
+Cache restored.
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 6ff8ffe5-a492-4535-8ba7-d6b476730023
+##[section]Finishing: Cache node_modules
+##[section]Starting: Add dotnet tools to path
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/8bf406a8-c6cf-4be8-9685-e935db7ef13a.sh
+
+##[section]Finishing: Add dotnet tools to path
+##[section]Starting: Update submodules
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+git submodule update --init
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/6164b0ed-aeab-468a-b18d-048cac02850d.sh
+
+##[section]Finishing: Update submodules
+##[section]Starting: Run restore.sh
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+./restore.sh /p:UseMonoRuntime=false
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/7398e439-a9b9-41ba-ac26-59927c616164.sh
+[0;33mwarning: Building of C# project is enabled and has dependencies on NodeJS projects. Building of NodeJS projects is enabled since node is detected on PATH.[0m
+[0;33mwarning: Note that if you are running Source Build, building NodeJS projects will be disabled later on.[0m
+Downloading 'https://builds.dotnet.microsoft.com/dotnet/scripts/v1/dotnet-install.sh'
+  Attempting to install 'sdk v12.0.100-alpha.1.26609.104' from public_location.
+dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: The resource at primary link 'https://builds.dotnet.microsoft.com/dotnet/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz' is not available.
+dotnet-install: Attempting to download using primary link https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: Remote file https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz size is 218670446 bytes.
+dotnet-install: Extracting archive from https://ci.dot.net/public/Sdk/12.0.100-alpha.1.26609.104/dotnet-sdk-12.0.100-alpha.1.26609.104-linux-x64.tar.gz
+dotnet-install: Downloaded file size is 218670446 bytes.
+dotnet-install: The remote and local file sizes are equal.
+dotnet-install: Installed version is 12.0.100-alpha.1.26609.104
+dotnet-install: Adding to current process PATH: `/__w/1/s/.dotnet`. Note: This change will be visible only when sourcing script.
+dotnet-install: Note that the script does not resolve dependencies during installation.
+dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+dotnet-install: Installation finished successfully.
+Downloading package Microsoft.DotNet.Arcade.Sdk, version 12.0.0-beta.26610.110.
+Package 'Microsoft.DotNet.Arcade.Sdk' (12.0.0-beta.26610.110) successfully downloaded to '/home/cloudtest_azpcontainer/.nuget/packages/'.
+  Determining projects to restore...
+  Tool 'dotnet-dump' (version '6.0.322601') was restored. Available commands: dotnet-dump
+  Tool 'dotnet-ef' (version '12.0.0-alpha.1.26610.110') was restored. Available commands: dotnet-ef
+  Tool 'dotnet-serve' (version '1.10.93') was restored. Available commands: dotnet-serve
+  Tool 'microsoft.playwright.cli' (version '1.2.3') was restored. Available commands: playwright
+  Tool 'microsoft.dotnet.helix.jobmonitor' (version '12.0.0-beta.26610.110') was restored. Available commands: dotnet-helix-job-monitor
+  
+  A newer version of tool 'dotnet-dump' is available (version '11.0.761402'). Consider updating your manifest file.
+  A newer version of tool 'dotnet-serve' is available (version '1.10.194'). Consider updating your manifest file.
+  
+  Restore was successful.
+  Restored /__w/1/s/artifacts/toolset/12.0.0-beta.26610.110/Build.proj (in 155 ms).
+  Determining projects to restore...
+  Restored /__w/1/s/eng/tools/GenerateFiles/GenerateFiles.csproj (in 878 ms).
+  GenerateFiles -> /__w/1/s/artifacts/bin/GenerateFiles/Directory.Build.props
+  GenerateFiles -> /__w/1/s/artifacts/bin/GenerateFiles/Directory.Build.targets
+    Attempting to install runtime toolset 'dotnet/x64 v12.0.0-alpha.1.26610.110' from public_location.
+  dotnet-install: Attempting to download using primary link https://builds.dotnet.microsoft.com/dotnet/Runtime/12.0.0-alpha.1.26610.110/dotnet-runtime-12.0.0-alpha.1.26610.110-linux-x64.tar.gz
+  dotnet-install: The resource at primary link 'https://builds.dotnet.microsoft.com/dotnet/Runtime/12.0.0-alpha.1.26610.110/dotnet-runtime-12.0.0-alpha.1.26610.110-linux-x64.tar.gz' is not available.
+  dotnet-install: Attempting to download using primary link https://ci.dot.net/public/Runtime/12.0.0-alpha.1.26610.110/dotnet-runtime-12.0.0-alpha.1.26610.110-linux-x64.tar.gz
+  dotnet-install: Remote file https://ci.dot.net/public/Runtime/12.0.0-alpha.1.26610.110/dotnet-runtime-12.0.0-alpha.1.26610.110-linux-x64.tar.gz size is 36760065 bytes.
+  dotnet-install: Extracting archive from https://ci.dot.net/public/Runtime/12.0.0-alpha.1.26610.110/dotnet-runtime-12.0.0-alpha.1.26610.110-linux-x64.tar.gz
+  dotnet-install: Downloaded file size is 36760065 bytes.
+  dotnet-install: The remote and local file sizes are equal.
+  dotnet-install: Installed version is 12.0.0-alpha.1.26610.110
+  dotnet-install: Adding to current process PATH: `/__w/1/s/.dotnet`. Note: This change will be visible only when sourcing script.
+  dotnet-install: Note that the script does not resolve dependencies during installation.
+  dotnet-install: To check the list of dependencies, go to https://learn.microsoft.com/dotnet/core/install, select your operating system and check the "Dependencies" section.
+  dotnet-install: Installation finished successfully.
+  Restoring NPM packages...
+  Running 'npm ci' (attempt 1/5)...
+  Determining projects to restore...
+  
+  added 1169 packages in 23s
+  
+  160 packages are looking for funding
+    run `npm fund` for details
+  npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+  npm warn install-scripts   core-js@3.51.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+  npm warn install-scripts   puppeteer@25.16.0 (postinstall: node install.mjs)
+  npm warn install-scripts
+  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+  Restored /__w/1/s/src/ObjectPool/perf/Microbenchmarks/Microsoft.Extensions.ObjectPool.Microbenchmark.csproj (in 5 sec).
+  Restored /__w/1/s/src/Mvc/test/WebSites/VersioningWebSite/VersioningWebSite.csproj (in 5.01 sec).
+  Restored /__w/1/s/src/Mvc/test/WebSites/TagHelpersWebSite/TagHelpersWebSite.csproj (in 4.98 sec).
+  Restored /__w/1/s/src/Mvc/test/WebSites/XmlFormattersWebSite/XmlFormattersWebSite.csproj (in 5.01 sec).
+  Restored /__w/1/s/src/Mvc/test/WebSites/SimpleWebSiteWithWebApplicationBuilderException/SimpleWebSiteWithWebApplicationBuilderException.csproj (in 76 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/SimpleWebSiteWithWebApplicationBuilder/SimpleWebSiteWithWebApplicationBuilder.csproj (in 389 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/SimpleWebSite/SimpleWebSite.csproj (in 388 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/RoutingWebSite/Mvc.RoutingWebSite.csproj (in 103 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/RazorWebSite/RazorWebSite.csproj (in 87 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/RazorPagesClassLibrary/RazorPagesClassLibrary.csproj (in 86 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/RazorPagesWebSite/RazorPagesWebSite.csproj (in 106 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/RazorBuildWebSite.Views/RazorBuildWebSite.Views.csproj (in 88 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/RazorBuildWebSite.PrecompiledViews/RazorBuildWebSite.PrecompiledViews.csproj (in 82 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/HtmlGenerationWebSite/HtmlGenerationWebSite.csproj (in 70 ms).
+  Restored /__w/1/s/src/Middleware/MiddlewareAnalysis/samples/MiddlewareAnalysisSample/MiddlewareAnalysisSample.csproj (in 155 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/RazorBuildWebSite/RazorBuildWebSite.csproj (in 489 ms).
+  Restored /__w/1/s/src/Middleware/Microsoft.AspNetCore.OutputCaching.StackExchangeRedis/src/Microsoft.AspNetCore.OutputCaching.StackExchangeRedis.csproj (in 333 ms).
+  Restored /__w/1/s/src/Middleware/Localization/testassets/ResourcesClassLibraryNoAttribute/ResourcesClassLibraryNoAttribute.csproj (in 269 ms).
+  Restored /__w/1/s/src/Middleware/Localization/testassets/ResourcesClassLibraryWithAttribute/ResourcesClassLibraryWithAttribute.csproj (in 1.51 sec).
+  Restored /__w/1/s/src/Mvc/test/WebSites/SecurityWebSite/SecurityWebSite.csproj (in 2.73 sec).
+  Restored /__w/1/s/src/Middleware/Localization/testassets/LocalizationWebsite/LocalizationWebsite.csproj (in 3.5 sec).
+  Restored /__w/1/s/src/Middleware/Localization/test/UnitTests/Microsoft.AspNetCore.Localization.Tests.csproj (in 2.5 sec).
+  Restored /__w/1/s/src/Middleware/Microsoft.AspNetCore.OutputCaching.StackExchangeRedis/test/Microsoft.AspNetCore.OutputCaching.StackExchangeRedis.Tests.csproj (in 4.19 sec).
+  Restored /__w/1/s/src/Middleware/Localization/test/FunctionalTests/Microsoft.AspNetCore.Localization.FunctionalTests.csproj (in 2.43 sec).
+  Restored /__w/1/s/src/Middleware/Localization.Routing/test/Microsoft.AspNetCore.Localization.Routing.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Middleware/Localization/sample/LocalizationSample.csproj (in 19 ms).
+  Restored /__w/1/s/src/Middleware/HttpsPolicy/test/Microsoft.AspNetCore.HttpsPolicy.Tests.csproj (in 13 ms).
+  Restored /__w/1/s/src/Middleware/HttpsPolicy/sample/HttpsPolicySample.csproj (in 12 ms).
+  Restored /__w/1/s/src/Middleware/HttpOverrides/test/Microsoft.AspNetCore.HttpOverrides.Tests.csproj (in 10 ms).
+  Restored /__w/1/s/src/Middleware/HttpOverrides/src/Microsoft.AspNetCore.HttpOverrides.csproj (in 505 ms).
+  Restored /__w/1/s/src/Middleware/Localization/src/Microsoft.AspNetCore.Localization.csproj (in 606 ms).
+  Restored /__w/1/s/src/Middleware/Localization.Routing/src/Microsoft.AspNetCore.Localization.Routing.csproj (in 592 ms).
+  Restored /__w/1/s/src/Middleware/HttpsPolicy/src/Microsoft.AspNetCore.HttpsPolicy.csproj (in 568 ms).
+  Restored /__w/1/s/src/Middleware/HttpLogging/src/Microsoft.AspNetCore.HttpLogging.csproj (in 6 ms).
+  Restored /__w/1/s/src/Middleware/HttpOverrides/sample/HttpOverridesSample.csproj (in 16 ms).
+  Restored /__w/1/s/src/Middleware/HttpLogging/test/Microsoft.AspNetCore.HttpLogging.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Middleware/HttpLogging/samples/Logging.W3C.Sample/Logging.W3C.Sample.csproj (in 26 ms).
+  Restored /__w/1/s/src/Middleware/HttpLogging/samples/HttpLogging.Sample/HttpLogging.Sample.csproj (in 25 ms).
+  Restored /__w/1/s/src/Middleware/HostFiltering/test/Microsoft.AspNetCore.HostFiltering.Tests.csproj (in 22 ms).
+  Restored /__w/1/s/src/Middleware/HttpLogging/perf/Microbenchmarks/Microsoft.AspNetCore.HttpLogging.Microbenchmarks.csproj (in 329 ms).
+  Restored /__w/1/s/src/Identity/test/Identity.Test/Microsoft.AspNetCore.Identity.Test.csproj (in 1.27 sec).
+  Restored /__w/1/s/src/Identity/test/InMemory.Test/Microsoft.AspNetCore.Identity.InMemory.Test.csproj (in 2.44 sec).
+  Restored /__w/1/s/src/Identity/samples/IdentitySample.PasskeyConformance/IdentitySample.PasskeyConformance.csproj (in 1.05 sec).
+  Restored /__w/1/s/src/Identity/samples/IdentitySample.PasskeyUI/IdentitySample.PasskeyUI.csproj (in 2.13 sec).
+  Restored /__w/1/s/src/Identity/test/Identity.FunctionalTests/Microsoft.AspNetCore.Identity.FunctionalTests.csproj (in 2.42 sec).
+  Restored /__w/1/s/src/Identity/samples/IdentitySample.ApiEndpoints/IdentitySample.ApiEndpoints.csproj (in 35 ms).
+  Restored /__w/1/s/src/Identity/samples/IdentitySample.Mvc/IdentitySample.Mvc.csproj (in 44 ms).
+  Restored /__w/1/s/src/Identity/samples/IdentitySample.DefaultUI/IdentitySample.DefaultUI.csproj (in 49 ms).
+  Restored /__w/1/s/src/Identity/UI/src/Microsoft.AspNetCore.Identity.UI.csproj (in 49 ms).
+  Restored /__w/1/s/src/Identity/Specification.Tests/src/Microsoft.AspNetCore.Identity.Specification.Tests.csproj (in 23 ms).
+  Restored /__w/1/s/src/Identity/EntityFrameworkCore/test/EF.InMemory.Test/Microsoft.AspNetCore.Identity.EntityFrameworkCore.InMemory.Test.csproj (in 17 ms).
+  Restored /__w/1/s/src/Identity/EntityFrameworkCore/src/Microsoft.AspNetCore.Identity.EntityFrameworkCore.csproj (in 4 ms).
+  Restored /__w/1/s/src/Identity/EntityFrameworkCore/test/EF.Test/Microsoft.AspNetCore.Identity.EntityFrameworkCore.Test.csproj (in 48 ms).
+  Restored /__w/1/s/src/Identity/Core/src/Microsoft.AspNetCore.Identity.csproj (in 17 ms).
+  Restored /__w/1/s/src/HttpClientFactory/Polly/src/Microsoft.Extensions.Http.Polly.csproj (in 694 ms).
+  Restored /__w/1/s/src/Http/samples/SampleApp/HttpAbstractions.SampleApp.csproj (in 11 ms).
+  Restored /__w/1/s/src/Http/samples/MinimalValidationSample/MinimalValidationSample.csproj (in 47 ms).
+  Restored /__w/1/s/src/Http/samples/MinimalSampleOwin/MinimalSampleOwin.csproj (in 17 ms).
+  Restored /__w/1/s/src/Http/samples/MinimalSampleFSharp/MinimalSampleFSharp.fsproj (in 497 ms).
+  Restored /__w/1/s/src/Http/samples/MinimalSample/MinimalSample.csproj (in 32 ms).
+  Restored /__w/1/s/src/Http/WebUtilities/test/Microsoft.AspNetCore.WebUtilities.Tests.csproj (in 10 ms).
+  Restored /__w/1/s/src/Http/WebUtilities/src/Microsoft.AspNetCore.WebUtilities.csproj (in 1 ms).
+  Restored /__w/1/s/src/Http/WebUtilities/perf/Microbenchmarks/Microsoft.AspNetCore.WebUtilities.Microbenchmarks.csproj (in 3 ms).
+  Restored /__w/1/s/src/Http/Routing/tools/Swaggatherer/Swaggatherer.csproj (in 8 ms).
+  Restored /__w/1/s/src/Http/Routing/test/testassets/RoutingWebSite/RoutingWebSite.csproj (in 12 ms).
+  Restored /__w/1/s/src/Http/Routing/test/testassets/RoutingSandbox/RoutingSandbox.csproj (in 12 ms).
+  Restored /__w/1/s/src/Http/Routing/test/testassets/Benchmarks/Benchmarks.csproj (in 12 ms).
+  Restored /__w/1/s/src/Http/Routing/test/UnitTests/Microsoft.AspNetCore.Routing.Tests.csproj (in 257 ms).
+  Restored /__w/1/s/src/Http/Routing/test/FunctionalTests/Microsoft.AspNetCore.Routing.FunctionalTests.csproj (in 75 ms).
+  Restored /__w/1/s/src/Http/Routing/src/Microsoft.AspNetCore.Routing.csproj (in 14 ms).
+  Restored /__w/1/s/src/Http/Routing/perf/Microbenchmarks/Microsoft.AspNetCore.Routing.Microbenchmarks.csproj (in 14 ms).
+  Restored /__w/1/s/src/Identity/Extensions.Core/src/Microsoft.Extensions.Identity.Core.csproj (in 2.11 sec).
+  Restored /__w/1/s/src/Identity/Extensions.Stores/src/Microsoft.Extensions.Identity.Stores.csproj (in 2.13 sec).
+  Restored /__w/1/s/src/Http/Routing.Abstractions/src/Microsoft.AspNetCore.Routing.Abstractions.csproj (in 4 ms).
+  Restored /__w/1/s/src/Http/Owin/src/Microsoft.AspNetCore.Owin.csproj (in 6 ms).
+  Restored /__w/1/s/src/Http/Owin/test/Microsoft.AspNetCore.Owin.Tests.csproj (in 20 ms).
+  Restored /__w/1/s/src/Http/Routing.Abstractions/test/Microsoft.AspNetCore.Mvc.Routing.Abstractions.Tests.csproj (in 26 ms).
+  Restored /__w/1/s/src/Http/Metadata/src/Microsoft.AspNetCore.Metadata.csproj (in 2 ms).
+  Restored /__w/1/s/src/Http/Owin/benchmarks/Microsoft.AspNetCore.Owin.Microbenchmarks/Microsoft.AspNetCore.Owin.Microbenchmarks.csproj (in 14 ms).
+  Restored /__w/1/s/src/Http/Http/src/Microsoft.AspNetCore.Http.csproj (in 6 ms).
+  Restored /__w/1/s/src/Http/Http.Results/tools/ResultsOfTGenerator/ResultsOfTGenerator.csproj (in 1 ms).
+  Restored /__w/1/s/src/Http/Http/test/Microsoft.AspNetCore.Http.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Http/Http.Results/src/Microsoft.AspNetCore.Http.Results.csproj (in 7 ms).
+  Restored /__w/1/s/src/Http/Http.Features/src/Microsoft.AspNetCore.Http.Features.csproj (in 2 ms).
+  Restored /__w/1/s/src/Http/Http.Results/test/Microsoft.AspNetCore.Http.Results.Tests.csproj (in 202 ms).
+  Restored /__w/1/s/src/Http/Http.Extensions/src/Microsoft.AspNetCore.Http.Extensions.csproj (in 5 ms).
+  Restored /__w/1/s/src/Http/Http.Extensions/gen/Microsoft.AspNetCore.Http.RequestDelegateGenerator/Microsoft.AspNetCore.Http.RequestDelegateGenerator.csproj (in 3.36 sec).
+  Restored /__w/1/s/src/Http/Http.Abstractions/test/Microsoft.AspNetCore.Http.Abstractions.Tests.csproj (in 20 ms).
+  Restored /__w/1/s/src/Http/Http.Abstractions/src/Microsoft.AspNetCore.Http.Abstractions.csproj (in 3 ms).
+  Restored /__w/1/s/src/Http/Http.Abstractions/perf/Microbenchmarks/Microsoft.AspNetCore.Http.Abstractions.Microbenchmarks.csproj (in 6 ms).
+  Restored /__w/1/s/src/Http/Headers/test/Microsoft.Net.Http.Headers.Tests.csproj (in 10 ms).
+  Restored /__w/1/s/src/Http/Headers/src/Microsoft.Net.Http.Headers.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/Http/Authentication.Core/test/Microsoft.AspNetCore.Authentication.Core.Test.csproj (in 8 ms).
+  Restored /__w/1/s/src/Http/Authentication.Core/src/Microsoft.AspNetCore.Authentication.Core.csproj (in 5 ms).
+  Restored /__w/1/s/src/Http/Authentication.Abstractions/src/Microsoft.AspNetCore.Authentication.Abstractions.csproj (in 3 ms).
+  Restored /__w/1/s/src/Html.Abstractions/test/Microsoft.AspNetCore.Html.Abstractions.Tests.csproj (in 11 ms).
+  Restored /__w/1/s/src/Html.Abstractions/src/Microsoft.AspNetCore.Html.Abstractions.csproj (in 0.9 ms).
+  Restored /__w/1/s/src/Hosting/test/testassets/TestStartupAssembly1/TestStartupAssembly1.csproj (in 3 ms).
+  Restored /__w/1/s/src/Hosting/test/testassets/Microsoft.AspNetCore.Hosting.TestSites/Microsoft.AspNetCore.Hosting.TestSites.csproj (in 7 ms).
+  Restored /__w/1/s/src/Hosting/test/testassets/IStartupInjectionAssemblyName/IStartupInjectionAssemblyName.csproj (in 9 ms).
+  Restored /__w/1/s/src/HttpClientFactory/Polly/test/Microsoft.Extensions.Http.Polly.Tests.csproj (in 6.51 sec).
+  Restored /__w/1/s/src/Hosting/test/FunctionalTests/Microsoft.AspNetCore.Hosting.FunctionalTests.csproj (in 10 ms).
+  Restored /__w/1/s/src/Hosting/samples/SampleStartups/SampleStartups.csproj (in 14 ms).
+  Restored /__w/1/s/src/Hosting/samples/GenericWebHost/GenericWebHost.csproj (in 10 ms).
+  Restored /__w/1/s/src/Http/Http/perf/Microbenchmarks/Microsoft.AspNetCore.Http.Microbenchmarks.csproj (in 5.86 sec).
+  Restored /__w/1/s/src/Hosting/WindowsServices/src/Microsoft.AspNetCore.Hosting.WindowsServices.csproj (in 152 ms).
+  Restored /__w/1/s/src/Hosting/WindowsServices/test/Microsoft.AspNetCore.Hosting.WindowsServices.Tests.csproj (in 1.87 sec).
+  Restored /__w/1/s/src/Hosting/TestHost/test/Microsoft.AspNetCore.TestHost.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Hosting/Server.IntegrationTesting/src/Microsoft.AspNetCore.Server.IntegrationTesting.csproj (in 4 ms).
+  Restored /__w/1/s/src/Hosting/Server.Abstractions/src/Microsoft.AspNetCore.Hosting.Server.Abstractions.csproj (in 3 ms).
+  Restored /__w/1/s/src/Http/Http.Extensions/test/Microsoft.AspNetCore.Http.Extensions.Tests.csproj (in 6.35 sec).
+  Restored /__w/1/s/src/Hosting/Hosting/test/Microsoft.AspNetCore.Hosting.Tests.csproj (in 15 ms).
+  Restored /__w/1/s/src/Hosting/Hosting/src/Microsoft.AspNetCore.Hosting.csproj (in 6 ms).
+  Restored /__w/1/s/src/Hosting/Hosting/perf/Microbenchmarks/Microsoft.AspNetCore.Hosting.Microbenchmarks.csproj (in 7 ms).
+  Restored /__w/1/s/src/Hosting/Abstractions/src/Microsoft.AspNetCore.Hosting.Abstractions.csproj (in 3 ms).
+  Restored /__w/1/s/src/HealthChecks/HealthChecks/src/Microsoft.Extensions.Diagnostics.HealthChecks.csproj (in 5 ms).
+  Restored /__w/1/s/src/HealthChecks/HealthChecks/test/Microsoft.Extensions.Diagnostics.HealthChecks.Tests.csproj (in 9 ms).
+  Restored /__w/1/s/src/HealthChecks/Abstractions/src/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.csproj (in 2 ms).
+  Restored /__w/1/s/src/Grpc/Interop/test/InteropTests/InteropTests.csproj (in 3 ms).
+  Restored /__w/1/s/src/Hosting/TestHost/src/Microsoft.AspNetCore.TestHost.csproj (in 406 ms).
+  Restored /__w/1/s/src/Framework/AspNetCoreAnalyzers/src/SourceGenerators/Microsoft.AspNetCore.App.SourceGenerators.csproj (in 202 ms).
+  Restored /__w/1/s/src/Framework/test/Microsoft.AspNetCore.App.UnitTests.csproj (in 571 ms).
+  Restored /__w/1/s/src/Hosting/test/testassets/BasicLinkedApp/BasicLinkedApp.csproj (in 4.38 sec).
+/__w/1/s/src/Framework/AspNetCoreAnalyzers/src/CodeFixes/Microsoft.AspNetCore.App.CodeFixes.csproj : warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/__w/1/s/.dotnet/sdk/12.0.100-alpha.1.26609.104/NuGet.targets]
+/__w/1/s/src/Framework/AspNetCoreAnalyzers/src/Analyzers/Microsoft.AspNetCore.App.Analyzers.csproj : warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/__w/1/s/.dotnet/sdk/12.0.100-alpha.1.26609.104/NuGet.targets]
+/__w/1/s/src/Framework/AspNetCoreAnalyzers/src/CodeFixes/Microsoft.AspNetCore.App.CodeFixes.csproj : warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-mr7c-36pq-2g89 [/__w/1/s/.dotnet/sdk/12.0.100-alpha.1.26609.104/NuGet.targets]
+/__w/1/s/src/Framework/AspNetCoreAnalyzers/src/Analyzers/Microsoft.AspNetCore.App.Analyzers.csproj : warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-mr7c-36pq-2g89 [/__w/1/s/.dotnet/sdk/12.0.100-alpha.1.26609.104/NuGet.targets]
+  Restored /__w/1/s/src/Framework/AspNetCoreAnalyzers/src/CodeFixes/Microsoft.AspNetCore.App.CodeFixes.csproj (in 3.43 sec).
+  Restored /__w/1/s/src/Framework/AspNetCoreAnalyzers/src/Analyzers/Microsoft.AspNetCore.App.Analyzers.csproj (in 3.38 sec).
+  Restored /__w/1/s/src/Framework/App.Runtime/src/aspnetcore-runtime.proj (in 2.33 sec).
+  Restored /__w/1/s/src/Framework/App.Runtime/src/aspnetcore-runtime-composite.proj (in 1 ms).
+  Restored /__w/1/s/src/Framework/App.Runtime/src/aspnetcore-base-runtime.proj (in 0.5 ms).
+  Restored /__w/1/s/src/Framework/App.Runtime/bundle/aspnetcore-runtime-bundle.bundleproj (in 6.18 sec).
+  Restored /__w/1/s/src/Framework/AspNetCoreAnalyzers/test/Microsoft.AspNetCore.App.Analyzers.Test.csproj (in 11.09 sec).
+  Restored /__w/1/s/src/Framework/<HOST>/src/<HOST>.csproj (in 1 ms).
+  Restored /__w/1/s/src/Framework/App.Runtime/src/Microsoft.AspNetCore.App.Runtime.sfxproj (in 6.37 sec).
+  Restored /__w/1/s/src/Framework/App.Runtime/src/Microsoft.AspNetCore.App.Runtime.Composite.sfxproj (in 6.32 sec).
+  Restored /__w/1/s/src/Framework/App.Ref/src/Microsoft.AspNetCore.App.Ref.sfxproj (in 115 ms).
+  Restored /__w/1/s/src/Security/Authentication/OAuth/src/Microsoft.AspNetCore.Authentication.OAuth.csproj (in 14 ms).
+  Restored /__w/1/s/src/Security/Authentication/OpenIdConnect/samples/OpenIdConnectSample/OpenIdConnectSample.csproj (in 23 ms).
+  Restored /__w/1/s/src/Security/Authentication/OpenIdConnect/samples/MinimalOpenIdConnectSample/MinimalOpenIdConnectSample.csproj (in 25 ms).
+  Restored /__w/1/s/src/Security/Authentication/Negotiate/test/Negotiate.Test/Microsoft.AspNetCore.Authentication.Negotiate.Test.csproj (in 179 ms).
+  Restored /__w/1/s/src/Security/Authentication/Negotiate/test/testassets/Negotiate.Server/Negotiate.Server.csproj (in 203 ms).
+  Restored /__w/1/s/src/Security/Authentication/Negotiate/test/testassets/Negotiate.Client/Negotiate.Client.csproj (in 200 ms).
+  Restored /__w/1/s/src/Razor/Razor/src/Microsoft.AspNetCore.Razor.csproj (in 1 ms).
+  Restored /__w/1/s/src/Security/Authentication/Negotiate/src/Microsoft.AspNetCore.Authentication.Negotiate.csproj (in 12 ms).
+  Restored /__w/1/s/src/Razor/Razor.Runtime/src/Microsoft.AspNetCore.Razor.Runtime.csproj (in 2 ms).
+  Restored /__w/1/s/src/Security/Authentication/Negotiate/test/Negotiate.FunctionalTest/Microsoft.AspNetCore.Authentication.Negotiate.FunctionalTest.csproj (in 30 ms).
+  Restored /__w/1/s/src/Razor/Razor.Runtime/test/Microsoft.AspNetCore.Razor.Runtime.Test.csproj (in 17 ms).
+  Restored /__w/1/s/src/FileProviders/Manifest.MSBuildTask/test/Microsoft.Extensions.FileProviders.Embedded.Manifest.Task.Tests.csproj (in 361 ms).
+  Restored /__w/1/s/src/ProjectTemplates/McpServer.ProjectTemplates/Microsoft.McpServer.ProjectTemplates.csproj (in 1 ms).
+  Restored /__w/1/s/src/OpenApi/test/Microsoft.AspNetCore.OpenApi.Tests/Microsoft.AspNetCore.OpenApi.Tests.csproj (in 824 ms).
+  Restored /__w/1/s/src/OpenApi/test/Microsoft.AspNetCore.OpenApi.SourceGenerators.Tests/Microsoft.AspNetCore.OpenApi.SourceGenerators.Tests.csproj (in 29 ms).
+  Restored /__w/1/s/src/OpenApi/test/Microsoft.AspNetCore.OpenApi.Build.Tests/Microsoft.AspNetCore.OpenApi.Build.Tests.csproj (in 3 ms).
+  Restored /__w/1/s/src/OpenApi/src/Microsoft.AspNetCore.OpenApi.csproj (in 17 ms).
+  Restored /__w/1/s/src/OpenApi/sample/Sample.csproj (in 31 ms).
+  Restored /__w/1/s/src/OpenApi/perf/Microbenchmarks/Microsoft.AspNetCore.OpenApi.Microbenchmarks.csproj (in 37 ms).
+  Restored /__w/1/s/src/OpenApi/gen/Microsoft.AspNetCore.OpenApi.SourceGenerators.csproj (in 1 ms).
+  Restored /__w/1/s/src/ObjectPool/test/Microsoft.Extensions.ObjectPool.Tests.csproj (in 8 ms).
+  Restored /__w/1/s/src/ObjectPool/src/Microsoft.Extensions.ObjectPool.csproj (in 2 ms).
+  Restored /__w/1/s/src/Middleware/HostFiltering/src/Microsoft.AspNetCore.HostFiltering.csproj (in 5 ms).
+  Restored /__w/1/s/src/Middleware/HostFiltering/sample/HostFilteringSample.csproj (in 13 ms).
+  Restored /__w/1/s/src/ProjectTemplates/Web.ItemTemplates/Microsoft.DotNet.Web.ItemTemplates.csproj (in 1.22 sec).
+  Restored /__w/1/s/src/ProjectTemplates/Web.Client.ItemTemplates/Microsoft.DotNet.Web.Client.ItemTemplates.csproj (in 1.22 sec).
+  Restored /__w/1/s/src/ProjectTemplates/Web.ProjectTemplates/Microsoft.DotNet.Web.ProjectTemplates.csproj (in 1.23 sec).
+  Restored /__w/1/s/src/Middleware/HealthChecks/test/testassets/HealthChecksSample/HealthChecksSample.csproj (in 20 ms).
+  Restored /__w/1/s/src/Middleware/HealthChecks.EntityFrameworkCore/src/Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.csproj (in 3 ms).
+  Restored /__w/1/s/src/Middleware/HealthChecks/src/Microsoft.AspNetCore.Diagnostics.HealthChecks.csproj (in 11 ms).
+  Restored /__w/1/s/src/Middleware/HeaderPropagation/src/Microsoft.AspNetCore.HeaderPropagation.csproj (in 6 ms).
+  Restored /__w/1/s/src/Middleware/HealthChecks/test/UnitTests/Microsoft.AspNetCore.Diagnostics.HealthChecks.Tests.csproj (in 23 ms).
+  Restored /__w/1/s/src/Middleware/HeaderPropagation/test/Microsoft.AspNetCore.HeaderPropagation.Tests.csproj (in 15 ms).
+  Restored /__w/1/s/src/Middleware/HeaderPropagation/samples/HeaderPropagationSample/HeaderPropagationSample.csproj (in 11 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/test/testassets/StatusCodePagesSample/StatusCodePagesSample.csproj (in 16 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/test/testassets/WelcomePageSample/WelcomePageSample.csproj (in 17 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/test/testassets/ExceptionHandlerSample/ExceptionHandlerSample.csproj (in 14 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/test/testassets/ClassLibraryWithPortablePdbs/ClassLibraryWithPortablePdbs.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/test/testassets/DeveloperExceptionPageSample/DeveloperExceptionPageSample.csproj (in 17 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/test/testassets/DatabaseErrorPageSample/DatabaseErrorPageSample.csproj (in 18 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/src/Microsoft.AspNetCore.Diagnostics.csproj (in 11 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/test/UnitTests/Microsoft.AspNetCore.Diagnostics.Tests.csproj (in 26 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics/test/FunctionalTests/Diagnostics.FunctionalTests.csproj (in 26 ms).
+  Restored /__w/1/s/src/Middleware/HealthChecks.EntityFrameworkCore/test/Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.Tests.csproj (in 152 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics.EntityFrameworkCore/test/UnitTests/Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics.Abstractions/src/Microsoft.AspNetCore.Diagnostics.Abstractions.csproj (in 4 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics.EntityFrameworkCore/test/FunctionalTests/Diagnostics.EFCore.FunctionalTests.csproj (in 18 ms).
+  Restored /__w/1/s/src/Middleware/Diagnostics.EntityFrameworkCore/src/Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.csproj (in 5 ms).
+  Restored /__w/1/s/src/Logging.AzureAppServices/src/Microsoft.Extensions.Logging.AzureAppServices.csproj (in 10 ms).
+  Restored /__w/1/s/src/Middleware/CORS/test/testassets/CorsMiddlewareWebSite/CorsMiddlewareWebSite.csproj (in 16 ms).
+  Restored /__w/1/s/src/Middleware/CORS/src/Microsoft.AspNetCore.Cors.csproj (in 16 ms).
+  Restored /__w/1/s/src/Localization/Localization/test/Microsoft.Extensions.Localization.Tests/Microsoft.Extensions.Localization.Tests.csproj (in 10 ms).
+  Restored /__w/1/s/src/Localization/Abstractions/src/Microsoft.Extensions.Localization.Abstractions.csproj (in 2 ms).
+  Restored /__w/1/s/src/Localization/Localization/src/Microsoft.Extensions.Localization.csproj (in 4 ms).
+  Restored /__w/1/s/src/Middleware/CORS/test/UnitTests/Microsoft.AspNetCore.Cors.Test.csproj (in 21 ms).
+  Restored /__w/1/s/src/Localization/Localization/test/Microsoft.Extensions.Localization.RootNamespace.Tests/Microsoft.Extensions.Localization.RootNamespace.Tests.csproj (in 10 ms).
+  Restored /__w/1/s/src/FileProviders/Embedded/src/Microsoft.Extensions.FileProviders.Embedded.csproj (in 3 ms).
+  Restored /__w/1/s/src/FileProviders/Embedded/test/Microsoft.Extensions.FileProviders.Embedded.Tests.csproj (in 8 ms).
+  Restored /__w/1/s/src/Identity/testassets/Identity.DefaultUI.WebSite/Identity.DefaultUI.WebSite.csproj (in 46 ms).
+  Restored /__w/1/s/src/Features/JsonPatch.SystemTextJson/test/Microsoft.AspNetCore.JsonPatch.SystemTextJson.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Features/JsonPatch.SystemTextJson/src/Microsoft.AspNetCore.JsonPatch.SystemTextJson.csproj (in 3 ms).
+  Restored /__w/1/s/src/FileProviders/Manifest.MSBuildTask/src/Microsoft.Extensions.FileProviders.Embedded.Manifest.Task.csproj (in 130 ms).
+  Restored /__w/1/s/src/Extensions/Features/src/Microsoft.Extensions.Features.csproj (in 2 ms).
+  Restored /__w/1/s/src/Extensions/Features/test/Microsoft.Extensions.Features.Tests.csproj (in 10 ms).
+  Restored /__w/1/s/src/DefaultBuilder/testassets/StartRouteBuilderUrlApp/StartRouteBuilderUrlApp.csproj (in 15 ms).
+  Restored /__w/1/s/src/DefaultBuilder/testassets/StartWithIApplicationBuilderUrlApp/StartWithIApplicationBuilderUrlApp.csproj (in 16 ms).
+  Restored /__w/1/s/src/DefaultBuilder/testassets/DependencyInjectionApp/DependencyInjectionApp.csproj (in 16 ms).
+  Restored /__w/1/s/src/DefaultBuilder/testassets/StartRequestDelegateUrlApp/StartRequestDelegateUrlApp.csproj (in 16 ms).
+  Restored /__w/1/s/src/Features/JsonPatch/src/Microsoft.AspNetCore.JsonPatch.csproj (in 221 ms).
+  Restored /__w/1/s/src/DefaultBuilder/testassets/CreateDefaultBuilderOfTApp/CreateDefaultBuilderOfTApp.csproj (in 16 ms).
+  Restored /__w/1/s/src/Features/JsonPatch/test/Microsoft.AspNetCore.JsonPatch.Tests.csproj (in 228 ms).
+  Restored /__w/1/s/src/DefaultBuilder/test/Microsoft.AspNetCore.Tests/Microsoft.AspNetCore.Tests.csproj (in 28 ms).
+  Restored /__w/1/s/src/DefaultBuilder/src/Microsoft.AspNetCore.csproj (in 20 ms).
+  Restored /__w/1/s/src/DataProtection/samples/Redis/Redis.csproj (in 4 ms).
+  Restored /__w/1/s/src/DataProtection/samples/NonDISample/NonDISample.csproj (in 3 ms).
+  Restored /__w/1/s/src/DefaultBuilder/samples/SampleApp/DefaultBuilder.SampleApp.csproj (in 20 ms).
+  Restored /__w/1/s/src/DataProtection/samples/KeyManagementSimulator/KeyManagementSimulator.csproj (in 10 ms).
+  Restored /__w/1/s/src/DataProtection/samples/KeyManagementSample/KeyManagementSample.csproj (in 14 ms).
+  Restored /__w/1/s/src/DataProtection/samples/EntityFrameworkCoreSample/EntityFrameworkCoreSample.csproj (in 17 ms).
+  Restored /__w/1/s/src/DataProtection/benchmarks/Microsoft.AspNetCore.DataProtection.MicroBenchmarks/Microsoft.AspNetCore.DataProtection.MicroBenchmarks.csproj (in 5 ms).
+  Restored /__w/1/s/src/DataProtection/samples/CustomEncryptorSample/CustomEncryptorSample.csproj (in 17 ms).
+  Restored /__w/1/s/src/DefaultBuilder/test/Microsoft.AspNetCore.FunctionalTests/Microsoft.AspNetCore.FunctionalTests.csproj (in 163 ms).
+  Restored /__w/1/s/src/DataProtection/Extensions/test/Microsoft.AspNetCore.DataProtection.Extensions.Tests.csproj (in 338 ms).
+  Restored /__w/1/s/src/DataProtection/StackExchangeRedis/test/Microsoft.AspNetCore.DataProtection.StackExchangeRedis.Tests.csproj (in 1.48 sec).
+  Restored /__w/1/s/src/DataProtection/EntityFrameworkCore/test/Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.Test.csproj (in 5 ms).
+  Restored /__w/1/s/src/DataProtection/EntityFrameworkCore/src/Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.csproj (in 2 ms).
+  Restored /__w/1/s/src/DataProtection/Extensions/src/Microsoft.AspNetCore.DataProtection.Extensions.csproj (in 1.09 sec).
+  Restored /__w/1/s/src/DataProtection/StackExchangeRedis/src/Microsoft.AspNetCore.DataProtection.StackExchangeRedis.csproj (in 1.46 sec).
+  Restored /__w/1/s/src/DataProtection/DataProtection/src/Microsoft.AspNetCore.DataProtection.csproj (in 8 ms).
+  Restored /__w/1/s/src/DataProtection/Cryptography.KeyDerivation/test/Microsoft.AspNetCore.Cryptography.KeyDerivation.Tests.csproj (in 11 ms).
+  Restored /__w/1/s/src/DataProtection/Cryptography.KeyDerivation/src/Microsoft.AspNetCore.Cryptography.KeyDerivation.csproj (in 2 ms).
+  Restored /__w/1/s/src/DataProtection/DataProtection/test/Microsoft.AspNetCore.DataProtection.Tests/Microsoft.AspNetCore.DataProtection.Tests.csproj (in 26 ms).
+  Restored /__w/1/s/src/DataProtection/<HOST>/src/<HOST>.csproj (in 2 ms).
+  Restored /__w/1/s/src/DataProtection/Abstractions/src/Microsoft.AspNetCore.DataProtection.Abstractions.csproj (in 2 ms).
+  Restored /__w/1/s/src/DataProtection/<HOST>/test/<HOST>.Tests.csproj (in 9 ms).
+  Restored /__w/1/s/src/DataProtection/Abstractions/test/Microsoft.AspNetCore.DataProtection.Abstractions.Tests.csproj (in 14 ms).
+  Restored /__w/1/s/src/Configuration.KeyPerFile/src/Microsoft.Extensions.Configuration.KeyPerFile.csproj (in 3 ms).
+  Restored /__w/1/s/src/Components/test/testassets/TestContentPackage/TestContentPackage.csproj (in 4 ms).
+  Restored /__w/1/s/src/Components/test/testassets/NotReferencedInWasmCodePackage/NotReferencedInWasmCodePackage.csproj (in 4 ms).
+  Restored /__w/1/s/src/Configuration.KeyPerFile/test/Microsoft.Extensions.Configuration.KeyPerFile.Tests.csproj (in 11 ms).
+  Restored /__w/1/s/src/Components/test/testassets/LazyTestContentPackage/LazyTestContentPackage.csproj (in 3 ms).
+  Restored /__w/1/s/src/DefaultBuilder/testassets/CreateDefaultBuilderApp/CreateDefaultBuilderApp.csproj (in 6.38 sec).
+  Restored /__w/1/s/src/Components/test/testassets/Components.WasmMinimal/Components.WasmMinimal.csproj (in 5.93 sec).
+  Restored /__w/1/s/src/Components/test/testassets/GlobalizationWasmApp/GlobalizationWasmApp.csproj (in 5.94 sec).
+  Restored /__w/1/s/src/Components/test/testassets/Components.WasmRemoteAuthentication/Components.WasmRemoteAuthentication.csproj (in 5.94 sec).
+  Restored /__w/1/s/src/Components/benchmarkapps/Wasm.Performance/TestApp/Wasm.Performance.TestApp.csproj (in 7 ms).
+  Restored /__w/1/s/src/Components/test/testassets/BasicTestApp/BasicTestApp.csproj (in 15 ms).
+  Restored /__w/1/s/src/Components/benchmarkapps/Wasm.Performance/ConsoleHost/Wasm.Performance.ConsoleHost.csproj (in 4 ms).
+  Restored /__w/1/s/src/Components/WebView/test/StaticWebAssets/Microsoft.AspNetCore.Components.WebView.StaticWebAssets.Tests.csproj (in 9 ms).
+  Restored /__w/1/s/src/Components/WebView/test/E2ETest/Microsoft.AspNetCore.Components.WebViewE2E.Test.csproj (in 881 ms).
+  Restored /__w/1/s/src/Components/WebView/WebView/test/Microsoft.AspNetCore.Components.WebView.Test.csproj (in 9 ms).
+  Restored /__w/1/s/src/Components/WebView/WebView/src/Microsoft.AspNetCore.Components.WebView.csproj (in 6 ms).
+  Restored /__w/1/s/src/Components/WebView/Samples/PhotinoPlatform/testassets/PhotinoTestApp/PhotinoTestApp.csproj (in 16 ms).
+  Restored /__w/1/s/src/Components/WebView/Samples/PhotinoPlatform/src/Microsoft.AspNetCore.Components.WebView.Photino.csproj (in 6 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/testassets/WasmLinkerTest/WasmLinkerTest.csproj (in 9 ms).
+  Restored /__w/1/s/src/Components/test/testassets/Components.TestServer/Components.TestServer.csproj (in 2.88 sec).
+  Restored /__w/1/s/src/Components/WebAssembly/testassets/Wasm.Prerendered.Client/Wasm.Prerendered.Client.csproj (in 10 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/testassets/Wasm.Prerendered.Server/Wasm.Prerendered.Server.csproj (in 45 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/testassets/HostedInAspNet.Server/HostedInAspNet.Server.csproj (in 34 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/testassets/HostedInAspNet.Client/HostedInAspNet.Client.csproj (in 7 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/testassets/StandaloneApp/StandaloneApp.csproj (in 144 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/testassets/CustomBasePathApp/CustomBasePathApp.csproj (in 8 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/WebAssembly/src/Microsoft.AspNetCore.Components.WebAssembly.csproj (in 5 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/WebAssembly/test/Microsoft.AspNetCore.Components.WebAssembly.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/WebAssembly.Authentication/src/Microsoft.AspNetCore.Components.WebAssembly.Authentication.csproj (in 8 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/WebAssembly.Authentication/test/Microsoft.AspNetCore.Components.WebAssembly.Authentication.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Components/test/E2ETest/Microsoft.AspNetCore.Components.E2ETests.csproj (in 1.83 sec).
+  Restored /__w/1/s/src/Components/WebAssembly/Server/test/Microsoft.AspNetCore.Components.WebAssembly.Server.Tests.csproj (in 26 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/JSInterop/src/Microsoft.JSInterop.WebAssembly.csproj (in 1 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/Samples/BlazorWebAssemblyStandalone/BlazorWebAssemblyStandalone.csproj (in 8 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/Authentication.Msal/src/Microsoft.Authentication.WebAssembly.Msal.csproj (in 7 ms).
+  Restored /__w/1/s/src/Components/Web/test/Microsoft.AspNetCore.Components.Web.Tests.csproj (in 22 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/DevServer/src/Microsoft.AspNetCore.Components.WebAssembly.DevServer.csproj (in 41 ms).
+  Restored /__w/1/s/src/Components/Web/src/Microsoft.AspNetCore.Components.Web.csproj (in 4 ms).
+  Restored /__w/1/s/src/Components/Testing/testassets/TestApp/TestApp.csproj (in 43 ms).
+  Restored /__w/1/s/src/Components/Testing/testassets/TestApp.Client/TestApp.Client.csproj (in 6 ms).
+  Restored /__w/1/s/src/Components/Testing/testassets/NativeAotTestApp/NativeAotTestApp.csproj (in 36 ms).
+  Restored /__w/1/s/src/Components/WebAssembly/Server/src/Microsoft.AspNetCore.Components.WebAssembly.Server.csproj (in 678 ms).
+  Restored /__w/1/s/src/Components/Testing/test/Microsoft.AspNetCore.Components.Testing.Tests.csproj (in 13.39 sec).
+  Restored /__w/1/s/src/Components/Testing/tasks/Microsoft.AspNetCore.Components.Testing.Tasks.csproj (in 3 ms).
+  Restored /__w/1/s/src/Components/benchmarkapps/Wasm.Performance/Driver/Wasm.Performance.Driver.csproj (in 15.92 sec).
+  Restored /__w/1/s/src/Components/Testing/nativeaot/Microsoft.AspNetCore.Components.Testing.NativeAot.csproj (in 1 ms).
+  Restored /__w/1/s/src/Components/Testing/gen/Microsoft.AspNetCore.Components.Testing.Generators.csproj (in 1 ms).
+  Restored /__w/1/s/src/Components/Testing/testassets/NativeAotTestApp.E2E.Tests/NativeAotTestApp.E2E.Tests.csproj (in 13.82 sec).
+  Restored /__w/1/s/src/Components/Testing/testassets/TestApp.E2E.Tests/TestApp.E2E.Tests.csproj (in 13.97 sec).
+  Restored /__w/1/s/src/Components/Server.AutoPause/src/Microsoft.AspNetCore.Components.Server.AutoPause.csproj (in 14 ms).
+  Restored /__w/1/s/src/Components/Server/src/Microsoft.AspNetCore.Components.Server.csproj (in 21 ms).
+  Restored /__w/1/s/src/Components/Samples/BlazorWebAppPerPage.Client/BlazorWebAppPerPage.Client.csproj (in 5 ms).
+  Restored /__w/1/s/src/Components/Server/test/Microsoft.AspNetCore.Components.Server.Tests.csproj (in 30 ms).
+  Restored /__w/1/s/src/Components/Samples/BlazorWebAppGlobal.Client/BlazorWebAppGlobal.Client.csproj (in 7 ms).
+  Restored /__w/1/s/src/Components/QuickGrid/Microsoft.AspNetCore.Components.QuickGrid/test/Microsoft.AspNetCore.Components.QuickGrid.Tests.csproj (in 13 ms).
+  Restored /__w/1/s/src/Components/QuickGrid/Microsoft.AspNetCore.Components.QuickGrid/src/Microsoft.AspNetCore.Components.QuickGrid.csproj (in 4 ms).
+  Restored /__w/1/s/src/Components/QuickGrid/Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter/src/Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter.csproj (in 5 ms).
+  Restored /__w/1/s/src/Components/Samples/BlazorWebAppPerPage/BlazorWebAppPerPage.csproj (in 38 ms).
+  Restored /__w/1/s/src/Components/Samples/BlazorWebAppGlobal/BlazorWebAppGlobal.csproj (in 39 ms).
+  Restored /__w/1/s/src/Components/Platform/testassets/PlatformTestApp.Client/PlatformTestApp.Client.csproj (in 8 ms).
+  Restored /__w/1/s/src/Components/Platform/test/Microsoft.AspNetCore.Components.Platform.Tests.csproj (in 5 ms).
+  Restored /__w/1/s/src/Components/Platform/src/Microsoft.AspNetCore.Components.Platform.csproj (in 1 ms).
+  Restored /__w/1/s/src/Components/Testing/src/Microsoft.AspNetCore.Components.Testing.csproj (in 161 ms).
+  Restored /__w/1/s/src/Components/Media/test/Microsoft.AspNetCore.Components.Media.Tests.csproj (in 7 ms).
+  Restored /__w/1/s/src/Components/Media/src/Microsoft.AspNetCore.Components.Media.csproj (in 3 ms).
+  Restored /__w/1/s/src/Components/JSInterop/src/Microsoft.JSInterop.csproj (in 1 ms).
+  Restored /__w/1/s/src/Components/Platform/testassets/PlatformTestApp/PlatformTestApp.csproj (in 29 ms).
+  Restored /__w/1/s/src/Components/Gateway/src/Microsoft.AspNetCore.Components.Gateway.csproj (in 2 ms).
+  Restored /__w/1/s/src/Components/Platform/testassets/PlatformTestApp.E2E.Tests/PlatformTestApp.E2E.Tests.csproj (in 39 ms).
+  Restored /__w/1/s/src/Components/Gateway/test/Microsoft.AspNetCore.Components.Gateway.Tests.csproj (in 11 ms).
+  Restored /__w/1/s/src/Components/Gateway/cli/Microsoft.AspNetCore.Components.Gateway.Cli.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/Components/JSInterop/test/Microsoft.JSInterop.Tests.csproj (in 13 ms).
+  Restored /__w/1/s/src/Components/Forms/src/Microsoft.AspNetCore.Components.Forms.csproj (in 3 ms).
+  Restored /__w/1/s/src/Components/CustomElements/src/Microsoft.AspNetCore.Components.CustomElements.csproj (in 4 ms).
+  Restored /__w/1/s/src/Components/Forms/test/Microsoft.AspNetCore.Components.Forms.Tests.csproj (in 16 ms).
+  Restored /__w/1/s/src/Components/Components/src/Microsoft.AspNetCore.Components.csproj (in 1 ms).
+  Restored /__w/1/s/src/Components/Components/test/Microsoft.AspNetCore.Components.Tests.csproj (in 10 ms).
+  Restored /__w/1/s/src/Components/Components/perf/Microsoft.AspNetCore.Components.Performance.csproj (in 2 ms).
+  Restored /__w/1/s/src/Components/Endpoints/src/Microsoft.AspNetCore.Components.Endpoints.csproj (in 20 ms).
+  Restored /__w/1/s/src/Components/Endpoints/test/Microsoft.AspNetCore.Components.Endpoints.Tests.csproj (in 24 ms).
+  Restored /__w/1/s/src/Components/Authorization/src/Microsoft.AspNetCore.Components.Authorization.csproj (in 3 ms).
+  Restored /__w/1/s/src/Components/Analyzers/test/Microsoft.AspNetCore.Components.Analyzers.Tests.csproj (in 6 ms).
+  Restored /__w/1/s/src/Components/Authorization/test/Microsoft.AspNetCore.Components.Authorization.Tests.csproj (in 13 ms).
+  Restored /__w/1/s/src/Components/AI/testassets/DojoClient/DojoClient.csproj (in 399 ms).
+  Restored /__w/1/s/src/Components/AI/test/Microsoft.AspNetCore.Components.AI.Tests.csproj (in 6 ms).
+  Restored /__w/1/s/src/Components/AI/src/Microsoft.AspNetCore.Components.AI.csproj (in 3 ms).
+  Restored /__w/1/s/src/Components/AI/gen/test/Microsoft.AspNetCore.Components.AI.SourceGenerators.Tests.csproj (in 6 ms).
+  Restored /__w/1/s/src/Components/AI/gen/Microsoft.AspNetCore.Components.AI.SourceGenerators.csproj (in 1 ms).
+  Restored /__w/1/s/src/Components/AI/testassets/AGUIDojoApi/AGUIDojoApi.csproj (in 2.38 sec).
+  Restored /__w/1/s/src/Components/AI/testassets/DojoClient.E2E.Tests/DojoClient.E2E.Tests.csproj (in 2.39 sec).
+  Restored /__w/1/s/src/Caching/StackExchangeRedis/test/Microsoft.Extensions.Caching.StackExchangeRedis.Tests.csproj (in 9 ms).
+  Restored /__w/1/s/src/Caching/StackExchangeRedis/src/Microsoft.Extensions.Caching.StackExchangeRedis.csproj (in 3 ms).
+  Restored /__w/1/s/src/Components/Analyzers/src/Microsoft.AspNetCore.Components.Analyzers.csproj (in 2.5 sec).
+  Restored /__w/1/s/src/Caching/SqlServer/test/Microsoft.Extensions.Caching.SqlServer.Tests.csproj (in 78 ms).
+  Restored /__w/1/s/src/BuildAfterTargetingPack/BuildAfterTargetingPack.csproj (in 4 ms).
+  Restored /__w/1/s/src/Azure/samples/AzureAppServicesHostingStartupSample/AzureAppServicesHostingStartupSample.csproj (in 17 ms).
+  Restored /__w/1/s/src/Azure/samples/AzureAppServicesSample/AzureAppServicesSample.csproj (in 17 ms).
+  Restored /__w/1/s/src/Caching/perf/MicroBenchmarks/Microsoft.Extensions.Caching.MicroBenchmarks/Microsoft.Extensions.Caching.MicroBenchmarks.csproj (in 2.09 sec).
+  Restored /__w/1/s/src/Caching/SqlServer/src/Microsoft.Extensions.Caching.SqlServer.csproj (in 131 ms).
+  Restored /__w/1/s/src/Assets/<HOST>.Assets.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/Azure/AzureAppServicesIntegration/src/Microsoft.AspNetCore.AzureAppServicesIntegration.csproj (in 13 ms).
+  Restored /__w/1/s/src/Azure/AzureAppServices.HostingStartup/src/Microsoft.AspNetCore.AzureAppServices.HostingStartup.csproj (in 8 ms).
+  Restored /__w/1/s/src/Azure/AzureAppServicesIntegration/test/Microsoft.AspNetCore.AzureAppServicesIntegration.Tests.csproj (in 18 ms).
+  Restored /__w/1/s/src/Antiforgery/src/Microsoft.AspNetCore.Antiforgery.csproj (in 8 ms).
+  Restored /__w/1/s/src/Antiforgery/test/Microsoft.AspNetCore.Antiforgery.Test.csproj (in 13 ms).
+  Restored /__w/1/s/src/Analyzers/Microsoft.AspNetCore.Analyzer.Testing/src/Microsoft.AspNetCore.Analyzer.Testing.csproj (in 5 ms).
+  Restored /__w/1/s/src/Analyzers/Analyzers/src/Microsoft.AspNetCore.Analyzers.csproj (in 1 ms).
+  Restored /__w/1/s/src/Antiforgery/benchmarks/Microsoft.AspNetCore.Antiforgery.Microbenchmarks/Microsoft.AspNetCore.Antiforgery.Microbenchmarks.csproj (in 9 ms).
+  Restored /__w/1/s/eng/tools/RepoTasks/RepoTasks.csproj (in 2 ms).
+  Restored /__w/1/s/src/WebEncoders/src/Microsoft.Extensions.WebEncoders.csproj (in 3 ms).
+  Restored /__w/1/s/src/Antiforgery/samples/MinimalFormSample/MinimalFormSample.csproj (in 33 ms).
+  Restored /__w/1/s/src/Validation/test/Microsoft.Extensions.Validation.Tests/Microsoft.Extensions.Validation.Tests.csproj (in 9 ms).
+  Restored /__w/1/s/src/Validation/src/Microsoft.Extensions.Validation.csproj (in 1 ms).
+  Restored /__w/1/s/src/Validation/perf/Microbenchmarks/Microsoft.Extensions.Validation.Microbenchmarks.csproj (in 2 ms).
+  Restored /__w/1/s/src/Validation/gen/Microsoft.Extensions.Validation.ValidationsGenerator.csproj (in 1 ms).
+  Restored /__w/1/s/src/Tools/dotnet-user-secrets/test/dotnet-user-secrets.Tests.csproj (in 4 ms).
+  Restored /__w/1/s/src/Validation/test/Microsoft.Extensions.Validation.GeneratorTests/Microsoft.Extensions.Validation.GeneratorTests.csproj (in 31 ms).
+  Restored /__w/1/s/src/Security/Authentication/Negotiate/samples/NegotiateAuthSample/NegotiateAuthSample.csproj (in 18 ms).
+  Restored /__w/1/s/src/Security/Authentication/MicrosoftAccount/src/Microsoft.AspNetCore.Authentication.MicrosoftAccount.csproj (in 7 ms).
+  Restored /__w/1/s/src/Security/Authentication/JwtBearer/src/Microsoft.AspNetCore.Authentication.JwtBearer.csproj (in 7 ms).
+  Restored /__w/1/s/eng/tools/HelixTestRunner/HelixTestRunner.csproj (in 213 ms).
+  Restored /__w/1/s/src/Security/Authentication/JwtBearer/samples/MinimalJwtBearerSample/MinimalJwtBearerSample.csproj (in 44 ms).
+  Restored /__w/1/s/src/Security/Authentication/Google/src/Microsoft.AspNetCore.Authentication.Google.csproj (in 42 ms).
+  Restored /__w/1/s/src/Analyzers/Analyzers/test/Microsoft.AspNetCore.Analyzers.Test.csproj (in 281 ms).
+  Restored /__w/1/s/src/Security/Authentication/JwtBearer/samples/JwtBearerSample/JwtBearerSample.csproj (in 81 ms).
+  Restored /__w/1/s/src/Security/Authentication/Core/src/Microsoft.AspNetCore.Authentication.csproj (in 14 ms).
+  Restored /__w/1/s/src/Security/Authentication/Facebook/src/Microsoft.AspNetCore.Authentication.Facebook.csproj (in 22 ms).
+  Restored /__w/1/s/src/Security/Authentication/Cookies/src/Microsoft.AspNetCore.Authentication.Cookies.csproj (in 26 ms).
+  Restored /__w/1/s/src/Security/Authentication/Certificate/src/Microsoft.AspNetCore.Authentication.Certificate.csproj (in 50 ms).
+  Restored /__w/1/s/src/Security/Authentication/Cookies/samples/CookieSessionSample/CookieSessionSample.csproj (in 83 ms).
+  Restored /__w/1/s/src/Security/Authentication/Cookies/samples/CookieSample/CookieSample.csproj (in 116 ms).
+  Restored /__w/1/s/src/Security/Authentication/BearerToken/src/Microsoft.AspNetCore.Authentication.BearerToken.csproj (in 47 ms).
+  Restored /__w/1/s/src/Security/Authentication/Certificate/samples/Certificate.Optional.Sample/Certificate.Optional.Sample.csproj (in 125 ms).
+  Restored /__w/1/s/src/Security/Authentication/Certificate/samples/Certificate.Sample/Certificate.Sample.csproj (in 142 ms).
+  Restored /__w/1/s/src/Razor/Razor/test/Microsoft.AspNetCore.Razor.Test.csproj (in 82 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/FormatterWebSite/FormatterWebSite.csproj (in 68 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/GenericHostWebSite/GenericHostWebSite.csproj (in 213 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/FilesWebSite/FilesWebSite.csproj (in 69 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/ErrorPageMiddlewareWebSite/ErrorPageMiddlewareWebSite.csproj (in 59 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/CorsWebSite/CorsWebSite.csproj (in 52 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/ControllersFromServicesClassLibrary/ControllersFromServicesClassLibrary.csproj (in 32 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/ControllersFromServicesWebSite/ControllersFromServicesWebSite.csproj (in 45 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/ApplicationModelWebSite/ApplicationModelWebSite.csproj (in 36 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/BasicWebSite/BasicWebSite.csproj (in 34 ms).
+  Restored /__w/1/s/src/Mvc/test/WebSites/ApiExplorerWebSite/ApiExplorerWebSite.csproj (in 42 ms).
+  Restored /__w/1/s/src/Mvc/test/Mvc.IntegrationTests/Microsoft.AspNetCore.Mvc.IntegrationTests.csproj (in 43 ms).
+  Restored /__w/1/s/src/Mvc/shared/Mvc.TestDiagnosticListener/Microsoft.AspNetCore.Mvc.TestDiagnosticListener.csproj (in 1 ms).
+  Restored /__w/1/s/src/Mvc/shared/Mvc.Views.TestCommon/Microsoft.AspNetCore.Mvc.Views.TestCommon.csproj (in 49 ms).
+  Restored /__w/1/s/src/Mvc/shared/Mvc.Core.TestCommon/Microsoft.AspNetCore.Mvc.Core.TestCommon.csproj (in 36 ms).
+  Restored /__w/1/s/src/Mvc/samples/MvcSandbox/MvcSandbox.csproj (in 26 ms).
+  Restored /__w/1/s/src/Mvc/samples/MvcFormSample/MvcFormSample.csproj (in 25 ms).
+  Restored /__w/1/s/src/Mvc/perf/Microbenchmarks/Microsoft.AspNetCore.Mvc/Microsoft.AspNetCore.Mvc.Microbenchmarks.csproj (in 27 ms).
+  Restored /__w/1/s/src/Mvc/perf/Microbenchmarks/Microsoft.AspNetCore.Mvc.Views/Microsoft.AspNetCore.Mvc.Views.Microbenchmarks.csproj (in 52 ms).
+  Restored /__w/1/s/src/Mvc/test/Mvc.FunctionalTests/Microsoft.AspNetCore.Mvc.FunctionalTests.csproj (in 345 ms).
+  Restored /__w/1/s/src/Mvc/Mvc/src/Microsoft.AspNetCore.Mvc.csproj (in 23 ms).
+  Restored /__w/1/s/src/Mvc/Mvc/test/Microsoft.AspNetCore.Mvc.Test.csproj (in 34 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.ViewFeatures/test/Microsoft.AspNetCore.Mvc.ViewFeatures.Test.csproj (in 30 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Testing/src/Microsoft.AspNetCore.Mvc.Testing.csproj (in 17 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.ViewFeatures/src/Microsoft.AspNetCore.Mvc.ViewFeatures.csproj (in 22 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Testing.Tasks/src/Microsoft.AspNetCore.Mvc.Testing.Tasks.csproj (in 1 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.TagHelpers/test/Microsoft.AspNetCore.Mvc.TagHelpers.Test.csproj (in 27 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.TagHelpers/src/Microsoft.AspNetCore.Mvc.TagHelpers.csproj (in 17 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.RazorPages/test/Microsoft.AspNetCore.Mvc.RazorPages.Test.csproj (in 36 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.RazorPages/src/Microsoft.AspNetCore.Mvc.RazorPages.csproj (in 18 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Razor/test/Microsoft.AspNetCore.Mvc.Razor.Test.csproj (in 28 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Razor/src/Microsoft.AspNetCore.Mvc.Razor.csproj (in 17 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.NewtonsoftJson/test/Microsoft.AspNetCore.Mvc.NewtonsoftJson.Test.csproj (in 28 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.NewtonsoftJson/src/Microsoft.AspNetCore.Mvc.NewtonsoftJson.csproj (in 18 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Localization/test/Microsoft.AspNetCore.Mvc.Localization.Test.csproj (in 28 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Localization/src/Microsoft.AspNetCore.Mvc.Localization.csproj (in 18 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Formatters.Xml/test/Microsoft.AspNetCore.Mvc.Formatters.Xml.Test.csproj (in 102 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Formatters.Xml/src/Microsoft.AspNetCore.Mvc.Formatters.Xml.csproj (in 16 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Formatters.Json/src/Microsoft.AspNetCore.Mvc.Formatters.Json.csproj (in 13 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.DataAnnotations/test/Microsoft.AspNetCore.Mvc.DataAnnotations.Test.csproj (in 41 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.DataAnnotations/src/Microsoft.AspNetCore.Mvc.DataAnnotations.csproj (in 26 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Cors/test/Microsoft.AspNetCore.Mvc.Cors.Test.csproj (in 35 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Cors/src/Microsoft.AspNetCore.Mvc.Cors.csproj (in 12 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Core/test/Microsoft.AspNetCore.Mvc.Core.Test.csproj (in 65 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Core/src/Microsoft.AspNetCore.Mvc.Core.csproj (in 17 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.ApiExplorer/test/Microsoft.AspNetCore.Mvc.ApiExplorer.Test.csproj (in 46 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.ApiExplorer/src/Microsoft.AspNetCore.Mvc.ApiExplorer.csproj (in 10 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Analyzers/test/Mvc.Analyzers.Test.csproj (in 34 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Analyzers/src/Microsoft.AspNetCore.Mvc.Analyzers.csproj (in 1 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Abstractions/test/Microsoft.AspNetCore.Mvc.Abstractions.Test.csproj (in 28 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Abstractions/src/Microsoft.AspNetCore.Mvc.Abstractions.csproj (in 9 ms).
+  Restored /__w/1/s/src/Middleware/tools/RazorPageGenerator/RazorPageGenerator.csproj (in 1 ms).
+  Restored /__w/1/s/src/Middleware/perf/ResponseCaching.Microbenchmarks/Microsoft.AspNetCore.ResponseCaching.Microbenchmarks.csproj (in 6 ms).
+  Restored /__w/1/s/src/Middleware/perf/Microbenchmarks/Microsoft.AspNetCore.WebSockets.Microbenchmarks.csproj (in 6 ms).
+  Restored /__w/1/s/src/Middleware/perf/CORS.Microbenchmarks/Microsoft.AspNetCore.Cors.Microbenchmarks.csproj (in 8 ms).
+  Restored /__w/1/s/src/Middleware/WebSockets/test/UnitTests/Microsoft.AspNetCore.WebSockets.Tests.csproj (in 12 ms).
+  Restored /__w/1/s/src/Middleware/WebSockets/test/ConformanceTests/Microsoft.AspNetCore.WebSockets.ConformanceTests.csproj (in 5 ms).
+  Restored /__w/1/s/src/Middleware/WebSockets/test/ConformanceTests/AutobahnTestApp/AutobahnTestApp.csproj (in 14 ms).
+  Restored /__w/1/s/src/Middleware/WebSockets/src/Microsoft.AspNetCore.WebSockets.csproj (in 5 ms).
+  Restored /__w/1/s/src/Middleware/StaticFiles/test/UnitTests/Microsoft.AspNetCore.StaticFiles.Tests.csproj (in 12 ms).
+  Restored /__w/1/s/src/Middleware/StaticFiles/test/FunctionalTests/Microsoft.AspNetCore.StaticFiles.FunctionalTests.csproj (in 18 ms).
+  Restored /__w/1/s/src/Middleware/StaticFiles/src/Microsoft.AspNetCore.StaticFiles.csproj (in 8 ms).
+  Restored /__w/1/s/src/Middleware/StaticFiles/samples/StaticFileSample/StaticFileSample.csproj (in 12 ms).
+  Restored /__w/1/s/src/Middleware/Spa/SpaServices.Extensions/test/Microsoft.AspNetCore.SpaServices.Extensions.Tests.csproj (in 12 ms).
+  Restored /__w/1/s/src/Middleware/Spa/SpaServices.Extensions/src/Microsoft.AspNetCore.SpaServices.Extensions.csproj (in 13 ms).
+  Restored /__w/1/s/src/Middleware/Spa/SpaProxy/src/Microsoft.AspNetCore.SpaProxy.csproj (in 9 ms).
+  Restored /__w/1/s/src/Middleware/Session/test/Microsoft.AspNetCore.Session.Tests.csproj (in 20 ms).
+  Restored /__w/1/s/src/Middleware/Session/src/Microsoft.AspNetCore.Session.csproj (in 5 ms).
+  Restored /__w/1/s/src/Middleware/Session/samples/SessionSample.csproj (in 16 ms).
+  Restored /__w/1/s/src/Middleware/Rewrite/test/Microsoft.AspNetCore.Rewrite.Tests.csproj (in 19 ms).
+  Restored /__w/1/s/src/Middleware/Rewrite/src/Microsoft.AspNetCore.Rewrite.csproj (in 8 ms).
+  Restored /__w/1/s/src/Middleware/Rewrite/sample/RewriteSample.csproj (in 10 ms).
+  Restored /__w/1/s/src/Middleware/ResponseCompression/test/Microsoft.AspNetCore.ResponseCompression.Tests.csproj (in 18 ms).
+  Restored /__w/1/s/src/Middleware/ResponseCompression/src/Microsoft.AspNetCore.ResponseCompression.csproj (in 6 ms).
+  Restored /__w/1/s/src/Middleware/ResponseCompression/sample/ResponseCompressionSample.csproj (in 13 ms).
+  Restored /__w/1/s/src/Middleware/ResponseCompression/perf/Microbenchmarks/Microsoft.AspNetCore.ResponseCompression.Microbenchmarks.csproj (in 7 ms).
+  Restored /__w/1/s/src/Middleware/ResponseCaching/test/Microsoft.AspNetCore.ResponseCaching.Tests.csproj (in 15 ms).
+  Restored /__w/1/s/src/Middleware/ResponseCaching/src/Microsoft.AspNetCore.ResponseCaching.csproj (in 7 ms).
+  Restored /__w/1/s/src/Middleware/ResponseCaching/samples/ResponseCachingSample/ResponseCachingSample.csproj (in 14 ms).
+  Restored /__w/1/s/src/Middleware/ResponseCaching.Abstractions/src/Microsoft.AspNetCore.ResponseCaching.Abstractions.csproj (in 1 ms).
+  Restored /__w/1/s/src/Middleware/RequestDecompression/test/Microsoft.AspNetCore.RequestDecompression.Tests.csproj (in 20 ms).
+  Restored /__w/1/s/src/Middleware/RequestDecompression/src/Microsoft.AspNetCore.RequestDecompression.csproj (in 6 ms).
+  Restored /__w/1/s/src/Middleware/RequestDecompression/sample/RequestDecompressionSample.csproj (in 14 ms).
+  Restored /__w/1/s/src/Middleware/RequestDecompression/perf/Microbenchmarks/Microsoft.AspNetCore.RequestDecompression.Microbenchmarks.csproj (in 8 ms).
+  Restored /__w/1/s/src/Middleware/RateLimiting/test/Microsoft.AspNetCore.RateLimiting.Tests.csproj (in 432 ms).
+  Restored /__w/1/s/src/Middleware/RateLimiting/src/Microsoft.AspNetCore.RateLimiting.csproj (in 4 ms).
+  Restored /__w/1/s/src/Middleware/RateLimiting/samples/RateLimitingSample/RateLimitingSample.csproj (in 18 ms).
+  Restored /__w/1/s/src/Middleware/RateLimiting/perf/Microbenchmarks/Microsoft.AspNetCore.RateLimiting.Microbenchmarks.csproj (in 5 ms).
+  Restored /__w/1/s/src/Middleware/OutputCaching/test/Microsoft.AspNetCore.OutputCaching.Tests.csproj (in 11 ms).
+  Restored /__w/1/s/src/Middleware/OutputCaching/src/Microsoft.AspNetCore.OutputCaching.csproj (in 5 ms).
+  Restored /__w/1/s/src/Middleware/OutputCaching/samples/OutputCachingSample/OutputCachingSample.csproj (in 28 ms).
+  Restored /__w/1/s/src/Middleware/OutputCaching/perf/Microbenchmarks/Microsoft.AspNetCore.OutputCaching.Microbenchmarks.csproj (in 11 ms).
+  Restored /__w/1/s/src/Middleware/MiddlewareAnalysis/test/Microsoft.AspNetCore.MiddlewareAnalysis.Tests.csproj (in 19 ms).
+  Restored /__w/1/s/src/Middleware/MiddlewareAnalysis/src/Microsoft.AspNetCore.MiddlewareAnalysis.csproj (in 17 ms).
+  Restored /__w/1/s/src/WebEncoders/test/Microsoft.Extensions.WebEncoders.Tests.csproj (in 9 ms).
+  Restored /__w/1/s/src/Tools/dotnet-user-jwts/test/dotnet-user-jwts.Tests.csproj (in 29 ms).
+  Restored /__w/1/s/src/Mvc/Mvc.Razor.RuntimeCompilation/src/Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.csproj (in 15.39 sec).
+  Restored /__w/1/s/src/Mvc/Mvc.Razor.RuntimeCompilation/test/Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.Test.csproj (in 15.42 sec).
+  Restored /__w/1/s/src/Tools/dotnet-getdocument/src/dotnet-getdocument.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/Tools/dotnet-sql-cache/src/dotnet-sql-cache.csproj (in 1.62 sec).
+  Restored /__w/1/s/src/Tools/SDK-Analyzers/Components/test/Microsoft.AspNetCore.Components.SdkAnalyzers.Tests.csproj (in 5 ms).
+  Restored /__w/1/s/src/Tools/SDK-Analyzers/Components/src/Microsoft.AspNetCore.Components.SdkAnalyzers.csproj (in 2 ms).
+  Restored /__w/1/s/src/Tools/NativeAot/test/Microsoft.AspNetCore.Tools.NativeAot.Tests.csproj (in 4 ms).
+  Restored /__w/1/s/src/Tools/dotnet-dev-certs/src/dotnet-dev-certs.csproj (in 28.82 sec).
+  Restored /__w/1/s/src/Tools/dotnet-user-secrets/src/dotnet-user-secrets.csproj (in 48.13 sec).
+  Restored /__w/1/s/src/Tools/dotnet-user-jwts/src/dotnet-user-jwts.csproj (in 39.22 sec).
+  Restored /__w/1/s/src/Tools/NativeAot/aspnetcoretools/aspnetcoretools.csproj (in 27.2 sec).
+  Restored /__w/1/s/src/Tools/GetDocumentInsider/src/GetDocument.Insider.csproj (in 24 ms).
+  Restored /__w/1/s/src/Tools/FirstRunCertGenerator/test/Microsoft.AspNetCore.DeveloperCertificates.XPlat.Tests.csproj (in 5 ms).
+  Restored /__w/1/s/src/Tools/FirstRunCertGenerator/src/Microsoft.AspNetCore.DeveloperCertificates.XPlat.csproj (in 0.8 ms).
+  Restored /__w/1/s/src/Tools/Extensions.ApiDescription.Server/src/Microsoft.Extensions.ApiDescription.Server.csproj (in 1 ms).
+  Restored /__w/1/s/src/Tools/GetDocumentInsider/sample/GetDocumentSample.csproj (in 38 ms).
+  Restored /__w/1/s/src/Tools/GetDocumentInsider/tests/GetDocumentInsider.Tests.csproj (in 44 ms).
+  Restored /__w/1/s/src/Testing/test/Microsoft.AspNetCore.InternalTesting.Tests.csproj (in 9 ms).
+  Restored /__w/1/s/src/Testing/src/Microsoft.AspNetCore.InternalTesting.csproj (in 19 ms).
+  Restored /__w/1/s/src/StaticAssets/src/Microsoft.AspNetCore.StaticAssets.csproj (in 13 ms).
+  Restored /__w/1/s/src/StaticAssets/test/Microsoft.AspNetCore.StaticAssets.Tests.csproj (in 21 ms).
+  Restored /__w/1/s/src/StaticAssets/perf/Microbenchmarks/Microsoft.AspNetCore.StaticAssets.Microbenchmarks.csproj (in 14 ms).
+  Restored /__w/1/s/src/SiteExtensions/Microsoft.Web.Xdt.Extensions/src/Microsoft.Web.Xdt.Extensions.csproj (in 804 ms).
+  Restored /__w/1/s/src/Tools/LinkabilityChecker/LinkabilityChecker.csproj (in 1.3 sec).
+  Restored /__w/1/s/src/SiteExtensions/LoggingAggregate/test/Microsoft.AspNetCore.AzureAppServices.SiteExtension.Tests/Microsoft.AspNetCore.AzureAppServices.SiteExtension.Tests.csproj (in 2.22 sec).
+  Restored /__w/1/s/src/SignalR/server/StackExchangeRedis/src/Microsoft.AspNetCore.SignalR.StackExchangeRedis.csproj (in 394 ms).
+  Restored /__w/1/s/src/SiteExtensions/Microsoft.Web.Xdt.Extensions/tests/Microsoft.Web.Xdt.Extensions.Tests.csproj (in 2.24 sec).
+  Restored /__w/1/s/src/SignalR/server/StackExchangeRedis/test/Microsoft.AspNetCore.SignalR.StackExchangeRedis.Tests.csproj (in 1.41 sec).
+  Restored /__w/1/s/src/SignalR/server/Specification.Tests/src/Microsoft.AspNetCore.SignalR.Specification.Tests.csproj (in 14 ms).
+  Restored /__w/1/s/src/SignalR/samples/WebSocketSample/WebSocketSample.csproj (in 1 ms).
+  Restored /__w/1/s/src/SignalR/server/SignalR/src/Microsoft.AspNetCore.SignalR.csproj (in 14 ms).
+  Restored /__w/1/s/src/SignalR/server/Core/src/Microsoft.AspNetCore.SignalR.Core.csproj (in 12 ms).
+  Restored /__w/1/s/src/SignalR/samples/JwtSample/JwtSample.csproj (in 22 ms).
+  Restored /__w/1/s/src/SignalR/samples/JwtClientSample/JwtClientSample.csproj (in 6 ms).
+  Restored /__w/1/s/src/SignalR/samples/SocialWeather/SocialWeather.csproj (in 168 ms).
+  Restored /__w/1/s/src/SignalR/samples/ClientSample/ClientSample.csproj (in 186 ms).
+  Restored /__w/1/s/src/SignalR/common/testassets/Tests.Utils/Microsoft.AspNetCore.SignalR.Tests.Utils.csproj (in 16 ms).
+  Restored /__w/1/s/src/SignalR/common/SignalR.Common/test/Microsoft.AspNetCore.SignalR.Common.Tests.csproj (in 18 ms).
+  Restored /__w/1/s/src/SignalR/common/SignalR.Common/src/Microsoft.AspNetCore.SignalR.Common.csproj (in 5 ms).
+  Restored /__w/1/s/src/SignalR/common/Protocols.NewtonsoftJson/src/Microsoft.AspNetCore.SignalR.Protocols.NewtonsoftJson.csproj (in 5 ms).
+  Restored /__w/1/s/src/SignalR/samples/SignalRSamples/SignalRSamples.csproj (in 369 ms).
+  Restored /__w/1/s/src/SignalR/perf/Microbenchmarks/Microsoft.AspNetCore.SignalR.Microbenchmarks.csproj (in 188 ms).
+  Restored /__w/1/s/src/SignalR/server/SignalR/test/Microsoft.AspNetCore.SignalR.Tests/Microsoft.AspNetCore.SignalR.Tests.csproj (in 405 ms).
+  Restored /__w/1/s/src/SignalR/common/Protocols.Json/src/Microsoft.AspNetCore.SignalR.Protocols.Json.csproj (in 6 ms).
+  Restored /__w/1/s/src/SignalR/common/Http.Connections.Common/src/Microsoft.AspNetCore.Http.Connections.Common.csproj (in 4 ms).
+  Restored /__w/1/s/src/SignalR/common/Http.Connections/src/Microsoft.AspNetCore.Http.Connections.csproj (in 9 ms).
+  Restored /__w/1/s/src/SignalR/common/Http.Connections/test/Microsoft.AspNetCore.Http.Connections.Tests.csproj (in 36 ms).
+  Restored /__w/1/s/src/SignalR/clients/ts/FunctionalTests/SignalR.Client.FunctionalTestApp.csproj (in 29 ms).
+  Restored /__w/1/s/src/SignalR/clients/csharp/Client/test/UnitTests/Microsoft.AspNetCore.SignalR.Client.Tests.csproj (in 20 ms).
+  Restored /__w/1/s/src/SignalR/clients/csharp/Client/src/Microsoft.AspNetCore.SignalR.Client.csproj (in 8 ms).
+  Restored /__w/1/s/src/SignalR/clients/csharp/Client/test/FunctionalTests/Microsoft.AspNetCore.SignalR.Client.FunctionalTests.csproj (in 27 ms).
+  Restored /__w/1/s/src/SignalR/clients/csharp/Client.SourceGenerator/src/Microsoft.AspNetCore.SignalR.Client.SourceGenerator.csproj (in 1 ms).
+  Restored /__w/1/s/src/Shared/test/testassets/ThrowingLibrary/ThrowingLibrary.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/Shared/test/testassets/MockHostTypes/MockHostTypes.csproj (in 1 ms).
+  Restored /__w/1/s/src/Shared/test/testassets/CreateWebHostBuilderPatternTestSite/CreateWebHostBuilderPatternTestSite.csproj (in 1 ms).
+  Restored /__w/1/s/src/Shared/test/testassets/CreateWebHostBuilderInvalidSignature/CreateWebHostBuilderInvalidSignature.csproj (in 1 ms).
+  Restored /__w/1/s/src/Shared/test/testassets/CreateHostBuilderPatternTestSite/CreateHostBuilderPatternTestSite.csproj (in 1 ms).
+  Restored /__w/1/s/src/Shared/test/testassets/CreateHostBuilderInvalidSignature/CreateHostBuilderInvalidSignature.csproj (in 2 ms).
+  Restored /__w/1/s/src/Shared/test/testassets/BuildWebHostPatternTestSite/BuildWebHostPatternTestSite.csproj (in 1 ms).
+  Restored /__w/1/s/src/Shared/test/testassets/BuildWebHostInvalidSignature/BuildWebHostInvalidSignature.csproj (in 1 ms).
+  Restored /__w/1/s/src/SignalR/common/Protocols.MessagePack/src/Microsoft.AspNetCore.SignalR.Protocols.MessagePack.csproj (in 777 ms).
+  Restored /__w/1/s/src/Shared/BrowserTesting/src/Microsoft.AspNetCore.BrowserTesting.csproj (in 4 ms).
+  Restored /__w/1/s/src/Servers/testassets/ServerComparison.TestSites/ServerComparison.TestSites.csproj (in 52 ms).
+  Restored /__w/1/s/src/Servers/test/FunctionalTests/ServerComparison.FunctionalTests.csproj (in 5 ms).
+  Restored /__w/1/s/src/SignalR/clients/csharp/Http.Connections.Client/src/Microsoft.AspNetCore.Http.Connections.Client.csproj (in 812 ms).
+  Restored /__w/1/s/src/SignalR/clients/csharp/Client.Core/src/Microsoft.AspNetCore.SignalR.Client.Core.csproj (in 710 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/tools/CodeGenerator/CodeGenerator.csproj (in 8 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/test/Sockets.FunctionalTests/Sockets.FunctionalTests.csproj (in 32 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/test/Sockets.BindTests/Sockets.BindTests.csproj (in 17 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/test/InMemory.FunctionalTests/InMemory.FunctionalTests.csproj (in 12 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/http2cat/http2cat.csproj (in 14 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/WebTransportSampleApp/WebTransportSampleApp.csproj (in 16 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/WebTransportInteractiveSampleApp/WebTransportInteractiveSampleApp.csproj (in 182 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/SystemdTestApp/SystemdTestApp.csproj (in 10 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/SampleApp/Kestrel.SampleApp.csproj (in 10 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/PlaintextApp/PlaintextApp.csproj (in 9 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/LargeResponseApp/LargeResponseApp.csproj (in 15 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/HttpClientApp/HttpClientApp.csproj (in 0.7 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/Http3SampleApp/Http3SampleApp.csproj (in 10 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/samples/Http2SampleApp/Http2SampleApp.csproj (in 10 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/perf/Microbenchmarks/Microsoft.AspNetCore.Server.Kestrel.Microbenchmarks.csproj (in 8 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Transport.Sockets/src/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.csproj (in 3 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Transport.Quic/test/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.Tests.csproj (in 12 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Transport.Quic/src/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.csproj (in 3 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Transport.NamedPipes/test/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.Tests.csproj (in 11 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Transport.NamedPipes/src/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.csproj (in 4 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Kestrel/test/Microsoft.AspNetCore.Server.Kestrel.Tests.csproj (in 9 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Kestrel/src/Microsoft.AspNetCore.Server.Kestrel.csproj (in 6 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Core/test/Microsoft.AspNetCore.Server.Kestrel.Core.Tests.csproj (in 8 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/Core/src/Microsoft.AspNetCore.Server.Kestrel.Core.csproj (in 5 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/stress/HttpStress.csproj (in 1.37 sec).
+  Restored /__w/1/s/src/Servers/IIS/IntegrationTesting.IIS/src/Microsoft.AspNetCore.Server.IntegrationTesting.IIS.csproj (in 698 ms).
+  Restored /__w/1/s/src/Servers/IIS/IISIntegration/test/Tests/Microsoft.AspNetCore.Server.IISIntegration.Tests.csproj (in 17 ms).
+  Restored /__w/1/s/src/Servers/IIS/IISIntegration/src/Microsoft.AspNetCore.Server.IISIntegration.csproj (in 8 ms).
+  Restored /__w/1/s/src/Servers/IIS/IISIntegration/samples/IISSample/IISSample.csproj (in 13 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/testassets/TestTasks/TestTasks.csproj (in 2 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/testassets/InProcessWebSite/InProcessWebSite.csproj (in 15 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/testassets/IIS.Common.TestLib/IIS.Common.TestLib.csproj (in 18 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/IISExpress.FunctionalTests/IISExpress.FunctionalTests.csproj (in 14 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/IIS.Tests/IIS.Tests.csproj (in 31 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/IIS.ShadowCopy.Tests/IIS.ShadowCopy.Tests.csproj (in 19 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/IIS.NewShim.FunctionalTests/IIS.NewShim.FunctionalTests.csproj (in 13 ms).
+  Restored /__w/1/s/src/Servers/Kestrel/test/Interop.FunctionalTests/Interop.FunctionalTests.csproj (in 2.87 sec).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/IIS.LongTests/IIS.LongTests.csproj (in 13 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/IIS.FunctionalTests/IIS.FunctionalTests.csproj (in 15 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/testassets/InProcessNewShimWebSite/InProcessNewShimWebSite.csproj (in 1.92 sec).
+  Restored /__w/1/s/src/Servers/IIS/IIS/samples/NativeIISSample/NativeIISSample.csproj (in 23 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/perf/Microbenchmarks/IIS.Microbenchmarks.csproj (in 35 ms).
+  Restored /__w/1/s/src/Servers/IIS/AspNetCoreModuleV2/Symbols/Microsoft.AspNetCore.ANCMSymbols.csproj (in 1 ms).
+  Restored /__w/1/s/src/Servers/HttpSys/test/testassets/DelegationSite/DelegationSite.csproj (in 9 ms).
+  Restored /__w/1/s/src/Servers/HttpSys/test/Tests/Microsoft.AspNetCore.Server.HttpSys.Tests.csproj (in 11 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/test/IIS.NewHandler.FunctionalTests/IIS.NewHandler.FunctionalTests.csproj (in 1.88 sec).
+  Restored /__w/1/s/src/Servers/HttpSys/test/NonHelixTests/Microsoft.AspNetCore.Server.HttpSys.NonHelixTests.csproj (in 20 ms).
+  Restored /__w/1/s/src/Servers/HttpSys/test/FunctionalTests/Microsoft.AspNetCore.Server.HttpSys.FunctionalTests.csproj (in 19 ms).
+  Restored /__w/1/s/src/Servers/IIS/IIS/src/Microsoft.AspNetCore.Server.IIS.csproj (in 323 ms).
+  Restored /__w/1/s/src/Servers/HttpSys/src/Microsoft.AspNetCore.Server.HttpSys.csproj (in 10 ms).
+  Restored /__w/1/s/src/Shared/test/Shared.Tests/Microsoft.AspNetCore.Shared.Tests.csproj (in 4.33 sec).
+  Restored /__w/1/s/src/Servers/HttpSys/samples/TlsFeaturesObserve/TlsFeaturesObserve.csproj (in 24 ms).
+  Restored /__w/1/s/src/Servers/HttpSys/samples/QueueSharing/QueueSharing.csproj (in 13 ms).
+  Restored /__w/1/s/src/Servers/HttpSys/samples/SelfHostServer/SelfHostServer.csproj (in 28 ms).
+  Restored /__w/1/s/src/Servers/HttpSys/samples/HotAddSample/HotAddSample.csproj (in 22 ms).
+  Restored /__w/1/s/src/Servers/Connections.Abstractions/src/Microsoft.AspNetCore.Connections.Abstractions.csproj (in 4 ms).
+  Restored /__w/1/s/src/Servers/HttpSys/perf/Microbenchmarks/Microsoft.AspNetCore.Server.HttpSys.Microbenchmarks.csproj (in 9 ms).
+  Restored /__w/1/s/src/Security/samples/PathSchemeSelection/PathSchemeSelection.csproj (in 34 ms).
+  Restored /__w/1/s/src/Security/samples/StaticFilesAuth/StaticFilesAuth.csproj (in 38 ms).
+  Restored /__w/1/s/src/Security/samples/Identity.ExternalClaims/Identity.ExternalClaims.csproj (in 45 ms).
+  Restored /__w/1/s/src/Security/test/AuthSamples.FunctionalTests/AuthSamples.FunctionalTests.csproj (in 58 ms).
+  Restored /__w/1/s/src/Security/samples/DynamicSchemes/DynamicSchemes.csproj (in 37 ms).
+  Restored /__w/1/s/src/Security/samples/CustomPolicyProvider/CustomPolicyProvider.csproj (in 37 ms).
+  Restored /__w/1/s/src/Security/samples/CustomAuthorizationFailureResponse/CustomAuthorizationFailureResponse.csproj (in 37 ms).
+  Restored /__w/1/s/src/Security/samples/Cookies/Cookies.csproj (in 49 ms).
+  Restored /__w/1/s/src/Security/perf/Microbenchmarks/Microsoft.AspNetCore.Security.Microbenchmarks.csproj (in 20 ms).
+  Restored /__w/1/s/src/Security/CookiePolicy/src/Microsoft.AspNetCore.CookiePolicy.csproj (in 6 ms).
+  Restored /__w/1/s/src/Security/CookiePolicy/test/Microsoft.AspNetCore.CookiePolicy.Test.csproj (in 18 ms).
+  Restored /__w/1/s/src/Security/CookiePolicy/samples/CookiePolicySample/CookiePolicySample.csproj (in 22 ms).
+  Restored /__w/1/s/src/Security/Authorization/Policy/src/Microsoft.AspNetCore.Authorization.Policy.csproj (in 10 ms).
+  Restored /__w/1/s/src/Security/samples/ClaimsTransformation/ClaimsTransformation.csproj (in 51 ms).
+  Restored /__w/1/s/src/Security/Authorization/Core/src/Microsoft.AspNetCore.Authorization.csproj (in 5 ms).
+  Restored /__w/1/s/src/Security/Authorization/test/Microsoft.AspNetCore.Authorization.Test.csproj (in 27 ms).
+  Restored /__w/1/s/src/Security/Authentication/WsFederation/src/Microsoft.AspNetCore.Authentication.WsFederation.csproj (in 11 ms).
+  Restored /__w/1/s/src/Security/Authentication/Twitter/src/Microsoft.AspNetCore.Authentication.Twitter.csproj (in 10 ms).
+  Restored /__w/1/s/src/Security/Authentication/samples/SocialSample/SocialSample.csproj (in 27 ms).
+  Restored /__w/1/s/src/Security/Authentication/test/Microsoft.AspNetCore.Authentication.Test.csproj (in 34 ms).
+  Restored /__w/1/s/src/Security/Authentication/WsFederation/samples/WsFedSample/WsFedSample.csproj (in 23 ms).
+  Restored /__w/1/s/src/Security/Authentication/OpenIdConnect/src/Microsoft.AspNetCore.Authentication.OpenIdConnect.csproj (in 10 ms).
+
+Build succeeded.
+
+/__w/1/s/src/Framework/AspNetCoreAnalyzers/src/CodeFixes/Microsoft.AspNetCore.App.CodeFixes.csproj : warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/__w/1/s/.dotnet/sdk/12.0.100-alpha.1.26609.104/NuGet.targets]
+/__w/1/s/src/Framework/AspNetCoreAnalyzers/src/Analyzers/Microsoft.AspNetCore.App.Analyzers.csproj : warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/__w/1/s/.dotnet/sdk/12.0.100-alpha.1.26609.104/NuGet.targets]
+/__w/1/s/src/Framework/AspNetCoreAnalyzers/src/CodeFixes/Microsoft.AspNetCore.App.CodeFixes.csproj : warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-mr7c-36pq-2g89 [/__w/1/s/.dotnet/sdk/12.0.100-alpha.1.26609.104/NuGet.targets]
+/__w/1/s/src/Framework/AspNetCoreAnalyzers/src/Analyzers/Microsoft.AspNetCore.App.Analyzers.csproj : warning NU1903: Package 'System.Text.Json' 10.0.10 has a known high severity vulnerability, https://github.com/advisories/GHSA-mr7c-36pq-2g89 [/__w/1/s/.dotnet/sdk/12.0.100-alpha.1.26609.104/NuGet.targets]
+    4 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:02:38.78
+
+##[section]Finishing: Run restore.sh
+##[section]Starting: Cache node_modules
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+Resolving key:
+ - "node_modules"                       [string]
+ - "node26.11.1"                        [string]
+ - "Linux"                              [string]
+ - /__w/1/s/package-lock.json           [file] --> FBCEC4BE1419FDB34BD606267AB77BDB8FAC5E462E9066A7E577B63D03735A14
+Resolved to: "node_modules"|"node26.11.1"|"Linux"|L3Kq9/oiQZplpCpNP5cUbd/yRzB44Yl/A46VVkHxVPk=
+Resolving restore key:
+ - "node_modules" [string]
+ - "node26.11.1"  [string]
+ - "Linux"        [string]
+Resolved to: "node_modules"|"node26.11.1"|"Linux"|**
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 9f018d44-f8d0-4714-b39c-6ebb9f2d6af9
+Getting a pipeline cache artifact with one of the following fingerprints:
+Fingerprint: `"node_modules"|"node26.11.1"|"Linux"|L3Kq9/oiQZplpCpNP5cUbd/yRzB44Yl/A46VVkHxVPk=`
+Fingerprint: `"node_modules"|"node26.11.1"|"Linux"|**`
+There is a cache hit: `"node_modules"|"node26.11.1"|"Linux"|L3Kq9/oiQZplpCpNP5cUbd/yRzB44Yl/A46VVkHxVPk=`
+Used scope: 87;cbb18261-c48f-4abb-8651-8cdcb5474649;refs/heads/main;dotnet/aspnetcore
+Missed on the following scopes: 87;cbb18261-c48f-4abb-8651-8cdcb5474649;refs/heads/brennanconroy-signalr-hub-method-name-attribute;dotnet/aspnetcore
+Entry found at fingerprint: `"node_modules"|"node26.11.1"|"Linux"|L3Kq9/oiQZplpCpNP5cUbd/yRzB44Yl/A46VVkHxVPk=`
+Retrieving entry from domain: `0`
+Using default max parallelism.
+Max dedup parallelism: 192
+DomainId: 0
+ApplicationInsightsTelemetrySender will correlate events with X-TFS-Session 9f018d44-f8d0-4714-b39c-6ebb9f2d6af9
+Hashtype: Dedup64K
+Expected size to be downloaded: 269.4 MB
+Downloaded 0.0 MB out of 269.4 MB (0%).
+Downloaded 168.3 MB out of 269.4 MB (62%).
+Downloaded 274.6 MB out of 269.4 MB (102%).
+
+Download statistics:
+Total Content: 274.6 MB
+Physical Content Downloaded: 69.8 MB
+Compression Saved: 193.3 MB
+Local Caching Saved: 11.6 MB
+Chunks Downloaded: 3,000
+Nodes Downloaded: 7
+
+Process exit code: 0
+Cache restored.
+ApplicationInsightsTelemetrySender correlated 2 events with X-TFS-Session 9f018d44-f8d0-4714-b39c-6ebb9f2d6af9
+##[section]Finishing: Cache node_modules
+Skipping step due to condition evaluation.
+Evaluating: ne(variables['NODE_MODULES_CACHE_HIT'], 'true')
+Expanded: ne('true', 'true')
+Result: False
+
+##[section]Starting: Build JS
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+npm run build
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/6503d298-4a50-4963-b487-3e0f98210601.sh
+
+> @microsoft/aspnetcore@1.0.0 build
+> npm run build --workspaces --if-present
+
+
+> @microsoft/signalr@12.0.0-dev prebuild
+> rimraf ./src/pkg-version.ts && node -e "const fs = require('fs'); const packageJson = require('./package.json'); fs.writeFileSync('./src/pkg-version.ts', 'export const VERSION = \'' + packageJson.version + '\';');"
+
+
+> @microsoft/signalr@12.0.0-dev build
+> npm run build:esm && npm run build:cjs && npm run build:browser && npm run build:webworker
+
+
+> @microsoft/signalr@12.0.0-dev build:esm
+> tsc --project ./tsconfig.json --module es2015 --outDir ./dist/esm -d
+
+
+> @microsoft/signalr@12.0.0-dev build:cjs
+> tsc --project ./tsconfig.json --module commonjs --outDir ./dist/cjs
+
+
+> @microsoft/signalr@12.0.0-dev build:browser
+> webpack-cli
+
+
+Duplicate Sources / Packages - No duplicates found. 🚀
+
+asset signalr.js 169 KiB [emitted] (name: signalr) 1 related asset
+asset signalr.min.js 51.7 KiB [emitted] [minimized] (name: signalr.min) 1 related asset
+orphan modules 168 KiB [orphan] 27 modules
+runtime modules 1.63 KiB 8 modules
+./src/browser-index.ts + 27 modules 170 KiB [built] [code generated]
+webpack 5.112.2 compiled successfully in 3124 ms
+
+> @microsoft/signalr@12.0.0-dev build:webworker
+> webpack-cli --env platform=webworker
+
+
+Duplicate Sources / Packages - No duplicates found. 🚀
+
+asset signalr.js 169 KiB [emitted] (name: signalr) 1 related asset
+asset signalr.min.js 51.7 KiB [emitted] [minimized] (name: signalr.min) 1 related asset
+orphan modules 168 KiB [orphan] 27 modules
+runtime modules 1.63 KiB 8 modules
+./src/browser-index.ts + 27 modules 170 KiB [built] [code generated]
+webpack 5.112.2 compiled successfully in 3064 ms
+
+> @microsoft/signalr-protocol-msgpack@12.0.0-dev prebuild
+> rimraf ./src/pkg-version.ts && node -e "const fs = require('fs'); const packageJson = require('./package.json'); fs.writeFileSync('./src/pkg-version.ts', 'export const VERSION = \'' + packageJson.version + '\';');"
+
+
+> @microsoft/signalr-protocol-msgpack@12.0.0-dev build
+> npm run build:esm && npm run build:cjs && npm run build:browser && npm run build:uglify
+
+
+> @microsoft/signalr-protocol-msgpack@12.0.0-dev build:esm
+> tsc --project ./tsconfig.json --module es2015 --outDir ./dist/esm -d
+
+
+> @microsoft/signalr-protocol-msgpack@12.0.0-dev build:cjs
+> tsc --project ./tsconfig.json --module commonjs --outDir ./dist/cjs
+
+
+> @microsoft/signalr-protocol-msgpack@12.0.0-dev build:browser
+> webpack-cli
+
+
+Duplicate Sources / Packages - No duplicates found. 🚀
+
+asset signalr-protocol-msgpack.js 82.1 KiB [emitted] (name: signalr-protocol-msgpack) 1 related asset
+asset signalr-protocol-msgpack.min.js 29.3 KiB [emitted] [minimized] (name: signalr-protocol-msgpack.min) 1 related asset
+orphan modules 79.5 KiB [orphan] 17 modules
+runtime modules 1.2 KiB 6 modules
+built modules 78.7 KiB [built]
+  ./src/browser-index.ts + 16 modules 78.6 KiB [built] [code generated]
+    ModuleConcatenation bailout: Cannot concat with external "signalR": umd externals can't be concatenated
+  external "signalR" 42 bytes [built] [code generated]
+    ModuleConcatenation bailout: umd externals can't be concatenated
+webpack 5.112.2 compiled successfully in 2034 ms
+
+> @microsoft/signalr-protocol-msgpack@12.0.0-dev build:uglify
+> terser -m -c --ecma 2019 --module --source-map "url='signalr-protocol-msgpack.min.js.map',content='./dist/browser/signalr-protocol-msgpack.js.map'" --comments -o ./dist/browser/signalr-protocol-msgpack.min.js ./dist/browser/signalr-protocol-msgpack.js
+
+
+> @microsoft/functionaltests@1.0.0 build
+> npm run build:inner
+
+
+> @microsoft/functionaltests@1.0.0 build:inner
+> npm run build:lint && npm run build:webpack
+
+
+> @microsoft/functionaltests@1.0.0 build:lint
+> eslint . --ext .ts
+
+
+> @microsoft/functionaltests@1.0.0 build:webpack
+> webpack-cli
+
+<i> [FileManagerPlugin] copied "/__w/1/s/node_modules/jasmine-core/lib/jasmine-core/*.css" to "/__w/1/s/src/SignalR/clients/ts/FunctionalTests/wwwroot/lib/jasmine
+<i> [FileManagerPlugin] copied "/__w/1/s/node_modules/@microsoft/signalr-protocol-msgpack/dist/browser/*" to "/__w/1/s/src/SignalR/clients/ts/FunctionalTests/wwwroot/lib/signalr
+<i> [FileManagerPlugin] copied "/__w/1/s/node_modules/jasmine-core/lib/jasmine-core/*.js" to "/__w/1/s/src/SignalR/clients/ts/FunctionalTests/wwwroot/lib/jasmine
+<i> [FileManagerPlugin] copied "/__w/1/s/node_modules/@microsoft/signalr/dist/browser/*" to "/__w/1/s/src/SignalR/clients/ts/FunctionalTests/wwwroot/lib/signalr
+<i> [FileManagerPlugin] copied "/__w/1/s/node_modules/@microsoft/signalr/dist/webworker" to "/__w/1/s/src/SignalR/clients/ts/FunctionalTests/wwwroot/lib/signalr-webworker
+asset signalr-functional-tests.js 274 KiB [emitted] (name: main) 1 related asset
+runtime modules 1.08 KiB 5 modules
+orphan modules 3.33 KiB [orphan] 1 module
+modules by path ../ 163 KiB
+  modules by path ../../../../../node_modules/ 73.7 KiB 23 modules
+  modules by path ../signalr/dist/esm/*.js 89.5 KiB
+    ../signalr/dist/esm/Utils.js 8.37 KiB [built] [code generated]
+    + 16 modules
+modules by path ./ts/*.ts 67.6 KiB
+  ./ts/index.ts 395 bytes [built] [code generated]
+  ./ts/LogBannerReporter.ts 1000 bytes [built] [code generated]
+  ./ts/ConnectionTests.ts 10.1 KiB [built] [code generated]
+  ./ts/HubConnectionTests.ts 44.2 KiB [built] [code generated]
+  + 5 modules
+external "signalR" 42 bytes [built] [code generated]
+external "signalR.protocols.msgpack" 42 bytes [built] [code generated]
+webpack 5.112.2 compiled successfully in 1886 ms
+
+> @microsoft/microsoft.aspnetcore.components.web.js@0.0.1 prebuild
+> npm run clean
+
+
+> @microsoft/microsoft.aspnetcore.components.web.js@0.0.1 clean
+> rimraf ./dist/Debug ./dist/Release
+
+
+> @microsoft/microsoft.aspnetcore.components.web.js@0.0.1 build
+> npm run build:debug && npm run build:production
+
+
+> @microsoft/microsoft.aspnetcore.components.web.js@0.0.1 build:debug
+> rollup -c --environment development --forceExit
+
+[36m
+[1m./src/Boot.Server.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m6.3s[22m[39m
+[36m
+[1m./src/Boot.Web.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m5.7s[22m[39m
+[36m
+[1m./src/Boot.WebAssembly.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m3.7s[22m[39m
+[36m
+[1m./src/Boot.WebView.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m3.6s[22m[39m
+
+> @microsoft/microsoft.aspnetcore.components.web.js@0.0.1 build:production
+> rollup -c --environment production --forceExit
+
+[36m
+[1m./src/Boot.Server.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m6.3s[22m[39m
+[36m
+[1m./src/Boot.Web.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m5.7s[22m[39m
+[36m
+[1m./src/Boot.WebAssembly.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m3.9s[22m[39m
+[36m
+[1m./src/Boot.WebView.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m3.6s[22m[39m
+
+> @microsoft/dotnet-js-interop@12.0.0-dev build
+> npm run clean && npm run build:esm
+
+
+> @microsoft/dotnet-js-interop@12.0.0-dev clean
+> rimraf ./dist
+
+
+> @microsoft/dotnet-js-interop@12.0.0-dev build:esm
+> tsc --project ./tsconfig.json
+
+
+> prebuild
+> npm run clean
+
+
+> clean
+> rimraf ./dist/Debug ./dist/Release
+
+
+> build
+> npm run build:debug && npm run build:production
+
+
+> build:debug
+> rollup -c --environment development --forceExit
+
+[36m
+[1m./AuthenticationService.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m6.8s[22m[39m
+
+> build:production
+> rollup -c --environment production --forceExit
+
+[36m
+[1m./AuthenticationService.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m6.7s[22m[39m
+
+> prebuild
+> npm run clean
+
+
+> clean
+> rimraf ./dist/Debug ./dist/Release
+
+
+> build
+> npm run build:debug && npm run build:production
+
+
+> build:debug
+> rollup -c --environment development --forceExit
+
+[36m
+[1m./AuthenticationService.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m5.2s[22m[39m
+
+> build:production
+> rollup -c --environment production --forceExit
+
+[36m
+[1m./AuthenticationService.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m5s[22m[39m
+
+> prebuild
+> npm run clean
+
+
+> clean
+> rimraf ./dist/Debug ./dist/Release
+
+
+> build
+> npm run build:debug && npm run build:production
+
+
+> build:debug
+> rollup -c --environment development --forceExit
+
+[36m
+[1m./BlazorCustomElements.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m2.1s[22m[39m
+
+> build:production
+> rollup -c --environment production --forceExit
+
+[36m
+[1m./BlazorCustomElements.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m2.1s[22m[39m
+
+> prebuild
+> npm run clean
+
+
+> clean
+> rimraf ./dist/Debug ./dist/Release
+
+
+> build
+> npm run build:debug && npm run build:production
+
+
+> build:debug
+> rollup -c --environment development --forceExit
+
+[36m
+[1m./autopause.lib.module.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m2.2s[22m[39m
+
+> build:production
+> rollup -c --environment production --forceExit
+
+[36m
+[1m./autopause.lib.module.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m2.3s[22m[39m
+
+> prebuild
+> npm run clean
+
+
+> clean
+> rimraf ./dist/Debug ./dist/Release
+
+
+> build
+> npm run build:debug && npm run build:production
+
+
+> build:debug
+> rollup -c --environment development --forceExit
+
+[36m
+[1m./Platform.ts[22m → [1mdist/Debug[22m...[39m
+[32mcreated [1mdist/Debug[22m in [1m2.1s[22m[39m
+
+> build:production
+> rollup -c --environment production --forceExit
+
+[36m
+[1m./Platform.ts[22m → [1mdist/Release[22m...[39m
+[32mcreated [1mdist/Release[22m in [1m2s[22m[39m
+
+##[section]Finishing: Build JS
+##[section]Starting: Build
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+.dotnet/dotnet build ./src/Components/test/E2ETest -c Release --no-restore /p:UseMonoRuntime=false
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/40ccdb0b-8ee6-4ca1-bb78-fd9045a8d570.sh
+  Microsoft.AspNetCore.DataProtection.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.DataProtection.Abstractions/Release/net12.0/Microsoft.AspNetCore.DataProtection.Abstractions.dll
+  Microsoft.AspNetCore.InternalTesting -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.InternalTesting/Release/net12.0/Microsoft.AspNetCore.InternalTesting.dll
+  Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions/Release/net12.0/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll
+  Microsoft.Extensions.Localization.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.Extensions.Localization.Abstractions/Release/net12.0/Microsoft.Extensions.Localization.Abstractions.dll
+  Microsoft.Extensions.ObjectPool -> /__w/1/s/artifacts/bin/Microsoft.Extensions.ObjectPool/Release/net12.0/Microsoft.Extensions.ObjectPool.dll
+  Microsoft.Extensions.Features -> /__w/1/s/artifacts/bin/Microsoft.Extensions.Features/Release/net12.0/Microsoft.Extensions.Features.dll
+  Microsoft.AspNetCore.Metadata -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Metadata/Release/net12.0/Microsoft.AspNetCore.Metadata.dll
+  Microsoft.Extensions.Localization -> /__w/1/s/artifacts/bin/Microsoft.Extensions.Localization/Release/net12.0/Microsoft.Extensions.Localization.dll
+  Microsoft.Extensions.Diagnostics.HealthChecks -> /__w/1/s/artifacts/bin/Microsoft.Extensions.Diagnostics.HealthChecks/Release/net12.0/Microsoft.Extensions.Diagnostics.HealthChecks.dll
+  Microsoft.AspNetCore.Authorization -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Authorization/Release/net12.0/Microsoft.AspNetCore.Authorization.dll
+  Microsoft.AspNetCore.Connections.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Connections.Abstractions/Release/net12.0/Microsoft.AspNetCore.Connections.Abstractions.dll
+  Microsoft.AspNetCore.SignalR.Common -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.SignalR.Common/Release/net12.0/Microsoft.AspNetCore.SignalR.Common.dll
+  <HOST> -> /__w/1/s/artifacts/bin/<HOST>/Release/net12.0/<HOST>.dll
+  Microsoft.AspNetCore.Http.Connections.Common -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Http.Connections.Common/Release/net12.0/Microsoft.AspNetCore.Http.Connections.Common.dll
+  Microsoft.AspNetCore.SignalR.Protocols.Json -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.SignalR.Protocols.Json/Release/net12.0/Microsoft.AspNetCore.SignalR.Protocols.Json.dll
+  Microsoft.AspNetCore.Http.Connections.Client -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Http.Connections.Client/Release/net12.0/Microsoft.AspNetCore.Http.Connections.Client.dll
+  Microsoft.AspNetCore.SignalR.Client.Core -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.SignalR.Client.Core/Release/net12.0/Microsoft.AspNetCore.SignalR.Client.Core.dll
+  Microsoft.AspNetCore.DataProtection -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.DataProtection/Release/net12.0/Microsoft.AspNetCore.DataProtection.dll
+  Microsoft.AspNetCore.SignalR.Client -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.SignalR.Client/Release/net12.0/Microsoft.AspNetCore.SignalR.Client.dll
+  Microsoft.AspNetCore.DataProtection.Extensions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.DataProtection.Extensions/Release/net12.0/Microsoft.AspNetCore.DataProtection.Extensions.dll
+  Microsoft.AspNetCore.JsonPatch -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.JsonPatch/Release/net12.0/Microsoft.AspNetCore.JsonPatch.dll
+  Microsoft.Extensions.WebEncoders -> /__w/1/s/artifacts/bin/Microsoft.Extensions.WebEncoders/Release/net12.0/Microsoft.Extensions.WebEncoders.dll
+  Microsoft.Net.Http.Headers -> /__w/1/s/artifacts/bin/Microsoft.Net.Http.Headers/Release/net12.0/Microsoft.Net.Http.Headers.dll
+  Microsoft.JSInterop -> /__w/1/s/artifacts/bin/Microsoft.JSInterop/Release/net12.0/Microsoft.JSInterop.dll
+  Microsoft.AspNetCore.Html.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Html.Abstractions/Release/net12.0/Microsoft.AspNetCore.Html.Abstractions.dll
+  Microsoft.Extensions.Validation.ValidationsGenerator -> /__w/1/s/artifacts/bin/Microsoft.Extensions.Validation.ValidationsGenerator/Release/netstandard2.0/Microsoft.Extensions.Validation.ValidationsGenerator.dll
+  Microsoft.Extensions.Validation -> /__w/1/s/artifacts/bin/Microsoft.Extensions.Validation/Release/net12.0/Microsoft.Extensions.Validation.dll
+  Microsoft.AspNetCore.Http.Features -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Http.Features/Release/net12.0/Microsoft.AspNetCore.Http.Features.dll
+  Microsoft.AspNetCore.WebUtilities -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.WebUtilities/Release/net12.0/Microsoft.AspNetCore.WebUtilities.dll
+  Microsoft.AspNetCore.Razor -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Razor/Release/net12.0/Microsoft.AspNetCore.Razor.dll
+  Microsoft.AspNetCore.Hosting.Server.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Hosting.Server.Abstractions/Release/net12.0/Microsoft.AspNetCore.Hosting.Server.Abstractions.dll
+  Microsoft.AspNetCore.Http.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Http.Abstractions/Release/net12.0/Microsoft.AspNetCore.Http.Abstractions.dll
+  Microsoft.AspNetCore.Diagnostics.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Diagnostics.Abstractions/Release/net12.0/Microsoft.AspNetCore.Diagnostics.Abstractions.dll
+  Microsoft.AspNetCore.Routing.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Routing.Abstractions/Release/net12.0/Microsoft.AspNetCore.Routing.Abstractions.dll
+  Microsoft.AspNetCore.Authentication.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Authentication.Abstractions/Release/net12.0/Microsoft.AspNetCore.Authentication.Abstractions.dll
+  Microsoft.AspNetCore.Session -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Session/Release/net12.0/Microsoft.AspNetCore.Session.dll
+  Microsoft.AspNetCore.Hosting.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Hosting.Abstractions/Release/net12.0/Microsoft.AspNetCore.Hosting.Abstractions.dll
+  Microsoft.AspNetCore.Http.Extensions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Http.Extensions/Release/net12.0/Microsoft.AspNetCore.Http.Extensions.dll
+  Microsoft.AspNetCore.Server.Kestrel.Transport.Quic -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic/Release/net12.0/Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll
+  Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets/Release/net12.0/Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll
+  Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes/Release/net12.0/Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll
+  Microsoft.AspNetCore.Localization -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Localization/Release/net12.0/Microsoft.AspNetCore.Localization.dll
+  Microsoft.AspNetCore.HttpOverrides -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.HttpOverrides/Release/net12.0/Microsoft.AspNetCore.HttpOverrides.dll
+  Microsoft.AspNetCore.Antiforgery -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Antiforgery/Release/net12.0/Microsoft.AspNetCore.Antiforgery.dll
+  Microsoft.AspNetCore.Http -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Http/Release/net12.0/Microsoft.AspNetCore.Http.dll
+  Microsoft.AspNetCore.HostFiltering -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.HostFiltering/Release/net12.0/Microsoft.AspNetCore.HostFiltering.dll
+  Microsoft.AspNetCore.HttpsPolicy -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.HttpsPolicy/Release/net12.0/Microsoft.AspNetCore.HttpsPolicy.dll
+  Microsoft.AspNetCore.Authentication.Core -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Authentication.Core/Release/net12.0/Microsoft.AspNetCore.Authentication.Core.dll
+  Microsoft.AspNetCore.OutputCaching -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.OutputCaching/Release/net12.0/Microsoft.AspNetCore.OutputCaching.dll
+  Microsoft.AspNetCore.ResponseCompression -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.ResponseCompression/Release/net12.0/Microsoft.AspNetCore.ResponseCompression.dll
+  Microsoft.AspNetCore.WebSockets -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.WebSockets/Release/net12.0/Microsoft.AspNetCore.WebSockets.dll
+  Microsoft.AspNetCore.Hosting -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Hosting/Release/net12.0/Microsoft.AspNetCore.Hosting.dll
+  Microsoft.AspNetCore.Server.IISIntegration -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Server.IISIntegration/Release/net12.0/Microsoft.AspNetCore.Server.IISIntegration.dll
+  Microsoft.AspNetCore.Authentication -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Authentication/Release/net12.0/Microsoft.AspNetCore.Authentication.dll
+  The package <HOST>.Assets.12.0.0-dev is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package '/__w/1/s/artifacts/packages/Debug/Shipping/<HOST>.Assets.12.0.0-dev.nupkg'.
+  Microsoft.AspNetCore.ResponseCaching.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.ResponseCaching.Abstractions/Release/net12.0/Microsoft.AspNetCore.ResponseCaching.Abstractions.dll
+  Microsoft.AspNetCore.Server.HttpSys -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Server.HttpSys/Release/net12.0/Microsoft.AspNetCore.Server.HttpSys.dll
+  Microsoft.AspNetCore.Server.Kestrel.Core -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Server.Kestrel.Core/Release/net12.0/Microsoft.AspNetCore.Server.Kestrel.Core.dll
+  Microsoft.AspNetCore.Razor.Runtime -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Razor.Runtime/Release/net12.0/Microsoft.AspNetCore.Razor.Runtime.dll
+  Microsoft.AspNetCore.Server.IIS -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Server.IIS/Release/net12.0/Microsoft.AspNetCore.Server.IIS.dll
+  Microsoft.JSInterop.WebAssembly -> /__w/1/s/artifacts/bin/Microsoft.JSInterop.WebAssembly/Release/net12.0/Microsoft.JSInterop.WebAssembly.dll
+  Microsoft.AspNetCore.Components -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components/Release/net12.0/Microsoft.AspNetCore.Components.dll
+  Microsoft.AspNetCore.Authentication.Cookies -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Authentication.Cookies/Release/net12.0/Microsoft.AspNetCore.Authentication.Cookies.dll
+  Microsoft.AspNetCore.Components.Media -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.Media/Release/net12.0/Microsoft.AspNetCore.Components.Media.dll
+  Microsoft.AspNetCore.Server.Kestrel -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Server.Kestrel/Release/net12.0/Microsoft.AspNetCore.Server.Kestrel.dll
+  Microsoft.AspNetCore.Components.Forms -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.Forms/Release/net12.0/Microsoft.AspNetCore.Components.Forms.dll
+  Microsoft.AspNetCore.Routing -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Routing/Release/net12.0/Microsoft.AspNetCore.Routing.dll
+  Microsoft.AspNetCore.Authorization.Policy -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Authorization.Policy/Release/net12.0/Microsoft.AspNetCore.Authorization.Policy.dll
+  Microsoft.AspNetCore.Cors -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Cors/Release/net12.0/Microsoft.AspNetCore.Cors.dll
+  Microsoft.AspNetCore.StaticFiles -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.StaticFiles/Release/net12.0/Microsoft.AspNetCore.StaticFiles.dll
+  Microsoft.AspNetCore.Mvc.Abstractions -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.Abstractions/Release/net12.0/Microsoft.AspNetCore.Mvc.Abstractions.dll
+  Microsoft.AspNetCore.Http.Results -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Http.Results/Release/net12.0/Microsoft.AspNetCore.Http.Results.dll
+  Microsoft.AspNetCore.Diagnostics -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Diagnostics/Release/net12.0/Microsoft.AspNetCore.Diagnostics.dll
+  Microsoft.AspNetCore.Components.Web -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.Web/Release/net12.0/Microsoft.AspNetCore.Components.Web.dll
+  Microsoft.AspNetCore.Diagnostics.HealthChecks -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Diagnostics.HealthChecks/Release/net12.0/Microsoft.AspNetCore.Diagnostics.HealthChecks.dll
+  Microsoft.AspNetCore.Components.QuickGrid -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.QuickGrid/Release/net12.0/Microsoft.AspNetCore.Components.QuickGrid.dll
+  Microsoft.AspNetCore.Components.Authorization -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.Authorization/Release/net12.0/Microsoft.AspNetCore.Components.Authorization.dll
+  TestContentPackage -> /__w/1/s/artifacts/bin/TestContentPackage/Release/net12.0/TestContentPackage.dll
+  LazyTestContentPackage -> /__w/1/s/artifacts/bin/LazyTestContentPackage/Release/net12.0/LazyTestContentPackage.dll
+  NotReferencedInWasmCodePackage -> /__w/1/s/artifacts/bin/NotReferencedInWasmCodePackage/Release/net12.0/NotReferencedInWasmCodePackage.dll
+  Microsoft.AspNetCore.Components.WebAssembly.Authentication -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.WebAssembly.Authentication/Release/net12.0/Microsoft.AspNetCore.Components.WebAssembly.Authentication.dll
+  Microsoft.AspNetCore.Components.WebAssembly -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.WebAssembly/Release/net12.0/Microsoft.AspNetCore.Components.WebAssembly.dll
+  Microsoft.Authentication.WebAssembly.Msal -> /__w/1/s/artifacts/bin/Microsoft.Authentication.WebAssembly.Msal/Release/net12.0/Microsoft.Authentication.WebAssembly.Msal.dll
+  CustomBasePathApp -> /__w/1/s/artifacts/bin/CustomBasePathApp/Release/net12.0/CustomBasePathApp.dll
+  CustomBasePathApp (wwwroot) -> /__w/1/s/artifacts/bin/CustomBasePathApp/Release/net12.0/wwwroot/
+  Microsoft.AspNetCore.Components.CustomElements -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.CustomElements/Release/net12.0/Microsoft.AspNetCore.Components.CustomElements.dll
+  HostedInAspNet.Client -> /__w/1/s/artifacts/bin/HostedInAspNet.Client/Release/net12.0/HostedInAspNet.Client.dll
+  HostedInAspNet.Client (wwwroot) -> /__w/1/s/artifacts/bin/HostedInAspNet.Client/Release/net12.0/wwwroot/
+  Wasm.Prerendered.Client -> /__w/1/s/artifacts/bin/Wasm.Prerendered.Client/Release/net12.0/Wasm.Prerendered.Client.dll
+  Wasm.Prerendered.Client (wwwroot) -> /__w/1/s/artifacts/bin/Wasm.Prerendered.Client/Release/net12.0/wwwroot/
+  Microsoft.AspNetCore.SignalR.Core -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.SignalR.Core/Release/net12.0/Microsoft.AspNetCore.SignalR.Core.dll
+  Components.WasmMinimal -> /__w/1/s/artifacts/bin/Components.WasmMinimal/Release/net12.0/Components.WasmMinimal.dll
+  Components.WasmMinimal (wwwroot) -> /__w/1/s/artifacts/bin/Components.WasmMinimal/Release/net12.0/wwwroot/
+  Microsoft.AspNetCore -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore/Release/net12.0/Microsoft.AspNetCore.dll
+  Microsoft.AspNetCore.StaticAssets -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.StaticAssets/Release/net12.0/Microsoft.AspNetCore.StaticAssets.dll
+  Microsoft.AspNetCore.Http.Connections -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Http.Connections/Release/net12.0/Microsoft.AspNetCore.Http.Connections.dll
+  Microsoft.AspNetCore.Mvc.Core -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.Core/Release/net12.0/Microsoft.AspNetCore.Mvc.Core.dll
+  Microsoft.AspNetCore.Components.Endpoints -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.Endpoints/Release/net12.0/Microsoft.AspNetCore.Components.Endpoints.dll
+  Microsoft.AspNetCore.Components.WebAssembly.Server -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.WebAssembly.Server/Release/net12.0/Microsoft.AspNetCore.Components.WebAssembly.Server.dll
+  Microsoft.AspNetCore.SignalR -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.SignalR/Release/net12.0/Microsoft.AspNetCore.SignalR.dll
+  Components.WasmRemoteAuthentication -> /__w/1/s/artifacts/bin/Components.WasmRemoteAuthentication/Release/net12.0/Components.WasmRemoteAuthentication.dll
+  Components.WasmRemoteAuthentication (wwwroot) -> /__w/1/s/artifacts/bin/Components.WasmRemoteAuthentication/Release/net12.0/wwwroot/
+  Microsoft.AspNetCore.Components.Server.AutoPause -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.Server.AutoPause/Release/net12.0/Microsoft.AspNetCore.Components.Server.AutoPause.dll
+  Microsoft.AspNetCore.Components.Server -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Components.Server/Release/net12.0/Microsoft.AspNetCore.Components.Server.dll
+  Microsoft.AspNetCore.Mvc.Formatters.Json -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.Formatters.Json/Release/net12.0/Microsoft.AspNetCore.Mvc.Formatters.Json.dll
+  Microsoft.AspNetCore.Mvc.Cors -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.Cors/Release/net12.0/Microsoft.AspNetCore.Mvc.Cors.dll
+  Microsoft.AspNetCore.Mvc.DataAnnotations -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.DataAnnotations/Release/net12.0/Microsoft.AspNetCore.Mvc.DataAnnotations.dll
+  Microsoft.AspNetCore.Mvc.ApiExplorer -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.ApiExplorer/Release/net12.0/Microsoft.AspNetCore.Mvc.ApiExplorer.dll
+  Microsoft.AspNetCore.Mvc.ViewFeatures -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.ViewFeatures/Release/net12.0/Microsoft.AspNetCore.Mvc.ViewFeatures.dll
+  Microsoft.AspNetCore.Mvc.NewtonsoftJson -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.NewtonsoftJson/Release/net12.0/Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+  Microsoft.AspNetCore.Mvc.Razor -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.Razor/Release/net12.0/Microsoft.AspNetCore.Mvc.Razor.dll
+  Microsoft.AspNetCore.Mvc.RazorPages -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.RazorPages/Release/net12.0/Microsoft.AspNetCore.Mvc.RazorPages.dll
+  Microsoft.AspNetCore.Mvc.TagHelpers -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.TagHelpers/Release/net12.0/Microsoft.AspNetCore.Mvc.TagHelpers.dll
+  Microsoft.AspNetCore.Mvc.Localization -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc.Localization/Release/net12.0/Microsoft.AspNetCore.Mvc.Localization.dll
+  Microsoft.AspNetCore.Mvc -> /__w/1/s/artifacts/bin/Microsoft.AspNetCore.Mvc/Release/net12.0/Microsoft.AspNetCore.Mvc.dll
+  BasicTestApp -> /__w/1/s/artifacts/bin/BasicTestApp/Release/net12.0/BasicTestApp.dll
+  BasicTestApp (wwwroot) -> /__w/1/s/artifacts/bin/BasicTestApp/Release/net12.0/wwwroot/
+  HostedInAspNet.Server -> /__w/1/s/artifacts/bin/HostedInAspNet.Server/Release/net12.0/HostedInAspNet.Server.dll
+  Components.TestServer -> /__w/1/s/artifacts/bin/Components.TestServer/Release/net12.0/Components.TestServer.dll
+  StandaloneApp -> /__w/1/s/artifacts/bin/StandaloneApp/Release/net12.0/StandaloneApp.dll
+  StandaloneApp (wwwroot) -> /__w/1/s/artifacts/bin/StandaloneApp/Release/net12.0/wwwroot/
+  GlobalizationWasmApp -> /__w/1/s/artifacts/bin/GlobalizationWasmApp/Release/net12.0/GlobalizationWasmApp.dll
+  GlobalizationWasmApp (wwwroot) -> /__w/1/s/artifacts/bin/GlobalizationWasmApp/Release/net12.0/wwwroot/
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  GlobalizationWasmApp -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/GlobalizationWasmApp/
+  GlobalizationWasmApp (wwwroot) -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/GlobalizationWasmApp/wwwroot/
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  StandaloneApp -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/StandaloneApp/
+  StandaloneApp (wwwroot) -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/StandaloneApp/wwwroot/
+  Wasm.Performance.TestApp -> /__w/1/s/src/Components/benchmarkapps/Wasm.Performance/TestApp/bin/Release/net12.0/Wasm.Performance.TestApp.dll
+  Wasm.Performance.TestApp (wwwroot) -> /__w/1/s/src/Components/benchmarkapps/Wasm.Performance/TestApp/bin/Release/net12.0/wwwroot/
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  Wasm.Performance.TestApp -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/Wasm.Performance.TestApp/
+  Wasm.Performance.TestApp (wwwroot) -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/Wasm.Performance.TestApp/wwwroot/
+  Wasm.Prerendered.Server -> /__w/1/s/artifacts/bin/Wasm.Prerendered.Server/Release/net12.0/Wasm.Prerendered.Server.dll
+  BasicTestApp -> /__w/1/s/artifacts/bin/BasicTestApp/Release/net12.0/BasicTestApp.dll
+  BasicTestApp (wwwroot) -> /__w/1/s/artifacts/bin/BasicTestApp/Release/net12.0/wwwroot/
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  Wasm.Prerendered.Server -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/Wasm.Prerendered.Server/
+  Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload! You can install it by running `dotnet workload install wasm-tools` from the command line.
+  BasicTestApp -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/BasicTestApp/
+  BasicTestApp (wwwroot) -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/BasicTestApp/wwwroot/
+  Components.TestServer -> /__w/1/s/artifacts/bin/Components.TestServer/Release/net12.0/Components.TestServer.dll
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  Components.TestServer -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/trimmed/Components.TestServer/
+  Microsoft.AspNetCore.Components.E2ETests -> /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/Microsoft.AspNetCore.Components.E2ETests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:05:23.46
+
+##[section]Finishing: Build
+##[section]Starting: Run E2E tests (client and WebAssembly)
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/e31bdf1f-be0e-4c45-be24-a4ce781594b9.sh
+Test run for /__w/1/s/src/Components/test/E2ETest/bin/Release/net12.0/Microsoft.AspNetCore.Components.E2ETests.dll (.NETCoreApp,Version=v12.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.15] Microsoft.AspNetCore.Components.E2ETests: Multiple test collections declared with name 'InteractivityTest': Microsoft.AspNetCore.Components.E2ETests.ServerRenderingTests.EndpointsServerReconnectionTest, Microsoft.AspNetCore.Components.E2ETests.ServerRenderingTests.InteractivityTest, Microsoft.AspNetCore.Components.E2ETests.ServerRenderingTests.NoInteractivityTest
+##[warning]Free memory is lower than 5%; Currently used: 95.93%
+[xUnit.net 00:03:21.79] Microsoft.AspNetCore.Components.E2ETests: [Long Running Test] 'Microsoft.AspNetCore.Components.E2ETests.Tests.StatePersistenceTest.StateIsRestoredOnSubsequentEnhancedNavigationsToPagesWithComponents(mode: "server", renderMode: typeof(Microsoft.AspNetCore.Components.Web.InteractiveServerRenderMode))', Elapsed: 00:00:48
+[xUnit.net 00:03:34.20] Microsoft.AspNetCore.Components.E2ETests: [Long Running Test] 'Microsoft.AspNetCore.Components.E2ETests.Tests.StatePersistenceTest.StateIsRestoredOnSubsequentEnhancedNavigationsToPagesWithComponents(mode: "server", renderMode: typeof(Microsoft.AspNetCore.Components.Web.InteractiveServerRenderMode))', Elapsed: 00:01:20
+##[error]The agent worker exited with code 137, which means it ran out of memory. Make sure the agent (container) host has sufficient memory configured.
+##[error]Exit code 137 returned from process: file name '/bin/docker', arguments 'exec -i -u 2001  -w /home/cloudtest_azpcontainer e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a /__a/externals/node24/bin/node /__w/_temp/containerHandlerInvoker.js'.
+##[section]Finishing: Run E2E tests (client and WebAssembly)
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[section]Starting: Publish E2E Test Results (client and WebAssembly)
+==============================================================================
+Task         : Publish Test Results
+Description  : Publish test results to Azure Pipelines
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/test/publish-test-results
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[warning]No test result files matching '[ '*.trx' ]' were found.
+##[section]Finishing: Publish E2E Test Results (client and WebAssembly)
+##[section]Starting: Publish Quarantined E2E Test Results (client and WebAssembly)
+==============================================================================
+Task         : Publish Test Results
+Description  : Publish test results to Azure Pipelines
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/test/publish-test-results
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[warning]No test result files matching '[ '*.trx' ]' were found.
+##[section]Finishing: Publish Quarantined E2E Test Results (client and WebAssembly)
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+##[section]Starting: Kill processes
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+exec eng/scripts/KillProcesses.sh
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/f3d17357-b655-4ac9-a226-b900b71d7f64.sh
+/__w/1/s/eng/scripts/KillProcesses.sh: line 4: pgrep: command not found
+/__w/1/s/eng/scripts/KillProcesses.sh: line 11: pkill: command not found
+
+##[section]Finishing: Kill processes
+##[section]Starting: Upload artifacts from artifacts/log/
+==============================================================================
+Task         : Publish build artifacts
+Description  : Publish build artifacts to Azure Pipelines or a Windows file share
+Version      : 1.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-build-artifacts
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Async Command Start: Upload Artifact
+Uploading 1 files
+File upload succeed.
+Upload '/mnt/vss/_work/1/s/artifacts/log/' to file container: '#/59473762/Components_E2E_Client_Logs'
+Associated artifact 53938078 with build 1731675
+##[section]Async Command End: Upload Artifact
+##[section]Finishing: Upload artifacts from artifacts/log/
+##[section]Starting: Upload artifacts from /__w/1/s/artifacts/TestResults/Release
+==============================================================================
+Task         : Publish build artifacts
+Description  : Publish build artifacts to Azure Pipelines or a Windows file share
+Version      : 1.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-build-artifacts
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[warning]Directory '/mnt/vss/_work/1/s/artifacts/TestResults/Release' is empty. Nothing will be added to build artifact 'Components_E2E_Client_Test_Logs'.
+##[section]Finishing: Upload artifacts from /__w/1/s/artifacts/TestResults/Release
+##[section]Starting: Upload cores
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+Script contents:
+exec /__w/1/s/eng/scripts/upload-cores.sh
+========================== Starting Command Output ===========================
+[command]/usr/sbin/bash --noprofile --norc /__w/_temp/457e0c66-c12c-474d-994f-f6bc03085c77.sh
+[0;33mwarning: No core files found.[0m
+##[warning]No core files found.
+
+##[section]Finishing: Upload cores
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Cache node_modules
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: Cache node_modules
+##[section]Starting: Cache node_modules
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: Cache node_modules
+##[section]Starting: Checkout dotnet/aspnetcore@refs/pull/70953/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: dotnet/aspnetcore (GitHub)
+##[section]Finishing: Checkout dotnet/aspnetcore@refs/pull/70953/merge to s
+##[section]Starting: Stop Containers
+Stop and remove container: 016df76ab6364c4f80cebbd5fa1ffe65_mcrmicrosoftcomdotnetbuildtoolsprereqsazurelinux40net120buildaottestchromeamd64_3d2237
+##[command]/bin/docker rm --force e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a
+e6963a96f7ab78973a2691d454fa341c90676e2701557ca7f07db5e8651c893a
+Remove container network: vsts_network_608836a273db4776a4a115fc872c77a1
+##[command]/bin/docker network rm vsts_network_608836a273db4776a4a115fc872c77a1
+vsts_network_608836a273db4776a4a115fc872c77a1
+##[section]Finishing: Stop Containers
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Test: Blazor E2E tests on Linux (client and WebAssembly)

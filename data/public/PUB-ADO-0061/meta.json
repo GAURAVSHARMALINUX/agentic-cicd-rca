@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0061",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/boto3-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "boto3-feedstock",
+ "build_id": 1651054,
+ "job_name": "linux linux_64_",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1651054",
+ "commit_sha": "14832b923acb2a254c757c15989bf0598af43b3f",
+ "finished_at": "2026-12-18T21:16:06.6084656Z",
+ "agent_os": "linux",
+ "log_sha256": "55c65380e841870b0997df3f26c35bf05773022818047da2362287d0e465137b",
+ "log_line_count": 1649,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9115"
+}

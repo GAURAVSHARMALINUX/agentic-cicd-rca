@@ -1,0 +1,718 @@
+##[section]Starting: Run
+##[section]Starting: Initialize job
+Agent name: 'azsdk-pool 159'
+Agent machine name: 'b3da95fbc00000D'
+Current agent version: '5.282.0'
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]1ES Hosted Pool
+SKU: Standard_D4ads_v5
+Image: ubuntu-24.04
+Image Version: 77.0.0
+Local IP: <IP>
+Public Outgoing IP(s): 52.159.208.88, 172.185.1.163
+Interactive Mode: False
+Request Id: 7e5f2802-a142-4ac9-af4b-c82acf89a41d
+Pool Name: azsdk-pool
+Location: westus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+Current image version: '20261129.29.1'
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: 1ESHostedPoolValidation (1.0.33117097)
+Downloading task: PowerShell (2.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: AgentToolsDirectory = /opt/hostedtoolcache Source: ${AGENT_TOOLSDIRECTORY} 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: EnableEOLNodeVersionPolicy = true Source: $(AGENT_RESTRICT_EOL_NODE_VERSIONS) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: EnhancedWorkerCrashHandling = true Source: ${AZP_ENHANCED_WORKER_CRASH_HANDLING} 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Plugin: 'Test Result Parser plugin' is running in background.
+Plugin: 'Test File Publisher plugin' is running in background.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Agent Pool Validation
+==============================================================================
+Task         : 1ES Hosted Pool Validation
+Description  : Validates that pipelines use secure and compliant Azure DevOps pools
+Version      : 1.0.33117097
+Author       : 1ES Resource Management
+Help         : See https://aka.ms/noselfhostedpools for more information. Please start a conversation in our [Teams channel](https://aka.ms/hostedpoolsonboardingsupport) if you run into problems or have questions with this task.
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+##[section]Finishing: Agent Pool Validation
+##[section]Starting: Checkout Azure/azure-sdk-for-ios@main to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Syncing repository: Azure/azure-sdk-for-ios (GitHub)
+##[command]git version
+git version 2.56.1
+##[command]git lfs version
+git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)
+##[command]git init "/mnt/vss/_work/1/s"
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /mnt/vss/_work/1/s/.git/
+##[command]git remote add origin https://github.com/Azure/azure-sdk-for-ios
+##[command]git sparse-checkout disable
+##[command]git config gc.auto 0
+##[command]git config core.longpaths true
+##[command]git config --get-all http.https://github.com/Azure/azure-sdk-for-ios.extraheader
+##[command]git config --get-all http.extraheader
+##[command]git config --get-regexp .*extraheader
+##[command]git config --get-all http.proxy
+##[command]git config http.version HTTP/1.1
+##[command]git config --get-all remote.origin.promisor
+##[command]git config --get-all remote.origin.partialclonefilter
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin  --filter=tree:0
+remote: Enumerating objects: 2940, done.        
+remote: Counting objects:   5% (1/19)        
+remote: Counting objects:  10% (2/19)        
+remote: Counting objects:  15% (3/19)        
+remote: Counting objects:  21% (4/19)        
+remote: Counting objects:  26% (5/19)        
+remote: Counting objects:  31% (6/19)        
+remote: Counting objects:  36% (7/19)        
+remote: Counting objects:  42% (8/19)        
+remote: Counting objects:  47% (9/19)        
+remote: Counting objects:  52% (10/19)        
+remote: Counting objects:  57% (11/19)        
+remote: Counting objects:  63% (12/19)        
+remote: Counting objects:  68% (13/19)        
+remote: Counting objects:  73% (14/19)        
+remote: Counting objects:  78% (15/19)        
+remote: Counting objects:  84% (16/19)        
+remote: Counting objects:  89% (17/19)        
+remote: Counting objects:  94% (18/19)        
+remote: Counting objects: 100% (19/19)        
+remote: Counting objects: 100% (19/19), done.        
+remote: Compressing objects:   5% (1/19)        
+remote: Compressing objects:  10% (2/19)        
+remote: Compressing objects:  15% (3/19)        
+remote: Compressing objects:  21% (4/19)        
+remote: Compressing objects:  26% (5/19)        
+remote: Compressing objects:  31% (6/19)        
+remote: Compressing objects:  36% (7/19)        
+remote: Compressing objects:  42% (8/19)        
+remote: Compressing objects:  47% (9/19)        
+remote: Compressing objects:  52% (10/19)        
+remote: Compressing objects:  57% (11/19)        
+remote: Compressing objects:  63% (12/19)        
+remote: Compressing objects:  68% (13/19)        
+remote: Compressing objects:  73% (14/19)        
+remote: Compressing objects:  78% (15/19)        
+remote: Compressing objects:  84% (16/19)        
+remote: Compressing objects:  89% (17/19)        
+remote: Compressing objects:  94% (18/19)        
+remote: Compressing objects: 100% (19/19)        
+remote: Compressing objects: 100% (19/19), done.        
+Receiving objects:   0% (1/2940)
+Receiving objects:   1% (30/2940)
+Receiving objects:   2% (59/2940)
+Receiving objects:   3% (89/2940)
+Receiving objects:   4% (118/2940)
+Receiving objects:   5% (147/2940)
+Receiving objects:   6% (177/2940)
+Receiving objects:   7% (206/2940)
+Receiving objects:   8% (236/2940)
+Receiving objects:   9% (265/2940)
+Receiving objects:  10% (294/2940)
+Receiving objects:  11% (324/2940)
+Receiving objects:  12% (353/2940)
+Receiving objects:  13% (383/2940)
+Receiving objects:  14% (412/2940)
+Receiving objects:  15% (441/2940)
+Receiving objects:  16% (471/2940)
+Receiving objects:  17% (500/2940)
+Receiving objects:  18% (530/2940)
+Receiving objects:  19% (559/2940)
+Receiving objects:  20% (588/2940)
+Receiving objects:  21% (618/2940)
+Receiving objects:  22% (647/2940)
+Receiving objects:  23% (677/2940)
+Receiving objects:  24% (706/2940)
+Receiving objects:  25% (735/2940)
+Receiving objects:  26% (765/2940)
+Receiving objects:  27% (794/2940)
+Receiving objects:  28% (824/2940)
+Receiving objects:  29% (853/2940)
+Receiving objects:  30% (882/2940)
+Receiving objects:  31% (912/2940)
+Receiving objects:  32% (941/2940)
+Receiving objects:  33% (971/2940)
+Receiving objects:  34% (1000/2940)
+Receiving objects:  35% (1029/2940)
+Receiving objects:  36% (1059/2940)
+Receiving objects:  37% (1088/2940)
+Receiving objects:  38% (1118/2940)
+Receiving objects:  39% (1147/2940)
+Receiving objects:  40% (1176/2940)
+Receiving objects:  41% (1206/2940)
+Receiving objects:  42% (1235/2940)
+Receiving objects:  43% (1265/2940)
+Receiving objects:  44% (1294/2940)
+Receiving objects:  45% (1323/2940)
+Receiving objects:  46% (1353/2940)
+Receiving objects:  47% (1382/2940)
+Receiving objects:  48% (1412/2940)
+Receiving objects:  49% (1441/2940)
+Receiving objects:  50% (1470/2940)
+Receiving objects:  51% (1500/2940)
+Receiving objects:  52% (1529/2940)
+Receiving objects:  53% (1559/2940)
+Receiving objects:  54% (1588/2940)
+Receiving objects:  55% (1617/2940)
+Receiving objects:  56% (1647/2940)
+Receiving objects:  57% (1676/2940)
+Receiving objects:  58% (1706/2940)
+Receiving objects:  59% (1735/2940)
+Receiving objects:  60% (1764/2940)
+Receiving objects:  61% (1794/2940)
+Receiving objects:  62% (1823/2940)
+Receiving objects:  63% (1853/2940)
+Receiving objects:  64% (1882/2940)
+Receiving objects:  65% (1911/2940)
+Receiving objects:  66% (1941/2940)
+Receiving objects:  67% (1970/2940)
+Receiving objects:  68% (2000/2940)
+Receiving objects:  69% (2029/2940)
+Receiving objects:  70% (2058/2940)
+Receiving objects:  71% (2088/2940)
+Receiving objects:  72% (2117/2940)
+Receiving objects:  73% (2147/2940)
+Receiving objects:  74% (2176/2940)
+Receiving objects:  75% (2205/2940)
+Receiving objects:  76% (2235/2940)
+Receiving objects:  77% (2264/2940)
+Receiving objects:  78% (2294/2940)
+Receiving objects:  79% (2323/2940)
+Receiving objects:  80% (2352/2940)
+Receiving objects:  81% (2382/2940)
+Receiving objects:  82% (2411/2940)
+Receiving objects:  83% (2441/2940)
+Receiving objects:  84% (2470/2940)
+Receiving objects:  85% (2499/2940)
+Receiving objects:  86% (2529/2940)
+Receiving objects:  87% (2558/2940)
+Receiving objects:  88% (2588/2940)
+Receiving objects:  89% (2617/2940)
+Receiving objects:  90% (2646/2940)
+Receiving objects:  91% (2676/2940)
+Receiving objects:  92% (2705/2940)
+Receiving objects:  93% (2735/2940)
+Receiving objects:  94% (2764/2940)
+Receiving objects:  95% (2793/2940)
+remote: Total 2940 (delta 0), reused 4 (delta 0), pack-reused 2921 (from 3)        
+Receiving objects:  96% (2823/2940)
+Receiving objects:  97% (2852/2940)
+Receiving objects:  98% (2882/2940)
+Receiving objects:  99% (2911/2940)
+Receiving objects: 100% (2940/2940)
+Receiving objects: 100% (2940/2940), 1.69 MiB | 14.95 MiB/s, done.
+Resolving deltas:   0% (0/42)
+Resolving deltas:   2% (1/42)
+Resolving deltas:   4% (2/42)
+Resolving deltas:   7% (3/42)
+Resolving deltas:   9% (4/42)
+Resolving deltas:  11% (5/42)
+Resolving deltas:  14% (6/42)
+Resolving deltas:  16% (7/42)
+Resolving deltas:  19% (8/42)
+Resolving deltas:  21% (9/42)
+Resolving deltas:  23% (10/42)
+Resolving deltas:  26% (11/42)
+Resolving deltas:  28% (12/42)
+Resolving deltas:  30% (13/42)
+Resolving deltas:  33% (14/42)
+Resolving deltas:  35% (15/42)
+Resolving deltas:  38% (16/42)
+Resolving deltas:  40% (17/42)
+Resolving deltas:  42% (18/42)
+Resolving deltas:  45% (19/42)
+Resolving deltas:  47% (20/42)
+Resolving deltas:  50% (21/42)
+Resolving deltas:  52% (22/42)
+Resolving deltas:  54% (23/42)
+Resolving deltas:  57% (24/42)
+Resolving deltas:  59% (25/42)
+Resolving deltas:  61% (26/42)
+Resolving deltas:  64% (27/42)
+Resolving deltas:  66% (28/42)
+Resolving deltas:  69% (29/42)
+Resolving deltas:  71% (30/42)
+Resolving deltas:  73% (31/42)
+Resolving deltas:  76% (32/42)
+Resolving deltas:  78% (33/42)
+Resolving deltas:  80% (34/42)
+Resolving deltas:  83% (35/42)
+Resolving deltas:  85% (36/42)
+Resolving deltas:  88% (37/42)
+Resolving deltas:  90% (38/42)
+Resolving deltas:  92% (39/42)
+Resolving deltas:  95% (40/42)
+Resolving deltas:  97% (41/42)
+Resolving deltas: 100% (42/42)
+Resolving deltas: 100% (42/42), done.
+From https://github.com/Azure/azure-sdk-for-ios
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF>            -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF>    -> <REF>
+ * [new branch]      <REF>     -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF>        -> <REF>
+ * [new branch]      <REF>              -> <REF>
+ * [new branch]      <REF>              -> <REF>
+ * [new branch]      <REF>       -> <REF>
+ * [new branch]      <REF>                   -> <REF>
+ * [new branch]      <REF>        -> <REF>
+ * [new branch]      <REF>                     -> <REF>
+ * [new branch]      <REF>      -> <REF>
+ * [new branch]      <REF>                       -> <REF>
+ * [new branch]      <REF>                   -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF>                  -> <REF>
+ * [new branch]      <REF>    -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new branch]      <REF> -> <REF>
+ * [new tag]         <REF>               -> <REF>
+ * [new tag]         <REF>              -> <REF>
+ * [new tag]         <REF>              -> <REF>
+ * [new tag]         <REF>               -> <REF>
+ * [new tag]         <REF>               -> <REF>
+ * [new tag]         <REF>               -> <REF>
+ * [new tag]         <REF>               -> <REF>
+ * [new tag]         <REF>               -> <REF>
+ * [new tag]         <REF>               -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF>    -> <REF>
+ * [new tag]         <REF>    -> <REF>
+ * [new tag]         <REF>    -> <REF>
+ * [new tag]         <REF>    -> <REF>
+ * [new tag]         <REF>    -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF>        -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF> -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+ * [new tag]         <REF>                     -> <REF>
+##[command]git --config-env=http.extraheader=env_var_http.extraheader fetch --force --no-tags --prune --prune-tags --progress --no-recurse-submodules origin  --filter=tree:0 +8d5ff0cbb527b4332026263e0035d2ecda1b4ac5
+From https://github.com/Azure/azure-sdk-for-ios
+ * branch            8d5ff0cbb527b4332026263e0035d2ecda1b4ac5 -> FETCH_HEAD
+##[command]git --config-env=http.extraheader=env_var_http.extraheader checkout --progress --force 8d5ff0cbb527b4332026263e0035d2ecda1b4ac5
+Note: switching to '8d5ff0cbb527b4332026263e0035d2ecda1b4ac5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 8d5ff0c Deprecate Azure SDK for iOS and update support info (#2626)
+##[section]Finishing: Checkout Azure/azure-sdk-for-ios@main to s
+##[section]Starting: Install CodeownersLinter
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/dd51a971-ec94-4bdd-bf68-62314a796bd9.ps1'
+You can invoke the tool using the following command: codeowners-linter
+Tool 'azure.sdk.tools.codeownerslinter' (version '1.0.0-dev.20240926.2') was successfully installed.
+
+##[section]Finishing: Install CodeownersLinter
+##[section]Starting: Lint CODEOWNERS and filter using baseline
+==============================================================================
+Task         : PowerShell
+Description  : Run a PowerShell script on Linux, macOS, or Windows
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/powershell
+==============================================================================
+[Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+Generating script.
+========================== Starting Command Output ===========================
+[command]/usr/bin/pwsh -NoLogo -NoProfile -NonInteractive -Command . '/mnt/vss/_work/_temp/3d633750-7366-4c96-afe6-631c22ca23d1.ps1'
+codeowners-linter --repoRoot /mnt/vss/_work/1/s --repoName Azure/azure-sdk-for-ios -fbl -rUri "https://azuresdkartifacts.blob.core.windows.net/azure-sdk-write-teams/repository-labels-blob" -tUri "https://azuresdkartifacts.blob.core.windows.net/azure-sdk-write-teams/azure-sdk-write-teams-blob" -uUri "https://azuresdkartifacts.blob.core.windows.net/azure-sdk-write-teams/user-org-visibility-blob" -bbf ""
+GetUrlContents for https://azuresdkartifacts.blob.core.windows.net/azure-sdk-write-teams/repository-labels-blob attempt number 1 succeeded.
+Unhandled exception: System.ArgumentException: The repository label data for Azure/azure-sdk-for-ios does not exist. Should this be running in this repository?
+   at Azure.Sdk.Tools.CodeownersLinter.Program.LintCodeownersFile(String teamUserBlobStorageUri, String userOrgVisibilityBlobStorageUri, String repoLabelBlobStorageUri, String repoRoot, String repoName, Boolean filterBaselineErrors, Boolean generateBaseline, String baseBranchBaselineFile) in /mnt/vss/_work/1/s/tools/codeowners-utils/Azure.Sdk.Tools.CodeownersLinter/Program.cs:line 189
+   at Azure.Sdk.Tools.CodeownersLinter.Program.<>c__DisplayClass1_0.<Main>b__0(InvocationContext context) in /mnt/vss/_work/1/s/tools/codeowners-utils/Azure.Sdk.Tools.CodeownersLinter/Program.cs:line 109
+   at System.CommandLine.Invocation.AnonymousCommandHandler.Invoke(InvocationContext context)
+   at System.CommandLine.Invocation.InvocationPipeline.<>c__DisplayClass4_0.<<BuildInvocationChain>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.CommandLine.Builder.CommandLineBuilderExtensions.<>c__DisplayClass17_0.<<UseParseErrorReporting>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.CommandLine.Builder.CommandLineBuilderExtensions.<>c__DisplayClass12_0.<<UseHelp>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.CommandLine.Builder.CommandLineBuilderExtensions.<>c__DisplayClass22_0.<<UseVersionOption>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.CommandLine.Builder.CommandLineBuilderExtensions.<>c__DisplayClass19_0.<<UseTypoCorrections>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.CommandLine.Builder.CommandLineBuilderExtensions.<>c.<<UseSuggestDirective>b__18_0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.CommandLine.Builder.CommandLineBuilderExtensions.<>c__DisplayClass16_0.<<UseParseDirective>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.CommandLine.Builder.CommandLineBuilderExtensions.<>c.<<RegisterWithDotnetSuggest>b__5_0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at System.CommandLine.Builder.CommandLineBuilderExtensions.<>c__DisplayClass8_0.<<UseExceptionHandler>b__0>d.MoveNext()
+Total run time: 00:00:03.23
+Exiting with return code 1
+
+##[error]PowerShell exited with code '1'.
+##[section]Finishing: Lint CODEOWNERS and filter using baseline
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Checkout Azure/azure-sdk-for-ios@main to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+Cleaning any cached credential from repository: Azure/azure-sdk-for-ios (GitHub)
+##[section]Finishing: Checkout Azure/azure-sdk-for-ios@main to s
+##[section]Starting: Finalize Job
+TestResultLogParser: JasmineTestResultParser : Starting jasmine test result parser.
+TestResultLogParser: JestTestResultParser : Starting jest test result parser.
+TestResultLogParser: MochaTestResultParser : Starting mocha test result parser.
+TestResultLogParser: PythonTestResultParser : Starting python test result parser.
+TestResultLogParser: Waiting for log plugin to finish, pending process 15 log lines.
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: Run

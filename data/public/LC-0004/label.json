@@ -1,0 +1,42 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "LC-0004",
+ "source": "logchunks",
+ "run": {
+  "project": "BVLC/caffe",
+  "job_name": "travis-ci job",
+  "failed_step": "(unknown)",
+  "log_sha256": "9352bff791a048ea8fbe2f7e91e2a0e0206e1edc11a70d15a97990108ea3760f",
+  "log_line_count": 3941,
+  "agent_os": "linux",
+  "run_url": "https://zenodo.org/records/3632351"
+ },
+ "category": "CONFIG",
+ "subcategory": "task_input_or_path",
+ "root_cause": "install-deps.sh changes into ./scripts/travis relative to the wrong working directory, so 'cd' fails and the dependency step aborts.",
+ "suggested_fix": "Use an absolute path based on $TRAVIS_BUILD_DIR in install-deps.sh.",
+ "evidence": [
+  {
+   "line_start": 3941,
+   "line_end": 3941,
+   "role": "cause",
+   "text": "./scripts/travis/install-deps.sh: line 117: cd: ./scripts/travis: No such file or directory"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement",
+  "reference": "LogChunks chunk for build 214320399"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

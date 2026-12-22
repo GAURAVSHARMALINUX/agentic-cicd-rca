@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0034",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-rest-api-specs",
+  "job_name": "Job",
+  "failed_step": "Generate SDK",
+  "log_sha256": "456f3136788af6b75bc25121c20fc62c2971fac792c472a6e42725e65994f5f6",
+  "log_line_count": 764,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7206578",
+  "commit_sha": "036d9541e6f4fbab44a9a93ee6dcd10fd641d208"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "mirror_unavailable",
+ "root_cause": "npm ci gets HTTP 404 for js-tokens-10.0.3.tgz from the project's Azure Artifacts npm feed (upstream mirror), so TypeSpec client generation fails.",
+ "suggested_fix": "Make the feed pull js-tokens 10.0.3 from upstream (or pin a version present in the feed) and rerun.",
+ "evidence": [
+  {
+   "line_start": 566,
+   "line_end": 566,
+   "role": "cause",
+   "text": "[npm-tsp-client] npm error 404 Not Found - GET https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/js-tokens/-/js-tokens-10.0.3.tgz - Cannot find the file js-tokens-10.0.3.tgz in package 'js-tokens 10.0.3' in feed 'azure-sdk-for-js'"
+  },
+  {
+   "line_start": 603,
+   "line_end": 603,
+   "role": "symptom",
+   "text": "[npm-tsp-client] Error: npm ci failed exited with code 1"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

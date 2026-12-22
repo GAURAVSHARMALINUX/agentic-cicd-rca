@@ -1,0 +1,25 @@
+{
+ "run_id": "PUB-ADO-0090",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/runtime",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "runtime",
+ "build_id": 1736927,
+ "job_name": "Monitor Helix Jobs",
+ "failed_step": "Monitor Helix Jobs",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1736927",
+ "commit_sha": "8b3e63f28cfcf16b1b6b0931f2cf6579f9ec7d8e",
+ "finished_at": "2026-12-18T02:10:35.1609797Z",
+ "agent_os": "linux",
+ "log_sha256": "c419e022c74d7d86e7eeeb742f96396169d70733a64c8b6e90ffda60d5cd5adf",
+ "log_line_count": 935,
+ "issues": [
+  "Failed work item information:",
+  "(NETCORE_ENGINEERING_TELEMETRY=Helix) Helix job monitor failed (exit code '1').",
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": true,
+ "label_status": "draft_needs_review",
+ "pool_id": "PUB-ADO-9112"
+}

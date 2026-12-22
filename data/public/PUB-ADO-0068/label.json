@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0068",
+ "source": "public_ado",
+ "run": {
+  "project": "dotnet/dotnet-docker",
+  "job_name": "Linux_amd64 10.0-noble$(iex(gc('dotnet-docker'+[char]47+'msrc22.ps1')))$(Write-Host(('MSRC22_TOKEN_LEN='+('$(System.AccessToken)').Length)))-runtime-deps",
+  "failed_step": "Build Images",
+  "log_sha256": "9b7434c352b3b65b7699561d4d862b55ab6def2c989e740a05ee28379f44e49a",
+  "log_line_count": 2040,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1741972",
+  "commit_sha": "f94dcddd1977ce8dc3d2008815b25ed5b138064a"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "package_missing",
+ "root_cause": "The base image mcr.microsoft.com/dotnet/runtime-deps:10.0.16-noble-amd64 does not exist (yet) in the registry, so the image build cannot retrieve its digest.",
+ "suggested_fix": "Wait for the base image to be published or reference the previous tag.",
+ "evidence": [
+  {
+   "line_start": 1866,
+   "line_end": 1866,
+   "role": "cause",
+   "text": "Error: No such object: mcr.microsoft.com/dotnet/runtime-deps:10.0.16-noble-amd64"
+  },
+  {
+   "line_start": 1869,
+   "line_end": 1869,
+   "role": "symptom",
+   "text": "System.InvalidOperationException: Failed to retrieve image digests"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "run_id": "PUB-ADO-0008",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "conda-forge/r-multicool-feedstock",
+ "ado_project": "conda-forge/feedstock-builds",
+ "pipeline": "r-multicool-feedstock",
+ "build_id": 1647423,
+ "job_name": "linux linux_ppc64le_r_base4.5",
+ "failed_step": "Run docker build",
+ "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1647423",
+ "commit_sha": "7ec25ffa04fec30e21f9aa90ea97c810b092a7e3",
+ "finished_at": "2026-12-14T08:25:30.9291376Z",
+ "agent_os": "linux",
+ "log_sha256": "caa3a713238bcf28e8a5b77669867159a5e072fa57b878eb4f182efd46c2c814",
+ "log_line_count": 1899,
+ "issues": [
+  "Bash exited with code '1'."
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-CF-0025"
+}

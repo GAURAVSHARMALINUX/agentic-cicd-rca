@@ -1,0 +1,54 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0083",
+ "source": "public_ado",
+ "run": {
+  "project": "conda-forge/napari-pystackreg-feedstock",
+  "job_name": "linux linux_64_",
+  "failed_step": "Run docker build",
+  "log_sha256": "d0b553e37111a0c6d53ea5d9327bd33cf376e27f51feb37ea8b46da1f3e3dd97",
+  "log_line_count": 567,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/conda-forge/feedstock-builds/_build/results?buildId=1649998",
+  "commit_sha": "146da616ba583c9886a9bde527a333812d634b4a"
+ },
+ "category": "DEPENDENCY",
+ "subcategory": "version_conflict",
+ "root_cause": "py-lief <0.12 is only published for old Pythons and needs a newer glibc than the image provides, so the environment cannot be solved.",
+ "suggested_fix": "Update the py-lief requirement to a current version or use a newer sysroot.",
+ "evidence": [
+  {
+   "line_start": 522,
+   "line_end": 522,
+   "role": "cause",
+   "text": "Could not solve for environment specs"
+  },
+  {
+   "line_start": 538,
+   "line_end": 538,
+   "role": "context",
+   "text": "│           └─ __glibc >=2.28,<3.0.a0 , which is missing on the system;"
+  },
+  {
+   "line_start": 546,
+   "line_end": 546,
+   "role": "symptom",
+   "text": "##[error]Bash exited with code '1'."
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

@@ -1,0 +1,293 @@
+##[section]Starting: linux-x64 release CoreLib_Libraries_AnalyzersLinker
+##[section]Starting: Initialize job
+Agent name: 'NetCore-Public 253'
+Agent machine name: 'da4b7cd4c000001'
+Current agent version: '5.282.0'
+##[group]1ES Hosted Pool
+SKU: Standard_D4a_v4
+Image: build.azurelinux.3.amd64.open
+Image Version: 2026.1214.194529
+Local IP: <IP>
+Public Outgoing IP(s): 20.51.4.29
+Interactive Mode: True
+Request Id: 3fae1878-2091-44b4-9342-0c414a3f3feb
+Pool Name: NetCore-Public2
+Location: northcentralus
+Work Folder: /mnt/vss/_work
+Resource Provider: VmssResourceProvider
+Worker Build Version: 33106324
+Network Isolation Policy: None
+##[endgroup]
+##[warning]Failed to publish telemetry data. Error The SSL connection could not be established, see inner exception.
+Agent running as: 'cloudtest'
+Prepare build directory.
+Set build variables.
+Download all required tasks.
+Downloading task: Cache (2.282.1)
+Downloading task: CmdLine (2.283.0)
+Downloading task: CopyFiles (2.284.0)
+Downloading task: PublishPipelineArtifact (1.284.0)
+Downloading task: ComponentGovernanceComponentDetection (0.2621216.1)
+Checking job knob settings.
+   Knob: DockerActionRetries = true Source: $(VSTSAGENT_DOCKER_ACTION_RETRIES) 
+   Knob: UseGitLongPaths = true Source: $(USE_GIT_LONG_PATHS) 
+   Knob: UseNode24withHandlerData = True Source: $(DistributedTask.Agent.UseNode24withHandlerData) 
+   Knob: WarnOnNode20Task = True Source: $(DistributedTask.Agent.WarnOnNode20Task) 
+   Knob: EnableIssueSourceValidation = true Source: $(ENABLE_ISSUE_SOURCE_VALIDATION) 
+   Knob: AgentEnablePipelineArtifactLargeChunkSize = true Source: $(AGENT_ENABLE_PIPELINEARTIFACT_LARGE_CHUNK_SIZE) 
+   Knob: ContinueAfterCancelProcessTreeKillAttempt = true Source: $(VSTSAGENT_CONTINUE_AFTER_CANCEL_PROCESSTREEKILL_ATTEMPT) 
+   Knob: ProcessHandlerSecureArguments = true Source: $(AZP_75787_ENABLE_NEW_LOGIC) 
+   Knob: ProcessHandlerSecureArguments = false Source: $(AZP_75787_ENABLE_NEW_LOGIC_LOG) 
+   Knob: ProcessHandlerTelemetry = true Source: $(AZP_75787_ENABLE_COLLECT) 
+   Knob: UseNewNodeHandlerTelemetry = True Source: $(DistributedTask.Agent.USENEWNODEHANDLERTELEMETRY) 
+   Knob: ProcessHandlerEnableNewLogic = true Source: $(AZP_75787_ENABLE_NEW_PH_LOGIC) 
+   Knob: EnableResourceMonitorDebugOutput = true Source: $(AZP_ENABLE_RESOURCE_MONITOR_DEBUG_OUTPUT) 
+   Knob: EnableResourceUtilizationWarnings = true Source: $(AZP_ENABLE_RESOURCE_UTILIZATION_WARNINGS) 
+   Knob: IgnoreVSTSTaskLib = true Source: $(AZP_AGENT_IGNORE_VSTSTASKLIB) 
+   Knob: FailJobWhenAgentDies = true Source: $(FAIL_JOB_WHEN_AGENT_DIES) 
+   Knob: CheckForTaskDeprecation = false Source: $(AZP_AGENT_CHECK_FOR_TASK_DEPRECATION) 
+   Knob: CheckIfTaskNodeRunnerIsDeprecated246 = True Source: $(DistributedTask.Agent.CheckIfTaskNodeRunnerIsDeprecated246) 
+   Knob: UseNode20ToStartContainer = True Source: $(DistributedTask.Agent.UseNode20ToStartContainer) 
+   Knob: UseNode24ToStartContainer = True Source: $(DistributedTask.Agent.UseNode24ToStartContainer) 
+   Knob: EnableTimeoutLogFlushing = True Source: $(DistributedTask.Agent.EnableTimeoutLogFlushing) 
+   Knob: LogTaskNameInUserAgent = true Source: $(AZP_AGENT_LOG_TASKNAME_IN_USERAGENT) 
+   Knob: UseFetchFilterInCheckoutTask = true Source: $(AGENT_USE_FETCH_FILTER_IN_CHECKOUT_TASK) 
+   Knob: UseFetchFilterInGitSubmoduleUpdate = True Source: $(DistributedTask.Agent.UseFetchFilterInGitSubmoduleUpdate) 
+   Knob: CaseInsensitiveArtifactMatchingFixEnabled = True Source: $(DistributedTask.Agent.CaseInsensitiveArtifactMatchingFixEnabled) 
+   Knob: Rosetta2Warning = true Source: $(ROSETTA2_WARNING) 
+   Knob: AddForceCredentialsToGitCheckout = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckout) 
+   Knob: AddForceCredentialsToGitCheckoutEnhanced = True Source: $(DistributedTask.Agent.AddForceCredentialsToGitCheckoutEnhanced) 
+   Knob: UseLatestTfExe = True Source: $(DistributedTask.Agent.UseLatestTfExe) 
+   Knob: UseSparseCheckoutInCheckoutTask = true Source: $(AGENT_USE_SPARSE_CHECKOUT_IN_CHECKOUT_TASK) 
+   Knob: AgentCDNConnectivityFailWarning = False Source: $(DistributedTask.Agent.AgentCDNConnectivityFailWarning) 
+   Knob: UseEnhancedLogging = true Source: ${AZP_USE_ENHANCED_LOGGING} 
+   Knob: EnableEnhancedContainerDiagnostics = True Source: $(DistributedTask.Agent.EnableEnhancedContainerDiagnostics) 
+   Knob: EnableDockerExecDiagnostics = True Source: $(DistributedTask.Agent.EnableDockerExecDiagnostics) 
+   Knob: UseEnhancedNodeSelection = True Source: $(DistributedTask.Agent.UseEnhancedNodeSelection) 
+   Knob: EnablePluginExternalOutputFiltering = True Source: $(DistributedTask.Agent.EnablePluginExternalOutputFiltering) 
+Finished checking job knob settings.
+Start tracking orphan processes.
+##[section]Finishing: Initialize job
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Async Command Start: DetectDockerContainer
+##[section]Async Command End: DetectDockerContainer
+##[section]Starting: Initialize containers
+DockerActionRetries variable value: True
+##[command]/bin/docker version --format '{{.Server.APIVersion}}'
+'1.44'
+Docker daemon API version: '1.44'
+##[command]/bin/docker version --format '{{.Client.APIVersion}}'
+'1.44'
+Docker client API version: '1.44'
+##[command]/bin/docker ps --all --quiet --no-trunc --filter "label=4984f8"
+##[command]/bin/docker network prune --force --filter "label=4984f8"
+Pulling container image: mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+DockerActionRetries variable value: True
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+Error response from daemon: Get "https://mcr.microsoft.com/v2/": read tcp <IP>:58028->150.171.70.10:443: read: connection reset by peer
+##[warning]Docker pull failed with exit code 1, back off 00:00:10 seconds before retry.
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+mcr.microsoft.com/dotnet-buildtools/prereqs@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab: Pulling from dotnet-buildtools/prereqs
+517b871c26ea: Pulling fs layer
+96aae9022e0e: Pulling fs layer
+c3f6a8ed2784: Pulling fs layer
+2486aedb75d2: Pulling fs layer
+a869f0c0972d: Pulling fs layer
+98da7a400e0a: Pulling fs layer
+6ed614f34c0a: Pulling fs layer
+b926f4a44bff: Pulling fs layer
+ba2167ddc137: Pulling fs layer
+c293ba466d96: Pulling fs layer
+75be8aab03b4: Pulling fs layer
+6ed614f34c0a: Waiting
+b926f4a44bff: Waiting
+ba2167ddc137: Waiting
+c293ba466d96: Waiting
+98da7a400e0a: Waiting
+75be8aab03b4: Waiting
+2486aedb75d2: Waiting
+a869f0c0972d: Waiting
+96aae9022e0e: Verifying Checksum
+96aae9022e0e: Download complete
+c3f6a8ed2784: Retrying in 5 seconds
+517b871c26ea: Retrying in 5 seconds
+c3f6a8ed2784: Retrying in 4 seconds
+517b871c26ea: Retrying in 4 seconds
+c3f6a8ed2784: Retrying in 3 seconds
+517b871c26ea: Retrying in 3 seconds
+2486aedb75d2: Retrying in 5 seconds
+c3f6a8ed2784: Retrying in 2 seconds
+517b871c26ea: Retrying in 2 seconds
+2486aedb75d2: Retrying in 4 seconds
+c3f6a8ed2784: Retrying in 1 second
+517b871c26ea: Retrying in 1 second
+2486aedb75d2: Retrying in 3 seconds
+517b871c26ea: Verifying Checksum
+517b871c26ea: Download complete
+a869f0c0972d: Verifying Checksum
+a869f0c0972d: Download complete
+2486aedb75d2: Retrying in 2 seconds
+2486aedb75d2: Retrying in 1 second
+517b871c26ea: Pull complete
+96aae9022e0e: Pull complete
+c3f6a8ed2784: Retrying in 10 seconds
+98da7a400e0a: Downloading
+98da7a400e0a: Retrying in 5 seconds
+2486aedb75d2: Verifying Checksum
+2486aedb75d2: Download complete
+c3f6a8ed2784: Retrying in 9 seconds
+98da7a400e0a: Retrying in 4 seconds
+error pulling image configuration: download failed after attempts=6: read tcp <IP>:35964->150.171.69.10:443: read: connection reset by peer
+##[warning]Docker pull failed with exit code 1, back off 00:00:10 seconds before retry.
+##[command]/bin/docker pull mcr.microsoft.com/dotnet-buildtools/prereqs:ubuntu-26.04-amd64@sha256:b6d0921f9e5a8eaf88af542f253ef6354af508a98dbb27b2b5862b03b580daab
+Error response from daemon: Get "https://mcr.microsoft.com/v2/": read tcp <IP>:35618->150.171.69.10:443: read: connection reset by peer
+##[warning]Docker pull failed with exit code 1, back off 00:00:10 seconds before retry.
+Final exit code for Docker pull: 1
+##[error]Docker pull failed with exit code 1
+##[section]Finishing: Initialize containers
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: SucceededNode()
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: succeeded()
+Result: False
+
+##[section]Starting: Gather CMakeConfigureLog for publish to artifacts
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+##[error]Value cannot be null. (Parameter 'ContainerId')
+##[section]Finishing: Gather CMakeConfigureLog for publish to artifacts
+##[section]Starting: Roslyn compiler cache stats
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+##[error]Value cannot be null. (Parameter 'ContainerId')
+##[section]Finishing: Roslyn compiler cache stats
+##[section]Starting: Sccache stats
+==============================================================================
+Task         : Command line
+Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+Version      : 2.283.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+==============================================================================
+##[error]Value cannot be null. (Parameter 'ContainerId')
+##[section]Finishing: Sccache stats
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['ROSLYN_CACHE_PATH'], ''))
+Expanded: and(False, ne(variables['ROSLYN_CACHE_PATH'], ''))
+Result: False
+
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), eq(variables['ILLINK_EXPERIMENTAL_CACHE'], 'true'))
+Expanded: and(False, eq(variables['ILLINK_EXPERIMENTAL_CACHE'], 'true'))
+Result: False
+
+##[section]Starting: Gather logs for publish to artifacts
+==============================================================================
+Task         : Copy files
+Description  : Copy files from a source folder to a target folder using patterns matching file paths (not folder paths)
+Version      : 2.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/copy-files
+==============================================================================
+##[error]Value cannot be null. (Parameter 'ContainerId')
+##[section]Finishing: Gather logs for publish to artifacts
+##[section]Starting: Publish logs
+==============================================================================
+Task         : Publish Pipeline Artifacts
+Description  : Publish (upload) a file or directory as a named artifact for the current run
+Version      : 1.284.0
+Author       : Microsoft Corporation
+Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/publish-pipeline-artifact
+==============================================================================
+Artifact name input: Logs_Build_Attempt1_linux__x64_release_CoreLib_Libraries_AnalyzersLinker
+##[error]Path does not exist: /mnt/vss/_work/1/a/artifacts/log
+##[section]Finishing: Publish logs
+Skipping step due to condition evaluation.
+Evaluating: and(succeeded(), ne(variables['CG_RAN'], 'true'))
+Expanded: and(False, ne(variables['CG_RAN'], 'true'))
+Result: False
+
+##[section]Starting: Sccache cache
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: Sccache cache
+##[section]Starting: ILLink task cache
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: ILLink task cache
+##[section]Starting: Roslyn compiler cache
+==============================================================================
+Task         : Cache
+Description  : Cache files between runs
+Version      : 2.282.1
+Author       : Microsoft Corporation
+Help         : https://aka.ms/pipeline-caching-docs
+==============================================================================
+##[section]Finishing: Roslyn compiler cache
+##[section]Starting: Checkout dotnet/runtime@refs/pull/139670/merge to s
+==============================================================================
+Task         : Get sources
+Description  : Get sources from a repository. Supports Git, TfsVC, and SVN repositories.
+Version      : 1.0.0
+Author       : Microsoft
+Help         : [More Information](https://go.microsoft.com/fwlink/?LinkId=798199)
+==============================================================================
+##[section]Finishing: Checkout dotnet/runtime@refs/pull/139670/merge to s
+##[section]Starting: Stop Containers
+Remove container network: vsts_network_97a324129aa94b3496b8923c71fe1b8e
+##[command]/bin/docker network rm vsts_network_97a324129aa94b3496b8923c71fe1b8e
+Error response from daemon: network vsts_network_97a324129aa94b3496b8923c71fe1b8e not found
+##[warning]Docker network rm failed with exit code 1
+##[section]Finishing: Stop Containers
+##[section]Starting: Finalize Job
+Cleaning up task key
+Start cleaning up orphan processes.
+##[section]Finishing: Finalize Job
+##[section]Finishing: linux-x64 release CoreLib_Libraries_AnalyzersLinker

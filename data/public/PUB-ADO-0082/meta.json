@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0082",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "Azure/azure-rest-api-specs",
+ "ado_project": "azure-sdk/public",
+ "pipeline": "Swagger PrettierCheck",
+ "build_id": 7201172,
+ "job_name": "Job",
+ "failed_step": "Swagger Prettier Check",
+ "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7201172",
+ "commit_sha": "531dad4c3a314c4f80d6de06450c77545cd67334",
+ "finished_at": "2026-12-18T10:57:26.7852176Z",
+ "agent_os": "linux",
+ "log_sha256": "b90bca6ce47ed2c08f451d2ec67804edb6e31a426195a83de3f09f72d2dc5582",
+ "log_line_count": 1488,
+ "issues": [
+  "Code style issues found in the above file(s), please run prettier to update. For more detailed docs see https://aka.ms/azsdk/specs/prettier",
+  "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Create.json(1,1): error : Code style issues found, please run prettier.\r\n > pnpm install\r\n > pnpm exec prettier --write specification/compute/resource-manage",
+  "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_Get.json(1,1): error : Code style issues found, please run prettier.\r\n > pnpm install\r\n > pnpm exec prettier --write specification/compute/resource-manager/M",
+  "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/placementProfileExamples/PlacementProfile_UpdateTags.json(1,1): error : Code style issues found, please run prettier.\r\n > pnpm install\r\n > pnpm exec prettier --write specification/compute/resource-ma",
+  "specification/compute/resource-manager/Microsoft.Compute/Compute/Compute/examples/2027-02-01-preview/virtualMachineExamples/VirtualMachine_Create_WithPlacementProfile.json(1,1): error : Code style issues found, please run prettier.\r\n > pnpm install\r\n > pnpm exec prettier --write specification/comput"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-AZ-0036"
+}

@@ -1,0 +1,49 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0017",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-for-java",
+  "job_name": "Test ubuntu2404_18_NotFromSource_TestsOnly_ib1",
+  "failed_step": "Run tests",
+  "log_sha256": "9df042daa358f06fe980a5251d50f349dc514a290f74fa964d5d31f49ba850a8",
+  "log_line_count": 4625,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7198871",
+  "commit_sha": "9de1fd94fcdc6382ba1240cd9d756a66084693c1"
+ },
+ "category": "FLAKY",
+ "subcategory": "timing_or_race",
+ "root_cause": "CommunicationTokenCredentialTests.fractionalBackoffAppliedWhenTokenExpiring gets 3 refresh calls instead of 2 (timing-dependent assertion); the same commit passed on rerun.",
+ "suggested_fix": "Make the test independent of wall-clock timing (use a virtual clock).",
+ "evidence": [
+  {
+   "line_start": 2603,
+   "line_end": 2603,
+   "role": "cause",
+   "text": "[ERROR]   CommunicationTokenCredentialTests.fractionalBackoffAppliedWhenTokenExpiring:175 expected: <2.0> but was: <3.0>"
+  },
+  {
+   "line_start": 2606,
+   "line_end": 2606,
+   "role": "symptom",
+   "text": "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-cli) on project azure-communication-common: There are test failures."
+  }
+ ],
+ "confidence": "high",
+ "confirmation": {
+  "method": "rerun_passed",
+  "reference": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7198871 (job 'Test ubuntu2404_18_NotFromSource_TestsOnly_ib1' failed on attempt 1, passed on rerun of the same commit)"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

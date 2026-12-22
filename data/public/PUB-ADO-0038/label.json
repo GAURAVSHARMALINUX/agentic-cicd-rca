@@ -1,0 +1,48 @@
+{
+ "schema_version": "0.1.0",
+ "run_id": "PUB-ADO-0038",
+ "source": "public_ado",
+ "run": {
+  "project": "Azure/azure-sdk-tools",
+  "job_name": "Test Linux",
+  "failed_step": "Run eval result unit tests (no evaluations)",
+  "log_sha256": "37be4ffc3dc442b4634e6ae6bd36cbd7164f49c1bd55ca5d5cf2551ec7cf8e6d",
+  "log_line_count": 3355,
+  "agent_os": "linux",
+  "run_url": "https://dev.azure.com/azure-sdk/public/_build/results?buildId=7199812",
+  "commit_sha": "516d8db6959382725b5208a66fa6e67f1296da26"
+ },
+ "category": "CODE",
+ "subcategory": "test_assertion",
+ "root_cause": "One eval-result unit test fails, so the eng-common unit test step throws.",
+ "suggested_fix": "Fix the failing eval result unit test.",
+ "evidence": [
+  {
+   "line_start": 3274,
+   "line_end": 3274,
+   "role": "cause",
+   "text": "ℹ fail 1"
+  },
+  {
+   "line_start": 3289,
+   "line_end": 3289,
+   "role": "symptom",
+   "text": "\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mEval result unit tests failed.\u001b[0m"
+  }
+ ],
+ "confidence": "medium",
+ "confirmation": {
+  "method": "annotator_judgement"
+ },
+ "annotation": {
+  "annotator_id": "A90",
+  "annotated_at": "2026-12-21T22:00:00+05:30",
+  "minutes_spent": 0,
+  "round": "pilot",
+  "notes": "DRAFT label proposed from the log only (assistant-drafted); NEEDS REVIEW by the annotator before use as gold. minutes_spent is a placeholder (0) until the annotator times their own diagnosis."
+ },
+ "masking": {
+  "secrets_masked": true,
+  "hostnames_masked": true
+ }
+}

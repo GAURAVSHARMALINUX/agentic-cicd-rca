@@ -1,0 +1,27 @@
+{
+ "run_id": "PUB-ADO-0085",
+ "source": "public_ado",
+ "synthetic": false,
+ "project": "dotnet/aspnetcore",
+ "ado_project": "dnceng-public/public",
+ "pipeline": "aspnetcore-quarantined-pr",
+ "build_id": 1739829,
+ "job_name": "Tests: Azure Linux x64",
+ "failed_step": "Build",
+ "run_url": "https://dev.azure.com/dnceng-public/public/_build/results?buildId=1739829",
+ "commit_sha": "53ceedc2d1d2fd9d73ef554b08be0f8ed56398e9",
+ "finished_at": "2026-12-21T08:43:09.7149671Z",
+ "agent_os": "linux",
+ "log_sha256": "0174724fbeee2272a334639c6ce7ea2d9140b91ec95a81a50ff55e846a094f40",
+ "log_line_count": 3674,
+ "issues": [
+  "src/Middleware/HttpLogging/perf/Microbenchmarks/AssemblyInfo.cs(4,1): error CS1525: Invalid expression term '<<'",
+  "src/Middleware/HttpLogging/perf/Microbenchmarks/AssemblyInfo.cs(4,3): error CS1525: Invalid expression term '<<'",
+  "src/Middleware/HttpLogging/perf/Microbenchmarks/AssemblyInfo.cs(4,5): error CS1525: Invalid expression term '<<'",
+  "src/Middleware/HttpLogging/perf/Microbenchmarks/AssemblyInfo.cs(4,7): error CS1525: Invalid expression term '<<'",
+  "src/Middleware/HttpLogging/perf/Microbenchmarks/AssemblyInfo.cs(4,14): error CS1002: ; expected"
+ ],
+ "passed_on_rerun": false,
+ "label_status": "draft_needs_review",
+ "pool_id": "POOL-DN-0031"
+}
