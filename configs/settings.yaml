@@ -18,6 +18,11 @@ llm:
     api_key_env: OPENAI_COMPAT_API_KEY    # optional; Ollama ignores it
     max_tokens: 1500
     timeout_s: 180
+    # native: Ollama's /api/chat, sends options.num_ctx with every request (reproducible window;
+    #         the Ollama desktop app otherwise picks a VRAM-based default, 4096 on 12 GB).
+    # openai: /v1/chat/completions (vLLM, llama.cpp); the server's own context size applies.
+    api: native
+    num_ctx: 8192                         # 16k spills to CPU on 12 GB VRAM
 
 # USD per 1M tokens, used for the cost-per-diagnosis metric.
 # Hosted prices: Anthropic list prices as of 2026-11 (check before reporting).
@@ -32,10 +37,21 @@ pricing_usd_per_mtok:
 agent:
   max_steps: 8              # ReAct iterations before forcing a final answer
   tool_output_max_chars: 3000
+  # Prompt size limit per LLM call (estimated). Older tool observations are shortened first so
+  # the prompt fits num_ctx with room for the reply. Estimated at 2.5 chars/token; the lowest measured ratio
+  # (2.57) gives at most 6,615 real tokens, + 1,500 max_tokens = 8,115 < 8,192.
+  context_budget_tokens: 6800
+  chars_per_token: 2.5      # measured 2.57-3.88 chars/token on agent prompts (qwen2.5); errs on the long side
 
 preprocess:
   context_lines: 6          # lines kept around each error line
   max_section_lines: 120    # cap for the error section sent to the LLM
+  # Cap for the task input (failed step + error templates + error section) sent to BOTH LLM methods,
+  # estimated with chars_per_token. Keeps the earliest errors and the end of the section; the middle
+  # is replaced by '[... N lines cut to fit the context budget ...]'. Needed because some public logs
+  # alone exceed the 8k window. Applied identically to single-prompt and agent.
+  max_input_tokens: 4500
+  chars_per_token: 2.5
   drain_sim_threshold: 0.4
   drain_depth: 4
 

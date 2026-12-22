@@ -11,7 +11,7 @@
  "category": "AGENT",
  "subcategory": "network_or_dns",
  "root_cause": "DNS resolution of the mirror hostname failed on this build agent only; the mirror was reachable from other agents, so apt-get update could not fetch any index.",
- "suggested_fix": "Fix the resolver configuration on agent-linux-07 (or take it out of the pool) and rerun.",
+ "suggested_fix": "Fix the resolver configuration on agent-linux-12 (or take it out of the pool) and rerun.",
  "evidence": [
   {
    "line_start": 268,

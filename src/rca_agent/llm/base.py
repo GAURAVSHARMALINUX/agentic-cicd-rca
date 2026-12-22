@@ -98,10 +98,16 @@ def make_llm(settings: dict[str, Any], provider: str | None = None) -> LLM:
         from rca_agent.llm.openai_compat import OpenAICompatLLM
 
         o = cfg.get("ollama") or cfg.get("openai_compatible") or {}
+        api = o.get("api") or ("native" if provider == "ollama" else "openai")
+        if api not in ("native", "openai"):
+            raise ValueError(f"llm.ollama.api must be 'native' or 'openai', got {api!r}")
+        num_ctx = o.get("num_ctx")
         return OpenAICompatLLM(base_url=o.get("base_url", "http://localhost:11434/v1"),
                                model=o.get("model", "qwen2.5:14b-instruct"),
                                api_key_env=o.get("api_key_env"), max_tokens=int(o.get("max_tokens", 1500)),
-                               timeout_s=float(o.get("timeout_s", 180)))
+                               timeout_s=float(o.get("timeout_s", 180)),
+                               api="native" if api == "native" else "openai",
+                               num_ctx=int(num_ctx) if num_ctx else None)
     raise ValueError(f"unknown llm provider {provider!r}")
 
 

@@ -14,6 +14,7 @@ from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from rca_agent.agent.budget import fit_to_budget
 from rca_agent.agent.prompts import agent_system, user_prompt
 from rca_agent.llm.base import LLM, LLMError, Message, cost_usd, extract_json
 from rca_agent.models import Category, Diagnosis, RCAReport, Usage, failed_diagnosis
@@ -38,7 +39,11 @@ class ReActAgent:
     def __init__(self, llm: LLM, settings: dict[str, Any]) -> None:
         self.llm = llm
         self.settings = settings
-        self.max_steps = int(settings.get("agent", {}).get("max_steps", 8))
+        agent_cfg = settings.get("agent", {})
+        self.max_steps = int(agent_cfg.get("max_steps", 8))
+        budget = agent_cfg.get("context_budget_tokens")
+        self.budget_tokens: int | None = int(budget) if budget else None
+        self.chars_per_token = float(agent_cfg.get("chars_per_token", 2.5))
 
     def _build(self, tools: ToolRegistry, usage: Usage, system: str) -> Any:
         def call_llm(messages: list[Message]) -> str:
@@ -47,9 +52,21 @@ class ReActAgent:
             usage.cost_usd += cost_usd(self.settings, r.model, r.input_tokens, r.output_tokens)
             return r.text
 
+        def fit(msgs: list[Message], trace: list[dict[str, Any]]) -> list[Message]:
+            """Keep the prompt under the context budget; log every shortening in the trace."""
+            if self.budget_tokens is None:
+                return msgs
+            res = fit_to_budget(system, msgs, self.budget_tokens, self.chars_per_token)
+            if res.shortened or res.cut or res.tokens_after > self.budget_tokens:
+                trace.append({"type": "context_shortened", "observations_shortened": res.shortened,
+                              "latest_observation_cut": res.cut, "est_tokens_before": res.tokens_before,
+                              "est_tokens_after": res.tokens_after, "budget_tokens": self.budget_tokens,
+                              "still_over_budget": res.tokens_after > self.budget_tokens})
+            return res.messages
+
         def reason(state: AgentState) -> AgentState:
-            msgs = list(state["messages"])
             trace = list(state.get("trace", []))
+            msgs = fit(list(state["messages"]), trace)
             try:
                 text = call_llm(msgs)
             except LLMError as exc:
@@ -83,9 +100,10 @@ class ReActAgent:
             return {"messages": msgs, "tool_calls": state.get("tool_calls", 0) + 1, "pending": None, "trace": trace}
 
         def force_final(state: AgentState) -> AgentState:
+            trace = list(state.get("trace", []))
             msgs = list(state["messages"])
             msgs.append({"role": "user", "content": "Tool budget used up. Reply now with the final JSON object."})
-            trace = list(state.get("trace", []))
+            msgs = fit(msgs, trace)
             try:
                 text = call_llm(msgs)
                 obj = extract_json(text)

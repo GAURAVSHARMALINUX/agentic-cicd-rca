@@ -24,8 +24,11 @@ def run_eval(service: RCAService, runs_dir: Path, out_dir: Path, methods: tuple[
     (out / "traces").mkdir(exist_ok=True)
     runs = [r for r in discover_runs(runs_dir) if r.gold is not None][: limit or None]
     scores: list[RunScore] = []
+    capped: dict[tuple[str, str], bool] = {}
     for run in runs:
         pre = service.preprocess(run)  # identical input for every method
+        pre.summary()  # sets pre.input_cap: was the shared LLM task input shortened for this run?
+        cap = pre.input_cap
         for m in methods:
             try:
                 d = service.diagnose(run, m, pre)
@@ -34,18 +37,22 @@ def run_eval(service: RCAService, runs_dir: Path, out_dir: Path, methods: tuple[
             gold = run.gold
             assert gold is not None
             scores.append(score_run(d, gold))
+            capped[(run.run_id, m)] = bool(cap) and m != "keyword"
             (out / "reports" / f"{run.run_id}.{m}.md").write_text(to_markdown(d), encoding="utf-8")
             with (out / "traces" / f"{run.run_id}.{m}.jsonl").open("w", encoding="utf-8") as fh:
+                if cap and m != "keyword":
+                    fh.write(json.dumps({"type": "input_capped", **cap}) + "\n")
                 for t in d.trace:
                     fh.write(json.dumps(t, default=str) + "\n")
             print(f"{run.run_id:10s} {m:14s} pred={d.report.category.value:12s} gold={gold['category']:12s} "
                   f"{'OK ' if d.report.category.value == gold['category'] else 'XX '} tools={len(d.report.tool_calls)}"
+                  + ("  INPUT_CAPPED" if cap and m != "keyword" else "")
                   + (f"  FAILED: {d.error[:120]}" if d.error else ""))
     with (out / "per_run.csv").open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(scores[0].row()))
+        w = csv.DictWriter(fh, fieldnames=[*scores[0].row(), "input_capped"])
         w.writeheader()
         for s in scores:
-            w.writerow(s.row())
+            w.writerow({**s.row(), "input_capped": capped.get((s.run_id, s.method), False)})
     provider = getattr(service.llm, "name", "?") if any(m != "keyword" for m in methods) else "n/a"
     (out / "summary.md").write_text(render_summary(scores, provider), encoding="utf-8")
     return scores, out
